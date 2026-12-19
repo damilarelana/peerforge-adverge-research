@@ -1,0 +1,20 @@
+┌──────────────────────────────────────────────────────────────────────────┐
+│ D2 · THREE ROUNDS — THE THIRD IS MANDATORY (§339.16.2)                   │
+├──────────────────────────────────────────────────────────────────────────┤
+│ Round 1 — breadth                   Round 2 — depth                      │
+│ what is out there?                  what did round 1 miss?               │
+│ PICO-expanded, per sub-question     gaps in population/outcome           │
+│                                     + citation-chasing from top-k        │
+│      │                                    │                              │
+│      └────────────────┬───────────────────┘                              │
+│                       ▼                                                  │
+│ Round 3 — REFUTATION (MANDATORY — cannot be disabled)                    │
+│ what would prove this wrong?                                             │
+│ "no effect" · "failed to replicate" · "contradictory" · retraction       │
+│                       │                                                  │
+│        ┌──────────────┼───────────────┐                                  │
+│   ▼                  ▼              ▼                                    │
+│   done_no_contrary   done           not_run                              │
+│   (honest result)    (contradiction (convergence_blocked = true)         │
+│                      recorded)      (NOT done)                           │
+└──────────────────────────────────────────────────────────────────────────┘

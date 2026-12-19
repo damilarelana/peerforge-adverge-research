@@ -1,0 +1,66 @@
+# /usr/lib/systemd/system/peerforge-adverge-research.service — PART 337 §337.6
+#
+# The console as a service. The unit is namespaced to this codebase: several
+# PeerForge-derived engines can be installed on one host, and a shared
+# `peerforge-adverge.service` name made `systemctl restart` ambiguous. The old
+# name is stopped and disabled by prerm during the upgrade.
+#
+# The older packaging/systemd/peerforge-adverge-research-headless.service stays
+# as the headless-only unit for hand-installed trees; both name the same command
+# because `peerforge serve` is a command the CLI has.
+[Unit]
+Description=PeerForge Adverge Research console
+Documentation=https://peerforge.local/docs/installation.md
+After=network-online.target peerforge-rocq4all.service
+Wants=network-online.target peerforge-rocq4all.service
+
+[Service]
+Type=simple
+User=peerforge
+Group=peerforge
+# PART 425 §7: ProtectSystem=strict makes /usr/lib read-only for this unit.
+# The probe proves that on the running host instead of assuming it; it exits 1
+# when any declared trust file is writable, and systemd then refuses to start.
+ExecStartPre=/usr/lib/peerforge/scripts/verify_trust_plane.py --require-read-only
+# Shared secret keys: the read-only system copy is for this system unit; the
+# operator's canonical copy is ~/.config/peerforge/secrets.env (0600).
+EnvironmentFile=-/etc/peerforge/secrets.env
+ExecStart=/usr/bin/peerforge serve --headless
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+# Narrow hardening on top of the read-only mounts. None of these touches the
+# filesystem access this service is documented to have: the state directory is
+# provisioned by StateDirectory and is the only path it writes.
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+# State files (provider credentials included) are private by default.
+UMask=0077
+StateDirectory=peerforge
+LogsDirectory=peerforge
+# /usr/lib is read-only under ProtectSystem=strict. Configuration writes (the
+# provider form, the matrix switch, agents.yaml creation) go to the state
+# directory the wrapper seeds from the packaged default (PART 337 §337.5).
+Environment=ADVERGE_STATE_DIR=/var/lib/peerforge
+# PART 481: keys come from outside the package. The file is created by postinst
+# (empty, 0600) and the operator fills it; `-` makes a missing file harmless.
+EnvironmentFile=-/etc/peerforge/secrets.env
+# Optional WebGPU renderer; a missing path falls back to the WebGL player.
+Environment=PEERFORGE_CHROME=/usr/bin/google-chrome
+# Relative state (the curated-source shelf, tasks/, workspace/) must land in a
+# writable directory too, not in `/` where the unit would otherwise start.
+WorkingDirectory=/var/lib/peerforge
+
+[Install]
+WantedBy=multi-user.target

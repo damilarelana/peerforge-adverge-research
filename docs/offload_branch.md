@@ -1,0 +1,2 @@
+# Context offload + session branches (v9.6 PART 293)
+Tool results >6000 chars go to content-addressed blobs with short refs in context (`adverge/core/context_offload.py`); compaction preserves refs and verification artifacts. Branches are pointers + deltas with lazy materialization (`adverge/core/session_branch.py`, max 32 per session, atomic view switch). GUI: branch explorer + offload badge. See spec PART 293/294.

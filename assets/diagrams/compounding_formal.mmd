@@ -1,0 +1,9 @@
+%% STUB: compounding_formal architecture diagram (PART 282 reference; not full behavior)
+%% Nodes (from spec description line 299 / v9.5 banner): PE (pipeline entry), CFG, BUS, ORCH, CEBS (compounding store)
+%% Edges: PE → CFG → BUS → ORCH → CEBS (descriptive only; full edge logic deferred)
+flowchart TD
+    PE[Pipeline Entry] --> CFG[Config Loader]
+    CFG --> BUS[Bus Events]
+    BUS --> ORCH[Orchestrator]
+    ORCH --> CEBS[Compounding Evidence Store]
+    %% Full behavior deferred per workspace-backed gap registry (G-FEAT-01 / G-FEAT-07)

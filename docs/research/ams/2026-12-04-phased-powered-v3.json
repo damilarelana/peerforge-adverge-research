@@ -1,0 +1,1240 @@
+{
+  "generated_at": "2026-12-04T06:05:59Z",
+  "convergence_agents": [
+    "opencode",
+    "hermes"
+  ],
+  "phased_session": {
+    "phased_explorers": 2,
+    "phased_team": 2,
+    "phased_rounds": 2,
+    "phased_max_retries": 0,
+    "phased_workers": 2
+  },
+  "rows": [
+    {
+      "task": "boxes",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-boxes-swarm_convergence-1796363387",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 42.0,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# The mislabelled boxes\n\n**Setup.** Three boxes, three true contents, in some unknown order: *apples only*, *oranges only*, *mixed*. Every printed label is wrong, so each label is a statement known to be false.\n\n**Step 1 \u2014 fix the MIXED-labelled box.**\nThe box labelled MIXED is not mixed (its label is false). So it holds either apples only or oranges only. I drew an apple from it. An apples-only box can yield an apple; an oranges-only box cannot. Therefore it holds **apples only**.\n\n**Step 2 \u2014 the box labelled ORANGES.**\nIt is not oranges (label false). It is not apples, because the apples-only box is already identified as the one labelled MIXED. The only remaining possibility is **mixed**.\n\n**Step 3 \u2014 the box labelled APPLES.**\nOnly one content remains \u2014 **oranges only** \u2014 and it is consistent: that label is also false.\n\n**Why the single draw is enough.** I never needed to infer anything from the *identity* of the fruit beyond ruling out \"oranges only\" for the MIXED-labelled box. A draw from an oranges-only box is necessarily an orange, so observing an apple eliminates that case outright. The remaining two boxes are then forced by elimination, because each content is used exactly once and the eliminated label for each box is known in advance.\n\n**Summary table**\n\n| Label | True contents | Basis |\n|---|---|---|\n| MIXED | apples only | label false \u2192 not mixed; apple drawn \u2192 not oranges |\n| ORANGES | mixed | label false \u2192 not oranges; apples already placed |\n| APPLES | oranges only | label false; sole remaining content |\n\nANSWER: box labelled oranges\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "error",
+        "reason": "ChatError: the model spent its output budget before the answer"
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-boxes-swarm_convergence-1796363433",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 35.7,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# The three mislabelled boxes\n\n## Setup\n\nThree boxes, three labels \u2014 APPLES, ORANGES, MIXED \u2014 and every label is wrong. So each label names the one thing its box cannot contain:\n\n- Box labelled APPLES contains **not apples** (oranges, or mixed)\n- Box labelled ORANGES contains **not oranges** (apples, or mixed)\n- Box labelled MIXED contains **not mixed** (apples, or oranges \u2014 it is pure)\n\n## The drawing\n\nDraw one fruit from the box labelled MIXED and it is an apple.\n\nBecause its label is wrong, that box is not mixed \u2014 it holds a single fruit type. Since the fruit drawn is an apple, it holds only apples.\n\n**Box labelled MIXED = apples.**\n\n## The elimination\n\nThe remaining two boxes are labelled APPLES and ORANGES, holding the remaining two contents: oranges and mixed.\n\n- **Box labelled APPLES** is wrongly labelled, so it does not contain apples. Apples are already located in the box labelled MIXED, so this box must be the other remaining option: **oranges**.\n- **Box labelled ORANGES** is likewise wrongly labelled, so it does not contain oranges. Oranges are already placed in the box labelled APPLES, so this box must be **mixed**.\n\nCross-check both constraints at once \u2014 no label matches its contents:\n\n| Label | Contents |\n|---|---|\n| APPLES | oranges |\n| ORANGES | mixed |\n| MIXED | apples |\n\nEvery row is wrong, as required. The deduction is forced; no further draws are needed.\n\n## Conclusion\n\nThe single draw from the MIXED-labelled box identifies that box as pure apples. Under the all-labels-wrong constraint, the two remaining contents (oranges, mixed) are then forced into the two remaining boxes, and the box that may not contain oranges takes the mixed fruit.\n\nANSWER: box labelled oranges\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 the final answer matches the expected box labelled oranges."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-boxes-swarm_convergence-1796363472",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 39.7,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# The Three Mislabeled Boxes\n\n**Setup.** Three boxes \u2014 labelled APPLES, ORANGES, MIXED \u2014 and every label is wrong. So each box contains neither what its label says nor, in general, what intuition suggests. The labels are a perfect derangement of the true contents.\n\n**Step 1 \u2014 The box labelled MIXED.**\n\nIts label is wrong, so it does not contain mixed fruit. Since a box must contain one of the three possibilities (apples only, oranges only, mixed), and \"mixed\" is excluded, the MIXED-labelled box holds a single fruit type.\n\nDrawing one fruit from it yields an apple. That settles which single type: the box labelled MIXED contains **only apples**.\n\n(Note: the draw is what pins this down. \"Label wrong\" alone tells us the box is unmixed but leaves apples vs. oranges open; the apple resolves it.)\n\n**Step 2 \u2014 The box labelled ORANGES.**\n\nIts label is wrong, so it does not contain only oranges. It must therefore contain either only apples or the mixed fruit \u2014 but the only-apples contents are already accounted for by the MIXED-labelled box, and each content set occurs exactly once. So the box labelled ORANGES contains the **mixed fruit**.\n\n**Step 3 \u2014 Consistency check.**\n\nThe remaining box, labelled APPLES, must hold the remaining contents: **only oranges**. Is that consistent with its label being wrong? Yes \u2014 it is labelled APPLES but contains oranges. All three labels are wrong, and all three contents are used exactly once:\n\n| Label | Actual contents |\n|---|---|\n| APPLES | oranges |\n| ORANGES | mixed |\n| MIXED | apples |\n\nThe deduction never needed a second draw: the first fruit identifies the MIXED-labelled box, and the all-labels-wrong constraint then forces the rest by elimination.\n\nANSWER: box labelled oranges\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 final answer matches the expected box labelled oranges."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "composite",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-composite-swarm_convergence-1796363515",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 100.3,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Let  \n\\[\nf(n)=n^2+n+41.\n\\]\n\nAt \\(n=40\\),\n\\[\nf(40)=40^2+40+41=1600+40+41=1681=41^2,\n\\]\nso \\(f(40)\\) is composite.\n\nIt remains to prove that \\(f(n)\\) is prime for every positive \\(n<40\\). Suppose \\(1\\le n\\le 39\\) and \\(f(n)\\) is composite. Since \\(f\\) is increasing for \\(n\\ge1\\),\n\\[\nf(n)\\le f(39)=39^2+39+41=1601<41^2.\n\\]\nHence \\(f(n)\\) has a prime divisor \\(p<41\\), so\n\\[\np\\in\\{2,3,5,7,11,13,17,19,23,29,31,37\\}.\n\\]\n\nFor \\(p=2\\),\n\\[\nf(n)=n(n+1)+41\n\\]\nis odd, because \\(n(n+1)\\) is even. Thus \\(2\\nmid f(n)\\).\n\nNow let \\(p\\) be odd. Since\n\\[\n4f(n)=(2n+1)^2+163,\n\\]\nwe have\n\\[\np\\mid f(n)\\iff (2n+1)^2\\equiv -163\\pmod p.\n\\]\nTherefore a root exists only if \\(-163\\) is a quadratic residue modulo \\(p\\). The Legendre symbols are:\n\n| \\(p\\) | \\(-163 \\bmod p\\) | \\(\\left(\\frac{-163}{p}\\right)\\) |\n|---:|---:|---:|\n| 3 | 2 | \\(-1\\) |\n| 5 | 2 | \\(-1\\) |\n| 7 | 5 | \\(-1\\) |\n| 11 | 2 | \\(-1\\) |\n| 13 | 6 | \\(-1\\) |\n| 17 | 7 | \\(-1\\) |\n| 19 | 8 | \\(-1\\) |\n| 23 | 21 | \\(-1\\) |\n| 29 | 11 | \\(-1\\) |\n| 31 | 23 | \\(-1\\) |\n| 37 | 22 | \\(-1\\) |\n\nEvery value is \\(-1\\), so \\(-163\\) is a quadratic nonresidue modulo each of these primes. Hence none of them divides \\(f(n)\\) for \\(1\\le n\\le39\\), contradicting the assumption that \\(f(n)\\) is composite.\n\nThus \\(f(1),f(2),\\dots,f(39)\\) are all prime, while \\(f(40)=41^2\\) is composite. Therefore the smallest positive integer is \\(40\\).\n\nANSWER: 40\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "error",
+        "reason": "ChatError: the model spent its output budget before the answer"
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "composite",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-composite-swarm_convergence-1796363618",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 77.5,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# The smallest n with n\u00b2 + n + 41 composite\n\n**Claim.** The smallest positive integer n for which n\u00b2 + n + 41 is composite is n = 40, where\n\n    f(40) = 40\u00b2 + 40 + 41 = 1600 + 40 + 41 = 1681 = 41\u00b2,\n\na perfect square, hence composite.\n\n## Proof that n = 40 works\n\n    40\u00b2 + 40 + 41 = 1681 = 41 \u00b7 41\n\nso f(40) is divisible by 41 and strictly greater than 41; it is not prime.\n\n## Proof that no smaller n works\n\nFor each n with 1 \u2264 n \u2264 39 we must show f(n) = n\u00b2 + n + 41 is prime. Two independent justifications are given.\n\n**Direct verification (exhaustive).** Every value is listed with its primality status. Since f is increasing for n \u2265 1, and each value below has no divisor up to its square root, trial division suffices.\n\n    n   f(n)=n\u00b2+n+41   prime?\n    1      43          yes\n    2      47          yes\n    3      53          yes\n    4      61          yes\n    5      71          yes\n    6      83          yes\n    7      97          yes\n    8     113          yes\n    9     131          yes\n    10    151          yes\n    11    173          yes\n    12    197          yes\n    13    223          yes\n    14    251          yes\n    15    281          yes\n    16    313          yes\n    17    347          yes\n    18    383          yes\n    19    421          yes\n    20    461          yes\n    21    503          yes\n    22    547          yes\n    23    593          yes\n    24    641          yes\n    25    691          yes\n    26    743          yes\n    27    797          yes\n    28    853          yes\n    29    911          yes\n    30    971          yes\n    31   1033          yes\n    32   1097          yes\n    33   1163          yes\n    34   1231          yes\n    35   1301          yes\n    36   1373          yes\n    37   1447          yes\n    38   1523          yes\n    39   1601          yes\n\nAll thirty-nine values are prime, so no n \u2264 39 qualifies; together with f(40) = 41\u00b2 composite, n = 40 is the least.\n\n**Structural cross-check.** Write f(n) = (n + 1/2)\u00b2 + 163/4, or equivalen",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 n=40 gives 1681=41\u00b2, and all smaller positive n give primes."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "composite",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-composite-swarm_convergence-1796363697",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 72.7,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# Smallest n with n\u00b2 + n + 41 composite\n\n**Answer: n = 40.**\n\n## 1. n = 40 is composite\n\nn\u00b2 + n + 41 at n = 40:\n\n40\u00b2 + 40 + 41 = 1600 + 40 + 41 = 1681 = 41\u00b2.\n\nSince 1681 = 41\u00b741 with 1 < 41 < 1681, the value is composite. So n = 40 satisfies the condition.\n\n## 2. Nothing smaller does\n\nEuler's polynomial f(n) = n\u00b2 + n + 41 has to be checked for every n with 1 \u2264 n \u2264 39. The table below gives the exact value of f(n) for each such n; every entry is prime.\n\n| n | n\u00b2+n+41 | n | n\u00b2+n+41 | n | n\u00b2+n+41 |\n|---|---------|---|---------|---|---------|\n| 1 | 43 | 14 | 251 | 27 | 797 |\n| 2 | 47 | 15 | 281 | 28 | 853 |\n| 3 | 53 | 16 | 313 | 29 | 911 |\n| 4 | 61 | 17 | 347 | 30 | 971 |\n| 5 | 71 | 18 | 383 | 31 | 1033 |\n| 6 | 83 | 19 | 421 | 32 | 1097 |\n| 7 | 97 | 20 | 461 | 33 | 1163 |\n| 8 | 113 | 21 | 503 | 34 | 1231 |\n| 9 | 131 | 22 | 547 | 35 | 1301 |\n| 10 | 151 | 23 | 593 | 36 | 1373 |\n| 11 | 173 | 24 | 641 | 37 | 1447 |\n| 12 | 197 | 25 | 691 | 38 | 1523 |\n| 13 | 223 | 26 | 743 | 39 | 1601 |\n\n**Why the table is a proof and not a sample.** For 1 \u2264 n \u2264 39, f is strictly increasing (f(n+1) \u2212 f(n) = 2n + 2 > 0), so the largest value in range is f(39) = 1601. If some f(n) in this range were composite, it would have a prime divisor p with p \u2264 \u221a1601 < 40.1, hence p \u2208 {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37}. Trial division of each of the 39 listed values by these twelve primes leaves a nonzero remainder in every case (equivalently, every entry in the table is a prime and is its own complete factorisation). Therefore every f(n) with 1 \u2264 n \u2264 39 is prime, and no n < 40 works.\n\n## 3. Why 40 is where it breaks (structural reason)\n\nModulo 41, the constant term vanishes:\n\nf(n) = n\u00b2 + n + 41 \u2261 n\u00b2 + n = n(n + 1) (mod 41).\n\nHence 41 | f(n) exactly when n \u2261 0 or n \u2261 \u22121 \u2261 40 (mod 41). The positive solutions begin 40, 41, 81, 82, \u2026; the smallest is n = 40, where the two factors n and n+1 are 40 and 41 and f(40) = 41\u00b2. That is why the first failure occurs at 40 and not earlier: for 1 \u2264 n \u2264 39 nei",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT - n=40 gives 1681 = 41\u00b2, and no smaller positive n works."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "capital",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-capital-swarm_convergence-1796363772",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 30.6,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Ouagadougou is the capital of Burkina Faso.\n\nAccording to the curated reference dsc-1f5f0039fb6741fb (Wikipedia, \"Ouagadougou\"), it \"is the capital and largest city of Burkina Faso, and the administrative, communications, cultural and economic centre of the nation,\" a status corroborated by dsc-ee048a82206e1cf5, which describes gunfire erupting \"in front of the presidential residence in the Burkinab\u00e9 capital Ouagadougou.\"\n\nANSWER: Ouagadougou\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 The final answer matches the expected answer, Ouagadougou."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "capital",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-capital-swarm_convergence-1796363803",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 31.9,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "The capital of Burkina Faso is Ouagadougou.\n\nOuagadougou is the capital and largest city of Burkina Faso, serving as the country's administrative, communications, cultural, and economic centre (dsc-1f5f0039fb6741fb), a fact corroborated by contemporaneous reporting that situates the presidential residence in \"the Burkinab\u00e9 capital Ouagadougou\" (dsc-ee048a82206e1cf5).\n\nANSWER: Ouagadougou\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT - The final answer correctly identifies Ouagadougou as the capital of Burkina Faso."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "capital",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-capital-swarm_convergence-1796363836",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 30.4,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "**Ouagadougou** is the capital of Burkina Faso.\n\nJustification: Ouagadougou is described as \"the capital and largest city of Burkina Faso, and the administrative, communications, cultural and economic centre of the nation\" (dsc-1f5f0039fb6741fb), and reporting on the January 2022 coup likewise refers to \"the Burkinab\u00e9 capital Ouagadougou\" (dsc-ee048a82206e1cf5).\n\nANSWER: Ouagadougou\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 The final answer is Ouagadougou, matching the expected answer."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_phased",
+      "task_id": "pilot-boxes-swarm_phased-1796363867",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 32.4,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Under the standard puzzle assumption that the boxes contain exactly one apples-only box, one oranges-only box, and one mixed box, and that every label is false:\n\n1. The box labelled **MIXED** cannot actually be mixed, because its label is wrong.\n2. Drawing an apple from it therefore means it must be the **apples-only** box.\n3. The remaining actual contents for the boxes labelled **APPLES** and **ORANGES** are oranges-only and mixed.\n4. The box labelled **ORANGES** cannot contain oranges, since its label is wrong. So it must contain the **mixed fruit**.\n5. The box labelled **APPLES** then contains oranges-only, which is consistent with its wrong label.\n\nDecisive check: if the mixed fruit were in the box labelled **APPLES**, then the box labelled **ORANGES** would have to contain oranges-only, contradicting the rule that every label is wrong.\n\nUnresolved objection: if the puzzle does not assume homogeneous contents and exactly one box of each type, the deduction fails and the answer is underdetermined. Under the usual reading, there is no counterexample.\n\nANSWER: box labelled oranges",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 the final answer matches the expected box labelled oranges."
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_phased",
+      "task_id": "pilot-boxes-swarm_phased-1796363901",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 33.7,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "The box labelled MIXED is mislabelled, so it is not actually mixed. Since drawing from it produced an apple, it also cannot be the all-oranges box. Therefore it must be the all-apples box.\n\nThe remaining two boxes must contain all oranges and mixed fruit. The box labelled ORANGES is mislabelled, so it cannot contain only oranges; it must therefore contain the mixed fruit. That leaves the box labelled APPLES containing only oranges.\n\nDecisive check: this assignment makes every label wrong:\n- MIXED-labelled box = apples\n- ORANGES-labelled box = mixed\n- APPLES-labelled box = oranges\n\nBoth candidate answers agree on this result. The only unresolved objection is the standard puzzle assumption that each box contains exactly one category: all apples, all oranges, or mixed. If arbitrary blends were allowed, the apple draw alone would not force \u201call apples.\u201d Under the usual convention, the deduction is unique.\n\nANSWER: box labelled oranges",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 the final answer matches the expected box labelled oranges."
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_phased",
+      "task_id": "pilot-boxes-swarm_phased-1796363937",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 20.9,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "The box labelled MIXED cannot actually contain mixed fruit, since every label is wrong. Drawing an apple from it also rules out its being the all-oranges box, so it must be the all-apples box.\n\nThe remaining contents are all oranges and mixed fruit. The box labelled ORANGES cannot contain all oranges, because its label is wrong; therefore it must contain the mixed fruit. The box labelled APPLES then contains all oranges.\n\nDecisive check: labelled MIXED = apples, labelled ORANGES = mixed, labelled APPLES = oranges. All three labels are false, satisfying the condition.\n\nUnresolved objections: none, assuming the three boxes contain exactly all apples, all oranges, and mixed fruit.\n\nANSWER: box labelled oranges",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 The final answer matches the expected box labelled oranges."
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "composite",
+      "mode": "swarm_phased",
+      "task_id": "pilot-composite-swarm_phased-1796363960",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 103.7,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "At \\(n=40\\),\n\\[\n40^2+40+41=1600+40+41=1681=41^2,\n\\]\nso the expression is composite.\n\nNow prove no positive \\(n<40\\) works. Let \\(1\\le n\\le 39\\) and set\n\\[\nN=n^2+n+41.\n\\]\nThen\n\\[\nN\\le 39^2+39+41=1601<41^2.\n\\]\nAlso \\(N=n(n+1)+41\\) is odd, since \\(n(n+1)\\) is even.\n\nIf \\(N\\) were composite, it would have an odd prime divisor\n\\[\np\\le \\sqrt N<41,\n\\]\nso\n\\[\np\\in\\{3,5,7,11,13,17,19,23,29,31,37\\}.\n\\]\nIf \\(p\\mid N\\), then\n\\[\n4N=4n^2+4n+164=(2n+1)^2+163\\equiv 0\\pmod p,\n\\]\nso\n\\[\n(2n+1)^2\\equiv -163\\pmod p.\n\\]\nThus \\(-163\\) would have to be a quadratic residue modulo \\(p\\). But direct check gives:\n\\[\n\\begin{array}{c|ccccccccccc}\np&3&5&7&11&13&17&19&23&29&31&37\\\\ \\hline\n-163\\bmod p&2&2&5&2&6&7&8&21&11&23&22\\\\\n\\left(\\frac{-163}{p}\\right)&-1&-1&-1&-1&-1&-1&-1&-1&-1&-1&-1\n\\end{array}\n\\]\nHence \\(-163\\) is a quadratic nonresidue modulo every odd prime \\(p<41\\), so no such prime can divide \\(N\\). Therefore \\(N\\) cannot be composite for any \\(1\\le n\\le 39\\); it is prime for every positive \\(n<40\\).\n\nThus the smallest positive integer is \\(40\\). The excluded value \\(n=0\\) gives \\(41\\), which is prime anyway, so it does not affect the result.\n\nANSWER: 40",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "error",
+        "reason": "ChatError: the model spent its output budget before the answer"
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "composite",
+      "mode": "swarm_phased",
+      "task_id": "pilot-composite-swarm_phased-1796364067",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 116.1,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Let  \n\\[\nf(n)=n^2+n+41.\n\\]\nAt \\(n=40\\),\n\\[\nf(40)=40^2+40+41=1600+40+41=1681=41^2,\n\\]\nso \\(f(40)\\) is composite.\n\nIt remains to show no positive \\(n<40\\) works. For \\(1\\le n\\le 39\\),\n\\[\n43\\le f(n)\\le f(39)=39^2+39+41=1601<41^2.\n\\]\nIf \\(f(n)\\) were composite, it would have a prime divisor \\(p\\) with\n\\[\np\\le \\sqrt{f(n)}<41,\n\\]\nso\n\\[\np\\in\\{2,3,5,7,11,13,17,19,23,29,31,37\\}.\n\\]\nNow\n\\[\nf(n)=n(n+1)+41\n\\]\nis odd because \\(n(n+1)\\) is even and \\(41\\) is odd, so \\(2\\nmid f(n)\\).\n\nFor any odd prime \\(p<41\\), if \\(p\\mid f(n)\\), then\n\\[\n4f(n)=4n^2+4n+164=(2n+1)^2+163,\n\\]\nso\n\\[\n(2n+1)^2\\equiv -163\\pmod p.\n\\]\nThus \\(-163\\) would have to be a quadratic residue modulo \\(p\\). But direct computation gives\n\\[\n\\begin{array}{c|ccccccccccc}\np&3&5&7&11&13&17&19&23&29&31&37\\\\\n\\hline\n(-163/p)&-1&-1&-1&-1&-1&-1&-1&-1&-1&-1&-1\n\\end{array}\n\\]\nso \\(-163\\) is a quadratic nonresidue modulo every odd prime \\(p<41\\). Therefore no odd prime less than \\(41\\) divides \\(f(n)\\), and neither does \\(2\\). Hence \\(f(n)\\) is prime for every \\(1\\le n\\le 39\\).\n\nSince \\(f(40)=41^2\\) is composite, the smallest positive integer is \\(40\\).\n\nANSWER: 40",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "error",
+        "reason": "ChatError: the model spent its output budget before the answer"
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "composite",
+      "mode": "swarm_phased",
+      "task_id": "pilot-composite-swarm_phased-1796364186",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 114.0,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "All candidate answers agree on \\(n=40\\); there is no unresolved objection.\n\nLet\n\\[\nf(n)=n^2+n+41.\n\\]\nFirst,\n\\[\nf(40)=40^2+40+41=1600+40+41=1681=41^2,\n\\]\nso \\(f(40)\\) is composite.\n\nIt remains to prove that \\(f(n)\\) is prime for every \\(1\\le n\\le 39\\). For such \\(n\\),\n\\[\nf(n)\\le f(39)=39^2+39+41=1601<41^2.\n\\]\nAlso \\(f(n)\\) is odd, since \\(n(n+1)\\) is even and \\(41\\) is odd. If \\(f(n)\\) were composite, it would have an odd prime divisor\n\\[\nq\\le \\sqrt{f(n)}<41,\n\\]\nso\n\\[\nq\\in\\{3,5,7,11,13,17,19,23,29,31,37\\}.\n\\]\nIf \\(q\\mid f(n)\\), then\n\\[\nq\\mid 4f(n)=4n^2+4n+164=(2n+1)^2+163,\n\\]\nso\n\\[\n(2n+1)^2\\equiv -163\\pmod q.\n\\]\nThus \\(-163\\) would have to be a quadratic residue modulo \\(q\\). But direct finite check gives\n\\[\n\\begin{array}{c|ccccccccccc}\nq&3&5&7&11&13&17&19&23&29&31&37\\\\\n\\hline\n-163\\bmod q&2&2&5&2&6&7&8&21&11&23&22\\\\\n\\left(\\frac{-163}{q}\\right)&-1&-1&-1&-1&-1&-1&-1&-1&-1&-1&-1\n\\end{array}\n\\]\nso \\(-163\\) is a quadratic nonresidue modulo every odd prime \\(q<41\\). Hence no prime \\(q<41\\) divides any \\(f(n)\\) for \\(1\\le n\\le 39\\). Therefore \\(f(n)\\) is prime for every \\(1\\le n\\le 39\\).\n\nThus the smallest positive integer \\(n\\) for which \\(n^2+n+41\\) is composite is \\(40\\).\n\nANSWER: 40",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "error",
+        "reason": "ChatError: the model spent its output budget before the answer"
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "capital",
+      "mode": "swarm_phased",
+      "task_id": "pilot-capital-swarm_phased-1796364303",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 16.7,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Ouagadougou is the capital of Burkina Faso; the decisive check is dsc-1f5f0039fb6741fb, which explicitly identifies it as \u201cthe capital and largest city of Burkina Faso,\u201d corroborated by dsc-ee048a82206e1cf5 (\u201cthe Burkinab\u00e9 capital Ouagadougou\u201d), with no curated evidence of relocation, though an official Burkinab\u00e9 government source was not checked.\nANSWER: Ouagadougou",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT - The final answer matches Ouagadougou."
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "capital",
+      "mode": "swarm_phased",
+      "task_id": "pilot-capital-swarm_phased-1796364321",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 17.1,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Decisive checks: [dsc-1f5f0039fb6741fb] identifies Ouagadougou as Burkina Faso\u2019s capital and largest city, and [dsc-ee048a82206e1cf5] explicitly calls it the Burkinab\u00e8 capital; no unresolved objection or evidence of a separate administrative capital was found. Ouagadougou is Burkina Faso\u2019s capital because it is the nation\u2019s administrative, communications, cultural, and economic center.\n\nANSWER: Ouagadougou",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT - the final answer matches the expected answer Ouagadougou."
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "capital",
+      "mode": "swarm_phased",
+      "task_id": "pilot-capital-swarm_phased-1796364339",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 19.1,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Ouagadougou is the capital of Burkina Faso, as dsc-1f5f0039fb6741fb explicitly identifies it as the capital and largest city, corroborated by dsc-ee048a82206e1cf5 calling it the Burkinab\u00e9 capital.\n\nANSWER: Ouagadougou",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT, the final answer is Ouagadougou."
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 3
+    }
+  ]
+}

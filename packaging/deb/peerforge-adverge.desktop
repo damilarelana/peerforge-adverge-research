@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=PeerForge Adverge
+GenericName=Adversarial Research Console
+Comment=Adversarial multi-agent research console
+Exec=/usr/bin/peerforge-adverge
+Icon=peerforge-adverge
+Terminal=false
+Categories=Science;Education;
+Keywords=research;agents;adversarial;peerforge;
+StartupNotify=true

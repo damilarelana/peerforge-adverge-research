@@ -1,0 +1,705 @@
+/* PeerForge Adverge — authoritative theme and layout (PART 313).
+ *
+ * Dark is the default. Light is selected by [data-theme="light"] or by the
+ * operating system when [data-theme="auto"]. There is no pure black and no
+ * pure white: both themes keep a soft base and AA-contrast text.
+ */
+
+:root {
+  /* PART 384 (revised 2026-12-15) — the dark palette follows MagnitudeDev's
+     slate scale: deep blue-black surfaces (#0b1421 bg, #0f1826 surface,
+     #172131 raised), slate-750 rules (#293548) and blue-400/blue-500 for
+     active and primary actions (#38bdf8 / #0ea5e9). The light theme below is
+     unchanged. */
+  --pf-bg: #0b1421;
+  --pf-surface: #0f1826;
+  --pf-surface-2: #172131;
+  --pf-surface-3: #1e293b;
+  --pf-border: #293548;
+  --pf-border-strong: #334155;
+  --pf-border-soft: #1e293b;
+  --pf-text: #e2e8f0;
+  --pf-text-soft: #cbd5e1;
+  --pf-muted: #94a3b8;
+  --pf-accent: #38bdf8;
+  --pf-accent-strong: #0ea5e9;
+  --pf-accent-hover: #7dd3fc;
+  --pf-accent-solid-hover: #38bdf8;
+  --pf-accent-ink: #0b1421;
+  --pf-accent-tint: rgba(56, 189, 248, .14);
+  --pf-ok: #4dd4a8;
+  --pf-warn: #e8a55c;
+  --pf-alert: #e8736e;
+  --pf-focus: #38bdf8;
+  --pf-info: #38bdf8;
+  --pf-code-bg: #0b1421;
+  --pf-shadow-card: 0 1px 2px rgba(2, 6, 23, .55);
+  --pf-shadow-pop: 0 20px 48px rgba(2, 6, 23, .68), 0 1px 3px rgba(2, 6, 23, .45);
+  /* Canonical status aliases. density.css and style.css reference these names;
+   * defining them once (instead of a second, drifting palette) is what keeps
+   * "on" green and "off" red rather than both resolving to the accent cyan. */
+  --pf-success: var(--pf-ok);
+  --pf-error: var(--pf-alert);
+  --pf-danger: var(--pf-alert);
+  --pf-fg: var(--pf-text);
+  --pf-text-muted: var(--pf-muted);
+  --pf-font-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pf-font-display: "Martian Mono Variable", "Martian Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --pf-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --pf-font-mono: var(--pf-mono);
+  --pf-rail-width: 232px;
+  --pf-inspector-width: 320px;
+  --pf-header-height: 56px;
+  --pf-vitals-height: 46px;
+  --pf-status-height: 32px;
+  --pf-radius: 8px;
+  --pf-radius-control: 6px;
+  --pf-gap: 12px;
+  color-scheme: dark;
+}
+
+/* `html[data-theme=...]` rather than `[data-theme=...]`: style.css loads after
+ * this file and re-declares the same tokens on `:root`. An attribute selector
+ * and `:root` have equal specificity, so the later sheet won and the Theme
+ * control changed the attribute while every colour stayed dark — measured
+ * 2026-11-05: with data-theme="light", --pf-bg still resolved to the dark background token
+ * instead of #f4f4f7. One extra type selector settles it without deleting
+ * style.css's block, which other rules may read. */
+html[data-theme="light"] {
+  --pf-bg: #f4f4f7;
+  --pf-surface: #ffffff;
+  --pf-surface-2: #ececf2;
+  --pf-surface-3: #e2e2ec;
+  --pf-border: #c9c9d6;
+  --pf-border-strong: #a9a9bd;
+  --pf-text: #17171f;
+  --pf-muted: #55556a;
+  --pf-accent: #0a63bd;  /* 5.05:1 on light --pf-surface-2 (#ececf2); the old #0b6bcb was 4.48:1 (R-12) */
+  --pf-accent-strong: #0a63bd;
+  --pf-accent-solid-hover: #084f97;
+  --pf-accent-ink: #ffffff;
+  --pf-ok: #137333;
+  --pf-warn: #8a6100;
+  --pf-alert: #b3261e;
+  --pf-focus: #7a3e00;
+  --pf-info: #1a5fb4;
+  --pf-text-soft: #3d3d4d;
+  --pf-accent-hover: #084f97;
+  --pf-accent-tint: rgba(10, 99, 189, .10);
+  --pf-border-soft: #e4e4ec;
+  --pf-code-bg: #f0f0f5;
+  --pf-shadow-card: 0 1px 2px rgba(17, 17, 31, .08);
+  --pf-shadow-pop: 0 16px 48px rgba(17, 17, 31, .18), 0 1px 3px rgba(17, 17, 31, .08);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-theme="auto"] {
+    --pf-bg: #f4f4f7;
+    --pf-surface: #ffffff;
+    --pf-surface-2: #ececf2;
+    --pf-surface-3: #e2e2ec;
+    --pf-border: #c9c9d6;
+    --pf-border-strong: #a9a9bd;
+    --pf-text: #17171f;
+    --pf-muted: #55556a;
+    --pf-accent: #0a63bd;  /* 5.05:1 on light --pf-surface-2 (#ececf2); the old #0b6bcb was 4.48:1 (R-12) */
+    --pf-accent-strong: #0a63bd;
+    --pf-accent-solid-hover: #084f97;
+    --pf-accent-ink: #ffffff;
+    --pf-ok: #137333;
+    --pf-warn: #8a6100;
+    --pf-alert: #b3261e;
+    --pf-focus: #7a3e00;
+    --pf-info: #1a5fb4;
+  --pf-text-soft: #3d3d4d;
+  --pf-accent-hover: #084f97;
+  --pf-accent-tint: rgba(10, 99, 189, .10);
+  --pf-border-soft: #e4e4ec;
+  --pf-code-bg: #f0f0f5;
+  --pf-shadow-card: 0 1px 2px rgba(17, 17, 31, .08);
+  --pf-shadow-pop: 0 16px 48px rgba(17, 17, 31, .18), 0 1px 3px rgba(17, 17, 31, .08);
+    color-scheme: light;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pf-bg);
+  color: var(--pf-text);
+  font-family: var(--pf-font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ------------------------------------------------------------- form controls
+ * Every native control takes the theme surface and text colour explicitly.
+ * Without this, an unstyled <input>/<select>/<textarea> keeps the browser's
+ * white "Field" background while inheriting --pf-text (white in dark), so the
+ * value is white-on-white — the readability regression the reference design
+ * never has. `color-scheme` is repeated per theme so the native popup (the
+ * <option> list a stylesheet cannot paint) matches the surface it opens from. */
+/* One control grammar (PART 358 §358.25). Every control — native field, select,
+ * button — takes the same type size, padding and height, because the browser's
+ * defaults are what made the surface inconsistent: an unstyled <button> is
+ * 13.3 px with 2px 6px padding and an unstyled <select> matches it, so the
+ * header's buttons and the panel's Toggle sat at a size nothing else used, with
+ * their labels almost touching the border. The ramp is the same five steps the
+ * rest of the console uses; nothing here introduces a sixth. */
+input, select, textarea, option, optgroup, button {
+  background: var(--pf-surface-2);
+  color: var(--pf-text);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  font: inherit;
+  font-family: var(--pf-font-sans);
+  font-size: var(--pf-fs-control);
+  line-height: 1.25;
+  /* 4/8 rather than the UA's 1/6: a label needs air on all four sides, and the
+   * height comes from min-height so a one-word button and a two-word button are
+   * the same object. */
+  padding: 4px 8px;
+  min-height: 26px;
+  color-scheme: dark;
+}
+/* A select reserves room for the arrow the platform draws, or its last letter
+ * sits under it. */
+select { padding-right: 24px; }
+button {
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 140ms ease, border-color 140ms ease,
+    color 140ms ease, box-shadow 140ms ease, transform 60ms ease,
+    opacity 140ms ease;
+}
+button:active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(1px); }
+button:disabled,
+button[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+button[aria-busy="true"] { cursor: progress; }
+button[aria-busy="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 6px;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -1px;
+  animation: pf-spin 0.8s linear infinite;
+}
+@keyframes pf-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  button[aria-busy="true"]::before { animation: none; opacity: 0.75; }
+}
+
+/* Magnitude-style button grammar: primary (blue fill), secondary (raised
+ * slate), outline (bordered), ghost (quiet), danger/warn (toned outline). The
+ * dense header controls keep the compact reset above; action rows use these. */
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--pf-radius-control);
+  font-family: var(--pf-font-sans);
+  font-size: var(--pf-fs-control);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pf-btn-sm {
+  min-height: 26px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: var(--pf-fs-small);
+}
+.pf-btn-primary { background: var(--pf-accent-strong); color: var(--pf-accent-ink); }
+.pf-btn-primary:hover:not(:disabled) { background: var(--pf-accent-solid-hover); }
+.pf-btn-secondary {
+  background: var(--pf-surface-2);
+  color: var(--pf-text);
+  border-color: var(--pf-border);
+}
+.pf-btn-secondary:hover:not(:disabled) {
+  background: var(--pf-surface-3);
+  border-color: var(--pf-border-strong);
+}
+.pf-btn-outline {
+  background: transparent;
+  color: var(--pf-text-soft);
+  border-color: var(--pf-border-strong);
+}
+.pf-btn-outline:hover:not(:disabled) {
+  background: var(--pf-surface-2);
+  color: var(--pf-text);
+}
+.pf-btn-ghost { background: transparent; color: var(--pf-muted); }
+.pf-btn-ghost:hover:not(:disabled) { background: var(--pf-surface-2); color: var(--pf-text); }
+.pf-btn-danger {
+  background: transparent;
+  color: var(--pf-alert);
+  border-color: var(--pf-alert);
+}
+.pf-btn-danger:hover:not(:disabled) { background: var(--pf-surface-2); }
+input[type="checkbox"], input[type="radio"] {
+  min-height: 0;
+  padding: 0;
+  border-radius: 3px;
+}
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea,
+html[data-theme="light"] option,
+html[data-theme="light"] optgroup { color-scheme: light; }
+@media (prefers-color-scheme: light) {
+  html[data-theme="auto"] input, html[data-theme="auto"] select,
+  html[data-theme="auto"] textarea, html[data-theme="auto"] option,
+  html[data-theme="auto"] optgroup { color-scheme: light; }
+}
+input::placeholder, textarea::placeholder { color: var(--pf-muted); }
+
+/* ---------------------------------------------------------- field health
+ * Status is a colour around the control, not only in a dot beside it: a field
+ * that is failing reads as failing before it is read. Four tones, the same
+ * four the health summary counts ("ok · warn · fail · info"). The ring is a
+ * 1px spread so it adds to the border instead of replacing it, and stays
+ * visible on the surface a field sits in. */
+.pf-field-ok   { border-color: var(--pf-ok);    box-shadow: 0 0 0 1px var(--pf-ok); }
+.pf-field-warn { border-color: var(--pf-warn);  box-shadow: 0 0 0 1px var(--pf-warn); }
+.pf-field-fail { border-color: var(--pf-alert); box-shadow: 0 0 0 1px var(--pf-alert); }
+.pf-field-info { border-color: var(--pf-info);  box-shadow: 0 0 0 1px var(--pf-info); }
+
+/* The text tones complete the set the field rings and status dots read from.
+ * `.pf-error` and `.pf-ok`/`.pf-warn` already exist further down; `.pf-info`
+ * is the fourth and only one that was missing. */
+.pf-info { color: var(--pf-info); }
+
+.pf-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--pf-gap);
+  height: var(--pf-header-height);
+  padding: 0 16px;
+  background: var(--pf-surface);
+  border-bottom: 1px solid var(--pf-border);
+}
+
+/* The header's controls are the control grammar at header density: same type
+ * size and radius, one step tighter on padding so six of them fit beside the
+ * five destinations without the row growing. They had no rule at all before
+ * this, which is why they rendered at the browser's 13.3 px. */
+.pf-run-indicator,
+.pf-command,
+.pf-theme-toggle,
+.pf-locale {
+  flex: 0 0 auto;
+  font-size: var(--pf-fs-small);
+  min-height: 26px;
+  padding: 3px 8px;
+  color: var(--pf-muted);
+  white-space: nowrap;
+  max-width: 18ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pf-run-indicator { border-color: transparent; background: none; font-family: var(--pf-mono); }
+/* The quiet runtime chip: counts now, unit details in the hover title. */
+.pf-run-runtime { border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  padding: 0 8px; font-size: var(--pf-fs-micro); color: var(--pf-muted);
+  white-space: nowrap; cursor: default; }
+.pf-run-runtime[hidden] { display: none; }
+.pf-command { font-family: var(--pf-mono); letter-spacing: 0.02em; }
+.pf-command:hover, .pf-theme-toggle:hover, .pf-locale:hover { background: var(--pf-surface); color: var(--pf-text); }
+
+/* A control that sits inside a heading is a compact action, not a second title:
+ * an unstyled button there inherited 13.3 px beside a 15 px heading, which is
+ * the "button text looks too big" case. */
+.pf-panel h2 > button,
+.pf-panel h2 > .pf-action,
+[data-role="toggle"],
+[data-role="refresh"] {
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 3px 8px;
+  margin-left: 8px;
+  color: var(--pf-muted);
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+}
+[data-role="toggle"]:hover,
+[data-role="refresh"]:hover { color: var(--pf-text); background: var(--pf-surface-2); }
+
+.pf-brand {
+  color: var(--pf-text);
+  font-family: var(--pf-font-display);
+  font-size: var(--pf-fs-title);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pf-header-nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  /* Without a basis the row shrinks to zero before it scrolls: at 390 px the
+   * five destination links laid out at 147…507 px inside a 0 px box, so the
+   * only way to change destination on a phone was the URL (measured
+   * 2026-11-05). The row takes what is left and scrolls inside it. */
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pf-header-nav a {
+  color: var(--pf-muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: var(--pf-radius);
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.pf-header-nav a:hover { background: var(--pf-surface-2); color: var(--pf-text); }
+
+.pf-header-nav a.pf-active,
+.pf-header-nav a[aria-current="page"] {
+  color: var(--pf-accent);
+  background: var(--pf-accent-tint);
+  box-shadow: inset 0 -2px 0 var(--pf-accent);
+}
+
+/* ------------------------------------------------------------------- vitals
+ * The header vitals band (PART 358 §358.2). A full-width row of hairline cells
+ * under the header: one cell per fact, micro-label above a tabular value. This
+ * is the reference console's header row, and it is a band rather than a second
+ * flex row inside `.pf-header` because a band can scroll horizontally on a
+ * narrow viewport without pushing the destination links off screen.
+ *
+ * The tone is painted twice, and both are needed: a 2px left edge on the cell
+ * (so a column of them reads as a barcode at a glance) and the value's colour
+ * (so the fact itself is readable at a glance). The label always prints, so
+ * colour is never the only carrier. */
+.pf-vitals {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--pf-vitals-height);
+  padding: 0 16px;
+  background: var(--pf-surface);
+  border-bottom: 1px solid var(--pf-border);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.pf-vitals[hidden] { display: none; }
+
+.pf-vitals-row {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-vital {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 92px;
+  padding: 4px 12px 4px 10px;
+  border-left: 2px solid var(--pf-border);
+  white-space: nowrap;
+}
+.pf-vital + .pf-vital { border-left-width: 2px; }
+
+.pf-vital-label {
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pf-vital-value {
+  color: var(--pf-text);
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-title);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.pf-vital-link { text-decoration: underline dotted var(--pf-muted); }
+.pf-vital-link:hover { color: var(--pf-accent); }
+
+.pf-vital-unit {
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.04em;
+}
+
+.pf-vital-ok { border-left-color: var(--pf-ok); }
+.pf-vital-warn { border-left-color: var(--pf-warn); }
+.pf-vital-fail { border-left-color: var(--pf-alert); }
+.pf-vital-info { border-left-color: var(--pf-info); }
+.pf-vital-unknown { border-left-color: var(--pf-border); }
+.pf-vital-muted { border-left-color: var(--pf-border); }
+
+.pf-vital-ok .pf-vital-value { color: var(--pf-ok); }
+.pf-vital-warn .pf-vital-value { color: var(--pf-warn); }
+.pf-vital-fail .pf-vital-value { color: var(--pf-alert); }
+.pf-vital-info .pf-vital-value { color: var(--pf-info); }
+.pf-vital-unknown .pf-vital-value { color: var(--pf-muted); font-size: var(--pf-fs-small); }
+
+/* -------------------------------------------------------------- headings
+ * A heading inherits a size only when a rule gives it one (PART 358 §358.25).
+ * Left to the browser, `h2` is 1.5em of its parent — 18.75 px against a 12.5 px
+ * body — so every panel title rendered a size nothing else in the console used,
+ * and `h3` invented 1.17em for section labels that were supposed to be micro.
+ * The ramp is the only source of sizes; the defaults are neutralised here once.
+ */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: var(--pf-lh-tight, 1.25);
+}
+/* A panel's own title is the title step, not a fifth size. */
+.pf-panel > h2,
+.pf-panel h2:first-child {
+  margin: 0 0 6px;
+  font-family: var(--pf-font-display);
+  font-size: var(--pf-fs-title);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+/* A section label inside a panel body is the micro step, the same one the rail,
+ * the inspector and the hub use for the same job. */
+.pf-panel h3 {
+  margin: 8px 0 4px;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-track, 0.08em);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  font-weight: 600;
+}
+
+.pf-layout {
+  display: grid;
+  grid-template-columns: var(--pf-rail-width) minmax(0, 1fr) var(--pf-inspector-width);
+  gap: var(--pf-gap);
+  min-height: calc(100vh - var(--pf-header-height) - var(--pf-vitals-height) - var(--pf-status-height));
+  padding: var(--pf-gap);
+}
+
+.pf-rail,
+.pf-inspector {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: var(--pf-gap);
+  overflow-y: auto;
+  box-shadow: var(--pf-shadow-card);
+}
+
+/* Inspector diagnostics: the architecture facts sit behind one disclosure so a
+   destination opens with its own surface facts, not its wiring. */
+.pf-research-advanced { margin-top: var(--pf-gap); }
+.pf-research-advanced > summary {
+  cursor: pointer;
+  color: var(--pf-muted);
+  list-style: none;
+}
+.pf-research-advanced > summary::-webkit-details-marker { display: none; }
+.pf-research-advanced > summary::before { content: "▸ "; }
+.pf-research-advanced[open] > summary::before { content: "▾ "; }
+
+.pf-inspector-diag { margin-top: var(--pf-gap); }
+.pf-inspector-diag > summary {
+  cursor: pointer;
+  color: var(--pf-muted);
+  list-style: none;
+}
+.pf-inspector-diag > summary::-webkit-details-marker { display: none; }
+.pf-inspector-diag > summary::before { content: "▸ "; }
+.pf-inspector-diag[open] > summary::before { content: "▾ "; }
+
+.pf-main {
+  min-width: 0;
+  box-shadow: var(--pf-shadow-card);
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: var(--pf-gap);
+}
+
+/* One view at a time. The attribute is the only visibility switch. */
+.pf-view[hidden] { display: none !important; }
+
+.pf-statusbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--pf-gap);
+  height: var(--pf-status-height);
+  padding: 0 16px;
+  background: var(--pf-surface-2);
+  border-top: 1px solid var(--pf-border);
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-body);
+  /* One line, scrolled when it does not fit. Wrapping was tried and reverted:
+   * the strip's height is fixed at 32 px, so a second line is not a second line,
+   * it is a hidden one (measured at 900 px: three facts wrapped out of sight).
+   * A scroll container keeps every fact reachable. */
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+/* The strip's facts are one line each. Without this they wrap inside a 32 px
+ * bar and the second line is clipped by the viewport edge at phone widths; the
+ * strip scrolls instead, which is what its `overflow-x` was for. */
+.pf-statusbar > * {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* The operator diagnostics (lessons, benchmark, cost, grader, offload) are one
+ * collapsed disclosure at the right end of the strip. Inline they outnumbered
+ * the everyday facts and read as noise to a first user. */
+.pf-statusbar > .pf-status-diag {
+  margin-left: auto;
+  position: relative;
+}
+.pf-status-diag > summary {
+  cursor: pointer;
+  color: var(--pf-muted);
+  list-style: none;
+}
+.pf-status-diag > summary::-webkit-details-marker { display: none; }
+.pf-status-diag[open] {
+  position: absolute;
+  right: 16px;
+  bottom: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: min(680px, 90vw);
+  padding: 8px 12px;
+  background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border);
+  z-index: 30;
+}
+
+.pf-panel {
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: var(--pf-gap);
+  margin-bottom: var(--pf-gap);
+}
+
+.pf-empty { color: var(--pf-muted); font-style: italic; }
+.pf-error { color: var(--pf-alert); }
+.pf-ok { color: var(--pf-ok); }
+.pf-warn { color: var(--pf-warn); }
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--pf-focus);
+  outline-offset: 2px;
+}
+
+.pf-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--pf-surface);
+  color: var(--pf-text);
+  border: 1px solid var(--pf-border);
+}
+
+.pf-skip:focus { left: 8px; top: 8px; }
+
+@media (max-width: 1100px) {
+  /* Three columns stop fitting before the rail does: at 1100 px the main column
+   * is 400 px wide and the inspector's 320 px cannot sit beside it. The drawer
+   * that used to live here was never opened by anything — no code sets
+   * `.pf-open`, so the inspector was unreachable between 760 and 1100 px — and
+   * its off-canvas transform left a 15 px sliver over the main column because
+   * the scrollbar takes those 15 px from `right: 0`. The inspector is a second
+   * row instead: still on the page, never over it. */
+  .pf-layout {
+    grid-template-columns: var(--pf-rail-width) minmax(0, 1fr);
+  }
+  .pf-inspector {
+    grid-column: 1 / -1;
+    max-height: 40vh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .pf-layout { grid-template-columns: minmax(0, 1fr); }
+  /* The rail is the only way to choose a surface, and nothing in this build
+   * sets `.pf-open`, so an off-canvas rail on a phone was a list nobody could
+   * reach: the destination could be changed from the header, the surface could
+   * not (measured at 390x844, 2026-11-05). It keeps its list and loses the
+   * drawer: one scrolling row above the main column. */
+  .pf-rail {
+    position: static;
+    width: auto;
+    max-height: 34vh;
+    overflow-y: auto;
+  }
+  /* The status bar below already reports the run, and a phone has no Ctrl key:
+   * both give their space to the destinations, which a phone cannot do without. */
+  .pf-run-indicator,
+  .pf-command { display: none; }
+  /* The nav scrolls horizontally when the five destinations do not fit. A
+   * visible scrollbar under the header reads as a broken layout, so the track
+   * is hidden and the row still scrolls by drag, wheel and keyboard. */
+  .pf-header-nav { overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+  .pf-header-nav::-webkit-scrollbar { height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* PART 382 — local engine discovery panel (read-only probe beside providers). */
+.pf-prov-discover { margin-top: 12px; }
+.pf-prov-discover-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.pf-prov-discover-head b { font-size: var(--pf-fs-body); }
+.pf-prov-discover-summary { color: var(--pf-muted); font-size: var(--pf-fs-small); margin-right: auto; }
+.pf-prov-discover-table { margin-top: 2px; }
+.pf-prov-discover-table .pf-prov-row td { vertical-align: top; }
+.pf-prov-discover-reason td { color: var(--pf-muted); font-size: var(--pf-fs-micro); padding: 0 0 4px; }
+
+/* PART 383 — the Use column stays on one line; long model ids truncate. */
+.pf-prov-discover-use { white-space: nowrap; }
+.pf-prov-discover-use select { max-width: 260px; }
+.pf-prov-discover-use-btn { margin-left: 6px; }

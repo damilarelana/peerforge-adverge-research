@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor U as Operator
+    participant C as Console (peerforge)
+    participant B as Broker (127.0.0.1:8795)
+    participant A as AutoSim + Pi
+    participant V as Viewer (127.0.0.1:8780-8799)
+
+    U->>C: Start discovery (app name, dataset id, iterations)
+    C->>C: resolve name under the apps root; read token (system path first)
+    Note over C,B: the token stays server-side; the page never receives it
+    C->>B: POST /runs  (X-AutoSim-Token)
+    B->>A: autosim run --agent pi:deepseek/deepseek-flash
+    A-->>B: kb.sqlite appears beside the run bundle
+    B->>V: viz ui --headless (warm the viewer)
+    A-->>B: exit 0 (completed) | 23 (infrastructure) | 26 (agent)
+    B->>V: stop (the viewer snapshots a run at start)
+
+    U->>C: Open viewer
+    C->>B: POST /viewer {run_id}
+    B->>V: fresh viewer on the final bundle
+    C-->>U: open the returned loopback URL in a new window
+
+    U->>C: Write to Library
+    C->>B: POST /runs/<id> (status + log tail)
+    C->>C: write final/stage_output.md + report.json (refuses a live run)
+    C-->>U: task id; the final-output reader renders it
+

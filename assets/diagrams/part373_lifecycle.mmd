@@ -1,0 +1,10 @@
+flowchart LR
+  Q[question] --> P[plan 1-4 questions\nversioned]
+  P --> R1[round 1 search]
+  R1 --> R2[round 2 gaps]
+  R2 --> R3[round 3 refutation]
+  R3 --> A[acquire full text]
+  A --> B[bind claims]
+  B --> W[write report.md + verification_result.json]
+  W --> G[gaps: none / named]
+  G --> N[new question]

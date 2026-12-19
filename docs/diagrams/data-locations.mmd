@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph APP["Application package (read-only)"]
+    CODE["Application code<br/>adverge/ · gui/ · scripts/"]
+    CFG["Shipped defaults<br/>config/ · assets/ · docs/"]
+  end
+  subgraph PRIVATE["Your private data — outside the package"]
+    UDATA["User data root<br/>uploads · sources · profiles · wiki/context"]
+    USTATE["User state root<br/>tasks · ledgers · logs · provider records · caches"]
+    SYSS["Installed system-service state<br/>/var/lib/<product>/"]
+  end
+  subgraph OPTIONAL["Optional user workspace"]
+    WCFG["Saved user setting<br/>Settings → Data workspace"]
+    WPATH["One-run override<br/>--workspace PATH"]
+    WROOT["Chosen absolute writable folder<br/>curated sources · uploads · profiles · wiki/context"]
+  end
+  GUI["App UI / local API<br/>add source · upload · settings"]
+  RESOLVER["Runtime data resolver<br/>--workspace > saved workspace > user mode"]
+  SHOW["Exact saved path shown after save"]
+  CODE --> RESOLVER
+  CFG -->|read-only defaults| RESOLVER
+  GUI --> RESOLVER
+  WCFG --> RESOLVER
+  WPATH -->|one run only, not persisted| RESOLVER
+  RESOLVER -->|default curated writes| UDATA
+  RESOLVER -->|optional workspace writes| WROOT
+  RESOLVER -->|tasks · ledgers · logs · provider state| USTATE
+  RESOLVER -->|installed service state| SYSS
+  RESOLVER --> SHOW
+  UDATA -->|merged with read-only defaults| RESOLVER
+  WROOT -->|merged with read-only defaults| RESOLVER

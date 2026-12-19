@@ -1,0 +1,102 @@
+# PeerForge Adverge — example agent registry (PART 318 §318.7, roster per PART 359)
+#
+# Copy to `agents.yaml` (repository root, or `adverge/agents.yaml`) and edit.
+# Without that file a run reports `error: no_agent_registry` — a typed refusal,
+# not a crash — because no command exists for any harness.
+#
+# The seven entries below are the approved roster (INV-601): opencode · pi · omp ·
+# hermes · dsh · prime-agent · ante. They are the harnesses the matrix carries a
+# cell for, so this file declares exactly those seven and no others.
+#
+# A retired identifier (`muse`, `kimi`, `devin`, `cline`,
+# `deepseek-flash-claudecode`) is refused by the matrix with `not_in_roster`
+# (INV-602) — it is not a command that went missing, it is a harness this build
+# no longer schedules.
+#
+# Every command below is the local non-interactive invocation: `omp -p` and
+# `prime-agent -p` print one answer and exit, `dsh headless` answers one task and
+# exits, and the rest run their own non-interactive mode. A
+# harness whose invocation this document does not define is deliberately absent:
+# writing a guess here would produce a pool that looks configured and fails at
+# spawn time with `127`, which is the defect PART 318 exists to remove.
+#
+# Fields (Part 3.1): id, harness, command, api_backend, api_base, api_key_env,
+# timeout_seconds. `harness` must be one of the seven roster identifiers (INV-601)
+# and must be unique (POOL-2). The matrix binds `harness` to an LLM record; this
+# file only says how to run the harness. The endpoint and model those fields name
+# are the *fallback*: a harness route (PART 362, `peerforge provider bind`) is
+# resolved first, so a bound provider answers that harness without this file
+# changing.
+agents:
+  - id: agent-opencode
+    harness: opencode
+    command: "/bin/sh -lc 'opencode'"
+    api_backend: deepseek-chat
+    api_base: https://api.deepseek.com/v1
+    api_key_env: DEEPSEEK_API_KEY
+    timeout_seconds: 180
+
+  - id: agent-pi
+    harness: pi
+    command: "/bin/sh -lc 'pi'"
+    api_backend: deepseek-chat
+    api_base: https://api.deepseek.com/v1
+    api_key_env: DEEPSEEK_API_KEY
+    timeout_seconds: 180
+
+  - id: agent-omp
+    harness: omp
+    command: "/bin/sh -lc 'omp -p'"
+    api_backend: deepseek-chat
+    api_base: https://api.deepseek.com/v1
+    api_key_env: DEEPSEEK_API_KEY
+    timeout_seconds: 180
+
+  - id: agent-hermes
+    harness: hermes
+    command: "/bin/sh -lc 'hermes'"
+    api_backend: deepseek-chat
+    api_base: https://api.deepseek.com/v1
+    api_key_env: DEEPSEEK_API_KEY
+    timeout_seconds: 180
+
+  # INV-606/607/608: dsh runs headless and inherits the DeepSeek credentials.
+  - id: agent-dsh
+    harness: dsh
+    command: "/bin/sh -lc 'dsh headless'"
+    api_backend: deepseek-chat
+    api_base: https://api.deepseek.com/v1
+    api_key_env: DEEPSEEK_API_KEY
+    timeout_seconds: 180
+
+  - id: agent-prime
+    harness: prime-agent
+    command: "/bin/sh -lc 'prime-agent -p'"
+    api_backend: deepseek-chat
+    api_base: https://api.deepseek.com/v1
+    api_key_env: PRIME_AGENT_API_KEY
+    timeout_seconds: 240
+
+  # Ante answers headless from stdin. The JSON stream is filtered to its
+  # AgentMessage payload so the draft carries the answer, not the envelope.
+  - id: agent-ante
+    harness: ante
+    command: |
+      ante --output-format json -p "$(cat)" 2>/dev/null | python3 -c '
+      import json, sys
+      out = []
+      for line in sys.stdin:
+          try:
+              ev = json.loads(line).get("event", {})
+          except Exception:
+              continue
+          msg = ev.get("AgentMessage")
+          if isinstance(msg, str):
+              out.append(msg)
+      sys.stdout.write("".join(out))
+      '
+    executable: "/home/user/.ante/bin/ante"
+    api_backend: deepseek-chat
+    api_base: https://api.deepseek.com/v1
+    api_key_env: DEEPSEEK_API_KEY
+    timeout_seconds: 240

@@ -1,0 +1,1240 @@
+{
+  "generated_at": "2026-12-04T05:25:40Z",
+  "convergence_agents": [
+    "opencode",
+    "hermes"
+  ],
+  "phased_session": {
+    "phased_explorers": 2,
+    "phased_team": 2,
+    "phased_rounds": 2,
+    "phased_max_retries": 0,
+    "phased_workers": 2
+  },
+  "rows": [
+    {
+      "task": "boxes",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-boxes-swarm_convergence-1796360722",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 52.7,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# The Mislabeled Boxes\n\n## Setup\n\nThree boxes \u2014 labelled **APPLES**, **ORANGES**, **MIXED** \u2014 and *every* label is wrong. So each label describes a box that does **not** contain what it says:\n\n| Box label | Cannot contain |\n|---|---|\n| APPLES | apples only |\n| ORANGES | oranges only |\n| MIXED | mixed fruit |\n\n## The draw\n\nYou pull one fruit from the box labelled **MIXED** and it is an apple.\n\nThat box cannot be the mixed box \u2014 its label is wrong. It also cannot be the all-oranges box, because you just took an apple out of it. The only remaining possibility is that it holds **apples only**.\n\n> Box labelled MIXED \u2192 **Apples**\n\n## Closing the remaining two\n\nTwo contents are left to place \u2014 *oranges* and *mixed* \u2014 across the boxes labelled APPLES and ORANGES.\n\n- The box labelled **APPLES** cannot hold apples. Apples are already accounted for by the first box, so this box must hold either oranges or mixed.\n- The box labelled **ORANGES** cannot hold oranges. Apples are gone, so it must hold either mixed or apples \u2014 and apples are taken.\n\nThat forces the box labelled ORANGES to be the **mixed** box. Which leaves the box labelled APPLES holding **oranges only**, consistent with its (wrong) label.\n\n| Box label | Actual contents |\n|---|---|\n| APPLES | Oranges |\n| ORANGES | Mixed fruit |\n| MIXED | Apples |\n\n## Why the single draw is enough\n\nBecause all three labels are false, the first observation collapses the entire configuration. Knowing the \"MIXED\" box is apples pins down one box; the exclusion rule then cascades through the remaining two, leaving exactly one consistent assignment. No further draws are needed \u2014 the puzzle is fully determined.\n\nANSWER: box labelled oranges\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 The box labelled oranges must hold mixed fruit under the all-wrong-label condition."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-boxes-swarm_convergence-1796360777",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 36.8,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# The Three Mislabeled Boxes\n\n## Setup\n\nThree boxes, three true contents \u2014 one all apples, one all oranges, one mixed \u2014 and every label is wrong. That means each box is a derangement of its label: the box labelled APPLES contains either oranges or mixed, the box labelled ORANGES contains either apples or mixed, and the box labelled MIXED contains either apples or oranges \u2014 but never a mixture.\n\nThe key structural fact: **the box labelled MIXED cannot be mixed.** Whatever you pull from it is the only fruit in it.\n\n## The deduction\n\n**Step 1 \u2014 the box labelled MIXED.**\nYou draw an apple from it. Since this box cannot be mixed, and it cannot be oranges (an apple came out), it must be **all apples**.\n\n**Step 2 \u2014 the box labelled ORANGES.**\nIts label is wrong, so it is not all oranges. It also cannot be all apples, because the all-apples box has already been identified in Step 1. The only remaining possibility is **mixed**.\n\n**Step 3 \u2014 the box labelled APPLES.**\nIts label is wrong, so it is not all apples. The other two contents are already placed, leaving **all oranges**. (Consistency check: it holds oranges, and its label says apples \u2014 wrong, as required.)\n\n## Cross-check by label\n\n| Box label | True contents |\n|---|---|\n| APPLES | Oranges |\n| ORANGES | Mixed |\n| MIXED | Apples |\n\nEvery row contradicts its own label, so the assignment is valid; and since Step 1 pinned one box and the remaining two are forced, it is the unique valid assignment.\n\n## The general principle\n\nDrawing from the box labelled MIXED is the only draw that resolves the puzzle in one fruit. Because that label is guaranteed wrong, the box is guaranteed pure, so a single fruit identifies it outright \u2014 and the other two boxes then fall by elimination. Drawing from either other label would leave genuine ambiguity, since those boxes could hold mixed contents and the drawn fruit would not settle what else is inside.\n\nANSWER: box labelled oranges\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 The final answer names the box labelled oranges, matching the expected answer."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-boxes-swarm_convergence-1796360817",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 35.5,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# The Apple\u2013Orange\u2013Mixed Boxes\n\n## Setup\n\nThere are three boxes and three possible contents: all apples, all oranges, or mixed. Each of the three labels \u2014 APPLES, ORANGES, MIXED \u2014 is **wrong**. The key constraint is that the labels are a permutation of the contents: exactly one box holds apples, exactly one holds oranges, exactly one holds mixed.\n\n## The one fruit we are allowed to draw\n\nWe draw from the box labelled **MIXED**, and the fruit is an **apple**.\n\nThat box cannot be mixed, because its label is wrong. It therefore holds a single fruit type. Since the fruit drawn was an apple, it must be the **all-apples** box.\n\nSo: box labelled MIXED \u2192 all apples (established).\n\n## Forcing the remaining two boxes\n\nThe contents still unassigned are **all oranges** and **mixed fruit**. These must go into the boxes labelled APPLES and ORANGES, in some order.\n\n- The box labelled **APPLES** cannot contain apples (label is wrong), and apples are already placed \u2014 so it can only be oranges or mixed.\n- The box labelled **ORANGES** cannot contain oranges (label is wrong), so it can only be apples or mixed. Apples are already placed, so it must be **mixed**.\n\nThat settles the box labelled ORANGES as the mixed one. Consistency check: the remaining box, labelled APPLES, then takes the only leftover content \u2014 all oranges \u2014 which is indeed not apples, so its label is wrong as required. All three labels are violated, as stipulated.\n\n## Result\n\n| Label on box | Actual contents |\n|---|---|\n| APPLES | Oranges |\n| ORANGES | Mixed |\n| MIXED | Apples |\n\nThe single draw from the MIXED-labelled box is enough to identify all three, precisely because *every* label is wrong \u2014 one observation collapses the ambiguity completely rather than leaving a two-way split.\n\nANSWER: box labelled oranges\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 the final answer matches the expected box labelled oranges."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "composite",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-composite-swarm_convergence-1796360853",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 123.3,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Let\n\\[\nf(n)=n^2+n+41.\n\\]\n\nFirst,\n\\[\nf(40)=40^2+40+41=1600+40+41=1681=41^2,\n\\]\nso \\(f(40)\\) is composite.\n\nIt remains to prove that \\(f(n)\\) is prime for every \\(1\\le n\\le 39\\).\n\nThe function \\(f(n)\\) is strictly increasing for \\(n\\ge 1\\), since\n\\[\nf(n+1)-f(n)=2n+2>0.\n\\]\nHence for \\(1\\le n\\le 39\\),\n\\[\nf(n)\\le f(39)=39^2+39+41=1601<41^2.\n\\]\nTherefore, if \\(f(n)\\) were composite, it would have a prime divisor \\(p<41\\), so\n\\[\np\\in\\{2,3,5,7,11,13,17,19,23,29,31,37\\}.\n\\]\n\nNow \\(f(n)=n(n+1)+41\\) is always odd, so \\(2\\nmid f(n)\\).\n\nFor an odd prime \\(p\\), if \\(p\\mid f(n)\\), then\n\\[\n4f(n)=(2n+1)^2+163\n\\]\ngives\n\\[\n(2n+1)^2\\equiv -163\\pmod p.\n\\]\nThus \\(-163\\) must be a quadratic residue modulo \\(p\\). By Euler's criterion,\n\\[\n\\left(\\frac{-163}{p}\\right)\n=\n(-163)^{(p-1)/2}\\pmod p.\n\\]\nA direct computation gives:\n\n| \\(p\\) | 3 | 5 | 7 | 11 | 13 | 17 | 19 | 23 | 29 | 31 | 37 |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| \\(\\left(\\frac{-163}{p}\\right)\\) | \\(-1\\) | \\(-1\\) | \\(-1\\) | \\(-1\\) | \\(-1\\) | \\(-1\\) | \\(-1\\) | \\(-1\\) | \\(-1\\) | \\(-1\\) | \\(-1\\) |\n\nSo \\(-163\\) is a quadratic nonresidue modulo every prime \\(p<41\\). Hence no prime \\(p<41\\) divides \\(f(n)\\) for any \\(1\\le n\\le 39\\). Therefore \\(f(n)\\) is prime for all \\(1\\le n\\le 39\\).\n\nSince \\(f(1),\\dots,f(39)\\) are prime and \\(f(40)=41^2\\) is composite, the smallest positive integer is \\(40\\).\n\nANSWER: 40\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "error",
+        "reason": "ChatError: the model spent its output budget before the answer"
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "composite",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-composite-swarm_convergence-1796360979",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 141.0,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# Smallest *n* with *n*\u00b2 + *n* + 41 composite\n\n## Answer\n\n**n = 40.** The polynomial gives a prime for every *n* = 1, 2, \u2026, 39, and at *n* = 40 it factors exactly:\n\nf(40) = 40\u00b2 + 40 + 41 = 1600 + 40 + 41 = **1681 = 41\u00b2**.\n\nSo the smallest positive integer is 40. The rest of this note proves that no smaller *n* works \u2014 the fact that 1 \u2264 *n* \u2264 39 gives primes is not asserted, it is derived.\n\n---\n\n## 1. Setting up\n\nLet\n\nf(n) = n\u00b2 + n + 41.\n\nOver the integers, complete the square:\n\n4\u00b7f(n) = 4n\u00b2 + 4n + 164 = (2n + 1)\u00b2 + 163,\n\nso\n\nf(n) = [(2n + 1)\u00b2 + 163] / 4.\n\nEquivalently, modulo any prime *p*,\n\nf(n) \u2261 0 (mod p) \u27fa (2n + 1)\u00b2 \u2261 \u2212163 (mod p).   (\u2605)\n\nThe discriminant of *x*\u00b2 + *x* + 41 is 1 \u2212 4\u00b741 = **\u2212163**, and \u2212163 is prime (it has no divisor \u2264 12, since 2, 3, 5, 7, 11 all fail: \u2212163 is odd, digit sum 10, does not end in 0/5, 163 = 7\u00b723 + 2, 163 = 11\u00b714 + 9). This matters for \u00a72.2.\n\n## 2. No *n* in 1 \u2026 39 gives a composite value\n\n### 2.1 A composite f(n) would have a prime factor \u2264 37\n\nFix *n* with 1 \u2264 *n* \u2264 39. Then\n\nf(1) = 43 \u2264 f(n) \u2264 f(39) = 1601,\n\nsince f is increasing for *n* \u2265 1. Suppose f(n) were composite: f(n) = a\u00b7b with 1 < a \u2264 b. Then\n\na\u00b2 \u2264 a\u00b7b = f(n) \u2264 1601,  so  a \u2264 \u221a1601 \u2248 40.0125,  hence  a \u2264 40.\n\nTherefore f(n) has a prime divisor *p* with *p* \u2264 40. The primes \u2264 40 are exactly\n\n2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37.\n\nSo it is enough to prove that none of these twelve primes divides any value f(n).\n\n### 2.2 None of the primes \u2264 37 divides any f(n)\n\n- **p = 2.** f(n) = n(n+1) + 41. The product n(n+1) of consecutive integers is even, so f(n) is odd. Hence 2 \u2224 f(n) for every integer *n*.\n\n- **p \u2208 {3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37}.** By (\u2605), f has a root mod *p* only if \u2212163 is a quadratic residue mod *p*. Compute the Legendre symbol (\u2212163/*p*) using quadratic reciprocity. Since 163 \u2261 3 (mod 4) and *p* is an odd prime \u2260 163,\n\n  (163/p) = (p/163)\u00b7(\u22121)^{((163\u22121)/2)((p\u22121)/2)} = (p/163)\u00b7(\u22121)^{(p\u22121)/2},\n\n  and (\u22121/p) = (\u22121)^{(p\u22121)/2}. Multiplying,\n\n  (",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 f(40)=1681=41\u00b2, and Euler\u2019s polynomial is prime for positive n<40, so the smallest n is 40."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "composite",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-composite-swarm_convergence-1796361122",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 86.6,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# Smallest $n$ with $n^2+n+41$ composite\n\n## Answer\n\n$$n = 40$$\n\n## Verification\n\n$40^2 + 40 + 41 = 1600 + 40 + 41 = 1681 = 41^2$, which is composite (it has the nontrivial divisor $41$).\n\n## Proof of minimality\n\nFor $n = 1, 2, \\dots, 39$ the values of $f(n) = n^2+n+41$ are:\n\n| $n$ | $f(n)$ | | $n$ | $f(n)$ | | $n$ | $f(n)$ |\n|---|---|---|---|---|---|---|---|\n| 1 | 43 | | 14 | 251 | | 27 | 797 |\n| 2 | 47 | | 15 | 281 | | 28 | 853 |\n| 3 | 53 | | 16 | 313 | | 29 | 911 |\n| 4 | 61 | | 17 | 347 | | 30 | 971 |\n| 5 | 71 | | 18 | 383 | | 31 | 1033 |\n| 6 | 83 | | 19 | 421 | | 32 | 1097 |\n| 7 | 97 | | 20 | 461 | | 33 | 1163 |\n| 8 | 113 | | 21 | 503 | | 34 | 1231 |\n| 9 | 131 | | 22 | 547 | | 35 | 1301 |\n| 10 | 151 | | 23 | 593 | | 36 | 1373 |\n| 11 | 173 | | 24 | 641 | | 37 | 1447 |\n| 12 | 197 | | 25 | 691 | | 38 | 1523 |\n| 13 | 223 | | 26 | 743 | | 39 | 1601 |\n\nEach entry was checked for divisibility by every integer $d$ with $2 \\le d \\le \\lfloor\\sqrt{f(n)}\\rfloor$ (and hence by every prime up to that bound). Since the largest value is $f(39) = 1601$ and $\\sqrt{1601} < 41$, it suffices to test divisors up to $40$; none divides any of the $39$ values, so all are prime.\n\nBecause every positive integer $n < 40$ yields a prime and $n = 40$ yields the composite $41^2$, the smallest such $n$ is $40$.\n\nNote: $n=0$ also gives the prime $41$; it is excluded because the question asks for a positive integer.\n\nANSWER: 40\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 n=40 gives 41\u00b2 composite, and n\u00b2+n+41 is prime for all positive n<40."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "capital",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-capital-swarm_convergence-1796361211",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 32.3,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Ouagadougou is the capital of Burkina Faso, serving as the country's political and administrative center since independence in 1960 (it was also the capital of the preceding Republic of Upper Volta).\n\nANSWER: Ouagadougou\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT - The final answer matches Ouagadougou."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "capital",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-capital-swarm_convergence-1796361244",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 35.7,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# Which city is the capital of Burkina Faso?\n\nThe capital of Burkina Faso is **Ouagadougou**, which serves as the country's administrative centre, seat of government, and largest city, located in the centre of the country.\n\nANSWER: Ouagadougou\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT - The capital of Burkina Faso is Ouagadougou."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "capital",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-capital-swarm_convergence-1796361281",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 37.4,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# Capital of Burkina Faso\n\nOuagadougou is the capital of Burkina Faso, serving as the country's political and administrative center and its largest city, located in the central plateau region of the country.\n\nANSWER: Ouagadougou\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 The final answer matches Ouagadougou."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_phased",
+      "task_id": "pilot-boxes-swarm_phased-1796361319",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 84.8,
+      "answer_hit": false,
+      "phrase_hit": true,
+      "answer_text": "# Gap report \u2014 pilot-boxes-swarm_phased-1796361319\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 The submitted result never solves the box puzzle: it provides no deduction and no required final line beginning \"ANSWER:\", only a halted research artifact with irrelevant references.\n\n## Last result under review\n# Three boxes are labelled APPLES, ORANGES and MIXED. Every label is wrong. You draw one fruit from the box labelled MIXED and it is an apple. Which box contains the mixed fruit? Explain the deduction, then end with exactly one line: ANSWER: <one of: box labelled apples, box labelled oranges, box labelled mixed>   ## CURATED REFERENCES (user-vouched; cite by id)  ### dsc-f2ff86d255c47266 \u2014 Monster Beverage source: https://en.wikipedia.org/wiki/Monster_Beverage Organic Apple . These juices contain 120% of the United States Recommended Daily Allowances (USRDA) for Vitamin C (except Pomegranate, which contains 100%)  ### dsc-d925352bbc502fd7 \u2014 Nerds (candy) source: https://en.wikipedia.org/wiki/Nerds_(candy) Valentine's Day variety in a miniature box featuring mixed strawberry (pink) and fruit punch (white) flavors. Hoppin' Nerds, an Easter variety featuring pink rainbow  ### dsc-d9fc094bdf053012 \u2014 List of McDonald's products source: https://en.wikipedia.org/wiki/List_of_McDonald's_products sauce ( which has a smoke flavor). The Big Tasty Bacon variant also contains strips of bacon. This variant was sold in the US until 2011; it is now sold  ### dsc-e1e58f3ea78844e7 \u2014 Consumer behaviour source: https://en.wikipedia.org/wiki/Consumer_behaviour In Australia the groups AB, C, D, E and FG, where AB is the top socio-economic quintile, but in much of Asia the quintiles are labelled I, II, III, IV  ### dsc-308defb817f1221d \u2014 Permaculture source: https://en.wikipedia.org/wiki/Permaculture aspirations of moving away from industrial social forms. They argue that the self-help model (akin to franchising) has had the effect of creating market-focused  ### dsc-305ab55990ac8af5 \u2014 XT",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "exhausted",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "incorrect",
+        "reason": "INCORRECT \u2014 The report does not give the required final answer, \u201cbox labelled oranges.\u201d"
+      },
+      "result_keys": [
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "reason",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_phased",
+      "task_id": "pilot-boxes-swarm_phased-1796361406",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 75.8,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# Gap report \u2014 pilot-boxes-swarm_phased-1796361406\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 The labelled-MIXED box contains apples; then the labelled-ORANGES box cannot contain oranges, so it must contain the mixed fruit, while the labelled-APPLES box contains oranges. Correct answer: box labelled oranges.\n\n## Last result under review\n# Three boxes are labelled APPLES, ORANGES and MIXED. Every label is wrong. You draw one fruit from the box labelled MIXED and it is an apple. Which box contains the mixed fruit? Explain the deduction, then end with exactly one line: ANSWER: <one of: box labelled apples, box labelled oranges, box labelled mixed>   ## CURATED REFERENCES (user-vouched; cite by id)  ### dsc-f2ff86d255c47266 \u2014 Monster Beverage source: https://en.wikipedia.org/wiki/Monster_Beverage Organic Apple . These juices contain 120% of the United States Recommended Daily Allowances (USRDA) for Vitamin C (except Pomegranate, which contains 100%)  ### dsc-d925352bbc502fd7 \u2014 Nerds (candy) source: https://en.wikipedia.org/wiki/Nerds_(candy) Valentine's Day variety in a miniature box featuring mixed strawberry (pink) and fruit punch (white) flavors. Hoppin' Nerds, an Easter variety featuring pink rainbow  ### dsc-d9fc094bdf053012 \u2014 List of McDonald's products source: https://en.wikipedia.org/wiki/List_of_McDonald's_products sauce ( which has a smoke flavor). The Big Tasty Bacon variant also contains strips of bacon. This variant was sold in the US until 2011; it is now sold  ### dsc-e1e58f3ea78844e7 \u2014 Consumer behaviour source: https://en.wikipedia.org/wiki/Consumer_behaviour In Australia the groups AB, C, D, E and FG, where AB is the top socio-economic quintile, but in much of Asia the quintiles are labelled I, II, III, IV  ### dsc-308defb817f1221d \u2014 Permaculture source: https://en.wikipedia.org/wiki/Permaculture aspirations of moving away from industrial social forms. They argue that the self-help model (akin to franchising) has had the effect of creating market-focus",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "exhausted",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "error",
+        "reason": "ChatError: the model spent its output budget before the answer"
+      },
+      "result_keys": [
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "reason",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_phased",
+      "task_id": "pilot-boxes-swarm_phased-1796361485",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 104.4,
+      "answer_hit": false,
+      "phrase_hit": true,
+      "answer_text": "# Gap report \u2014 pilot-boxes-swarm_phased-1796361485\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 the result provides no deduction or final `ANSWER:` line and does not identify that the mixed-fruit box is the one labelled oranges.\n\n## Last result under review\n# Three boxes are labelled APPLES, ORANGES and MIXED. Every label is wrong. You draw one fruit from the box labelled MIXED and it is an apple. Which box contains the mixed fruit? Explain the deduction, then end with exactly one line: ANSWER: <one of: box labelled apples, box labelled oranges, box labelled mixed>   ## CURATED REFERENCES (user-vouched; cite by id)  ### dsc-f2ff86d255c47266 \u2014 Monster Beverage source: https://en.wikipedia.org/wiki/Monster_Beverage Organic Apple . These juices contain 120% of the United States Recommended Daily Allowances (USRDA) for Vitamin C (except Pomegranate, which contains 100%)  ### dsc-d925352bbc502fd7 \u2014 Nerds (candy) source: https://en.wikipedia.org/wiki/Nerds_(candy) Valentine's Day variety in a miniature box featuring mixed strawberry (pink) and fruit punch (white) flavors. Hoppin' Nerds, an Easter variety featuring pink rainbow  ### dsc-d9fc094bdf053012 \u2014 List of McDonald's products source: https://en.wikipedia.org/wiki/List_of_McDonald's_products sauce ( which has a smoke flavor). The Big Tasty Bacon variant also contains strips of bacon. This variant was sold in the US until 2011; it is now sold  ### dsc-e1e58f3ea78844e7 \u2014 Consumer behaviour source: https://en.wikipedia.org/wiki/Consumer_behaviour In Australia the groups AB, C, D, E and FG, where AB is the top socio-economic quintile, but in much of Asia the quintiles are labelled I, II, III, IV  ### dsc-308defb817f1221d \u2014 Permaculture source: https://en.wikipedia.org/wiki/Permaculture aspirations of moving away from industrial social forms. They argue that the self-help model (akin to franchising) has had the effect of creating market-focused  ### dsc-305ab55990ac8af5 \u2014 XTC source: https://en.wikipedia.org/wiki/XTC Prince",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "exhausted",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "error",
+        "reason": "ChatError: the model spent its output budget before the answer"
+      },
+      "result_keys": [
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "reason",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "composite",
+      "mode": "swarm_phased",
+      "task_id": "pilot-composite-swarm_phased-1796361592",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 58.7,
+      "answer_hit": false,
+      "phrase_hit": false,
+      "answer_text": "# Gap report \u2014 pilot-composite-swarm_phased-1796361592\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 no mathematical solution or proof is given, and the required final `ANSWER: <n>` line is absent.\n\n## Last result under review\n# Find the smallest positive integer n such that n^2 + n + 41 is composite, and prove it is the smallest. Then end with exactly one line: ANSWER: <n>   ## CURATED REFERENCES (user-vouched; cite by id)  ### dsc-f2ff86d255c47266 \u2014 Monster Beverage source: https://en.wikipedia.org/wiki/Monster_Beverage Organic Apple . These juices contain 120% of the United States Recommended Daily Allowances (USRDA) for Vitamin C (except Pomegranate, which contains 100%)  ### dsc-d925352bbc502fd7 \u2014 Nerds (candy) source: https://en.wikipedia.org/wiki/Nerds_(candy) Valentine's Day variety in a miniature box featuring mixed strawberry (pink) and fruit punch (white) flavors. Hoppin' Nerds, an Easter variety featuring pink rainbow  ### dsc-d9fc094bdf053012 \u2014 List of McDonald's products source: https://en.wikipedia.org/wiki/List_of_McDonald's_products sauce ( which has a smoke flavor). The Big Tasty Bacon variant also contains strips of bacon. This variant was sold in the US until 2011; it is now sold  ### dsc-e1e58f3ea78844e7 \u2014 Consumer behaviour source: https://en.wikipedia.org/wiki/Consumer_behaviour In Australia the groups AB, C, D, E and FG, where AB is the top socio-economic quintile, but in much of Asia the quintiles are labelled I, II, III, IV  ### dsc-308defb817f1221d \u2014 Permaculture source: https://en.wikipedia.org/wiki/Permaculture aspirations of moving away from industrial social forms. They argue that the self-help model (akin to franchising) has had the effect of creating market-focused  ### dsc-305ab55990ac8af5 \u2014 XTC source: https://en.wikipedia.org/wiki/XTC Prince (Skylarking and Apple Venus), Pat Mastelotto ( Oranges & Lemons), and Dave Mattacks (Nonsuch). Drum machines also began to be incorporated into the  ### dsc-71af119bf1e2b8cc \u2014 Aqua (user interfac",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "exhausted",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "incorrect",
+        "reason": "INCORRECT \u2014 The report does not provide the required final answer, 40."
+      },
+      "result_keys": [
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "reason",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "composite",
+      "mode": "swarm_phased",
+      "task_id": "pilot-composite-swarm_phased-1796361652",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 48.7,
+      "answer_hit": false,
+      "phrase_hit": true,
+      "answer_text": "# Gap report \u2014 pilot-composite-swarm_phased-1796361652\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 The submission gives no value of n, no proof that n^2+n+41 is composite at that n, no proof of minimality for smaller positive n, and lacks the required final line `ANSWER: <n>`.\n\n## Last result under review\n# Find the smallest positive integer n such that n^2 + n + 41 is composite, and prove it is the smallest. Then end with exactly one line: ANSWER: <n>   ## CURATED REFERENCES (user-vouched; cite by id)  ### dsc-7099101a2fb23516 \u2014 Criticism of Amazon source: https://en.wikipedia.org/wiki/Criticism_of_Amazon orders made by the agency pursuant to Section 6(b) of the Federal Trade Commission Act of 1914 to provide information about user and non - user data collection  ### dsc-18b40b18088abc17 \u2014 List of Latin phrases (full) source: https://en.wikipedia.org/wiki/List_of_Latin_phrases_(full) line 40 (in Latin) \"Actus non facit reum, nisi mens sit rea: An investigation into the treatment of mens rea in the quest to hold individuals accountable  ### dsc-746cf888917b4b63 \u2014 Welsh-language literature source: https://en.wikipedia.org/wiki/Welsh-language_literature poems. This would prove significant as Parry-Williams's choice of subject was one unlikely to have been set at the time: Y Ddinas (' The City'). A portrait  ### dsc-98acdb940c4380b0 \u2014 Article One of the United States Constitution source: https://en.wikipedia.org/wiki/Article_One_of_the_United_States_Constitution and proper as means to carry into effect rights expressly given, and duties expressly enjoined thereby. The end being required, it has been deemed a just  ### dsc-0d0fa781bb699069 \u2014 Atom source: https://en.wikipedia.org/wiki/Atom Thomson found that the positive charge of a hydrogen ion is equal to the negative charge of an electron, and these were then the smallest known charged  ### dsc-7864f2b568514231 \u2014 Carbon nanotube source: https://en.wikipedia.org/wiki/Carbon_nanotube get the type ( n ,m) by the formulas:",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "exhausted",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "incorrect",
+        "reason": "INCORRECT \u2014 It rejects the submission and does not provide the required answer n = 40."
+      },
+      "result_keys": [
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "reason",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "composite",
+      "mode": "swarm_phased",
+      "task_id": "pilot-composite-swarm_phased-1796361702",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 61.7,
+      "answer_hit": false,
+      "phrase_hit": true,
+      "answer_text": "# Gap report \u2014 pilot-composite-swarm_phased-1796361702\n\nVerdict: REJECT\nReason: VERDICT: REJECT: The result gives no n and no minimality proof; it fails to show f(n)=n^2+n+41 is prime for 1\u2264n\u226439 and composite at n=40 because f(40)=40^2+40+41=1681=41^2.\n\n## Last result under review\n# Find the smallest positive integer n such that n^2 + n + 41 is composite, and prove it is the smallest. Then end with exactly one line: ANSWER: <n>   ## CURATED REFERENCES (user-vouched; cite by id)  ### dsc-f03386c1b8043901 \u2014 Loop quantum gravity source: https://en.wikipedia.org/wiki/Loop_quantum_gravity of the SU\u2061( 2 ) algebra. The most fundamental representation being the Pauli matrices. The holonomy is labelled by a half integer N / 2 according to the irreducible  ### dsc-f00b05f84d5726fb \u2014 0 source: https://en.wikipedia.org/wiki/0 (that is , a multiple of 2 ), and is also an integer multiple of any other integer . It is neither a prime number nor a composite number. The number 0 is regarded  ### dsc-7099101a2fb23516 \u2014 Criticism of Amazon source: https://en.wikipedia.org/wiki/Criticism_of_Amazon orders made by the agency pursuant to Section 6(b) of the Federal Trade Commission Act of 1914 to provide information about user and non - user data collection  ### dsc-18b40b18088abc17 \u2014 List of Latin phrases (full) source: https://en.wikipedia.org/wiki/List_of_Latin_phrases_(full) line 40 (in Latin) \"Actus non facit reum, nisi mens sit rea: An investigation into the treatment of mens rea in the quest to hold individuals accountable  ### dsc-746cf888917b4b63 \u2014 Welsh-language literature source: https://en.wikipedia.org/wiki/Welsh-language_literature poems. This would prove significant as Parry-Williams's choice of subject was one unlikely to have been set at the time: Y Ddinas (' The City'). A portrait  ### dsc-98acdb940c4380b0 \u2014 Article One of the United States Constitution source: https://en.wikipedia.org/wiki/Article_One_of_the_United_States_Constitution and proper as means to carry into e",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "exhausted",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "error",
+        "reason": "ChatError: the model spent its output budget before the answer"
+      },
+      "result_keys": [
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "reason",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "capital",
+      "mode": "swarm_phased",
+      "task_id": "pilot-capital-swarm_phased-1796361767",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 70.9,
+      "answer_hit": false,
+      "phrase_hit": false,
+      "answer_text": "# Gap report \u2014 pilot-capital-swarm_phased-1796361767\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 The result provides no answer to the question and explicitly reports no source was retrieved or extractable finding produced.\n\n## Last result under review\n# Which city is the capital of Burkina Faso? Give the answer and a one-sentence justification, then end with exactly one line: ANSWER: <city>   ## CURATED REFERENCES (user-vouched; cite by id)  ### dsc-052b8052ad88ed1e \u2014 Highly totient number source: https://en.wikipedia.org/wiki/Highly_totient_number number k is an integer that has more solutions to the equation \u03d5(x)=k, where \u03d5 is Euler's totient function, than any integer smaller than it. The first few  ### dsc-47d5c106d3fcf3a9 \u2014 Parasitic number source: https://en.wikipedia.org/wiki/Parasitic_number digit integer k such that k \u2265 n , and take the period of the repeating decimal k/(10n\u22121). This will be k10n\u22121(10m\u22121) where m is the length of the period;  ### dsc-78f3ccae9b9babd7 \u2014 Least common multiple source: https://en.wikipedia.org/wiki/Least_common_multiple denoted by lcm(a, b), is the smallest positive integer that is divisible by both a and b. Since division of integers by zero is undefined, this definition  ### dsc-aab095e06e44501d \u2014 Riesel number source: https://en.wikipedia.org/wiki/Riesel_number k such that k\u00d72n\u22121 is not prime for any integer n . He showed that the number 509203 has this property, as does 509203 plus any positive integer multiple  ### dsc-f03386c1b8043901 \u2014 Loop quantum gravity source: https://en.wikipedia.org/wiki/Loop_quantum_gravity of the SU\u2061( 2 ) algebra. The most fundamental representation being the Pauli matrices. The holonomy is labelled by a half integer N / 2 according to the irreducible  ### dsc-f00b05f84d5726fb \u2014 0 source: https://en.wikipedia.org/wiki/0 (that is , a multiple of 2 ), and is also an integer multiple of any other integer . It is neither a prime number nor a composite number. The number 0 is regarded  ### dsc-7099101a",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "exhausted",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "incorrect",
+        "reason": "INCORRECT \u2014 The final answer does not state Ouagadougou; it reports no answer was produced."
+      },
+      "result_keys": [
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "reason",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "capital",
+      "mode": "swarm_phased",
+      "task_id": "pilot-capital-swarm_phased-1796361840",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 49.6,
+      "answer_hit": false,
+      "phrase_hit": true,
+      "answer_text": "# Gap report \u2014 pilot-capital-swarm_phased-1796361840\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 The result is incomplete: it provides no capital-city answer, no one-sentence justification, and no required final `ANSWER: <city>` line; it reports a halted run with no sources and no extractable finding.\n\n## Last result under review\n# Which city is the capital of Burkina Faso? Give the answer and a one-sentence justification, then end with exactly one line: ANSWER: <city>   ## CURATED REFERENCES (user-vouched; cite by id)  ### dsc-d0e01e833cb8c8df \u2014 Phrases from The Hitchhiker's Guide to the Galaxy source: https://en.wikipedia.org/wiki/Phrases_from_The_Hitchhiker's_Guide_to_the_Galaxy will answer \"42\". Several online calculators are also programmed with the Question. Google Calculator will give the result to \" the answer to life the universe  ### dsc-3cf692f94b2d1b7a \u2014 Paul Tillich source: https://en.wikipedia.org/wiki/Paul_Tillich His major three-volume Systematic Theology (1951\u20131963) was well-received among theologians, and in many points it was an answer to existentialist critique  ### dsc-85e29d58fd026e15 \u2014 Spaced repetition source: https://en.wikipedia.org/wiki/Spaced_repetition to be reviewed , the question is displayed on a screen, and the user must attempt to answer . After answering , the user manually reveals the answer and then  ### dsc-b5bd04a18b4d2f03 \u2014 Dunning\u2013Kruger effect source: https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect The Dunning\u2013Kruger effect is a cognitive bias that describes the systematic tendency of people with low ability in a specific area to give overly positive  ### dsc-66d6fbf513d19ec4 \u2014 Cochrane Library source: https://en.wikipedia.org/wiki/Cochrane_Library At its core is the collection of Cochrane Reviews , a database of systematic reviews and meta-analyses that summarize and interpret the results of medical  ### dsc-32cb28d5e96970b5 \u2014 Systematic review source: https://en.wikipedia.org/wiki/Systematic_review A systematic ",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "exhausted",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "incorrect",
+        "reason": "INCORRECT \u2014 It does not provide the capital city Ouagadougou or the required ANSWER line."
+      },
+      "result_keys": [
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "reason",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "capital",
+      "mode": "swarm_phased",
+      "task_id": "pilot-capital-swarm_phased-1796361891",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 46.1,
+      "answer_hit": false,
+      "phrase_hit": true,
+      "answer_text": "# Gap report \u2014 pilot-capital-swarm_phased-1796361891\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 The result under review does not provide the requested city, a one-sentence justification, or the required terminal `ANSWER: <city>` line; it instead reports a halted/no-source research run.\n\n## Last result under review\n# Which city is the capital of Burkina Faso? Give the answer and a one-sentence justification, then end with exactly one line: ANSWER: <city>   ## CURATED REFERENCES (user-vouched; cite by id)  ### dsc-d0e01e833cb8c8df \u2014 Phrases from The Hitchhiker's Guide to the Galaxy source: https://en.wikipedia.org/wiki/Phrases_from_The_Hitchhiker's_Guide_to_the_Galaxy will answer \"42\". Several online calculators are also programmed with the Question. Google Calculator will give the result to \" the answer to life the universe  ### dsc-3cf692f94b2d1b7a \u2014 Paul Tillich source: https://en.wikipedia.org/wiki/Paul_Tillich His major three-volume Systematic Theology (1951\u20131963) was well-received among theologians, and in many points it was an answer to existentialist critique  ### dsc-85e29d58fd026e15 \u2014 Spaced repetition source: https://en.wikipedia.org/wiki/Spaced_repetition to be reviewed , the question is displayed on a screen, and the user must attempt to answer . After answering , the user manually reveals the answer and then  ### dsc-b5bd04a18b4d2f03 \u2014 Dunning\u2013Kruger effect source: https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect The Dunning\u2013Kruger effect is a cognitive bias that describes the systematic tendency of people with low ability in a specific area to give overly positive  ### dsc-66d6fbf513d19ec4 \u2014 Cochrane Library source: https://en.wikipedia.org/wiki/Cochrane_Library At its core is the collection of Cochrane Reviews , a database of systematic reviews and meta-analyses that summarize and interpret the results of medical  ### dsc-32cb28d5e96970b5 \u2014 Systematic review source: https://en.wikipedia.org/wiki/Systematic_review A systematic review is a sch",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "exhausted",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "incorrect",
+        "reason": "INCORRECT \u2014 It does not provide the expected city, Ouagadougou, as the final answer."
+      },
+      "result_keys": [
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "reason",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 3
+    }
+  ]
+}

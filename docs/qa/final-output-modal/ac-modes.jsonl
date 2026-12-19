@@ -1,0 +1,6 @@
+{"mode": "swarm_solo", "status": "ok", "accepted": 5, "calls": 2, "wall_s": 14.6, "chars": 2838, "error": null}
+{"mode": "swarm_relay", "status": "ok", "accepted": 8, "calls": 6, "wall_s": 91.7, "chars": 3551, "error": null}
+{"mode": "swarm_sidekick", "status": "ok", "accepted": 3, "calls": 4, "wall_s": 127.4, "chars": 1790, "error": null}
+{"mode": "swarm_convergence", "status": "ok", "accepted": 5, "calls": 8, "wall_s": 335.7, "chars": 2612, "error": null}
+{"mode": "swarm_verifier", "status": "ok", "accepted": 6, "calls": 7, "wall_s": 196.9, "chars": 2403, "error": null}
+{"mode": "swarm_sequential", "status": "ok", "accepted": 5, "calls": 2, "wall_s": 17.8, "chars": 2055, "error": null}

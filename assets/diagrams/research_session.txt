@@ -1,0 +1,14 @@
+┌──────────────────────────────────────────────────────────────────────────┐
+│ D6 · SESSION STATE MACHINE — HALTED IS A STATE (§339.9)                  │
+├──────────────────────────────────────────────────────────────────────────┤
+│ planning → searching → acquiring → assessing                             │
+│         → binding → reporting → completed                                │
+│      │                                                                   │
+│      ▼                                                                   │
+│ halted                                                                   │
+│   reason ∈ {budget, timeout, corrupt_session, locked,                    │
+│             blind_spot, no_viable_path, operator_stop}                   │
+│   resume_from_last_complete() → planning                                 │
+│   give_up                     → completed                                │
+│   partial is reported as partial, never as done                          │
+└──────────────────────────────────────────────────────────────────────────┘

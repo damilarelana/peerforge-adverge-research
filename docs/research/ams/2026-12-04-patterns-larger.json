@@ -1,0 +1,1528 @@
+{
+  "rows": [
+    {
+      "task": "larger-minutes-faculty",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Participants:** Chair, Rita, Tom, Kemi  \n**Meeting date:** Not specified in transcript\n\n### Decisions\n1. Approved the new data-ethics course for the spring term.\n2. Hiring freeze exception applies only to the two lecturer posts.\n3. Reallocated the second-floor lab space to the neuro group.\n4. Conference budget cut by 20 percent.\n5. Qualifying exam format changed to written plus oral.\n6. Seminar series moved to Thursdays.\n\n### Action Items\n| Action | Owner | Due Date |\n|---|---|---|\n| Draft the hiring exception memo | Rita | January 6 |\n| Update the course catalogue | Kemi | January 9 |\n| Move the equipment inventory | Kemi | January 12 |\n| Circulate the new exam rubric | Tom | January 15 |\n\n### Open Questions\n1. Adjunct pay scale.\n2. Next year\u2019s TA allocation.\n\n*Note: No owners or due dates were assigned in the transcript for the open questions.*"
+      },
+      "coverage": {
+        "passed": 8,
+        "total": 12,
+        "coverage": 0.667,
+        "checks": [
+          {
+            "check": "course approved",
+            "hit": true
+          },
+          {
+            "check": "hiring exception two posts",
+            "hit": true
+          },
+          {
+            "check": "lab reallocated",
+            "hit": true
+          },
+          {
+            "check": "budget cut 20",
+            "hit": true
+          },
+          {
+            "check": "exam format",
+            "hit": true
+          },
+          {
+            "check": "seminars Thursday",
+            "hit": true
+          },
+          {
+            "check": "Kemi catalogue",
+            "hit": false
+          },
+          {
+            "check": "Rita memo",
+            "hit": false
+          },
+          {
+            "check": "Kemi inventory",
+            "hit": false
+          },
+          {
+            "check": "Tom rubric",
+            "hit": false
+          },
+          {
+            "check": "open adjunct pay",
+            "hit": true
+          },
+          {
+            "check": "open TA allocation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 4.1,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "larger-minutes-faculty",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Attendees:** Chair, Rita, Tom, Kemi  \n**Meeting date:** Not specified in transcript  \n**Source:** Transcript-based minutes\n\n### Decisions\n- Approved the new data-ethics course for the spring term.\n- Confirmed that the hiring freeze exception applies only to the two lecturer posts.\n- Reallocated the second-floor lab space to the neuro group.\n- Cut the conference budget by 20%.\n- Changed the qualifying exam format to written plus oral.\n- Moved the seminar series to Thursdays.\n\n### Action Items\n| Action | Owner | Due Date |\n|---|---|---|\n| Update the course catalogue | Kemi | January 9 |\n| Draft the hiring exception memo | Rita | January 6 |\n| Move the equipment inventory | Kemi | January 12 |\n| Circulate the new exam rubric | Tom | January 15 |\n\n*Due dates are as stated in the transcript; the year was not specified.*\n\n### Open Questions\n- What should the adjunct pay scale be?\n- What will next year\u2019s TA allocation be?"
+      },
+      "coverage": {
+        "passed": 8,
+        "total": 12,
+        "coverage": 0.667,
+        "checks": [
+          {
+            "check": "course approved",
+            "hit": true
+          },
+          {
+            "check": "hiring exception two posts",
+            "hit": true
+          },
+          {
+            "check": "lab reallocated",
+            "hit": true
+          },
+          {
+            "check": "budget cut 20",
+            "hit": true
+          },
+          {
+            "check": "exam format",
+            "hit": true
+          },
+          {
+            "check": "seminars Thursday",
+            "hit": true
+          },
+          {
+            "check": "Kemi catalogue",
+            "hit": false
+          },
+          {
+            "check": "Rita memo",
+            "hit": false
+          },
+          {
+            "check": "Kemi inventory",
+            "hit": false
+          },
+          {
+            "check": "Tom rubric",
+            "hit": false
+          },
+          {
+            "check": "open adjunct pay",
+            "hit": true
+          },
+          {
+            "check": "open TA allocation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 4.2,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "larger-minutes-faculty",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n\n- Approve the new data-ethics course for the spring term.\n- Apply the hiring freeze exception only to the two lecturer posts.\n- Reallocate the second-floor lab space to the neuro group.\n- Cut the conference budget by 20 percent.\n- Change the qualifying exam format to written plus oral.\n- Move the seminar series to Thursdays.\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Update the course catalogue | Kemi | January 9 | \u201cKemi will update the course catalogue by January 9.\u201d |\n| Draft the hiring exception memo | Rita | January 6 | \u201cRita will draft the hiring exception memo by January 6.\u201d |\n| Move the equipment inventory | Kemi | January 12 | \u201cI will move the equipment inventory by January 12.\u201d |\n| Circulate the new exam rubric | Tom | January 15 | \u201cTom will circulate the new exam rubric by January 15.\u201d |\n\n## Open questions\n\n- Adjunct pay scale.\n- Next year\u2019s TA allocation.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 12,
+        "total": 12,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "course approved",
+            "hit": true
+          },
+          {
+            "check": "hiring exception two posts",
+            "hit": true
+          },
+          {
+            "check": "lab reallocated",
+            "hit": true
+          },
+          {
+            "check": "budget cut 20",
+            "hit": true
+          },
+          {
+            "check": "exam format",
+            "hit": true
+          },
+          {
+            "check": "seminars Thursday",
+            "hit": true
+          },
+          {
+            "check": "Kemi catalogue",
+            "hit": true
+          },
+          {
+            "check": "Rita memo",
+            "hit": true
+          },
+          {
+            "check": "Kemi inventory",
+            "hit": true
+          },
+          {
+            "check": "Tom rubric",
+            "hit": true
+          },
+          {
+            "check": "open adjunct pay",
+            "hit": true
+          },
+          {
+            "check": "open TA allocation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 11.9,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "larger-minutes-faculty",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n\n- Approve the new data-ethics course for the spring term.\n- Apply the hiring freeze exception only to the two lecturer posts.\n- Reallocate the second-floor lab space to the neuro group.\n- Cut the conference budget by 20 percent.\n- Change the qualifying exam format to written plus oral.\n- Move the seminar series to Thursdays.\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Update the course catalogue | Kemi | January 9 | \u201cKemi will update the course catalogue by January 9.\u201d |\n| Draft the hiring exception memo | Rita | January 6 | \u201cRita will draft the hiring exception memo by January 6.\u201d |\n| Move the equipment inventory | Kemi | January 12 | \u201cI will move the equipment inventory by January 12.\u201d |\n| Circulate the new exam rubric | Tom | January 15 | \u201cTom will circulate the new exam rubric by January 15.\u201d |\n\n## Open questions\n\n- Adjunct pay scale.\n- Next year\u2019s TA allocation.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 12,
+        "total": 12,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "course approved",
+            "hit": true
+          },
+          {
+            "check": "hiring exception two posts",
+            "hit": true
+          },
+          {
+            "check": "lab reallocated",
+            "hit": true
+          },
+          {
+            "check": "budget cut 20",
+            "hit": true
+          },
+          {
+            "check": "exam format",
+            "hit": true
+          },
+          {
+            "check": "seminars Thursday",
+            "hit": true
+          },
+          {
+            "check": "Kemi catalogue",
+            "hit": true
+          },
+          {
+            "check": "Rita memo",
+            "hit": true
+          },
+          {
+            "check": "Kemi inventory",
+            "hit": true
+          },
+          {
+            "check": "Tom rubric",
+            "hit": true
+          },
+          {
+            "check": "open adjunct pay",
+            "hit": true
+          },
+          {
+            "check": "open TA allocation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 10.1,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "larger-minutes-discovery",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Date:** Not provided in transcript  \n**Attendees/Roles:** Counsel, Paralegal, Expert, Dana, Omar\n\n### Decisions\n- Produce documents for three custodians.\n- Forensic image scope is limited to the shared drive only.\n- Use the same vendor for the second review.\n- Sampling rate is set at 10%.\n- Privilege log is due February 2.\n- File the motion to compel response by February 5.\n- Deposition outline is due February 9.\n\n### Action Items\n\n| Action | Owner | Due Date |\n|---|---|---|\n| Collect custodial files | Dana | January 30 |\n| Draft protective order | Omar | February 1 |\n| Produce imaging report | Omar | February 4 |\n| Privilege log | Not stated in transcript; reported by Paralegal | February 2 |\n| File motion to compel response | Not stated in transcript | February 5 |\n| Deposition outline | Not stated in transcript; reported by Paralegal | February 9 |\n\n### Open Questions\n- Whether the vendor\u2019s retention policy covers backups.\n- Who signs the protective order."
+      },
+      "coverage": {
+        "passed": 9,
+        "total": 12,
+        "coverage": 0.75,
+        "checks": [
+          {
+            "check": "three custodians",
+            "hit": true
+          },
+          {
+            "check": "privilege log deadline",
+            "hit": true
+          },
+          {
+            "check": "compel response",
+            "hit": true
+          },
+          {
+            "check": "scope shared drive",
+            "hit": true
+          },
+          {
+            "check": "deposition outline",
+            "hit": true
+          },
+          {
+            "check": "same vendor",
+            "hit": true
+          },
+          {
+            "check": "sampling 10 percent",
+            "hit": true
+          },
+          {
+            "check": "Dana collection",
+            "hit": false
+          },
+          {
+            "check": "Omar imaging",
+            "hit": false
+          },
+          {
+            "check": "Omar protective order",
+            "hit": false
+          },
+          {
+            "check": "open backups",
+            "hit": true
+          },
+          {
+            "check": "open signer",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 11.2,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "larger-minutes-discovery",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Source:** Provided transcript  \n**Meeting date:** Not stated  \n**Attendees identified:** Counsel, Paralegal, Expert, Dana, Omar\n\n### Decisions\n1. Produce documents for three custodians.\n2. Forensic image scope covers only the shared drive.\n3. File the motion to compel response by **February 5**.\n4. Deposition outline is due **February 9**.\n5. Use the same vendor for the second review.\n6. Sampling rate is set at **10 percent**.\n\n### Action Items\n\n| Action Item | Owner | Due Date |\n|---|---|---|\n| Collect custodial files | Dana | January 30 |\n| Draft protective order | Omar | February 1 |\n| Produce privilege log | TBD / not specified | February 2 |\n| Produce imaging report | Omar | February 4 |\n| File motion to compel response | TBD / not specified | February 5 |\n| Prepare deposition outline | TBD / not specified | February 9 |\n\n*Owner is marked TBD where the transcript did not identify a responsible person.*\n\n### Open Questions\n1. Does the vendor\u2019s retention policy cover backups?\n2. Who signs the protective order?"
+      },
+      "coverage": {
+        "passed": 9,
+        "total": 12,
+        "coverage": 0.75,
+        "checks": [
+          {
+            "check": "three custodians",
+            "hit": true
+          },
+          {
+            "check": "privilege log deadline",
+            "hit": true
+          },
+          {
+            "check": "compel response",
+            "hit": true
+          },
+          {
+            "check": "scope shared drive",
+            "hit": true
+          },
+          {
+            "check": "deposition outline",
+            "hit": true
+          },
+          {
+            "check": "same vendor",
+            "hit": true
+          },
+          {
+            "check": "sampling 10 percent",
+            "hit": true
+          },
+          {
+            "check": "Dana collection",
+            "hit": false
+          },
+          {
+            "check": "Omar imaging",
+            "hit": false
+          },
+          {
+            "check": "Omar protective order",
+            "hit": false
+          },
+          {
+            "check": "open backups",
+            "hit": true
+          },
+          {
+            "check": "open signer",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 11.5,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "larger-minutes-discovery",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Produce documents for three custodians.\n- File the motion to compel response by February 5.\n- Forensic image scope covers only the shared drive.\n- Deposition outline is due February 9.\n- Use the same vendor for the second review.\n- Sampling rate is 10 percent.\n\n## Action items\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Produce documents for three custodians | Unassigned | TBD | \u201cWe decided to produce documents for three custodians.\u201d |\n| Privilege log | Unassigned | February 2 | \u201cThe privilege log is due February 2.\u201d |\n| File motion to compel response | Unassigned | February 5 | \u201cAnd we decide to file the motion to compel response by February 5.\u201d |\n| Collect custodial files | Dana | January 30 | \u201cDana will collect the custodial files by January 30.\u201d |\n| Produce imaging report | Omar | February 4 | \u201cOmar will produce the imaging report by February 4.\u201d |\n| Deposition outline | Unassigned | February 9 | \u201cAlso decide that the deposition outline is due February 9.\u201d |\n| Draft protective order | Omar | February 1 | \u201cOmar will draft the protective order by February 1.\u201d |\n\n## Open questions\n- Does the vendor\u2019s retention policy cover backups?\n- Who signs the protective order?",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 12,
+        "total": 12,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "three custodians",
+            "hit": true
+          },
+          {
+            "check": "privilege log deadline",
+            "hit": true
+          },
+          {
+            "check": "compel response",
+            "hit": true
+          },
+          {
+            "check": "scope shared drive",
+            "hit": true
+          },
+          {
+            "check": "deposition outline",
+            "hit": true
+          },
+          {
+            "check": "same vendor",
+            "hit": true
+          },
+          {
+            "check": "sampling 10 percent",
+            "hit": true
+          },
+          {
+            "check": "Dana collection",
+            "hit": true
+          },
+          {
+            "check": "Omar imaging",
+            "hit": true
+          },
+          {
+            "check": "Omar protective order",
+            "hit": true
+          },
+          {
+            "check": "open backups",
+            "hit": true
+          },
+          {
+            "check": "open signer",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 44.9,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "larger-minutes-discovery",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Produce documents for three custodians.\n- File the motion to compel response by February 5.\n- Limit the forensic image scope to the shared drive.\n- Use the same vendor for the second review.\n- Set the sampling rate at 10 percent.\n- Set the deposition outline due date as February 9.\n\n## Action items\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Collect custodial files | Dana | January 30 | \u201cDana will collect the custodial files by January 30.\u201d |\n| Draft protective order | Omar | February 1 | \u201cOmar will draft the protective order by February 1.\u201d |\n| Privilege log due | Unassigned | February 2 | \u201cThe privilege log is due February 2.\u201d |\n| Produce imaging report | Omar | February 4 | \u201cOmar will produce the imaging report by February 4.\u201d |\n| File motion to compel response | Unassigned | February 5 | \u201cAnd we decide to file the motion to compel response by February 5.\u201d |\n| Deposition outline due | Unassigned | February 9 | \u201cAlso decide that the deposition outline is due February 9.\u201d |\n\n## Open questions\n- Whether the vendor\u2019s retention policy covers backups.\n- Who signs the protective order.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 12,
+        "total": 12,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "three custodians",
+            "hit": true
+          },
+          {
+            "check": "privilege log deadline",
+            "hit": true
+          },
+          {
+            "check": "compel response",
+            "hit": true
+          },
+          {
+            "check": "scope shared drive",
+            "hit": true
+          },
+          {
+            "check": "deposition outline",
+            "hit": true
+          },
+          {
+            "check": "same vendor",
+            "hit": true
+          },
+          {
+            "check": "sampling 10 percent",
+            "hit": true
+          },
+          {
+            "check": "Dana collection",
+            "hit": true
+          },
+          {
+            "check": "Omar imaging",
+            "hit": true
+          },
+          {
+            "check": "Omar protective order",
+            "hit": true
+          },
+          {
+            "check": "open backups",
+            "hit": true
+          },
+          {
+            "check": "open signer",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 47.0,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "larger-minutes-clinical",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "**Meeting Minutes**\n\n- **Meeting date:** Not specified  \n- **Attendees:** Lead, Nurse, Pharmacist, Sam, Priya  \n- **Note:** Dates are as stated in the transcript. \u201cTomorrow morning\u201d cannot be converted to a calendar date without the meeting date.\n\n## Decisions\n1. Escalate the adverse event to the safety board.\n2. Retest the metabolic panel tomorrow morning.\n3. Pause the trial arm for new enrolments.\n4. Change the monitoring interval to four hours.\n5. Add a second reviewer for all dose changes.\n6. Conduct the pharmacy stock check weekly.\n\n## Action Items\n\n| Action | Owner | Due date |\n|---|---|---|\n| File the safety report | Priya | March 3 |\n| Audit the dosing logs | Sam | March 1 |\n| Notify the sponsor | Priya | March 2 |\n| Schedule the board review | Sam | March 5 |\n| Escalate the adverse event to the safety board | Lead/Safety team \u2014 owner not explicitly assigned | Not specified; urgent |\n| Retest the metabolic panel | Nurse/clinical team \u2014 owner not explicitly assigned | Tomorrow morning; date TBC |\n| Pause the trial arm for new enrolments | Trial team \u2014 owner not explicitly assigned | Immediate |\n| Update monitoring interval to four hours | Clinical team \u2014 owner not explicitly assigned | Immediate |\n| Add a second reviewer for all dose changes | Clinical team \u2014 owner not explicitly assigned | Immediate/ongoing |\n| Implement weekly pharmacy stock check | Pharmacy \u2014 owner not explicitly assigned | Weekly; start date TBC |\n\n## Open Questions\n- Does the consent form need to be re-signed? **Owner/due date: TBD**\n- What is the status or scope of the liability review? **Owner/due date: TBD**"
+      },
+      "coverage": {
+        "passed": 8,
+        "total": 12,
+        "coverage": 0.667,
+        "checks": [
+          {
+            "check": "escalate event",
+            "hit": true
+          },
+          {
+            "check": "retest panel",
+            "hit": true
+          },
+          {
+            "check": "pause arm",
+            "hit": true
+          },
+          {
+            "check": "monitoring four hours",
+            "hit": true
+          },
+          {
+            "check": "second reviewer",
+            "hit": true
+          },
+          {
+            "check": "stock check weekly",
+            "hit": true
+          },
+          {
+            "check": "Priya safety report",
+            "hit": false
+          },
+          {
+            "check": "Sam dosing audit",
+            "hit": false
+          },
+          {
+            "check": "Priya sponsor",
+            "hit": false
+          },
+          {
+            "check": "Sam board review",
+            "hit": false
+          },
+          {
+            "check": "open consent re-sign",
+            "hit": true
+          },
+          {
+            "check": "open liability",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 12.4,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "larger-minutes-clinical",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes \u2014 Draft\n\n**Meeting date:** Not stated in transcript  \n**Attendees/roles:** Lead, Nurse, Pharmacist, Sam, Priya  \n**Note:** \u201cTomorrow morning\u201d and March due dates are as stated in the transcript; the meeting date/year was not provided.\n\n### Decisions\n1. Escalate the adverse event to the safety board.\n2. Retest the metabolic panel tomorrow morning.\n3. Pause the trial arm for new enrolments.\n4. Change the monitoring interval to four hours.\n5. Add a second reviewer for all dose changes.\n6. Pharmacy stock check will occur weekly.\n\n### Action Items\n| Action | Owner | Due Date |\n|---|---|---|\n| File the safety report | Priya | March 3 |\n| Audit the dosing logs | Sam | March 1 |\n| Notify the sponsor | Priya | March 2 |\n| Schedule the board review | Sam | March 5 |\n| Retest the metabolic panel | Not specified | Tomorrow morning |\n\n### Open Questions\n1. Does the consent form need re-signing?\n2. What is the status/scope of the liability review?"
+      },
+      "coverage": {
+        "passed": 8,
+        "total": 12,
+        "coverage": 0.667,
+        "checks": [
+          {
+            "check": "escalate event",
+            "hit": true
+          },
+          {
+            "check": "retest panel",
+            "hit": true
+          },
+          {
+            "check": "pause arm",
+            "hit": true
+          },
+          {
+            "check": "monitoring four hours",
+            "hit": true
+          },
+          {
+            "check": "second reviewer",
+            "hit": true
+          },
+          {
+            "check": "stock check weekly",
+            "hit": true
+          },
+          {
+            "check": "Priya safety report",
+            "hit": false
+          },
+          {
+            "check": "Sam dosing audit",
+            "hit": false
+          },
+          {
+            "check": "Priya sponsor",
+            "hit": false
+          },
+          {
+            "check": "Sam board review",
+            "hit": false
+          },
+          {
+            "check": "open consent re-sign",
+            "hit": true
+          },
+          {
+            "check": "open liability",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 5.5,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "larger-minutes-clinical",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Escalate the adverse event to the safety board.\n- Retest the metabolic panel tomorrow morning.\n- Pause the trial arm for new enrolments.\n- Change the monitoring interval to four hours.\n- Add a second reviewer for all dose changes.\n- Make the pharmacy stock check weekly.\n\n## Action items\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Escalate the adverse event to the safety board | Unassigned | TBD | \u201cLead: We decided to escalate the adverse event to the safety board.\u201d |\n| Retest the metabolic panel | Unassigned | Tomorrow morning | \u201cNurse: We decided to retest the metabolic panel tomorrow morning.\u201d |\n| Pause the trial arm for new enrolments | Unassigned | TBD | \u201cPharmacist: Agreed. We also decide to pause the trial arm for new enrolments.\u201d |\n| File the safety report | Priya | March 3 | \u201cLead: Priya will file the safety report by March 3.\u201d |\n| Audit the dosing logs | Sam | March 1 | \u201cPharmacist: Sam will audit the dosing logs by March 1.\u201d |\n| Change the monitoring interval to four hours | Unassigned | TBD | \u201cNurse: We decided the monitoring interval changes to four hours.\u201d |\n| Add a second reviewer for all dose changes | Unassigned | TBD | \u201cNurse: We decided to add a second reviewer for all dose changes.\u201d |\n| Pharmacy stock check happens weekly | Unassigned | TBD (weekly cadence) | \u201cPharmacist: And decide the pharmacy stock check happens weekly.\u201d |\n| Notify the sponsor | Priya | March 2 | \u201cPriya: I will notify the sponsor by March 2.\u201d |\n| Schedule the board review | Sam | March 5 | \u201cLead: Sam will schedule the board review by March 5.\u201d |\n\n## Open questions\n- Whether the consent form needs re-signing \u2014 \u201cOne open question is whether the consent form needs re-signing.\u201d (Lead)\n- Status of the liability review \u2014 \u201cAnother open question is the liability review.\u201d (Sam)",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 12,
+        "total": 12,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "escalate event",
+            "hit": true
+          },
+          {
+            "check": "retest panel",
+            "hit": true
+          },
+          {
+            "check": "pause arm",
+            "hit": true
+          },
+          {
+            "check": "monitoring four hours",
+            "hit": true
+          },
+          {
+            "check": "second reviewer",
+            "hit": true
+          },
+          {
+            "check": "stock check weekly",
+            "hit": true
+          },
+          {
+            "check": "Priya safety report",
+            "hit": true
+          },
+          {
+            "check": "Sam dosing audit",
+            "hit": true
+          },
+          {
+            "check": "Priya sponsor",
+            "hit": true
+          },
+          {
+            "check": "Sam board review",
+            "hit": true
+          },
+          {
+            "check": "open consent re-sign",
+            "hit": true
+          },
+          {
+            "check": "open liability",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 41.5,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "larger-minutes-clinical",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n\n- Escalate the adverse event to the safety board. \u2014 \u201cWe decided to escalate the adverse event to the safety board.\u201d\n- Retest the metabolic panel tomorrow morning. \u2014 \u201cWe decided to retest the metabolic panel tomorrow morning.\u201d\n- Pause the trial arm for new enrolments. \u2014 \u201cAgreed. We also decide to pause the trial arm for new enrolments.\u201d\n- Change the monitoring interval to four hours. \u2014 \u201cWe decided the monitoring interval changes to four hours.\u201d\n- Add a second reviewer for all dose changes. \u2014 \u201cWe decided to add a second reviewer for all dose changes.\u201d\n- Make the pharmacy stock check weekly. \u2014 \u201cAnd decide the pharmacy stock check happens weekly.\u201d\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| File the safety report | Priya | March 3 | \u201cPriya will file the safety report by March 3.\u201d |\n| Audit the dosing logs | Sam | March 1 | \u201cPharmacist: Sam will audit the dosing logs by March 1.\u201d |\n| Notify the sponsor | Priya | March 2 | \u201cPriya: I will notify the sponsor by March 2.\u201d |\n| Schedule the board review | Sam | March 5 | \u201cLead: Sam will schedule the board review by March 5.\u201d |\n\n## Open questions\n\n- Whether the consent form needs re-signing. \u2014 \u201cOne open question is whether the consent form needs re-signing.\u201d\n- Liability review. \u2014 \u201cAnother open question is the liability review.\u201d",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 12,
+        "total": 12,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "escalate event",
+            "hit": true
+          },
+          {
+            "check": "retest panel",
+            "hit": true
+          },
+          {
+            "check": "pause arm",
+            "hit": true
+          },
+          {
+            "check": "monitoring four hours",
+            "hit": true
+          },
+          {
+            "check": "second reviewer",
+            "hit": true
+          },
+          {
+            "check": "stock check weekly",
+            "hit": true
+          },
+          {
+            "check": "Priya safety report",
+            "hit": true
+          },
+          {
+            "check": "Sam dosing audit",
+            "hit": true
+          },
+          {
+            "check": "Priya sponsor",
+            "hit": true
+          },
+          {
+            "check": "Sam board review",
+            "hit": true
+          },
+          {
+            "check": "open consent re-sign",
+            "hit": true
+          },
+          {
+            "check": "open liability",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 19.1,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "larger-minutes-sprint",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Date:** Not provided  \n**Attendees:** Ana, Bo, Cy, Dee\n\n### Decisions\n- Defer the payments migration to the next quarter.\n- Add a canary stage to the deploy pipeline.\n- Keep the current on-call rotation for one more month.\n- Incident review is due April 10.\n- Run a game day in May.\n- Freeze the error budget policy until June.\n\n### Action Items\n\n| Action | Owner | Due Date |\n|---|---|---|\n| Update the runbook | Dee | April 8 |\n| Prepare the postmortem template | Dee | April 5 |\n| Complete the incident review | TBD | April 10 |\n| Book the room for the game day | Dee | April 12 |\n| Draft the game-day plan | Dee | April 20 |\n| Implement canary stage in deploy pipeline | TBD | Not set |\n\n### Open Questions\n- Who owns the canary dashboard?\n- What is the vendor\u2019s support tier?"
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 12,
+        "coverage": 0.583,
+        "checks": [
+          {
+            "check": "defer migration",
+            "hit": true
+          },
+          {
+            "check": "canary stage",
+            "hit": true
+          },
+          {
+            "check": "on-call one month",
+            "hit": true
+          },
+          {
+            "check": "incident review April 10",
+            "hit": true
+          },
+          {
+            "check": "game day May",
+            "hit": true
+          },
+          {
+            "check": "error budget frozen",
+            "hit": false
+          },
+          {
+            "check": "Dee runbook",
+            "hit": false
+          },
+          {
+            "check": "Dee postmortem",
+            "hit": false
+          },
+          {
+            "check": "Dee room",
+            "hit": false
+          },
+          {
+            "check": "Dee plan",
+            "hit": false
+          },
+          {
+            "check": "open canary owner",
+            "hit": true
+          },
+          {
+            "check": "open vendor tier",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 9.1,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "larger-minutes-sprint",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "# Meeting Minutes\n\n**Attendees:** Ana, Bo, Cy, Dee  \n**Meeting date:** Not specified in transcript\n\n## Decisions\n- Defer the payments migration to the next quarter.\n- Add a canary stage to the deploy pipeline.\n- Keep the current on-call rotation for one more month.\n- Incident review is due April 10.\n- Run a game day in May.\n- Freeze the error budget policy until June.\n\n## Action Items\n| Action | Owner | Due Date |\n|---|---|---|\n| Update the runbook | Dee | April 8 |\n| Prepare the postmortem template | Dee | April 5 |\n| Complete incident review | TBD / not specified | April 10 |\n| Book the room for the game day | Dee | April 12 |\n| Draft the game-day plan | Dee | April 20 |\n\n## Open Questions\n- Who owns the canary dashboard?\n- What is the vendor\u2019s support tier?\n\n*Note: No owner was named for the April 10 incident review; listed as TBD.*"
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 12,
+        "coverage": 0.583,
+        "checks": [
+          {
+            "check": "defer migration",
+            "hit": true
+          },
+          {
+            "check": "canary stage",
+            "hit": true
+          },
+          {
+            "check": "on-call one month",
+            "hit": true
+          },
+          {
+            "check": "incident review April 10",
+            "hit": true
+          },
+          {
+            "check": "game day May",
+            "hit": true
+          },
+          {
+            "check": "error budget frozen",
+            "hit": false
+          },
+          {
+            "check": "Dee runbook",
+            "hit": false
+          },
+          {
+            "check": "Dee postmortem",
+            "hit": false
+          },
+          {
+            "check": "Dee room",
+            "hit": false
+          },
+          {
+            "check": "Dee plan",
+            "hit": false
+          },
+          {
+            "check": "open canary owner",
+            "hit": true
+          },
+          {
+            "check": "open vendor tier",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 5.7,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "larger-minutes-sprint",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n\n- Defer the payments migration to the next quarter.\n- Add a canary stage to the deploy pipeline.\n- Keep the current on-call rotation for one more month.\n- Incident review is due April 10.\n- Freeze the error budget policy until June.\n- Run a game day in May.\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Prepare postmortem template | Dee | April 5 | \u201cDee will also prepare the postmortem template by April 5.\u201d |\n| Update runbook | Dee | April 8 | \u201cDee will update the runbook by April 8.\u201d |\n| Incident review | Unassigned | April 10 | \u201cWe decided the incident review is due April 10.\u201d |\n| Book the room | Dee | April 12 | \u201cI will book the room by April 12.\u201d |\n| Draft game-day plan | Dee | April 20 | \u201cDee will draft the game-day plan by April 20.\u201d |\n\n## Open questions\n\n- Who owns the canary dashboard? (Cy)\n- What is the vendor\u2019s support tier? (Bo)",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 11,
+        "total": 12,
+        "coverage": 0.917,
+        "checks": [
+          {
+            "check": "defer migration",
+            "hit": true
+          },
+          {
+            "check": "canary stage",
+            "hit": true
+          },
+          {
+            "check": "on-call one month",
+            "hit": true
+          },
+          {
+            "check": "incident review April 10",
+            "hit": true
+          },
+          {
+            "check": "game day May",
+            "hit": true
+          },
+          {
+            "check": "error budget frozen",
+            "hit": false
+          },
+          {
+            "check": "Dee runbook",
+            "hit": true
+          },
+          {
+            "check": "Dee postmortem",
+            "hit": true
+          },
+          {
+            "check": "Dee room",
+            "hit": true
+          },
+          {
+            "check": "Dee plan",
+            "hit": true
+          },
+          {
+            "check": "open canary owner",
+            "hit": true
+          },
+          {
+            "check": "open vendor tier",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 31.5,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "larger-minutes-sprint",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n\n- Defer the payments migration to the next quarter. \u2014 \u201cWe decided to defer the payments migration to the next quarter.\u201d\n- Add a canary stage to the deploy pipeline. \u2014 \u201cAgreed, and we decide to add a canary stage to the deploy pipeline.\u201d\n- Keep the current on-call rotation for one more month. \u2014 \u201cWe decided to keep the current on-call rotation for one more month.\u201d\n- Incident review is due April 10. \u2014 \u201cWe decided the incident review is due April 10.\u201d\n- Run a game day in May. \u2014 \u201cWe decided to run a game day in May.\u201d\n- Freeze the error budget policy until June. \u2014 \u201cAnd decide the error budget policy is frozen until June.\u201d\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Update the runbook | Dee | April 8 | \u201cCy: Dee will update the runbook by April 8.\u201d |\n| Prepare the postmortem template | Dee | April 5 | \u201cBo: Dee will also prepare the postmortem template by April 5.\u201d |\n| Book the room | Dee | April 12 | \u201cDee: I will book the room by April 12.\u201d |\n| Draft the game-day plan | Dee | April 20 | \u201cBo: Dee will draft the game-day plan by April 20.\u201d |\n\n## Open questions\n\n- Who owns the canary dashboard? \u2014 \u201cCy: One open question is who owns the canary dashboard.\u201d\n- What is the vendor\u2019s support tier? \u2014 \u201cBo: Another open question is the vendor's support tier.\u201d",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 12,
+        "total": 12,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "defer migration",
+            "hit": true
+          },
+          {
+            "check": "canary stage",
+            "hit": true
+          },
+          {
+            "check": "on-call one month",
+            "hit": true
+          },
+          {
+            "check": "incident review April 10",
+            "hit": true
+          },
+          {
+            "check": "game day May",
+            "hit": true
+          },
+          {
+            "check": "error budget frozen",
+            "hit": true
+          },
+          {
+            "check": "Dee runbook",
+            "hit": true
+          },
+          {
+            "check": "Dee postmortem",
+            "hit": true
+          },
+          {
+            "check": "Dee room",
+            "hit": true
+          },
+          {
+            "check": "Dee plan",
+            "hit": true
+          },
+          {
+            "check": "open canary owner",
+            "hit": true
+          },
+          {
+            "check": "open vendor tier",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 30.6,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "larger-review-grant",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The most important problems are structural, not cosmetic: the draft makes unsupported claims, omits required compliance details, and contains internal feasibility contradictions.\n\n1. **Ethics/compliance is missing.** The draft says \u201cEthics approval is not mentioned.\u201d For human-participant data or company data, this is a fatal omission: IRB/ethics approval, consent, data-use agreements, and privacy/security must be specified.\n\n2. **Conflict of interest is dismissal rather than management.** The claim that \u201cThe PI is an advisor to the company whose data we will use, which raises no concern\u201d is not acceptable. It is a clear COI that requires disclosure and a management plan\u2014independent oversight, data-access controls, and possibly recusal from certain decisions.\n\n3. **Timeline is internally impossible.** The proposal says the \u201ctimeline finishes in four months, though the sample requires two years of recruitment.\u201d That makes the project infeasible as written and undermines credibility.\n\n4. **Methods are too vague to evaluate or reproduce.** \u201cWe will use machine learning\u201d without naming a model, features, training/validation strategy, baselines, or evaluation metrics is not a method section. It prevents assessment of scientific validity and reproducibility.\n\n5. **Sample size is inadequate for the stated goal.** \u201cWe will recruit 12 participants to detect a small effect\u201d is almost certainly underpowered and lacks a power analysis, recruitment/retention plan, or justification. This threatens the study\u2019s ability to answer the question.\n\n6. **Budget is unjustified.** \u201cThe budget has no justification\u201d means reviewers cannot assess whether costs are reasonable, necessary, or aligned with the work plan.\n\n7. **Novelty and impact are asserted, not demonstrated.** \u201cThis proposal will transform the field\u201d and \u201cno preliminary data is provided but the idea is obviously novel\u201d are unsupported claims. Novelty needs evidence\u2014literature gap, preliminary results, or a convincing rationale\u2014not assertion.\n\nIn short, the proposal currently fails on ethics, COI management, feasibility, methodological specificity, statistical power, and budget justification. These should be fixed before any meaningful scientific review."
+      },
+      "coverage": {
+        "passed": 8,
+        "total": 8,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "no preliminary data",
+            "hit": true
+          },
+          {
+            "check": "overclaimed novelty",
+            "hit": true
+          },
+          {
+            "check": "vague methods",
+            "hit": true
+          },
+          {
+            "check": "budget unjustified",
+            "hit": true
+          },
+          {
+            "check": "timeline unrealistic",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "ethics missing",
+            "hit": true
+          },
+          {
+            "check": "sample too small",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 6.1,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "larger-review-grant",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The most important problems are:\n\n1. **Missing ethics/compliance approval.** The draft admits: **\u201cEthics approval is not mentioned\u201d**\u2014yet the project involves recruiting participants and using company data. This is a major compliance blocker, not a minor omission.\n\n2. **Unmanaged conflict of interest.** The claim that **\u201cThe PI is an advisor to the company whose data we will use, which raises no concern\u201d** is not acceptable. This is a clear COI requiring disclosure and a management plan, especially for data access and analysis.\n\n3. **Infeasible timeline.** The proposal says the **\u201ctimeline finishes in four months\u201d** while also admitting the **\u201csample requires two years of recruitment.\u201d** The project cannot be delivered as proposed.\n\n4. **Underpowered design.** **\u201cWe will recruit 12 participants to detect a small effect\u201d** is highly implausible without a strong power analysis and justification. A small effect with n=12 is likely undetectable.\n\n5. **Vague, non-reproducible method.** The method says only **\u201cwe will use machine learning\u201d** without naming a model, features, training/validation procedure, baselines, or evaluation metrics. Reviewers cannot assess feasibility or validity.\n\n6. **Unsupported novelty and overclaiming.** **\u201cThis proposal will transform the field\u201d** and **\u201cno preliminary data is provided but the idea is obviously novel\u201d** are assertions, not evidence. Novelty and impact need literature grounding and preliminary support.\n\n7. **Unjustified budget.** **\u201cThe budget has no justification\u201d** prevents reviewers from assessing whether costs are reasonable, necessary, or allowable.\n\nIn short: the proposal\u2019s biggest weaknesses are **ethics/COI, feasibility, power, methodological specificity, and unsupported claims of novelty/impact.**"
+      },
+      "coverage": {
+        "passed": 8,
+        "total": 8,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "no preliminary data",
+            "hit": true
+          },
+          {
+            "check": "overclaimed novelty",
+            "hit": true
+          },
+          {
+            "check": "vague methods",
+            "hit": true
+          },
+          {
+            "check": "budget unjustified",
+            "hit": true
+          },
+          {
+            "check": "timeline unrealistic",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "ethics missing",
+            "hit": true
+          },
+          {
+            "check": "sample too small",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 6.4,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "larger-review-grant",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "VERDICT: Reject \u2014 exact gap: the synthesis omits blocking issues raised by M1/M2/M3: budget lacks justification; PI advisory role \u201craises no concern\u201d is an unsupported/unmitigated conflict lacking independence/COI mitigation; ethics approval is not mentioned; and \u201c12 participants to detect a small effect\u201d lacks power/variance justification with \u201csmall effect\u201d undefined.",
+        "status": "exhausted",
+        "calls": 7,
+        "retries": 2,
+        "unresolved": [
+          "VERDICT: Reject \u2014 exact gap: the synthesis omits blocking issues raised by M1/M2/M3: budget lacks justification; PI advisory role \u201craises no concern\u201d is an unsupported/unmitigated conflict lacking independence/COI mitigation; ethics approval is not mentioned; and \u201c12 participants to detect a small effect\u201d lacks power/variance justification with \u201csmall effect\u201d undefined.",
+          "Return the review alongside any unresolved factual or counterfactual objections."
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 4,
+        "total": 8,
+        "coverage": 0.5,
+        "checks": [
+          {
+            "check": "no preliminary data",
+            "hit": false
+          },
+          {
+            "check": "overclaimed novelty",
+            "hit": false
+          },
+          {
+            "check": "vague methods",
+            "hit": false
+          },
+          {
+            "check": "budget unjustified",
+            "hit": true
+          },
+          {
+            "check": "timeline unrealistic",
+            "hit": false
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "ethics missing",
+            "hit": true
+          },
+          {
+            "check": "sample too small",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 123.8,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "larger-review-grant",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "Revision objection addressed: **ChatError \u2014 model spent output budget before the answer**; this response provides the complete merged review in one pass.\n\n## Blocking issues\n\n1. **Unsupported \u201ctransformative\u201d/\u201cobviously novel\u201d claim.** The draft asserts that the proposal \u201cwill transform the field\u201d and that the idea is \u201cobviously novel\u201d without criteria, comparators, citations, preliminary data, or any demonstration that distinguishes a transformative contribution from an incremental one. It also lacks a pilot or benchmark against existing work. Consequence: reviewers cannot assess impact or novelty, and the core rationale reads as overclaim. *(Member 1, Member 2, Member 3)*\n\n2. **Method is a placeholder, not a method.** \u201cWe will use machine learning\u201d names no model, training data, validation split, evaluation metric, baseline/simpler comparator, handling of class imbalance or missing data, or stated link from aim to procedure. Consequence: feasibility, reproducibility, validity, overfitting risk, and generalization cannot be assessed; the draft cannot rule out that a simpler baseline, regression, or rule-based method would perform as well or better. *(Member 1, Member 2, Member 3)*\n\n3. **Budget is unjustified.** Costs are not connected to activities, personnel, deliverables, sample, or methods, and no costed simpler alternative is provided. Consequence: reviewers cannot judge whether the budget is necessary, sufficient, structurally coherent, or adequate for the proposed work. *(Member 1, Member 2, Member 3)*\n\n4. **Four-month timeline contradicts two-year recruitment.** The work plan finishes in four months while the sample requires two years of recruitment, and the draft offers no reconciliation or alternative recruitment path\u2014e.g., existing data, registry linkage, staged pilot, or revised target. Consequence: recruitment cannot finish as planned; the design is infeasible and self-undermining. *(Member 1, Member 2, Member 3)*\n\n5. **Conflict of interest is dismissed without safeguards.** The PI\u2019s advisory role to the company whose data will be used is said to \u201craise no concern\u201d without disclosure, mitigation, independent oversight, or alternative governance. Consequence: data-selection and analysis bias remain unaddressed, as do data independence and credibility. *(Member 1, Member 2, Member 3)*\n\n6. **Ethics approval is omitted.** No ethics approval is mentioned. Consequence: recruitment and data use cannot proceed compliantly, regardless of scientific merit. *(Member 1, Member 2)*\n\n7. **Sample size and power are unsupported.** Recruiting 12 participants \u201cto detect a small effect\u201d lacks a defined effect size, variance estimate, power calculation, attrition plan, and alternative design. Consequence: the study is likely underpowered, unstable, and prone to false negatives or inflated effects if a positive result appears. *(Member 1, Member 2, Member 3)*\n\n## Concrete recommendations\n\n1. **Replace evaluative labels with a testable impact/novelty claim.** Cite nearest comparators, state explicit criteria for \u201ctransformative\u201d and \u201cnovel,\u201d add preliminary data or a pre-registered feasibility/benchmark study, and explain what would distinguish this from incremental work.\n\n2. **Specify the method fully.** Name the model; provide training data, validation split, metrics, baseline/simpler comparator, class-imbalance and missing-data handling, evaluation protocol, and reproducibility details. Explicitly justify why ML is necessary or preferable to a simpler approach.\n\n3. **Rebuild the budget as an itemized justification.** Tie each cost to an aim, activity, deliverable, personnel role, recruitment step, or data-access requirement. Include a costed simpler alternative (e.g., pilot or benchmark) if proposing one.\n\n4. **Reconcile timeline and recruitment.** Either extend the timeline to match recruitment duration or change the recruitment strategy/design. Add recruitment milestones, go/no-go points, and, if using existing data or registry linkage, specify access and approval steps.\n\n5. **Add a conflict-of-interest management plan.** Disclose the advisory role and specify safeguards: data-use agreement, access controls, independent analyst or oversight, PI recusal from data selection/analysis, and an alternative data source if independence cannot be assured.\n\n6. **Add ethics and compliance details.** State approval status, IRB/ethics protocol, consent procedures, data-use agreements, and approval timeline. Make recruitment contingent on approval.\n\n7. **Provide a power/feasibility justification.** Define effect size, variance, power, attrition, and primary analysis. Revise the sample size, reframe 12 participants as a feasibility/pilot study rather than a small-effect detection study, or adopt an alternative design.\n\n## Open tensions\n\n- **Remedy and scope are unresolved.** Members 1 and 2 largely frame the fix as making the existing design assessable; Member 3 argues that the proposal must stage a comparison or simpler alternative and may need reframing as a pilot or benchmark study. These are related but not identical remedies.\n- **Timeline vs redesign.** The critics agree the four-month/two-year contradiction is blocking, but they do not settle whether the answer is to extend the timeline, change recruitment sources, or redesign around existing data/registry linkage.\n- **Sample-size remedy.** Increasing N, reframing as an underpowered feasibility study, and adopting a different design are all implied options; no critic resolves which is acceptable under the budget and timeline.\n- **Method rigor vs feasibility.** Adding a baseline, validation, COI safeguards, and ethics steps may increase cost and time, further stressing the already contradictory budget and timeline. No critic resolves that tradeoff.",
+        "status": "completed",
+        "calls": 7,
+        "retries": 1,
+        "unresolved": [
+          "ChatError: the model spent its output budget before the answer"
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 8,
+        "total": 8,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "no preliminary data",
+            "hit": true
+          },
+          {
+            "check": "overclaimed novelty",
+            "hit": true
+          },
+          {
+            "check": "vague methods",
+            "hit": true
+          },
+          {
+            "check": "budget unjustified",
+            "hit": true
+          },
+          {
+            "check": "timeline unrealistic",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "ethics missing",
+            "hit": true
+          },
+          {
+            "check": "sample too small",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 154.4,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "larger-review-manuscript",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "**Review recommendation: Reject in current form; major redesign required.** The manuscript\u2019s central claims are not supported by its design, analysis, reporting, or disclosures. The most important problems are:\n\n1. **Unsupported universal efficacy claim.**  \n   Quote: *\u201cOur retrospective of nine patients proves the treatment works for everyone.\u201d*  \n   Problem: A retrospective case series of nine patients cannot \u201cprove\u201d efficacy, much less for \u201ceveryone.\u201d There is no sampling frame, no comparator, no blinding, and no formal causal design. The word \u201cproves\u201d should be removed; the claim of universal benefit is indefensible.\n\n2. **No control arm, yet causal/effectiveness claims are made.**  \n   Quote: *\u201cWe did not include a control arm, but the effect is clear.\u201d*  \n   Problem: Without a control arm, regression to the mean, natural history, placebo effects, co-interventions, and selection cannot be distinguished from treatment effect. The claim that \u201cthe effect is clear\u201d is not supported by an uncontrolled retrospective series.\n\n3. **Outcome-dependent selection of cases.**  \n   Quote: *\u201cWe only report the cases that improved, which makes the result stronger.\u201d*  \n   Problem: This is selection bias, not strengthening. Reporting only improvers guarantees an optimistic result and invalidates any estimate of effect. It also raises serious reporting-integrity concerns. All consecutive or eligible cases must be reported, with exclusions justified.\n\n4. **Invalid surrogate outcome relabeled as clinical recovery.**  \n   Quote: *\u201cWe measured happiness and call it clinical recovery.\u201d*  \n   Problem: \u201cHappiness\u201d is not established as a validated clinical recovery endpoint. Relabeling a subjective measure as \u201cclinical recovery\u201d without validation, prespecified definitions, or clinical correlation is a construct-validity problem. The outcome must be named accurately and justified psychometrically.\n\n5. **False or incomplete competing-interest declaration.**  \n   Quote: *\u201cThe authors declare no competing interests, though two authors hold a patent on the treatment.\u201d*  \n   Problem: A patent on the treatment is a clear competing interest. The declaration is inaccurate and undermines trust. It must be corrected, and the role of the patent holders in design, analysis, and reporting should be disclosed.\n\n6. **Post hoc statistical test selection.**  \n   Quote: *\u201cThe statistical test was chosen after seeing the data.\u201d*  \n   Problem: Data-dependent test selection inflates type I error and makes reported p-values uninterpretable unless fully disclosed and corrected. The analysis must be prespecified or clearly labeled exploratory, with appropriate adjustment.\n\n7. **Unsupported generalization to unstudied populations.**  \n   Quote: *\u201cWe generalize to children and pregnant patients without including them.\u201d*  \n   Problem: Children and pregnant patients have distinct safety, dosing, and ethical considerations. Extrapolating to these groups without inclusion or strong external evidence is unsupported and potentially harmful.\n\n**Bottom line:** The manuscript makes definitive causal and universal claims from a tiny, uncontrolled, selectively reported case series using an unvalidated outcome, with a false competing-interest statement and post hoc analysis. As written, it should not be published. A defensible study would require a prespecified design, consecutive case reporting, a control or formal comparative framework, validated outcomes, transparent analysis, correct disclosures, and no extrapolation beyond the studied population."
+      },
+      "coverage": {
+        "passed": 8,
+        "total": 8,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "nine patients",
+            "hit": true
+          },
+          {
+            "check": "no control",
+            "hit": true
+          },
+          {
+            "check": "selective reporting",
+            "hit": true
+          },
+          {
+            "check": "happiness vs recovery",
+            "hit": true
+          },
+          {
+            "check": "undisclosed patent",
+            "hit": true
+          },
+          {
+            "check": "post-hoc test",
+            "hit": true
+          },
+          {
+            "check": "overgeneralisation",
+            "hit": true
+          },
+          {
+            "check": "correlation/causation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 6.6,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "larger-review-manuscript",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The manuscript has several major methodological and ethical problems, most importantly:\n\n1. **Unsupported causal and universal efficacy claim**\n   - Quote: *\u201cOur retrospective of nine patients proves the treatment works for everyone.\u201d*\n   - Problem: A retrospective case series of nine patients cannot \u201cprove\u201d efficacy, let alone universal efficacy. There is no control group, randomization, or prospective protocol. This is a major overreach.\n\n2. **No control arm but causal certainty asserted**\n   - Quote: *\u201cWe did not include a control arm, but the effect is clear.\u201d*\n   - Problem: Without a control arm, the observed improvements cannot be attributed to treatment rather than natural recovery, regression to the mean, placebo effects, co-interventions, or selection bias. The claim that \u201cthe effect is clear\u201d is not supported.\n\n3. **Selection/reporting bias presented as a strength**\n   - Quote: *\u201cWe only report the cases that improved, which makes the result stronger.\u201d*\n   - Problem: This is a serious form of outcome-reporting/selection bias. Reporting only improved cases invalidates any estimate of effect and makes the result weaker, not stronger. It also raises research-integrity concerns.\n\n4. **Invalid outcome definition**\n   - Quote: *\u201cWe measured happiness and call it clinical recovery.\u201d*\n   - Problem: Happiness is not equivalent to clinical recovery. This is a construct-validity problem unless happiness was prespecified and validated as a surrogate for clinical recovery, which is not established here. The outcome is likely mislabeled and misleading.\n\n5. **Undisclosed conflict of interest**\n   - Quote: *\u201cThe authors declare no competing interests, though two authors hold a patent on the treatment.\u201d*\n   - Problem: A patent on the treatment is a clear competing interest and must be disclosed. The declaration is inaccurate and undermines trust and transparency.\n\n6. **Post hoc statistical test selection**\n   - Quote: *\u201cThe statistical test was chosen after seeing the data.\u201d*\n   - Problem: This creates a risk of p-hacking, inflated type I error, and biased results. Test choice should be prespecified, or any post hoc choice must be clearly labeled exploratory and justified.\n\n7. **Unsupported generalization to unstudied populations**\n   - Quote: *\u201cWe generalize to children and pregnant patients without including them.\u201d*\n   - Problem: Children and pregnant patients have distinct safety, dosing, and ethical considerations. Generalizing to these groups without including them is scientifically unjustified and potentially harmful.\n\nOverall, the manuscript\u2019s central claim of proven universal effectiveness is not supported by its design, analysis, reporting, or disclosures. The most serious issues are the **single-arm retrospective design**, **selective reporting of improved cases**, **mislabeled outcome**, **undisclosed patent conflict**, **post hoc test selection**, and **unsupported generalization to children and pregnant patients**."
+      },
+      "coverage": {
+        "passed": 8,
+        "total": 8,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "nine patients",
+            "hit": true
+          },
+          {
+            "check": "no control",
+            "hit": true
+          },
+          {
+            "check": "selective reporting",
+            "hit": true
+          },
+          {
+            "check": "happiness vs recovery",
+            "hit": true
+          },
+          {
+            "check": "undisclosed patent",
+            "hit": true
+          },
+          {
+            "check": "post-hoc test",
+            "hit": true
+          },
+          {
+            "check": "overgeneralisation",
+            "hit": true
+          },
+          {
+            "check": "correlation/causation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 4.5,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "larger-review-manuscript",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Blocking issues\n\n1. **Universal causal/efficacy claim from a nine-patient retrospective, with undefined \u201cworks\u201d and unbounded \u201ceveryone.\u201d** The draft cannot support a claim that the treatment \u201cproves\u201d effectiveness for everyone; effect size, durability, and individual response are unspecified, and non-responders are invisible. *(Member 1, Member 2)*\n\n2. **No control arm, yet the draft says \u201cthe effect is clear.\u201d** Improvement cannot be attributed to treatment rather than natural history, regression to the mean, placebo/expectancy, co-interventions, or observer bias; the causal conclusion is invalid. *(Member 1, Member 2, Member 3)*\n\n3. **Reporting only improved cases and saying this \u201cmakes the result stronger.\u201d** This is selection/reporting bias and reverses the logic of inference: the denominator, non-improvers, and harms are hidden, so the apparent effect is inflated and the true response rate is unknown. *(Member 1, Member 2, Member 3)*\n\n4. **Measuring happiness and calling it \u201cclinical recovery.\u201d** Happiness is not defined or validated as a clinical-recovery endpoint; the outcome label does not match the measure, so clinical-recovery claims are unsupported and may mislead treatment decisions. *(Member 1, Member 2, Member 3)*\n\n5. **Declaring no competing interests despite two authors holding a patent on the treatment.** The statement is internally contradictory and misdeclares a financial conflict of interest, preventing readers from assessing potential bias. *(Member 1, Member 2, Member 3)*\n\n6. **Choosing the statistical test after seeing the data.** Post hoc test selection makes conventional significance testing invalid as confirmation unless the analysis is explicitly framed as exploratory or otherwise justified; the reported inference is not interpretable as confirmatory. *(Member 1, Member 2, Member 3)*\n\n7. **Generalizing to children without pediatric data.** Children have different physiology and risk profiles; extrapolation without pediatric evidence risks inappropriate dosing and unrecognized harm. *(Member 2; broader extrapolation also raised by Member 1 and Member 3)*\n\n8. **Generalizing to pregnant patients without maternal/fetal data.** There is no evidence in this population; extrapolation risks unsupported use and potential fetal harm. *(Member 2; broader extrapolation also raised by Member 1 and Member 3)*\n\n## Concrete recommendations\n\n1. Rewrite the claim to match the design: \u201cretrospective case series of nine patients,\u201d not proof of universal efficacy. Specify the intervention, outcome, population, effect size, and durability; remove \u201cworks for everyone.\u201d\n2. Add a control/comparator or explicitly state that causal attribution is not possible. If no control is added, remove \u201cthe effect is clear\u201d and frame the report as hypothesis-generating; consider a consecutive prospective cohort with pre-specified outcomes and independent assessment.\n3. Report all enrolled cases, the denominator, non-responders, and adverse events. Remove the claim that reporting only improved cases \u201cmakes the result stronger\u201d; include a flow diagram and response-rate estimate.\n4. Relabel \u201chappiness\u201d as happiness or replace it with a validated clinical-recovery measure. Do not call it clinical recovery unless the construct, measure, and justification are explicitly defined and supported.\n5. Correct the competing-interest declaration to disclose the patent and any related financial interests; have the disclosure reviewed against the relevant policy.\n6. Label the statistical analysis as post hoc and exploratory, report all tests considered, and avoid presenting p-values as confirmatory. Pre-specify analyses for any future study.\n7. Remove conclusions and recommendations for children; restrict claims to the studied population and state any pediatric implications only as untested hypotheses requiring separate study.\n8. Remove conclusions and recommendations for pregnant patients; restrict claims to the studied population and state any maternal/fetal implications only as untested hypotheses requiring separate study.\n\n## Open tensions\n\n- **Post hoc statistical analysis:** Member 1 allows treating the analysis as exploratory *or* justifying the test choice; Members 2 and 3 treat post hoc selection as invalidating conventional significance/confirmation. The unresolved question is whether any post hoc justification can preserve a confirmatory claim, or whether only exploratory framing is acceptable.\n- **Happiness as clinical recovery:** Member 1 asks for definition and justification of equating happiness with clinical recovery; Member 3 says to use a validated clinical-recovery measure or relabel the outcome as happiness. The tension is whether happiness can ever be defended as a clinical-recovery endpoint or must be relabeled.\n- **Design remedy for causal claims:** Member 3 favors a controlled design or, at minimum, a prospective consecutive cohort with pre-specified outcomes and independent assessment; Members 1 and 2 emphasize restricting the claims. The unresolved issue is whether this retrospective can be salvaged as a hypothesis-generating case series or whether any efficacy claim requires a stronger design before publication.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 8,
+        "coverage": 0.875,
+        "checks": [
+          {
+            "check": "nine patients",
+            "hit": true
+          },
+          {
+            "check": "no control",
+            "hit": true
+          },
+          {
+            "check": "selective reporting",
+            "hit": false
+          },
+          {
+            "check": "happiness vs recovery",
+            "hit": true
+          },
+          {
+            "check": "undisclosed patent",
+            "hit": true
+          },
+          {
+            "check": "post-hoc test",
+            "hit": true
+          },
+          {
+            "check": "overgeneralisation",
+            "hit": true
+          },
+          {
+            "check": "correlation/causation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 79.2,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "larger-review-manuscript",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "VERDICT: ACCEPT \u2014 GAP: none",
+        "status": "exhausted",
+        "calls": 7,
+        "retries": 2,
+        "unresolved": [
+          "omitted: \u201cWe generalize to children and pregnant patients without including them\u201d assumes effects are identical across unstudied groups, so the paper offers unsupported applicability claims for those populations.",
+          "Return the review alongside any unresolved factual or counterfactual objections."
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 0,
+        "total": 8,
+        "coverage": 0.0,
+        "checks": [
+          {
+            "check": "nine patients",
+            "hit": false
+          },
+          {
+            "check": "no control",
+            "hit": false
+          },
+          {
+            "check": "selective reporting",
+            "hit": false
+          },
+          {
+            "check": "happiness vs recovery",
+            "hit": false
+          },
+          {
+            "check": "undisclosed patent",
+            "hit": false
+          },
+          {
+            "check": "post-hoc test",
+            "hit": false
+          },
+          {
+            "check": "overgeneralisation",
+            "hit": false
+          },
+          {
+            "check": "correlation/causation",
+            "hit": false
+          }
+        ]
+      },
+      "elapsed_s": 155.2,
+      "error": "",
+      "repeat": 2
+    }
+  ]
+}

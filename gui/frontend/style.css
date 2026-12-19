@@ -1,0 +1,1638 @@
+/* /peerforge-adverge-research/gui/frontend/style.css
+ * PeerForge Adverge dark theme. Background #0b1421, surface #0f1826,
+ * raised #172131, accent #38bdf8, primary #0ea5e9, ok #4dd4a8, alert #e8736e
+ * — the MagnitudeDev slate palette. Every panel ships container, header, body,
+ * item, ok, and alert rules. Focus is always visible; motion is reduced on
+ * request via prefers-reduced-motion.
+ */
+
+:root {
+  /* Kept identical to theme.css so whichever stylesheet loads last resolves
+     the same Magnitude-derived dark palette. */
+  --pf-bg: #0b1421;
+  --pf-surface: #0f1826;
+  --pf-surface-2: #172131;
+  --pf-surface-3: #1e293b;
+  --pf-border: #293548;
+  --pf-border-strong: #334155;
+  --pf-border-soft: #1e293b;
+  --pf-text: #e2e8f0;
+  --pf-muted: #94a3b8;
+  --pf-ok: #4dd4a8;
+  --pf-alert: #e8736e;
+  --pf-warn: #e8a55c;
+  --pf-accent: #38bdf8;
+  --pf-accent-strong: #0ea5e9;
+  --pf-accent-ink: #0b1421;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--pf-bg);
+  color: var(--pf-text);
+  font-family: var(--pf-font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pf-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--pf-accent);
+  color: #111;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+
+.pf-skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+.pf-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.pf-panel {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+}
+
+.pf-panel:focus {
+  outline: none;
+  border-color: var(--pf-accent);
+}
+
+.pf-panel:focus-visible {
+  outline: 2px solid var(--pf-accent);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--pf-accent);
+  outline-offset: 2px;
+}
+
+.pf-state {
+  font-size: var(--pf-fs-body);
+  color: var(--pf-muted);
+}
+
+/* A status payload is a set of named facts, and a sentence per line spends a
+ * whole line on each one: eight facts took eight rows and the eye had to find
+ * the colon again on every line. The grid gives each fact one cell — the name
+ * in micro caps above the value — so ten facts fill three rows and a long value
+ * wraps inside its own cell instead of pushing the next line off the panel.
+ * A fact with no name in it keeps the full width and reads as a sentence. */
+/* One header line per panel. The state badge is the panel's own fact and it sits
+ * where a reader looks for it — the end of the title — instead of taking a line
+ * of its own under every panel title (five panels, five wasted lines). It is
+ * clipped, never wrapped, so a long verdict cannot push the title sideways. */
+.pf-panel { position: relative; }
+.pf-panel > [data-role="state"] {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  max-width: 55%;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Room for the badge beside the title, but only where there is room to give:
+ * at phone width a 45 % reserve wraps "Boucle de recherche" onto two lines to
+ * protect a badge that is already on the line below. */
+@media (min-width: 760px) {
+  .pf-panel > h2,
+  .pf-panel > .pf-agents-header,
+  .pf-panel > .pf-matrix-header { padding-right: 45%; }
+}
+
+.pf-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1px;
+  background: var(--pf-border);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  overflow: hidden;
+}
+
+.pf-list > li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 7px 10px;
+  background: var(--pf-surface);
+}
+
+.pf-list > li.pf-item-wide { grid-column: 1 / -1; }
+
+.pf-item-key {
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pf-item-value {
+  color: var(--pf-text);
+  font-size: var(--pf-fs-body);
+  line-height: var(--pf-lh-tight);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.pf-empty {
+  color: var(--pf-muted);
+  font-style: italic;
+}
+
+.pf-error {
+  color: var(--pf-alert);
+}
+
+.pf-ok {
+  color: var(--pf-ok);
+}
+
+/* Observability */
+.pf-observability-panel { border-left: 4px solid var(--pf-accent); }
+.pf-observability-header { font-weight: 700; }
+.pf-observability-body { margin-top: 0.5rem; }
+.pf-observability-item { padding: 0.25rem 0; border-bottom: 1px dotted var(--pf-border); }
+.pf-observability-ok { color: var(--pf-ok); }
+.pf-observability-alert { color: var(--pf-alert); }
+
+/* Research */
+.pf-research-panel { border-left: 4px solid var(--pf-accent); }
+.pf-research-header { font-weight: 700; }
+.pf-research-body { margin-top: 0.5rem; }
+.pf-research-item { padding: 0.25rem 0; border-bottom: 1px dotted var(--pf-border); }
+.pf-research-ok { color: var(--pf-ok); }
+.pf-research-alert { color: var(--pf-alert); }
+
+/* Collaboration */
+.pf-collab-panel { border-left: 4px solid var(--pf-accent); }
+.pf-collab-header { font-weight: 700; }
+.pf-collab-body { margin-top: 0.5rem; }
+.pf-collab-item { padding: 0.25rem 0; border-bottom: 1px dotted var(--pf-border); }
+.pf-collab-ok { color: var(--pf-ok); }
+.pf-collab-alert { color: var(--pf-alert); }
+
+/* Security supply chain */
+.pf-security-panel { border-left: 4px solid var(--pf-warn); }
+.pf-security-header { font-weight: 700; }
+.pf-security-body { margin-top: 0.5rem; }
+.pf-security-item { padding: 0.25rem 0; border-bottom: 1px dotted var(--pf-border); }
+.pf-security-ok { color: var(--pf-ok); }
+.pf-security-alert { color: var(--pf-alert); }
+
+/* Distributed */
+.pf-distributed-panel { border-left: 4px solid var(--pf-accent); }
+.pf-distributed-header { font-weight: 700; }
+.pf-distributed-body { margin-top: 0.5rem; }
+.pf-distributed-item { padding: 0.25rem 0; border-bottom: 1px dotted var(--pf-border); }
+.pf-distributed-ok { color: var(--pf-ok); }
+.pf-distributed-alert { color: var(--pf-alert); }
+
+/* DX */
+.pf-dx-panel { border-left: 4px solid var(--pf-accent); }
+.pf-dx-header { font-weight: 700; }
+.pf-dx-body { margin-top: 0.5rem; }
+.pf-dx-item { padding: 0.25rem 0; border-bottom: 1px dotted var(--pf-border); }
+.pf-dx-ok { color: var(--pf-ok); }
+.pf-dx-alert { color: var(--pf-alert); }
+
+/* Chaos */
+.pf-chaos-panel { border-left: 4px solid var(--pf-alert); }
+.pf-chaos-header { font-weight: 700; }
+.pf-chaos-body { margin-top: 0.5rem; }
+.pf-chaos-item { padding: 0.25rem 0; border-bottom: 1px dotted var(--pf-border); }
+.pf-chaos-ok { color: var(--pf-ok); }
+.pf-chaos-alert { color: var(--pf-alert); }
+
+/* Docs */
+.pf-docs-panel { border-left: 4px solid var(--pf-accent); }
+.pf-docs-header { font-weight: 700; }
+.pf-docs-body { margin-top: 0.5rem; }
+.pf-docs-item { padding: 0.25rem 0; border-bottom: 1px dotted var(--pf-border); }
+.pf-docs-ok { color: var(--pf-ok); }
+.pf-docs-alert { color: var(--pf-alert); }
+
+/* Library → Reports. The list sits outside the streamed facts, so a status
+   frame repaint cannot close a report the operator opened. Rows are buttons:
+   a report is an action, not a link off the console. */
+.pf-reports { margin-top: 0.9rem; padding-top: 0.7rem; border-top: 1px solid var(--pf-border); }
+.pf-reports-title { margin: 0 0 0.25rem; font-size: var(--pf-fs-title); font-weight: 700; }
+.pf-reports-state { margin: 0 0 0.4rem; color: var(--pf-muted); font-size: var(--pf-fs-small); }
+.pf-reports-tools { display: flex; gap: 6px; margin: 0 0 0.4rem; }
+.pf-reports-filter {
+  flex: 1; min-width: 0; padding: 3px 6px; border: 1px solid var(--pf-border);
+  border-radius: 4px; background: var(--pf-surface-2); color: var(--pf-text);
+  font: inherit; font-size: var(--pf-fs-small);
+}
+.pf-reports-filter:focus-visible { outline: 2px solid var(--pf-focus); outline-offset: 1px; }
+.pf-reports-list { display: block; margin: 0; padding: 0; list-style: none; }
+.pf-report-row { display: block; margin: 0; padding: 0; border: 0; }
+.pf-report-open {
+  background: transparent; border: 1px solid transparent; border-radius: 4px;
+  padding: 0.2rem 0.35rem; color: var(--pf-text); font: inherit;
+  font-size: var(--pf-fs-small); text-align: left; cursor: pointer;
+}
+.pf-report-open:hover { background: var(--pf-surface-2); border-color: var(--pf-border); }
+.pf-report-open:focus-visible { outline: 2px solid var(--pf-focus); outline-offset: 1px; }
+.pf-report-reader { margin-top: 0.6rem; border: 1px solid var(--pf-border); border-radius: 4px; background: var(--pf-surface); }
+.pf-report-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--pf-border); }
+.pf-report-name { color: var(--pf-text); font-size: var(--pf-fs-small); font-weight: 600; }
+.pf-report-close {
+  background: var(--pf-surface-2); color: var(--pf-text); border: 1px solid var(--pf-border);
+  border-radius: 4px; padding: 0.15rem 0.5rem; font: inherit; font-size: var(--pf-fs-small); cursor: pointer;
+}
+.pf-report-close:hover { border-color: var(--pf-accent); }
+.pf-report-text {
+  margin: 0; padding: 0.6rem 0.75rem; max-height: 28rem; overflow: auto;
+  white-space: pre-wrap; overflow-wrap: anywhere; color: var(--pf-text-soft);
+  background: var(--pf-code-bg); font-family: var(--pf-mono);
+  font-size: var(--pf-fs-small); line-height: var(--pf-lh-body, 1.5);
+}
+
+/* Testing */
+.pf-testing-panel { border-left: 4px solid var(--pf-ok); }
+.pf-testing-header { font-weight: 700; }
+.pf-testing-body { margin-top: 0.5rem; }
+.pf-testing-item { padding: 0.25rem 0; border-bottom: 1px dotted var(--pf-border); }
+.pf-testing-ok { color: var(--pf-ok); }
+.pf-testing-alert { color: var(--pf-alert); }
+
+/* Deployment */
+.pf-deploy-panel { border-left: 4px solid var(--pf-accent); }
+.pf-deploy-header { font-weight: 700; }
+.pf-deploy-body { margin-top: 0.5rem; }
+.pf-deploy-item { padding: 0.25rem 0; border-bottom: 1px dotted var(--pf-border); }
+.pf-deploy-ok { color: var(--pf-ok); }
+.pf-deploy-alert { color: var(--pf-alert); }
+
+/* Admission */
+.pf-admission-panel { border-left: 4px solid var(--pf-warn); }
+.pf-admission-header { font-weight: 700; }
+.pf-admission-body { margin-top: 0.5rem; }
+.pf-admission-item { padding: 0.25rem 0; border-bottom: 1px dotted var(--pf-border); }
+.pf-admission-ok { color: var(--pf-ok); }
+.pf-admission-alert { color: var(--pf-alert); }
+
+/* Scheduled compaction */
+.pf-schedule-panel { border-left: 4px solid var(--pf-accent); }
+.pf-schedule-header { font-weight: 700; }
+.pf-schedule-body { margin-top: 0.5rem; }
+.pf-schedule-item { padding: 0.25rem 0; border-bottom: 1px dotted var(--pf-border); }
+.pf-schedule-ok { color: var(--pf-ok); }
+.pf-schedule-alert { color: var(--pf-alert); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
+  }
+}
+
+/* PART 280 integrity panel (spec §280.15.1, amended by PART 356 §356.4)
+ *
+ * The rows used to sit in their own hard-coded dark card (`#0f0f1a` on
+ * `#2d2d44`) inside a `.pf-panel` section that already drew a surface and a
+ * border, so this panel alone rendered a box inside a box and stayed dark under
+ * `data-theme="light"`. The section now owns the surface; this rule styles the
+ * rows and reads the theme's own tokens. */
+.pf-integrity-body { padding: 2px 0 0; }
+.pf-integrity-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--pf-border); padding-bottom: 4px; margin-bottom: 6px; }
+.pf-integrity-row { display: flex; justify-content: space-between; padding: 2px 0; font-size: var(--pf-fs-small); }
+.pf-status-pass { color: var(--pf-ok); }
+.pf-status-fail { color: var(--pf-alert); }
+/* PART 413: a third tone, because "the pool is one model family" is not a
+   failure and not a pass. Colour never carries it alone: the row prints the
+   verdict word beside the number. */
+.pf-status-warn { color: var(--pf-warn); }
+.pf-status-unknown { color: var(--pf-muted); }
+/* The reason a pool could not demonstrate independence is a sentence, not a
+   number, so it gets the wide column and wraps under its label. */
+.pf-integrity-row .pf-integrity-reason { max-width: 62%; text-align: right;
+  white-space: normal; overflow-wrap: anywhere; }
+
+/* PART 281 architecture panel (spec §281.15.1, amended by PART 356 §356.4) */
+.pf-arch-body { padding: 2px 0 0; }
+.pf-arch-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--pf-border); padding-bottom: 4px; margin-bottom: 6px; }
+.pf-arch-row { display: flex; justify-content: space-between; padding: 2px 0; font-size: var(--pf-fs-small); }
+
+/* PART 337 command palette (Ctrl/Cmd+K). The overlay is the modal layer; the
+ * dialog keeps the page's surface and border tokens so it does not become a
+ * second theme. No hex value is introduced beyond the nine existing tokens. */
+.pf-palette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 1rem 2rem;
+  background: rgba(0, 0, 0, 0.55);
+}
+.pf-palette-overlay[hidden] { display: none; }
+.pf-palette {
+  width: min(42rem, 100%);
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 0.5rem;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.pf-palette-input {
+  margin: 0.75rem;
+  /* The palette input is a control, so it takes the control grammar: 10 px
+   * type, 4/8 padding, 26 px minimum height. It used to keep the body's 13 px
+   * and 9.6/12 rem padding, which made the modal's field visibly larger than
+   * every field it searches over (measured 2026-11-23). */
+  padding: 4px 8px;
+  min-height: 26px;
+  background: var(--pf-bg);
+  color: var(--pf-text);
+  border: 1px solid var(--pf-border);
+  border-radius: 0.35rem;
+  font-family: inherit;
+  font-size: var(--pf-fs-small);
+}
+.pf-palette-input:focus-visible {
+  outline: 2px solid var(--pf-accent);
+  outline-offset: 1px;
+}
+.pf-palette-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.5rem 0.5rem;
+  overflow-y: auto;
+}
+.pf-palette-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  color: var(--pf-text);
+}
+.pf-palette-item:hover,
+.pf-palette-item.pf-palette-active {
+  background: var(--pf-bg);
+  outline: 1px solid var(--pf-border);
+}
+.pf-palette-label { font-weight: 600; }
+.pf-palette-where {
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pf-palette-empty,
+.pf-palette-foot {
+  margin: 0;
+  padding: 0.5rem 0.9rem 0.75rem;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-body);
+}
+
+/* PART 340 §340.6 — the research body. Every class the renderer emits lives
+ * here, so no element needs an inline `style` attribute (the page CSP is
+ * `style-src 'self'`) and the palette stays in one place. */
+.pf-research-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 7px 10px;
+}
+.pf-research-label {
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-body);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  min-width: 0;
+}
+.pf-research-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+/* `pf-research-live` is the run block the renderer wraps the rows in and marks
+ * with `aria-live`, not an indicator dot: styling it as one made the block
+ * 0.5rem wide and wrapped every value one word per line. The dot does not exist
+ * in the renderer, so no rule invents one. */
+/* The run block carries the same five facts as every other panel body, so it
+ * is laid out the same way: one cell per fact, name above value, in a grid that
+ * fills the width instead of a column of two-column lines that left the right
+ * half of the panel empty. */
+.pf-research-live {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1px;
+  background: var(--pf-border);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  overflow: hidden;
+}
+
+.pf-research-live > .pf-research-row { background: var(--pf-surface); flex-direction: column; gap: 2px; }
+.pf-research-live > .pf-research-row .pf-research-label {
+  order: 0;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.06em;
+}
+.pf-research-live > .pf-research-row .pf-research-value { order: 1; }
+.pf-research-readings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px dotted var(--pf-border);
+}
+.pf-research-readings-title {
+  width: 100%;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-body);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pf-research-reading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.pf-research-link {
+  color: var(--pf-accent);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--pf-accent);
+}
+.pf-research-link:hover { text-decoration: underline; }
+.pf-research-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+.pf-research-refresh,
+.pf-research-rotate {
+  background: var(--pf-surface);
+  color: var(--pf-text);
+  border: 1px solid var(--pf-border);
+  border-radius: 4px;
+  /* PART 373 measured fix: size and padding come from the control grammar. */
+  font-family: inherit;
+  cursor: pointer;
+}
+.pf-research-refresh:hover,
+.pf-research-rotate:hover { border-color: var(--pf-accent); }
+
+/* The refuse control is a label wrapping a checkbox, not a button: it must read
+ * as a setting, not as an action that fires. */
+.pf-research-refuse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--pf-text);
+  font-size: var(--pf-fs-body);
+  cursor: pointer;
+}
+.pf-research-refuse-box { margin: 0; accent-color: var(--pf-accent); }
+.pf-research-privacy {
+  margin-top: 0.5rem;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-body);
+}
+.pf-warning { color: var(--pf-warn); }
+.pf-halted { color: var(--pf-alert); }
+.pf-hint {
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-body);
+}
+
+/* The error token is data, not a label. The page's badge styling uppercases
+ * `.pf-state`, which turned "AttributeError: module ... has no attribute" into
+ * a shouted line — and the panel's contract is that the token is printed
+ * verbatim so it can be pasted into a terminal. This override is scoped to the
+ * research body and wins on specificity, so no other panel changes. */
+.pf-research-panel [data-role="body"] > p.pf-state {
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--pf-fs-body);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  border-left: 2px solid var(--pf-alert);
+  padding-left: 0.5rem;
+  color: var(--pf-text);
+}
+
+/* PART 365: the composer. Tokens only — no new colour is introduced, so a theme or a
+   density change reaches this form the same way it reaches the panels beside it. */
+.pf-ask {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.75rem 0.8rem;
+  margin-block: 0.5rem 0.75rem;
+  border: 1px solid var(--pf-border-strong);
+  border-radius: 12px;
+  background: var(--pf-surface-2);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.pf-ask:focus-within {
+  border-color: var(--pf-accent);
+  box-shadow: 0 0 0 1px var(--pf-accent-tint);
+}
+.pf-ask-label {
+  color: var(--pf-text);
+  font-weight: 600;
+  font-size: var(--pf-fs-small);
+}
+.pf-ask textarea,
+.pf-ask select,
+.pf-ask input {
+  width: 100%;
+  /* Family is the shared sans stack; size, padding and height come from the
+   * control grammar in theme.css. */
+  font-family: inherit;
+  color: var(--pf-text);
+  background: var(--pf-bg);
+  border: 1px solid var(--pf-border-strong);
+  border-radius: var(--pf-radius-control);
+  resize: vertical;
+}
+.pf-ask textarea {
+  font-size: var(--pf-fs-body);
+  line-height: 1.55;
+  padding: 8px 10px;
+  border-radius: var(--pf-radius);
+}
+.pf-ask select,
+.pf-ask input:not([type="checkbox"]) {
+  min-height: 30px;
+  padding: 5px 8px;
+}
+.pf-ask textarea:focus-visible,
+.pf-ask select:focus-visible,
+.pf-ask input:focus-visible { outline: 2px solid var(--pf-focus); outline-offset: 1px; }
+.pf-ask-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.pf-ask-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.pf-ask-controls select { width: auto; flex: 1 1 11rem; min-width: 10rem; }
+.pf-ask-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-left: auto;
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--pf-border-soft);
+}
+.pf-ask-plan-link { color: var(--pf-text-soft); text-decoration: none; white-space: nowrap; }
+.pf-ask-plan-link:hover { color: var(--pf-text); text-decoration: none; }
+.pf-ask-submit,
+.pf-ask-stop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid var(--pf-border-strong);
+  border-radius: var(--pf-radius-control);
+  font-family: var(--pf-font-sans);
+  font-size: var(--pf-fs-control);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.pf-ask-submit { background: var(--pf-accent-strong); border-color: transparent; color: var(--pf-accent-ink); }
+.pf-ask-submit:hover:not(:disabled) { background: var(--pf-accent-solid-hover); border-color: transparent; }
+.pf-ask-submit[aria-busy="true"],
+.pf-ask-submit:disabled { opacity: 0.6; cursor: progress; }
+.pf-ask-stop { background: transparent; border-color: var(--pf-warn); color: var(--pf-warn); }
+.pf-ask-stop:hover:not(:disabled) { background: var(--pf-surface-3); border-color: var(--pf-warn); }
+.pf-ask-options summary { cursor: pointer; color: var(--pf-muted); font-size: var(--pf-fs-small); }
+.pf-ask-options label { display: block; margin-top: 0.3rem; color: var(--pf-muted); font-size: var(--pf-fs-small); }
+/* The composer's status is a sentence, not a state badge: it names the task
+ * and its phase. The page's `.pf-state` badge uppercases and frames it, which
+ * turned a copy-pasteable task id into shouted text and put a box around a
+ * progress line. Keep the tone colours; drop the badge grammar here. */
+.pf-ask [data-role="ask-status"] {
+  display: block;
+  padding: 0;
+  border: 0;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: var(--pf-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.pf-ask [data-role="ask-status"][data-tone="bad"] { color: var(--pf-alert); }
+.pf-ask [data-role="ask-status"][data-tone="warn"] { color: var(--pf-warn); }
+.pf-ask [data-role="ask-status"][data-tone="ok"] { color: var(--pf-ok); }
+.pf-ask [data-role="ask-counter"]:empty { display: none; }
+
+
+/* ── PART 373: research workbench ───────────────────────────────────────── */
+.pf-workbench-host { margin: 10px 0 12px; }
+
+/* The run the composer started (or the run that already holds the lock).
+   It sits directly under the form: phase, stage progress, elapsed clock and
+   the newest stage event. The dot and the word carry the state together. */
+.pf-ask-activity {
+  margin: 8px 0 0; padding: 8px 10px; border: 1px solid var(--pf-border);
+  border-left: 3px solid var(--pf-muted); background: var(--pf-surface-2);
+  border-radius: var(--pf-radius);
+}
+.pf-ask-activity[data-tone="live"] { border-left-color: var(--pf-accent); }
+.pf-ask-activity[data-tone="ok"] { border-left-color: var(--pf-ok); }
+.pf-ask-activity[data-tone="warn"] { border-left-color: var(--pf-warn); }
+.pf-ask-activity[data-tone="bad"] { border-left-color: var(--pf-alert); }
+.pf-activity-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pf-activity-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--pf-muted);
+  flex: 0 0 auto;
+}
+.pf-activity-dot[data-tone="live"] {
+  background: var(--pf-accent); animation: pf-activity-pulse 1.2s ease-in-out infinite;
+}
+.pf-activity-dot[data-tone="ok"] { background: var(--pf-ok); }
+.pf-activity-dot[data-tone="warn"] { background: var(--pf-warn); }
+.pf-activity-dot[data-tone="bad"] { background: var(--pf-alert); }
+@keyframes pf-activity-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .45; transform: scale(.8); }
+}
+.pf-activity-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 18rem; }
+.pf-activity-title { font-weight: 600; font-size: var(--pf-fs-small); }
+.pf-activity-meta { color: var(--pf-muted); font-size: var(--pf-fs-micro); }
+.pf-activity-elapsed {
+  font-variant-numeric: tabular-nums; color: var(--pf-text);
+  font-size: var(--pf-fs-small); min-width: 3.2rem; text-align: right;
+}
+.pf-activity-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.pf-activity-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--pf-border);
+  background: var(--pf-surface-2);
+  color: var(--pf-text-soft);
+  border-radius: var(--pf-radius-control);
+  padding: 4px 10px;
+  min-height: 28px;
+  font-family: var(--pf-font-sans);
+  font-size: var(--pf-fs-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+.pf-activity-action:hover { border-color: var(--pf-border-strong); background: var(--pf-surface-3); color: var(--pf-text); }
+.pf-activity-action.is-primary { border-color: transparent; background: var(--pf-accent-strong); color: var(--pf-accent-ink); }
+.pf-activity-action.is-primary:hover { background: var(--pf-accent-solid-hover); }
+.pf-activity-action:focus-visible { outline: 2px solid var(--pf-focus); outline-offset: 1px; }
+.pf-activity-event {
+  margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--pf-border);
+  color: var(--pf-muted); font-size: var(--pf-fs-micro); font-family: var(--pf-font-mono);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pf-activity-event[data-tone="warn"] { color: var(--pf-warn); }
+.pf-activity-event[data-tone="bad"] { color: var(--pf-alert); }
+.pf-activity-event:empty { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pf-activity-dot[data-tone="live"] { animation: none; }
+}
+.pf-workbench { border: 1px solid var(--pf-border); background: var(--pf-surface); border-radius: var(--pf-radius); overflow: hidden; }
+.pf-workbench-head { display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 6px 8px; border-bottom: 1px solid var(--pf-border); }
+.pf-workbench-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pf-workbench-question { font-size: var(--pf-fs-title); font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-workbench-meta { color: var(--pf-muted); font-size: var(--pf-fs-micro);
+  text-transform: uppercase; letter-spacing: .04em; }
+.pf-workbench-tabs { display: flex; gap: 2px; }
+.pf-workbench-tab { background: transparent; color: var(--pf-muted);
+  border: 1px solid transparent; padding: 4px 8px; font-family: inherit;
+  font-size: var(--pf-fs-small); min-height: 26px; cursor: pointer; }
+.pf-workbench-tab.is-active { color: var(--pf-text); border-color: var(--pf-border);
+  background: var(--pf-surface-2); }
+.pf-workbench-body { display: grid; grid-template-columns: minmax(205px, .9fr)
+  minmax(320px, 2fr) minmax(215px, 1.1fr); min-height: 240px; }
+.pf-workbench-tree, .pf-workbench-reading, .pf-workbench-evidence {
+  padding: 8px; min-width: 0; overflow: auto; max-height: 460px; }
+.pf-workbench-tree { border-right: 1px solid var(--pf-border); }
+.pf-workbench-evidence { border-left: 1px solid var(--pf-border); }
+.pf-workbench-pane-title { margin: 0 0 6px; color: var(--pf-muted);
+  font-size: var(--pf-fs-micro); text-transform: uppercase; letter-spacing: .06em; }
+.pf-workbench-strip { margin: 0; padding: 3px 8px; border-top: 1px solid var(--pf-border);
+  color: var(--pf-muted); font-size: var(--pf-fs-small); min-height: 18px; }
+.pf-workbench-strip[data-tone="warn"] { color: var(--pf-warn); }
+.pf-tree { list-style: none; margin: 0; padding: 0; }
+.pf-tree-node { display: flex; align-items: baseline; gap: 5px; padding: 3px 5px;
+  cursor: pointer; border-left: 2px solid transparent; }
+.pf-tree-node:hover { background: var(--pf-surface-2); }
+.pf-tree-node.is-selected { border-left-color: var(--pf-accent); background: var(--pf-surface-2); }
+.pf-tree-node:focus-visible { outline: 2px solid var(--pf-focus); outline-offset: -1px; }
+.pf-tree-glyph { width: 12px; color: var(--pf-muted); }
+.pf-tree-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-tree-source .pf-tree-label { color: var(--pf-muted); }
+.pf-findings { margin: 0; padding-left: 18px; }
+.pf-finding { margin: 0 0 7px; line-height: 1.45; }
+.pf-finding-text { margin-right: 2px; }
+.pf-finding-note { margin-left: 6px; color: var(--pf-muted);
+  font-size: var(--pf-fs-micro); text-transform: uppercase; }
+.pf-finding-warn { color: var(--pf-warn); }
+.pf-claim-pill { border: 1px solid var(--pf-border); background: var(--pf-surface-2);
+  color: var(--pf-accent); padding: 2px 5px; margin-left: 3px; font: inherit;
+  font-size: var(--pf-fs-small); line-height: 1.15; cursor: pointer; }
+.pf-claim-pill:hover { border-color: var(--pf-accent); }
+.pf-claim-pill:focus-visible { outline: 2px solid var(--pf-focus); }
+.pf-claim-contradicted { color: var(--pf-alert); }
+.pf-workbench-report-title { margin: 0 0 4px; font-size: var(--pf-fs-title); }
+.pf-workbench-method, .pf-workbench-counts { margin: 0 0 8px; color: var(--pf-muted);
+  font-size: var(--pf-fs-small); }
+.pf-claim-table { width: 100%; border-collapse: collapse; margin-top: 10px;
+  font-size: var(--pf-fs-small); }
+.pf-claim-table th, .pf-claim-table td { border-bottom: 1px solid var(--pf-border);
+  padding: 3px 4px; text-align: left; vertical-align: top; }
+.pf-activity, .pf-gaps, .pf-evidence-files { margin: 0; padding-left: 16px; }
+.pf-evidence-files li { display: flex; justify-content: space-between; gap: 8px;
+  padding: 1px 0; }
+.pf-evidence-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-evidence-file-size { color: var(--pf-muted); white-space: nowrap;
+  font-variant-numeric: tabular-nums; }
+.pf-gap { margin-bottom: 5px; }
+.pf-evidence-verdict { margin: 0 0 4px; color: var(--pf-accent);
+  text-transform: uppercase; font-size: var(--pf-fs-micro); letter-spacing: .05em; }
+.pf-evidence-text { margin: 0 0 6px; }
+.pf-evidence-facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px;
+  margin: 0 0 8px; font-size: var(--pf-fs-small); }
+.pf-evidence-facts dt { color: var(--pf-muted); }
+.pf-evidence-facts dd { margin: 0; overflow-wrap: anywhere; }
+.pf-evidence-link { display: inline-block; margin: 4px 0; color: var(--pf-accent); }
+.pf-evidence-sub { margin: 8px 0 3px; color: var(--pf-muted);
+  font-size: var(--pf-fs-micro); text-transform: uppercase; }
+.pf-evidence-missing { color: var(--pf-warn); font-size: var(--pf-fs-small); }
+.pf-workbench-empty { color: var(--pf-muted); margin: 6px 0; }
+.pf-final-open { background: transparent; color: var(--pf-muted);
+  border: 1px solid var(--pf-border); padding: 4px 8px; min-height: 26px;
+  font-family: inherit; font-size: var(--pf-fs-small); cursor: pointer; }
+.pf-final-open:hover { color: var(--pf-text); border-color: var(--pf-accent); }
+.pf-final-open:disabled { opacity: .45; cursor: not-allowed; }
+.pf-final-open:focus-visible { outline: 2px solid var(--pf-focus); }
+body.pf-final-locked { overflow: hidden; }
+.pf-final-overlay { position: fixed; inset: 0; z-index: 60; display: flex;
+  align-items: center; justify-content: center; padding: 16px;
+  background: rgba(0, 0, 0, .62); }
+.pf-final-dialog { width: min(960px, 94vw); max-width: 96vw; max-height: 90vh;
+  min-width: 360px; min-height: 220px; display: flex; flex-direction: column;
+  background: var(--pf-surface); border: 1px solid var(--pf-border);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, .5); resize: both; overflow: hidden; }
+.pf-final-head { display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--pf-border); }
+.pf-final-title-box { min-width: 0; }
+.pf-final-title { margin: 0 0 3px; font-size: var(--pf-fs-title); font-weight: 600;
+  overflow-wrap: anywhere; }
+.pf-final-meta { margin: 0; color: var(--pf-muted); font-size: var(--pf-fs-micro);
+  text-transform: uppercase; letter-spacing: .04em; }
+.pf-final-close { background: transparent; color: var(--pf-muted);
+  border: 1px solid var(--pf-border); min-width: 28px; min-height: 26px;
+  font-family: inherit; font-size: var(--pf-fs-title); line-height: 1;
+  cursor: pointer; }
+.pf-final-close:hover { color: var(--pf-text); border-color: var(--pf-alert); }
+.pf-final-close:focus-visible { outline: 2px solid var(--pf-focus); }
+.pf-final-body { flex: 1 1 auto; padding: 12px; overflow: auto; min-height: 0; }
+.pf-final-article { max-width: 78ch; margin: 0 auto; }
+.pf-report-article {
+  padding: 10px 2px; line-height: 1.55; color: var(--pf-text);
+  font-size: var(--pf-fs-small);
+}
+.pf-report-article h2,
+.pf-report-article h3,
+.pf-report-article h4 { color: var(--pf-text); line-height: 1.3; margin: 14px 0 6px; }
+.pf-report-article h2 { font-size: var(--pf-fs-title); }
+.pf-report-article h3 { font-size: var(--pf-fs-small); }
+.pf-report-article p,
+.pf-report-article ul,
+.pf-report-article ol,
+.pf-report-article blockquote { margin: 0 0 8px; }
+.pf-report-article ul,
+.pf-report-article ol { padding-left: 1.2rem; }
+.pf-report-article li { margin: 0 0 3px; }
+.pf-report-article pre { overflow-x: auto; padding: 8px; background: var(--pf-surface-2); }
+.pf-report-article blockquote {
+  border-left: 2px solid var(--pf-border); padding-left: 10px; color: var(--pf-muted);
+}
+.pf-final-article > .pf-final-section + .pf-final-section { margin-top: 18px; }
+.pf-final-heading {
+  margin: 18px 0 6px; font-size: var(--pf-fs-body);
+  font-weight: 650; letter-spacing: 0; line-height: 1.3;
+}
+.pf-final-section > .pf-final-heading:first-child { margin-top: 0; }
+.pf-final-paragraph {
+  margin: 0 0 12px; line-height: 1.65; font-size: var(--pf-fs-body);
+  text-wrap: pretty; hyphens: auto;
+}
+.pf-final-callout {
+  margin: 0 0 14px; padding: 8px 10px; border-radius: 4px;
+  border-left: 3px solid var(--pf-accent); background: var(--pf-surface-2);
+  font-size: var(--pf-fs-small); line-height: 1.5;
+}
+.pf-final-callout.is-warn { border-left-color: var(--pf-warn); }
+.pf-final-callout.is-error { border-left-color: var(--pf-alert); }
+.pf-final-list { margin: 0 0 12px; padding-left: 1.25rem; }
+.pf-final-list li { margin: 0 0 4px; line-height: 1.55; }
+.pf-final-source,
+.pf-final-diagnostics,
+.pf-final-deliverable {
+  margin: 16px 0 0; padding-top: 10px; border-top: 1px solid var(--pf-border);
+}
+.pf-final-source-summary {
+  cursor: pointer; color: var(--pf-muted); font-size: var(--pf-fs-small);
+}
+.pf-final-diagnostics > .pf-final-source-summary { margin-bottom: 6px; }
+.pf-final-deliverable { margin-top: 12px; }
+.pf-final-deliverable .pf-final-frame { margin-top: 8px; }
+.pf-final-floor-meta { margin: 0 0 10px; color: var(--pf-muted);
+  font-size: var(--pf-fs-micro); }
+.pf-final-provenance {
+  margin: 0 0 6px; color: var(--pf-muted); font-size: var(--pf-fs-micro);
+  line-height: 1.45;
+}
+.pf-final-provenance + .pf-final-provenance { margin-top: -2px; }
+.pf-final-cite { border: 1px solid var(--pf-border); background: var(--pf-surface-2);
+  color: var(--pf-accent); padding: 1px 4px; margin-left: 3px; font: inherit;
+  font-size: var(--pf-fs-small); line-height: 1.15; cursor: pointer; }
+.pf-final-cite:hover { border-color: var(--pf-accent); }
+.pf-final-cite:focus-visible { outline: 2px solid var(--pf-focus); }
+.pf-final-uncertainties { margin: 0 0 10px; padding-left: 16px; }
+.pf-final-frame { display: block; width: 100%; height: 520px; border: 0;
+  background: #fff; }
+.pf-final-hint { margin: 0; padding: 4px 12px; border-top: 1px solid var(--pf-border);
+  color: var(--pf-muted); font-size: var(--pf-fs-micro); }
+@media (max-width: 720px) {
+  .pf-final-overlay { padding: 8px; }
+  .pf-final-dialog { width: 96vw; min-width: 0; max-height: 94vh; }
+  .pf-final-frame { height: 62vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-final-overlay, .pf-final-dialog { animation: none !important; }
+}
+
+.pf-ask-sources { border: 1px solid var(--pf-border); padding: 5px 8px; margin: 6px 0; }
+.pf-ask-sources legend { color: var(--pf-muted); font-size: var(--pf-fs-micro);
+  text-transform: uppercase; letter-spacing: .04em; }
+.pf-ask-sources label { display: inline-flex; align-items: center; gap: 3px;
+  margin-right: 10px; }
+.pf-ask-inject { border: 1px solid var(--pf-border-strong); background: var(--pf-surface-2);
+  color: var(--pf-text); border-radius: var(--pf-radius-control); padding: 6px 12px;
+  min-height: 32px; font-size: var(--pf-fs-control); font-weight: 600; cursor: pointer; }
+.pf-ask-plan { border: 1px solid var(--pf-border); background: var(--pf-surface-2);
+  padding: 10px; margin-top: 8px; border-radius: var(--pf-radius); }
+.pf-ask-plan-title { margin: 0 0 6px; font-size: var(--pf-fs-title); }
+.pf-ask-plan-question { margin-bottom: 8px; }
+.pf-ask-plan-label { display: block; margin-bottom: 2px; }
+.pf-ask-plan-multi { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.pf-ask-plan-choice { display: inline-flex; align-items: center; gap: 3px; }
+.pf-ask-plan-why { margin: 2px 0 0; color: var(--pf-muted);
+  font-size: var(--pf-fs-small); }
+.pf-ask-plan-actions { display: flex; gap: 8px; margin-top: 6px; }
+.pf-ask-plan-approve { border: 1px solid var(--pf-accent); background: transparent;
+  color: var(--pf-accent); padding: 3px 10px; cursor: pointer; }
+.pf-ask-plan-cancel { border: 1px solid var(--pf-border); background: transparent;
+  color: var(--pf-muted); padding: 3px 10px; cursor: pointer; }
+@media (max-width: 1100px) {
+  .pf-workbench-body { grid-template-columns: 1fr; }
+  .pf-workbench-tree, .pf-workbench-evidence { border: 0;
+    border-top: 1px solid var(--pf-border); max-height: 220px; }
+  .pf-ask-actions { margin-left: 0; padding-left: 0; border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-workbench * { transition: none !important; }
+}
+
+/* ── PART 385: the research pipeline and terminal event log ─────────────── */
+.pf-pipeline-host { margin: 10px 0 0; }
+.pf-pipeline { border: 1px solid var(--pf-border); background: var(--pf-surface); border-radius: var(--pf-radius); overflow: hidden; }
+.pf-pipeline-empty {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--pf-border);
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-small);
+}
+.pf-pipeline-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--pf-border);
+}
+.pf-pipeline-title {
+  margin: 0;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.pf-pipeline-count {
+  margin-left: auto;
+  color: var(--pf-text-soft);
+  font-size: var(--pf-fs-small);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-pipeline-stages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 2px 0;
+  padding: 8px 10px;
+}
+.pf-pipeline-stage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--pf-radius);
+  background: transparent;
+  color: var(--pf-muted);
+  text-align: left;
+}
+.pf-pipeline-stage:hover { background: var(--pf-surface-2); }
+.pf-pipeline-stage[aria-pressed="true"] {
+  border-color: var(--pf-accent);
+  background: var(--pf-accent-tint);
+}
+.pf-pipeline-stage:focus-visible { outline: 2px solid var(--pf-focus); outline-offset: 1px; }
+.pf-pipeline-stage.is-complete { color: var(--pf-ok); }
+.pf-pipeline-stage.is-running { color: var(--pf-accent); }
+.pf-pipeline-stage.is-stopped { color: var(--pf-warn); }
+.pf-pipeline-stage.is-failed { color: var(--pf-alert); }
+.pf-pipeline-stage.is-inactive,
+.pf-pipeline-stage.is-unrecorded { color: var(--pf-muted); }
+.pf-pipeline-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pf-pipeline-stage.is-running .pf-pipeline-dot {
+  animation: pf-pipeline-pulse 1.2s ease-in-out infinite;
+}
+@keyframes pf-pipeline-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--pf-warn); }
+  50% { opacity: .45; box-shadow: 0 0 0 3px transparent; }
+}
+.pf-pipeline-stage-index {
+  color: var(--pf-muted);
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-micro);
+  font-variant-numeric: tabular-nums;
+}
+.pf-pipeline-stage-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+}
+.pf-pipeline-stage-label {
+  color: inherit;
+  font-size: var(--pf-fs-small);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.pf-pipeline-stage-status {
+  color: inherit;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pf-pipeline-link {
+  align-self: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 1px;
+  background: var(--pf-border);
+}
+.pf-pipeline-detail {
+  padding: 8px 10px;
+  border-top: 1px solid var(--pf-border);
+  background: var(--pf-surface-2);
+}
+.pf-pipeline-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pf-pipeline-detail-title {
+  margin: 0;
+  color: var(--pf-text);
+  font-size: var(--pf-fs-small);
+  font-weight: 600;
+}
+.pf-pipeline-status {
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.pf-pipeline-status.is-complete { color: var(--pf-ok); }
+.pf-pipeline-status.is-running { color: var(--pf-warn); }
+.pf-pipeline-status.is-stopped { color: var(--pf-warn); }
+.pf-pipeline-status.is-failed { color: var(--pf-alert); }
+.pf-pipeline-status.is-inactive,
+.pf-pipeline-status.is-unrecorded { color: var(--pf-muted); }
+.pf-pipeline-description,
+.pf-pipeline-detail-line {
+  margin: 4px 0 0;
+  color: var(--pf-text-soft);
+  font-size: var(--pf-fs-small);
+}
+.pf-pipeline-detail-line { color: var(--pf-text); }
+.pf-pipeline-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 12px;
+  margin: 6px 0 0;
+  font-size: var(--pf-fs-small);
+}
+.pf-pipeline-facts dt { color: var(--pf-muted); }
+.pf-pipeline-facts dd {
+  margin: 0;
+  color: var(--pf-text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.pf-terminal {
+  border-top: 1px solid var(--pf-border);
+  background: var(--pf-code-bg);
+}
+.pf-terminal-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--pf-border);
+  background: var(--pf-surface);
+}
+.pf-terminal-titles { min-width: 0; }
+.pf-terminal-title {
+  margin: 0;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.pf-terminal-sub {
+  margin: 1px 0 0;
+  color: var(--pf-text-soft);
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-micro);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-terminal-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.pf-terminal-clear {
+  min-height: 22px;
+  padding: 1px 6px;
+  background: transparent;
+  color: var(--pf-text-soft);
+  border: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-micro);
+}
+.pf-terminal-clear:hover { border-color: var(--pf-accent); color: var(--pf-accent); }
+.pf-terminal-live {
+  padding: 1px 6px;
+  border: 1px solid var(--pf-border);
+  color: var(--pf-muted);
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-micro);
+  letter-spacing: .06em;
+}
+.pf-terminal-live.is-live { border-color: var(--pf-ok); color: var(--pf-ok); }
+.pf-terminal-body {
+  max-height: 220px;
+  overflow: auto;
+  padding: 6px 10px;
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-small);
+  line-height: 1.45;
+  scrollbar-width: thin;
+}
+.pf-terminal-empty {
+  margin: 2px 0;
+  color: var(--pf-muted);
+  font-family: inherit;
+  font-size: var(--pf-fs-small);
+}
+.pf-terminal-row {
+  display: grid;
+  grid-template-columns: 104px minmax(84px, 118px) 42px minmax(0, 1fr);
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--pf-border-soft);
+  color: var(--pf-text-soft);
+}
+.pf-terminal-row:last-child { border-bottom: 0; }
+.pf-terminal-time { color: var(--pf-muted); font-variant-numeric: tabular-nums; }
+.pf-terminal-stage {
+  color: var(--pf-text-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-terminal-level {
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.pf-terminal-row.is-ok .pf-terminal-level { color: var(--pf-ok); }
+.pf-terminal-row.is-warn .pf-terminal-level { color: var(--pf-warn); }
+.pf-terminal-row.is-error .pf-terminal-level { color: var(--pf-alert); }
+.pf-terminal-row.is-warn .pf-terminal-message { color: var(--pf-warn); }
+.pf-terminal-row.is-error .pf-terminal-message { color: var(--pf-alert); }
+.pf-terminal-message { min-width: 0; overflow-wrap: anywhere; }
+.pf-terminal-detail { color: var(--pf-muted); }
+.pf-terminal-metrics-details { border-top: 1px solid var(--pf-border); }
+.pf-terminal-metrics-summary {
+  padding: 4px 10px; cursor: pointer; color: var(--pf-muted);
+  font-size: var(--pf-fs-micro); letter-spacing: .03em;
+}
+.pf-terminal-metrics-details[open] .pf-terminal-metrics-summary { color: var(--pf-text); }
+.pf-terminal-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 5px 10px;
+  border-top: 1px solid var(--pf-border);
+  background: var(--pf-surface);
+}
+.pf-terminal-metric { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; }
+.pf-terminal-metric-label {
+  color: var(--pf-muted);
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-micro);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.pf-terminal-metric-value {
+  color: var(--pf-text);
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-small);
+  font-variant-numeric: tabular-nums;
+}
+.pf-ask-route {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 4px 0 0;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+}
+.pf-ask-route a { color: var(--pf-accent); }
+/* Field labels are controls-adjacent metadata: small, never an un-tracked
+ * lowercase 9 px label. The row used micro, so "AC mode" and "Effort" sat a
+ * step below the form's own "What should it investigate?" label. */
+.pf-ask-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-small);
+  white-space: nowrap;
+}
+.pf-ask-toggle input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: var(--pf-accent);
+}
+.pf-ask-toggle input[type="checkbox"]:disabled + span { opacity: 0.55; }
+.pf-ask-row label { color: var(--pf-muted); font-size: var(--pf-fs-small); }
+.pf-ask-row select { min-width: 7.5rem; }
+.pf-ask-row select[name="mode"] { flex: 1 1 180px; min-width: 150px; max-width: 32rem; }
+.pf-ask-row select[name="depth"],
+.pf-ask-row select[name="breadth"] { flex: 0 0 auto; min-width: 6.25rem; }
+
+/* PART 401: the stage matrix. The rows use the one control grammar and the
+ * canonical type roles: labels and costs are small/micro, the select is a
+ * normal control. No new size, colour or padding literal belongs here. */
+.pf-stage-matrix {
+  display: grid;
+  gap: 5px;
+  padding-top: 6px;
+  margin-top: 2px;
+  border-top: 1px solid var(--pf-border);
+}
+.pf-stage-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pf-stage-title {
+  color: var(--pf-text);
+  font-size: var(--pf-fs-small);
+  font-weight: 600;
+}
+.pf-stage-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 26px;
+}
+.pf-stage-label {
+  flex: 0 0 auto;
+  min-width: 7.5rem;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-small);
+}
+.pf-stage-row select {
+  flex: 1 1 11rem;
+  width: auto;
+  min-width: 9rem;
+  font-size: var(--pf-fs-small);
+  padding: 4px 24px 4px 8px;
+  min-height: 26px;
+}
+.pf-stage-cost {
+  flex: 0 0 auto;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+  white-space: nowrap;
+}
+.pf-stage-matrix .pf-hint { margin: 0; }
+@media (max-width: 760px) {
+  /* At 375 px the absolutely positioned state badge sat over the panel's
+   * COLLAPSE control ("NO RESEARCH SESSION" over "COLLAPSE"). Put the badge on
+   * its own line instead of shrinking the verdict into the title. */
+  .pf-panel > [data-role="state"] {
+    position: static;
+    display: inline-block;
+    max-width: none;
+    margin: 2px 0 0;
+    text-align: left;
+  }
+  .pf-pipeline-stages { padding: 6px; }
+  .pf-pipeline-stage { min-height: 38px; }
+  .pf-terminal-row {
+    grid-template-columns: minmax(84px, 96px) minmax(72px, 100px) 38px minmax(0, 1fr);
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-pipeline-stage.is-running .pf-pipeline-dot { animation: none; }
+}
+
+/* ── the API reader (PART 398 follow-up) ───────────────────────────────────
+ * Inspector status/stream rows are API reads. They used to be anchors, so a
+ * click replaced the console — and the Tauri webview — with raw JSON. The row
+ * is a button now and this dialog is the only place a response is rendered.
+ */
+.pf-inspector-link {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.pf-inspector-link:hover .pf-inspector-value { text-decoration: underline; }
+.pf-api-reader {
+  width: min(78ch, calc(100vw - 32px));
+  max-height: min(76vh, 720px);
+  padding: 0;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-surface);
+  color: var(--pf-text);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .45);
+}
+.pf-api-reader::backdrop { background: rgba(0, 0, 0, .55); }
+.pf-api-reader-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-small);
+}
+.pf-api-reader-title { font-size: var(--pf-fs-body); }
+.pf-api-reader-path {
+  color: var(--pf-muted);
+  font-family: var(--pf-font-mono, ui-monospace, monospace);
+  font-size: var(--pf-fs-micro);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-api-reader-close, .pf-api-reader-copy {
+  margin-left: auto;
+  min-height: 26px;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: var(--pf-fs-small);
+  color: var(--pf-text);
+  background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  cursor: pointer;
+}
+.pf-api-reader-close:hover, .pf-api-reader-copy:hover { border-color: var(--pf-accent); }
+.pf-api-reader-body {
+  margin: 0;
+  max-height: 58vh;
+  overflow: auto;
+  padding: 10px;
+  font-family: var(--pf-font-mono, ui-monospace, monospace);
+  font-size: var(--pf-fs-small);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pf-api-reader-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--pf-border);
+}
+
+/* OPEN_GAPS §21.1 / AG5 — the Agents plan page and its composer summary. */
+.pf-agent-plan-grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(20rem, 1.6fr) minmax(16rem, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.pf-agent-plan-col {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-surface);
+}
+.pf-agent-plan-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+  margin: 2px 0;
+  padding: 5px 7px;
+  text-align: left;
+  font: inherit;
+  color: var(--pf-text);
+  background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  cursor: pointer;
+}
+.pf-agent-plan-mode:hover,
+.pf-agent-plan-mode-active { border-color: var(--pf-accent); }
+.pf-agent-plan-mode-name { flex: 1 1 auto; text-transform: capitalize; }
+.pf-agent-plan-fieldset {
+  margin: 8px 0;
+  padding: 6px 8px;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+}
+.pf-agent-plan-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0;
+  font-size: var(--pf-fs-small);
+}
+.pf-agent-plan-preview {
+  font-family: var(--pf-font-mono, ui-monospace, monospace);
+  font-size: var(--pf-fs-small);
+  overflow-wrap: anywhere;
+}
+.pf-agent-plan-warnings { border-top: 1px solid var(--pf-border); margin-top: 8px; }
+.pf-ask-plan-link {
+  color: var(--pf-accent);
+  font-size: var(--pf-fs-small);
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .pf-agent-plan-grid { grid-template-columns: 1fr; }
+}
+
+/* P3: the Connections link sits on the Settings surface, not a sixth
+ * destination. It opens the static connections.html page. */
+.pf-set-connections {
+  display: inline-block;
+  margin: 0.15rem 0 0.75rem;
+  color: var(--pf-accent, #6cb6ff);
+  text-decoration: none;
+  font-weight: 600;
+}
+.pf-set-connections:hover { text-decoration: underline; }
+
+/* In-app dialog: one accessible primitive for confirm, prompt and alert. */
+.pf-dialog {
+  border: 1px solid var(--pf-border, #30363d);
+  background: var(--pf-surface, #161b21);
+  color: var(--pf-text, #e6edf3);
+  border-radius: var(--pf-radius, 4px);
+  padding: 0;
+  width: min(460px, calc(100vw - 32px));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .5);
+}
+.pf-dialog::backdrop { background: rgba(0, 0, 0, .62); }
+.pf-dialog__form { display: grid; gap: 12px; padding: 16px; }
+.pf-dialog__title { margin: 0; font-size: var(--pf-fs-title); line-height: 1.3; }
+.pf-dialog__body { margin: 0; color: var(--pf-muted, #8b949e); font-size: var(--pf-fs-small); line-height: 1.5; }
+.pf-dialog__label { display: grid; gap: 5px; font-size: var(--pf-fs-micro); color: var(--pf-muted, #8b949e); }
+.pf-dialog__actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+.pf-dialog .pf-input { width: 100%; }
+.pf-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Narrow-console containment (375px, 2026-12-10). The composer's single grid
+ * column and the dense tables have min-content widths wider than a phone; the
+ * page then scrolls sideways. Constrain the owners here, not with a blanket
+ * `overflow-x:hidden`, so each region keeps its own scrollbar and no content is
+ * clipped. */
+/* A dense table wider than its pane scrolls inside the pane; a table must
+ * never paint past the panel border at any width (the matrix is 520px). */
+.pf-region, .pf-prov, .pf-routes-body, .pf-agents { max-width: 100%; overflow-x: auto; }
+
+@media (max-width: 760px) {
+  .pf-ask { grid-template-columns: minmax(0, 1fr); }
+  .pf-ask > * { min-width: 0; }
+  .pf-ask textarea { min-width: 0; }
+  .pf-ask-row, .pf-stage-row { flex-wrap: wrap; }
+  .pf-stage-row select { flex: 1 1 100%; width: 100%; min-width: 0; }
+  .pf-set-page { grid-template-columns: minmax(0, 1fr); }
+  .pf-set-section { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .pf-set-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .pf-set-label, .pf-set-value { min-width: 0; overflow-wrap: anywhere; }
+}
+
+/* Rich final-output content: charts, stat cards, timelines, diagrams. */
+.pf-final-chart { margin: 10px 0 16px; }
+.pf-final-chart-art svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.pf-final-chart-caption, .pf-final-chart-note {
+  font-size: var(--pf-fs-micro); color: var(--pf-muted); margin-top: 4px;
+}
+.doc-chart-grid { stroke: var(--pf-border, #2b2b32); stroke-dasharray: 2 3; }
+.doc-chart-axis { fill: var(--pf-muted); font-family: var(--pf-font-mono, monospace); font-size: var(--pf-fs-micro); }
+.doc-chart-title { fill: var(--pf-fg); font-size: var(--pf-fs-small); font-weight: 650; }
+.doc-chart-legend { font-family: var(--pf-font-mono, monospace); font-size: var(--pf-fs-micro); }
+.doc-chart-fill.s1{fill:var(--pf-accent)}
+.doc-chart-fill.s2{fill:var(--pf-accent);opacity:.7}
+.doc-chart-fill.s3{fill:var(--pf-accent);opacity:.55}
+.doc-chart-fill.s4{fill:var(--pf-accent);opacity:.42}
+.doc-chart-fill.s5{fill:var(--pf-accent);opacity:.32}
+.doc-chart-fill.s6{fill:var(--pf-accent);opacity:.24}
+.doc-chart-line.s1{stroke:var(--pf-accent)}
+.doc-chart-line.s2{stroke:var(--pf-accent);opacity:.7}
+.doc-chart-line.s3{stroke:var(--pf-accent);opacity:.55}
+.doc-chart-line.s4{stroke:var(--pf-accent);opacity:.42}
+.doc-chart-line.s5{stroke:var(--pf-accent);opacity:.32}
+.doc-chart-line.s6{stroke:var(--pf-accent);opacity:.24}
+.doc-chart-dot.s1{fill:var(--pf-accent)}
+.doc-chart-dot.s2{fill:var(--pf-accent)}
+.doc-chart-dot.s3{fill:var(--pf-accent)}
+.doc-chart-dot.s4{fill:var(--pf-accent)}
+.doc-chart-dot.s5{fill:var(--pf-accent)}
+.doc-chart-dot.s6{fill:var(--pf-accent)}
+.doc-chart-line { fill: none; stroke-width: 2; }
+.doc-chart-legend{fill:var(--pf-muted)}
+.doc-chart-area { stroke: none; fill: var(--pf-accent); opacity: .14; }
+.doc-chart-dot { stroke: none; }
+.doc-chart-hole { fill: var(--pf-surface, #101013); }
+.doc-chart-heat { stroke: none; fill: var(--pf-accent); }
+.doc-chart-heat.h0 { opacity: .08; } .doc-chart-heat.h1 { opacity: .26; }
+.doc-chart-heat.h2 { opacity: .44; } .doc-chart-heat.h3 { opacity: .64; }
+.doc-chart-heat.h4 { opacity: .86; }
+.pf-final-mermaid { margin: 10px 0 16px; overflow-x: auto; }
+.pf-final-mermaid pre.mermaid {
+  margin: 0; padding: 10px 12px; background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border, #2b2b32); border-radius: 6px;
+  font-family: var(--pf-font-mono, monospace); font-size: var(--pf-fs-small); overflow-x: auto;
+}
+.pf-final-mermaid pre.mermaid[data-mermaid-state="error"] { color: var(--pf-muted); }
+.pf-final-mermaid svg { display: block; max-width: 100%; height: auto; }
+.pf-final-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px; margin: 10px 0 16px;
+}
+.pf-final-stat {
+  display: flex; flex-direction: column; gap: 2px; padding: 10px 12px;
+  border: 1px solid var(--pf-border, #2b2b32); border-radius: 8px;
+  background: var(--pf-surface-2);
+}
+.pf-final-stat-value {
+  font-size: var(--pf-fs-title); font-weight: 650; line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.pf-final-stat-label {
+  font-family: var(--pf-font-mono, monospace); font-size: var(--pf-fs-micro);
+  letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted);
+}
+.pf-final-stat-note { font-size: var(--pf-fs-small); color: var(--pf-muted); }
+.pf-final-timeline {
+  list-style: none; margin: 10px 0 16px; padding: 0 0 0 14px;
+  border-left: 2px solid var(--pf-border, #2b2b32);
+}
+.pf-final-timeline li { position: relative; padding: 0 0 12px 10px; }
+.pf-final-timeline li:before {
+  content: ""; position: absolute; left: -21px; top: 4px; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--pf-accent);
+}
+.pf-final-timeline-when {
+  display: block; font-family: var(--pf-font-mono, monospace);
+  font-size: var(--pf-fs-micro); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--pf-muted);
+}
+.pf-final-timeline strong { display: block; }
+.pf-final-timeline p { margin: 2px 0 0; font-size: var(--pf-fs-small); color: var(--pf-muted); }
+
+/* Live Swarm Map and recent runs (Runs → Agents panel). Plain 2D only:
+ * status is carried by shape + colour + text; no animation is declared. */
+.pf-swarm-map-host, .pf-recent-runs-host { margin-top: var(--pf-gap, 0.8rem); }
+.pf-swarm-map-canvas { overflow-x: auto; max-width: 100%; }
+.pf-swarm-map-svg { width: 100%; height: auto; max-height: 420px; display: block; }
+.pf-swarm-edge { stroke: var(--pf-border); stroke-width: 1; }
+.pf-swarm-label { fill: var(--pf-text); font-size: var(--pf-fs-small); font-family: var(--pf-font-sans); }
+.pf-swarm-status { fill: var(--pf-muted); font-size: var(--pf-fs-micro); font-family: var(--pf-font-sans); }
+.pf-swarm-shape { stroke-width: 2; }
+.pf-swarm-shape--queued { fill: var(--pf-muted); stroke: var(--pf-muted); }
+.pf-swarm-shape--running { fill: var(--pf-accent); stroke: var(--pf-accent-strong, var(--pf-accent)); }
+.pf-swarm-shape--completed { fill: var(--pf-ok); stroke: var(--pf-ok); }
+.pf-swarm-shape--failed { fill: var(--pf-alert); stroke: var(--pf-alert); }
+.pf-swarm-shape--stopping, .pf-swarm-shape--cancelling, .pf-swarm-shape--blocked {
+  fill: var(--pf-warn, var(--pf-accent)); stroke: var(--pf-warn, var(--pf-accent)); }
+.pf-swarm-shape--killed, .pf-swarm-shape--cancelled, .pf-swarm-shape--interrupted {
+  fill: var(--pf-surface-2); stroke: var(--pf-alert); }
+.pf-swarm-shape--unknown, .pf-swarm-shape--partial {
+  fill: none; stroke: var(--pf-muted); stroke-dasharray: 4 3; }
+.pf-swarm-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0; margin: 0.4rem 0; font-size: var(--pf-fs-small); color: var(--pf-muted); }
+.pf-swarm-list-item, .pf-recent-run-row { font-size: var(--pf-fs-small); color: var(--pf-text); }

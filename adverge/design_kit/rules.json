@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "source": {
+    "author": "Koladele Olaitan (@publikphigor)",
+    "guide": "publikphigor.com/gift",
+    "license": "Free to use, share and change. Keep the credit."
+  },
+  "intents": {
+    "carousel": {
+      "label": "flyer carousel",
+      "signals": [
+        "carousel",
+        "slides",
+        "slide deck for social",
+        "flyer",
+        "instagram post",
+        "storyboard"
+      ],
+      "context": [
+        "instagram",
+        "linkedin",
+        "whatsapp",
+        "x post",
+        "social",
+        "brand",
+        "business",
+        "shop",
+        "bakery",
+        "restaurant"
+      ]
+    },
+    "website": {
+      "label": "website",
+      "signals": [
+        "landing page",
+        "website",
+        "web page",
+        "homepage",
+        "home page",
+        "portfolio",
+        "portfolio site",
+        "redesign my",
+        "audit this page",
+        "make a site",
+        "web app"
+      ],
+      "context": [
+        "website",
+        "site",
+        "page",
+        "portfolio",
+        "business",
+        "shop",
+        "studio",
+        "agency"
+      ]
+    }
+  },
+  "website": {
+    "definition_of_quality": "First write one line that defines quality for this project and use it to settle trade-offs.",
+    "before": [
+      "List what the site must do and who visits it; every section gets one job.",
+      "Pick the look from the subject: faces, colours, density, radii, grid, motion."
+    ],
+    "rules": [
+      "No pills with middots: no Label · Label · Label chips; metadata goes in a sentence, caption, table row or margin note.",
+      "No eyebrow text: no small uppercase letter-spaced label above a heading.",
+      "One creative in-text highlight tied to the idea (proofreader mark, typeface change, hand-drawn circle), used sparingly.",
+      "No thick vertical borders on cards, quotes, alerts or list items; quotes get typographic treatment.",
+      "Avoid unnecessary horizontal lines; separate with space, type size and background unless the line does a job.",
+      "No common or grotesque fonts (Inter, Roboto, Poppins, Montserrat, Open Sans, Lato, Archivo, DM Sans, Manrope, Space Grotesk, Geist, Instrument Serif, Playfair Display, Fraunces); pick faces for the subject and say why.",
+      "Cool palettes that pass WCAG 2.2 AA: 4.5:1 body, 3:1 large text and UI parts; calculate, never eyeball.",
+      "No gradients, text gradients, glow blobs; flat colour, photography, texture and type.",
+      "Subtle motion only: 150-400ms, 16px or less, opacity/transform; respect prefers-reduced-motion.",
+      "No decorative numbering (01/02/03) except real sequences.",
+      "Restrained primary colour: it marks the one action or idea that matters; most of the page is neutral."
+    ],
+    "tells": [
+      "centred hero, two buttons, trusted-by logo row, three icon cards, testimonial carousel, Most popular badge",
+      "emoji as icons, sparkle AI icons, glassmorphism, big soft shadows, rounded-2xl on every box",
+      "every card the same size in a 3-up grid",
+      "floating blobs and stock illustrations unrelated to the subject",
+      "purple-to-blue anything; dark mode with neon accents by default",
+      "copy tells: Unlock, Empower, Seamless, Elevate, Supercharge, Revolutionise, In today's fast-paced world, three-part slogans, em-dash chains, self-praise"
+    ],
+    "principles": [
+      "Purpose: safe, understandable, task done, then beauty.",
+      "Wayfinding: where am I, what can I do, where can I go, how do I get back; mark aria-current.",
+      "Navigation goes to places; actions get their own buttons; labels say where they lead.",
+      "Content: titled sections, useful 20% first, list/grid/table by content, test with the longest title.",
+      "Hierarchy: one visual anchor per screen; pass the squint test.",
+      "Feedback: status, confirmation, prevention, inline errors with a fix.",
+      "Consistency: same thing, same look, same word, same place; conventional controls.",
+      "Affordance: clickable looks clickable; no dead cards that look like links.",
+      "Craft: every value defensible; 404, empty states, footer and share image get the same care."
+    ],
+    "finish": [
+      "One visual anchor per screen; squint test passes.",
+      "Every size and space comes from one scale.",
+      "Every text pair passes WCAG AA, calculated.",
+      "No gradients, eyebrows, middot pills, thick side borders, decorative numbers or stray lines.",
+      "Fonts off the banned list, choice explained in one line.",
+      "Every control has hover, pressed, focus-visible and a pointer cursor.",
+      "Tap targets at least 44x44px; no horizontal scroll at 390px.",
+      "Forms: visible labels, right keyboards, inline errors, loading state.",
+      "No layout shift while images and fonts load; reduced motion removes movement.",
+      "404, empty states and footer are designed; copy has no hype words."
+    ]
+  },
+  "carousel": {
+    "size": "1080x1350 (Instagram 4:5)",
+    "gates": [
+      "Storyboard first: plan table + one self-contained HTML file; stop and wait.",
+      "Export only after explicit approval; PNGs in posting order."
+    ],
+    "shape": [
+      "Slide 1 is the thumbnail: a purple cow — strange but belonging to the topic; a plain title card is a failure.",
+      "Point slides: one idea each; big word/figure, heading, one or two sentences; alternate picture side; vary types (quote, worked sum, list, stat, before/after).",
+      "A recurring character or small cast, one shared style, cut-outs not floating.",
+      "Close: offer, one call to action, website, full logo.",
+      "Footer on every slide: website centre, small logo, Swipe on every slide but the last."
+    ],
+    "rules": [
+      "One flat vibrant ground per slide; no gradients, pastels, beige or sepia.",
+      "Every text at least 4.5:1 on its ground (3:1 only above 100px); calculate the hex ratio; if neither white nor near-black passes, change the ground.",
+      "At most about 25 words; headline 60-120px, body 36-50px, nothing under 24px.",
+      "Safe margins: 60px from every edge; pictures may bleed.",
+      "Nothing overlaps text, picture or logo.",
+      "Square corners unless the brand is rounded.",
+      "Heavy display face with character plus a clear text face; state the fallback stack when web fonts fail.",
+      "Check every spelling, name and accent; write names in full.",
+      "No AI clichés: sparkles, glow, 3D chrome, Unlock, Elevate, Game-changer.",
+      "Every carousel is different: do not reuse the layout, colours or close."
+    ],
+    "html_rules": [
+      "Absolute pixel positions on the 1080x1350 grid; no vw/vh/% font sizes.",
+      "Illustrations and icons are inline SVG inside a positioned div; never position the SVG element itself.",
+      "Avoid mix-blend-mode, backdrop-filter, filter: blur, clip-path on text, text-stroke, box-decoration-break.",
+      "Keep the html2canvas export block unchanged."
+    ],
+    "check": [
+      "List every slide's ground and text hex with the computed contrast ratio.",
+      "Nothing overlaps; every text block at least 60px inside the edges.",
+      "Every word spelled right; state the slide count, colours, pictures, logo position and assumptions."
+    ]
+  },
+  "finish_standard": {
+    "type": "One rem scale; body 16-18px; line-height 1.45-1.5 body, 1.05-1.2 headings, 1.0 display; measure 45-75ch; text-wrap balance/pretty; two weights, two families; real quotes.",
+    "spacing": "4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160; inner space smaller than between groups; 1440px page width, 16px phone gutter.",
+    "colour": "Name by job: --text, --text-muted, --bg, --surface, --line, --accent, --danger; no raw hex in components; never colour alone.",
+    "shape": "About three radii or square everywhere; nested corners concentric.",
+    "motion": "Hover/press 150-250ms, reveals 250-400ms, no overshoot; never block input.",
+    "controls": "44x44px targets; cursor pointer; default/hover/pressed/focus-visible/disabled/loading; labels above fields; inline errors; submitting shows progress.",
+    "copy": "Short, concrete, brand voice; buttons are verbs that name the result; no Oops, Click here or exclamation marks.",
+    "images": "One treatment; width/height or aspect-ratio; WebP/AVIF; one icon family."
+  }
+}

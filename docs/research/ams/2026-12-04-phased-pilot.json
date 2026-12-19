@@ -1,0 +1,252 @@
+{
+  "generated_at": "2026-12-04T04:14:42Z",
+  "convergence_agents": [
+    "opencode",
+    "hermes"
+  ],
+  "phased_session": {
+    "phased_explorers": 2,
+    "phased_team": 2,
+    "phased_rounds": 2,
+    "phased_max_retries": 0,
+    "phased_workers": 2
+  },
+  "rows": [
+    {
+      "task": "boxes",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-boxes-swarm_convergence-1796357482",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 33.9,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# The mislabelled boxes\n\n**Setup.** Three boxes, three labels \u2014 APPLES, ORANGES, MIXED \u2014 and every label is wrong. So each box must contain something other than what its own label says.\n\n**Step 1 \u2014 the box labelled MIXED contains only one fruit type.**\n\nIts label says it holds a mixture, and that label is wrong. A wrong label on a box means the box does not hold what the label claims; the only way to not hold a mixture here is to be single-fruit \u2014 either all apples or all oranges. So the box labelled MIXED is a single-fruit box.\n\n**Step 2 \u2014 the drawn fruit tells us which single fruit it is.**\n\nOne fruit is drawn from that box and it is an apple. If the box held all oranges, drawing an apple would be impossible. Therefore the box labelled MIXED is the all-apples box.\n\n**Step 3 \u2014 the remaining boxes are forced.**\n\nThe box labelled ORANGES is wrong, so it is not oranges. The all-apples box is already identified (it is the one labelled MIXED), so the ORANGES-labelled box cannot be apples either. The only remaining content is the mixture, so the box labelled ORANGES holds the mixed fruit. Consistency check: the box labelled APPLES is then all oranges \u2014 also not what its label says, as required.\n\n**Conclusion.** The box labelled MIXED holds only apples; the mixed fruit is in the box labelled ORANGES.\n\nANSWER: box labelled oranges\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-boxes-swarm_convergence-1796357516",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 38.7,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# Three Boxes, Three Wrong Labels\n\n## Setup\n\n- Boxes: one labelled **APPLES**, one labelled **ORANGES**, one labelled **MIXED**.\n- Contents: one box holds only apples, one holds only oranges, one holds a genuine mix.\n- Constraint: **every label is wrong** \u2014 so no box's true contents match its label.\n\n## The key move: start with the box that lies least ambiguously\n\nThe box labelled MIXED is wrong, so it cannot contain a mix. It must be a single-fruit box: either all apples or all oranges.\n\nYou draw one fruit from it and get an apple.\n\nCould the MIXED box be all oranges? No \u2014 an orange-only box yields only oranges, and you pulled an apple. Therefore:\n\n**MIXED-labelled box = apples only.**\n\nThat single draw settles the whole box, because the box cannot be mixed (label is wrong), and seeing an apple rules out the only other single-fruit option.\n\n## Forcing the remaining two\n\nNow assign what is left: one box is all oranges, one box is truly mixed. The remaining labels are APPLES and ORANGES.\n\n- **Box labelled ORANGES.** Its label is wrong, so it is not all-oranges. It also cannot be all-apples, because the apples are already nailed down inside the MIXED-labelled box. The only remaining contents it can hold is the mix.\n  \u2192 **ORANGES-labelled box = mixed fruit.**\n\n- **Box labelled APPLES.** Its label is wrong, so it is not all-apples. Apples are spoken for, and the mix is spoken for. It must hold oranges.\n  \u2192 **APPLES-labelled box = oranges only.**\n\n## Check\n\n| Label on box | True contents | Consistent with \"all labels wrong\"? |\n|---|---|---|\n| APPLES | Oranges | Yes \u2014 not apples |\n| ORANGES | Mixed | Yes \u2014 not oranges |\n| MIXED | Apples | Yes \u2014 not mixed |\n\nEach content type appears exactly once, and no box matches its own label. The deduction is consistent and forced.\n\n## Why the draw did the work\n\nThe MIXED box is the highest-information box precisely because its label is wrong: it can never hold the mix, so a single peek immediately fixes it to a pure box, and one obse",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_phased",
+      "task_id": "pilot-boxes-swarm_phased-1796357555",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 76.7,
+      "answer_hit": false,
+      "phrase_hit": true,
+      "answer_text": "# Gap report \u2014 pilot-boxes-swarm_phased-1796357555\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 The result does not solve the puzzle or include the required final `ANSWER:` line; it only reports a halted synthesis with no extractable finding.\n\n## Last result under review\n# Three boxes are labelled APPLES, ORANGES and MIXED. Every label is wrong. You draw one fruit from the box labelled MIXED and it is an apple. Which box contains the mixed fruit? Explain the deduction, then end with exactly one line: ANSWER: <one of: box labelled apples, box labelled oranges, box labelled mixed>   ## CURATED REFERENCES (user-vouched; cite by id)  ### dsc-f2ff86d255c47266 \u2014 Monster Beverage source: https://en.wikipedia.org/wiki/Monster_Beverage Organic Apple . These juices contain 120% of the United States Recommended Daily Allowances (USRDA) for Vitamin C (except Pomegranate, which contains 100%)  ### dsc-d925352bbc502fd7 \u2014 Nerds (candy) source: https://en.wikipedia.org/wiki/Nerds_(candy) Valentine's Day variety in a miniature box featuring mixed strawberry (pink) and fruit punch (white) flavors. Hoppin' Nerds, an Easter variety featuring pink rainbow  ### dsc-d9fc094bdf053012 \u2014 List of McDonald's products source: https://en.wikipedia.org/wiki/List_of_McDonald's_products sauce ( which has a smoke flavor). The Big Tasty Bacon variant also contains strips of bacon. This variant was sold in the US until 2011; it is now sold  ### dsc-e1e58f3ea78844e7 \u2014 Consumer behaviour source: https://en.wikipedia.org/wiki/Consumer_behaviour In Australia the groups AB, C, D, E and FG, where AB is the top socio-economic quintile, but in much of Asia the quintiles are labelled I, II, III, IV  ### dsc-308defb817f1221d \u2014 Permaculture source: https://en.wikipedia.org/wiki/Permaculture aspirations of moving away from industrial social forms. They argue that the self-help model (akin to franchising) has had the effect of creating market-focused  ### dsc-305ab55990ac8af5 \u2014 XTC source: https://en.wikipedia.org/w",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "exhausted",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "result_keys": [
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "reason",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_phased",
+      "task_id": "pilot-boxes-swarm_phased-1796357631",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 50.5,
+      "answer_hit": false,
+      "phrase_hit": true,
+      "answer_text": "# Gap report \u2014 pilot-boxes-swarm_phased-1796357631\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 No deduction or required final ANSWER line is provided; the run halted with no viable path.\n\n## Last result under review\n# Three boxes are labelled APPLES, ORANGES and MIXED. Every label is wrong. You draw one fruit from the box labelled MIXED and it is an apple. Which box contains the mixed fruit? Explain the deduction, then end with exactly one line: ANSWER: <one of: box labelled apples, box labelled oranges, box labelled mixed>   ## CURATED REFERENCES (user-vouched; cite by id)  ### dsc-f2ff86d255c47266 \u2014 Monster Beverage source: https://en.wikipedia.org/wiki/Monster_Beverage Organic Apple . These juices contain 120% of the United States Recommended Daily Allowances (USRDA) for Vitamin C (except Pomegranate, which contains 100%)  ### dsc-d925352bbc502fd7 \u2014 Nerds (candy) source: https://en.wikipedia.org/wiki/Nerds_(candy) Valentine's Day variety in a miniature box featuring mixed strawberry (pink) and fruit punch (white) flavors. Hoppin' Nerds, an Easter variety featuring pink rainbow  ### dsc-d9fc094bdf053012 \u2014 List of McDonald's products source: https://en.wikipedia.org/wiki/List_of_McDonald's_products sauce ( which has a smoke flavor). The Big Tasty Bacon variant also contains strips of bacon. This variant was sold in the US until 2011; it is now sold  ### dsc-e1e58f3ea78844e7 \u2014 Consumer behaviour source: https://en.wikipedia.org/wiki/Consumer_behaviour In Australia the groups AB, C, D, E and FG, where AB is the top socio-economic quintile, but in much of Asia the quintiles are labelled I, II, III, IV  ### dsc-308defb817f1221d \u2014 Permaculture source: https://en.wikipedia.org/wiki/Permaculture aspirations of moving away from industrial social forms. They argue that the self-help model (akin to franchising) has had the effect of creating market-focused  ### dsc-305ab55990ac8af5 \u2014 XTC source: https://en.wikipedia.org/wiki/XTC Prince (Skylarking and Apple Venus), Pat Mastel",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "exhausted",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "result_keys": [
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "reason",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 2
+    }
+  ]
+}

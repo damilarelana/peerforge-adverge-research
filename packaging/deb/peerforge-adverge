@@ -1,0 +1,61 @@
+#!/bin/sh
+# /usr/bin/peerforge-adverge — open the PeerForge Adverge console (PART 336 §336.3).
+#
+# The window loads http://127.0.0.1:8593, so something must be serving it. In
+# order of preference this launcher uses a server that is already up, asks
+# systemd to start the packaged unit, then starts a user-owned server when
+# systemd cannot (no root, a container), and only then opens the window. If the
+# window binary will not run, the console opens in the browser: the console is
+# the product, the window is a frame around it.
+set -u
+
+URL="http://127.0.0.1:8593"
+CLI="/usr/bin/peerforge"
+WINDOW="/usr/lib/peerforge/bin/peerforge-window"
+HEALTH="$URL/api/v3/deployment/status"
+
+# One interpreter per call, not one per poll: `serve --wait` loops inside the
+# CLI against a wall-clock deadline, so a launch that has to wait spends 0.04 s
+# of interpreter start instead of 0.040 s x fifty. It never starts a server, and
+# it refuses any host that is not loopback. The python3 branch is the fallback
+# for a host where the launcher is installed but the CLI is not.
+wait_up() {
+    if [ -x "$CLI" ]; then
+        "$CLI" serve --wait "${1:-0}" >/dev/null 2>&1
+        return $?
+    fi
+    python3 - "$HEALTH" <<'PY' 2>/dev/null
+import sys
+import urllib.request
+
+try:
+    with urllib.request.urlopen(sys.argv[1], timeout=2) as response:
+        raise SystemExit(0 if response.status == 200 else 1)
+except Exception:
+    raise SystemExit(1)
+PY
+}
+
+# 1. A server is already up (a previous launch, the service, or `peerforge serve`).
+# 2. systemd can start the packaged unit. It needs no shell and no terminal.
+if ! wait_up 0.3; then
+    if command -v systemctl >/dev/null 2>&1; then
+        systemctl start peerforge-adverge-research.service >/dev/null 2>&1 || true
+        wait_up 3
+    fi
+fi
+
+# 3. No systemd (or it refused): a user-owned server on the same port. Port 8593
+#    is above 1024, so no privilege is needed for this to work.
+if ! wait_up 0.3; then
+    "$CLI" serve --headless >/dev/null 2>&1 &
+    wait_up 10
+fi
+
+# 4. The window, when it is installed and the console answers; the browser as
+#    the fallback that always exists on a desktop host.
+if [ -x "$WINDOW" ] && wait_up 0.2; then
+    exec "$WINDOW"
+fi
+
+exec xdg-open "$URL"

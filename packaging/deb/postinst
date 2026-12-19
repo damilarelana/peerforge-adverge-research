@@ -1,0 +1,141 @@
+#!/bin/sh
+# /DEBIAN/postinst — PART 336 §336.4
+#
+# The package must install on a host without systemd as well as on a desktop:
+# a container is a valid place to unpack it. Nothing below may fail the
+# install, so every optional step is guarded and the script always exits 0.
+set -u
+
+# The service runs as a dedicated system user, never as root (INV-5685).
+if ! getent group peerforge >/dev/null 2>&1; then
+    addgroup --system peerforge >/dev/null 2>&1 || true
+fi
+if ! getent passwd peerforge >/dev/null 2>&1; then
+    adduser --system --ingroup peerforge --home /var/lib/peerforge \
+        --no-create-home --disabled-login --gecos "PeerForge Adverge" peerforge \
+        >/dev/null 2>&1 || true
+fi
+
+# The install tree is read-only for the service. Seed a writable configuration
+# in the state directory the unit names; the wrapper does the same for a
+# user-owned fallback server (PART 337 §337.5).
+STATE="/var/lib/peerforge"
+install -d -o peerforge -g peerforge -m 0755 "$STATE" >/dev/null 2>&1 || true
+
+# The optional AutoSim broker unit names this tree in its sandbox
+# (ReadWritePaths). systemd refuses to start the unit with 226/NAMESPACE when a
+# named path is missing, so the directory must exist even though the broker
+# ships disabled and the package installs no application into it.
+install -d -o peerforge -g peerforge -m 0750 "$STATE/autosim/apps" >/dev/null 2>&1 || true
+
+# Keys live outside the package and outside every checkout (PART 481). This file
+# is created empty and never overwritten: an upgrade must not clobber the keys the
+# operator put there. It is read by the unit through EnvironmentFile.
+SECRETS_DIR=/etc/peerforge
+SECRETS_FILE="$SECRETS_DIR/secrets.env"
+install -d -o root -g peerforge -m 0750 "$SECRETS_DIR" >/dev/null 2>&1 || true
+if [ ! -e "$SECRETS_FILE" ]; then
+    umask 077
+    {
+        echo "# PeerForge secret keys. Nothing in any package, repository or"
+        echo "# specification contains these values; this file is the only copy."
+        echo "# One NAME=value per line, for example:"
+        echo "#   DEEPSEEK_API_KEY=..."
+        echo "#   OPENAI_API_KEY=..."
+        echo "#   OPENROUTER_API_KEY=..."
+        echo "#   NVIDIA_API_KEY=..."
+    } > "$SECRETS_FILE" 2>/dev/null || true
+    chown root:peerforge "$SECRETS_FILE" >/dev/null 2>&1 || true
+    chmod 0640 "$SECRETS_FILE" >/dev/null 2>&1 || true
+fi
+if [ ! -f "$STATE/config.json" ] && [ -f /usr/lib/peerforge/adverge/config.json ]; then
+    cp /usr/lib/peerforge/adverge/config.json "$STATE/config.json" >/dev/null 2>&1 || true
+    chown peerforge:peerforge "$STATE/config.json" >/dev/null 2>&1 || true
+fi
+
+# Enable and start the unit only where systemd is actually present.
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    systemctl enable peerforge-adverge-research.service >/dev/null 2>&1 || true
+    systemctl start peerforge-adverge-research.service >/dev/null 2>&1 || true
+fi
+
+# Refresh the caches the menu entry and the icon depend on, where the tools exist.
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+fi
+
+if [ -z "${DPKG_ROOT:-}" ]; then
+    cat >&2 <<'MESSAGE'
+
+Where to put your keys
+----------------------
+Secret keys never live in a package, a repository or a checkout. Put them in
+the operator's config home, outside every checkout, mode 0600:
+
+    ~/.config/peerforge/secrets.env
+
+one NAME=value per line (for example DEEPSEEK_API_KEY=...). Per-product
+settings live beside it:
+
+    ~/.config/peerforge/env/peerforge-adverge-research.env
+
+A checkout that runs the console reads both at start. This system unit also
+reads the read-only system copy /etc/peerforge/secrets.env
+(EnvironmentFile=-/etc/peerforge/secrets.env). Provider state (the write-only
+key store) lives at ~/.config/peerforge/state/peerforge-adverge-research/.
+Point PEERFORGE_SECRETS at another file to move the shared copy. Nothing under
+a repository is ever read, and nothing is ever written into one.
+
+MESSAGE
+fi
+
+
+# --- key setup notice (never reads or stores a key) -------------------------
+# The operator asked to be told, once, where keys go and that they can be
+# entered in the app. A package must never carry, read or write key material,
+# and the notice must never turn a successful install into a failure.
+_announce_key_setup() {
+    _uid="${PKEXEC_UID:-}"
+    _user="${SUDO_USER:-}"
+    if [ -z "$_user" ] && [ -n "$_uid" ]; then
+        _user="$(getent passwd "$_uid" | cut -d: -f1)"
+    fi
+    [ -n "$_user" ] || return 0
+    _home="$(getent passwd "$_user" | cut -d: -f6)"
+    # Test seam: the notice is a non-secret first-run hint, so a dry run can
+    # point it at a temporary home without touching the operator's config.
+    [ -n "${_PEERFORGE_NOTICE_HOME:-}" ] && _home="$_PEERFORGE_NOTICE_HOME"
+    [ -n "$_home" ] || return 0
+    _keyfile="$_home/.config/peerforge/secrets.env"
+    _state="not set yet"
+    [ -s "$_keyfile" ] && _state="already present and kept"
+    _message="Provider keys: add them in the app under Settings -> Providers, or put them in $_keyfile (mode 0600). Nothing is packaged. Current state: $_state."
+    _bus="/run/user/$(id -u "$_user" 2>/dev/null)/bus"
+    if [ -S "$_bus" ] && command -v notify-send >/dev/null 2>&1; then
+        runuser -u "$_user" -- env DBUS_SESSION_BUS_ADDRESS="unix:path=$_bus" \
+            notify-send -a "PeerForge" -u normal "PeerForge installed" \
+            "$_message" >/dev/null 2>&1 || true
+    fi
+    install -d -m 0700 -o "$_user" -g "$(id -gn "$_user")" \
+        "$_home/.config/peerforge" 2>/dev/null || true
+    ( umask 077; printf '%s\n' "$_message" \
+        > "$_home/.config/peerforge/key-setup-notice.txt" ) 2>/dev/null || true
+    chown "$_user":"$(id -gn "$_user")" \
+        "$_home/.config/peerforge/key-setup-notice.txt" 2>/dev/null || true
+    chmod 0600 "$_home/.config/peerforge/key-setup-notice.txt" 2>/dev/null || true
+}
+_announce_key_setup
+
+exit 0
+
+# Tell the operator where private data and uploads live. The package itself
+# carries no user content; the guide explains what to upload after install.
+_guide="/usr/lib/peerforge/docs/UPLOAD_GUIDE.md"
+if [ -f "$_guide" ]; then
+    echo "  Upload guide: $_guide" >&2
+fi
+echo "  Your data and uploads live in your user data directory (not in this package)." >&2

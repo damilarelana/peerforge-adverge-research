@@ -1,0 +1,18 @@
+%% swarm_sequential — one step's context lifecycle (PART 484)
+sequenceDiagram
+    autonumber
+    participant Runner as Chain runner
+    participant Plan as context_plan
+    participant Ledger as InvocationScope
+    participant Harness as step harness
+    participant record as step record
+    Runner->>Plan: compose(entries, cap, head_commit)
+    Plan-->>Runner: text, tiers, provenance, triggers
+    Runner->>Plan: plan(prompt, window)
+    Plan-->>Runner: fitted prompt, facts (window, util, action)
+    Runner->>Ledger: begin(window), observe(prompt)
+    Runner->>Harness: spawn(fitted prompt, PEERFORGE_CONTEXT_*)
+    Harness-->>Runner: edits + message
+    Runner->>Ledger: effect(artifact), complete(decision)
+    Runner->>record: context = facts, prior_outputs = tiers
+    Note over Runner,record: an unknown window passes the prompt unchanged

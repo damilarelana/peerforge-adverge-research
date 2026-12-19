@@ -1,0 +1,478 @@
+{
+  "generated_at": "2026-12-04T06:58:57Z",
+  "convergence_agents": [
+    "opencode",
+    "hermes"
+  ],
+  "phased_session": {
+    "phased_explorers": 2,
+    "phased_team": 2,
+    "phased_rounds": 2,
+    "phased_max_retries": 0,
+    "phased_workers": 2
+  },
+  "rows": [
+    {
+      "task": "add",
+      "mode": "swarm_convergence",
+      "task_id": "coding-add-swarm_convergence-1796367262",
+      "status": "completed",
+      "verdict": null,
+      "elapsed_s": 11.1,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 3,
+        "tests": 3,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-add-swarm_convergence-1796367262\n\nmode: `swarm_convergence`\nstatus: `completed`\n\n## Stage 0 \u2014 winner `hermes`\n\npassed: `True`\n\n# Draft \u2014 agent hermes \u2014 stage 0 \u2014 round 2\n\n## Implementation\n\n```python\ndef add(a: int, b: int) -> int:\n    \"\"\"Return the sum of two integers.\"\"\"\n    return a + b\n```\n\n## Tests\n\n```python-tests\nfrom src.main import add\n\ndef test_add_positive():\n    assert add(2, 3) == 5\n\ndef test_add_negative():\n    assert add(-2, -3) == -5\n\ndef test_add_zero():\n    assert add(0, 0) == 0\n```\n",
+      "repeat": 1
+    },
+    {
+      "task": "add",
+      "mode": "swarm_convergence",
+      "task_id": "coding-add-swarm_convergence-1796367273",
+      "status": "completed",
+      "verdict": null,
+      "elapsed_s": 11.2,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 3,
+        "tests": 3,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-add-swarm_convergence-1796367273\n\nmode: `swarm_convergence`\nstatus: `completed`\n\n## Stage 0 \u2014 winner `hermes`\n\npassed: `True`\n\n# Draft \u2014 agent hermes \u2014 stage 0 \u2014 round 2\n\n## Implementation\n\n```python\ndef add(a: int, b: int) -> int:\n    \"\"\"Return the sum of two integers.\"\"\"\n    return a + b\n```\n\n## Tests\n\n```python-tests\nfrom src.main import add\n\ndef test_add_positive():\n    assert add(2, 3) == 5\n\ndef test_add_negative():\n    assert add(-2, -3) == -5\n\ndef test_add_zero():\n    assert add(0, 0) == 0\n```\n",
+      "repeat": 2
+    },
+    {
+      "task": "add",
+      "mode": "swarm_convergence",
+      "task_id": "coding-add-swarm_convergence-1796367285",
+      "status": "completed",
+      "verdict": null,
+      "elapsed_s": 11.1,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 3,
+        "tests": 3,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-add-swarm_convergence-1796367285\n\nmode: `swarm_convergence`\nstatus: `completed`\n\n## Stage 0 \u2014 winner `hermes`\n\npassed: `True`\n\n# Draft \u2014 agent hermes \u2014 stage 0 \u2014 round 2\n\n## Implementation\n\n```python\ndef add(a: int, b: int) -> int:\n    \"\"\"Return the sum of two integers.\"\"\"\n    return a + b\n```\n\n## Tests\n\n```python-tests\nfrom src.main import add\n\ndef test_add_positive():\n    assert add(2, 3) == 5\n\ndef test_add_negative():\n    assert add(-2, -3) == -5\n\ndef test_add_zero():\n    assert add(0, 0) == 0\n```\n",
+      "repeat": 3
+    },
+    {
+      "task": "merge",
+      "mode": "swarm_convergence",
+      "task_id": "coding-merge-swarm_convergence-1796367296",
+      "status": "winner_selected",
+      "verdict": null,
+      "elapsed_s": 16.3,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 0,
+        "tests": 5,
+        "errors": [
+          "overlap raised KeyError: 'merge_intervals'",
+          "overlap failed",
+          "touching raised KeyError: 'merge_intervals'",
+          "touching failed",
+          "unsorted raised KeyError: 'merge_intervals'",
+          "unsorted failed",
+          "empty raised KeyError: 'merge_intervals'",
+          "empty failed",
+          "single raised KeyError: 'merge_intervals'",
+          "single failed"
+        ],
+        "correct": false
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-merge-swarm_convergence-1796367296\n\nmode: `swarm_convergence`\nstatus: `winner_selected`\n\n## Stage 0 \u2014 winner `opencode`\n\npassed: `False`\n\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 3\n\n## Implementation\n\n```python\ndef solve(*args: object, **kwargs: object) -> None:\n    \"\"\"Fail-closed stub: the deterministic harness could not draft this task.\"\"\"\n    raise NotImplementedError(\"offline harness cannot synthesize this task\")\n```\n\n## Tests\n\n```python-tests\nfrom src.main import solve\n\ndef test_module_has_docstring():\n    import src.main as module\n    assert module.__doc__ is not None\n```\n",
+      "repeat": 1
+    },
+    {
+      "task": "merge",
+      "mode": "swarm_convergence",
+      "task_id": "coding-merge-swarm_convergence-1796367312",
+      "status": "winner_selected",
+      "verdict": null,
+      "elapsed_s": 16.6,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 0,
+        "tests": 5,
+        "errors": [
+          "overlap raised KeyError: 'merge_intervals'",
+          "overlap failed",
+          "touching raised KeyError: 'merge_intervals'",
+          "touching failed",
+          "unsorted raised KeyError: 'merge_intervals'",
+          "unsorted failed",
+          "empty raised KeyError: 'merge_intervals'",
+          "empty failed",
+          "single raised KeyError: 'merge_intervals'",
+          "single failed"
+        ],
+        "correct": false
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-merge-swarm_convergence-1796367312\n\nmode: `swarm_convergence`\nstatus: `winner_selected`\n\n## Stage 0 \u2014 winner `opencode`\n\npassed: `False`\n\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 3\n\n## Implementation\n\n```python\ndef solve(*args: object, **kwargs: object) -> None:\n    \"\"\"Fail-closed stub: the deterministic harness could not draft this task.\"\"\"\n    raise NotImplementedError(\"offline harness cannot synthesize this task\")\n```\n\n## Tests\n\n```python-tests\nfrom src.main import solve\n\ndef test_module_has_docstring():\n    import src.main as module\n    assert module.__doc__ is not None\n```\n",
+      "repeat": 2
+    },
+    {
+      "task": "merge",
+      "mode": "swarm_convergence",
+      "task_id": "coding-merge-swarm_convergence-1796367329",
+      "status": "winner_selected",
+      "verdict": null,
+      "elapsed_s": 16.7,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 0,
+        "tests": 5,
+        "errors": [
+          "overlap raised KeyError: 'merge_intervals'",
+          "overlap failed",
+          "touching raised KeyError: 'merge_intervals'",
+          "touching failed",
+          "unsorted raised KeyError: 'merge_intervals'",
+          "unsorted failed",
+          "empty raised KeyError: 'merge_intervals'",
+          "empty failed",
+          "single raised KeyError: 'merge_intervals'",
+          "single failed"
+        ],
+        "correct": false
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-merge-swarm_convergence-1796367329\n\nmode: `swarm_convergence`\nstatus: `winner_selected`\n\n## Stage 0 \u2014 winner `opencode`\n\npassed: `False`\n\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 3\n\n## Implementation\n\n```python\ndef solve(*args: object, **kwargs: object) -> None:\n    \"\"\"Fail-closed stub: the deterministic harness could not draft this task.\"\"\"\n    raise NotImplementedError(\"offline harness cannot synthesize this task\")\n```\n\n## Tests\n\n```python-tests\nfrom src.main import solve\n\ndef test_module_has_docstring():\n    import src.main as module\n    assert module.__doc__ is not None\n```\n",
+      "repeat": 3
+    },
+    {
+      "task": "semver",
+      "mode": "swarm_convergence",
+      "task_id": "coding-semver-swarm_convergence-1796367345",
+      "status": "winner_selected",
+      "verdict": null,
+      "elapsed_s": 16.4,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 0,
+        "tests": 4,
+        "errors": [
+          "numeric raised KeyError: 'compare_versions'",
+          "numeric failed",
+          "equal-pad raised KeyError: 'compare_versions'",
+          "equal-pad failed",
+          "greater raised KeyError: 'compare_versions'",
+          "greater failed",
+          "reversed raised KeyError: 'compare_versions'",
+          "reversed failed"
+        ],
+        "correct": false
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-semver-swarm_convergence-1796367345\n\nmode: `swarm_convergence`\nstatus: `winner_selected`\n\n## Stage 0 \u2014 winner `opencode`\n\npassed: `False`\n\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 3\n\n## Implementation\n\n```python\ndef solve(*args: object, **kwargs: object) -> None:\n    \"\"\"Fail-closed stub: the deterministic harness could not draft this task.\"\"\"\n    raise NotImplementedError(\"offline harness cannot synthesize this task\")\n```\n\n## Tests\n\n```python-tests\nfrom src.main import solve\n\ndef test_module_has_docstring():\n    import src.main as module\n    assert module.__doc__ is not None\n```\n",
+      "repeat": 1
+    },
+    {
+      "task": "semver",
+      "mode": "swarm_convergence",
+      "task_id": "coding-semver-swarm_convergence-1796367362",
+      "status": "winner_selected",
+      "verdict": null,
+      "elapsed_s": 16.2,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 0,
+        "tests": 4,
+        "errors": [
+          "numeric raised KeyError: 'compare_versions'",
+          "numeric failed",
+          "equal-pad raised KeyError: 'compare_versions'",
+          "equal-pad failed",
+          "greater raised KeyError: 'compare_versions'",
+          "greater failed",
+          "reversed raised KeyError: 'compare_versions'",
+          "reversed failed"
+        ],
+        "correct": false
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-semver-swarm_convergence-1796367362\n\nmode: `swarm_convergence`\nstatus: `winner_selected`\n\n## Stage 0 \u2014 winner `opencode`\n\npassed: `False`\n\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 3\n\n## Implementation\n\n```python\ndef solve(*args: object, **kwargs: object) -> None:\n    \"\"\"Fail-closed stub: the deterministic harness could not draft this task.\"\"\"\n    raise NotImplementedError(\"offline harness cannot synthesize this task\")\n```\n\n## Tests\n\n```python-tests\nfrom src.main import solve\n\ndef test_module_has_docstring():\n    import src.main as module\n    assert module.__doc__ is not None\n```\n",
+      "repeat": 2
+    },
+    {
+      "task": "semver",
+      "mode": "swarm_convergence",
+      "task_id": "coding-semver-swarm_convergence-1796367378",
+      "status": "winner_selected",
+      "verdict": null,
+      "elapsed_s": 16.7,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 0,
+        "tests": 4,
+        "errors": [
+          "numeric raised KeyError: 'compare_versions'",
+          "numeric failed",
+          "equal-pad raised KeyError: 'compare_versions'",
+          "equal-pad failed",
+          "greater raised KeyError: 'compare_versions'",
+          "greater failed",
+          "reversed raised KeyError: 'compare_versions'",
+          "reversed failed"
+        ],
+        "correct": false
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-semver-swarm_convergence-1796367378\n\nmode: `swarm_convergence`\nstatus: `winner_selected`\n\n## Stage 0 \u2014 winner `opencode`\n\npassed: `False`\n\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 3\n\n## Implementation\n\n```python\ndef solve(*args: object, **kwargs: object) -> None:\n    \"\"\"Fail-closed stub: the deterministic harness could not draft this task.\"\"\"\n    raise NotImplementedError(\"offline harness cannot synthesize this task\")\n```\n\n## Tests\n\n```python-tests\nfrom src.main import solve\n\ndef test_module_has_docstring():\n    import src.main as module\n    assert module.__doc__ is not None\n```\n",
+      "repeat": 3
+    },
+    {
+      "task": "add",
+      "mode": "swarm_phased",
+      "task_id": "coding-add-swarm_phased-1796367395",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 16.7,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 3,
+        "tests": 3,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 1\n\n## Implementation\n\n```python\ndef add(a: int, b: int) -> int:\n    \"\"\"Return the sum of two integers.\"\"\"\n    return a + b\n```\n\n## Tests\n\n```python-tests\nfrom src.main import add\n\ndef test_add_positive():\n    assert add(2, 3) == 5\n\ndef test_add_negative():\n    assert add(-2, -3) == -5\n\ndef test_add_zero():\n    assert add(0, 0) == 0\n```\n",
+      "repeat": 1
+    },
+    {
+      "task": "add",
+      "mode": "swarm_phased",
+      "task_id": "coding-add-swarm_phased-1796367412",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 19.5,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 3,
+        "tests": 3,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 1\n\n## Implementation\n\n```python\ndef add(a: int, b: int) -> int:\n    \"\"\"Return the sum of two integers.\"\"\"\n    return a + b\n```\n\n## Tests\n\n```python-tests\nfrom src.main import add\n\ndef test_add_positive():\n    assert add(2, 3) == 5\n\ndef test_add_negative():\n    assert add(-2, -3) == -5\n\ndef test_add_zero():\n    assert add(0, 0) == 0\n```\n",
+      "repeat": 2
+    },
+    {
+      "task": "add",
+      "mode": "swarm_phased",
+      "task_id": "coding-add-swarm_phased-1796367431",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 16.1,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 3,
+        "tests": 3,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 1\n\n## Implementation\n\n```python\ndef add(a: int, b: int) -> int:\n    \"\"\"Return the sum of two integers.\"\"\"\n    return a + b\n```\n\n## Tests\n\n```python-tests\nfrom src.main import add\n\ndef test_add_positive():\n    assert add(2, 3) == 5\n\ndef test_add_negative():\n    assert add(-2, -3) == -5\n\ndef test_add_zero():\n    assert add(0, 0) == 0\n```\n",
+      "repeat": 3
+    },
+    {
+      "task": "merge",
+      "mode": "swarm_phased",
+      "task_id": "coding-merge-swarm_phased-1796367447",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 14.6,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 0,
+        "tests": 5,
+        "errors": [
+          "overlap raised KeyError: 'merge_intervals'",
+          "overlap failed",
+          "touching raised KeyError: 'merge_intervals'",
+          "touching failed",
+          "unsorted raised KeyError: 'merge_intervals'",
+          "unsorted failed",
+          "empty raised KeyError: 'merge_intervals'",
+          "empty failed",
+          "single raised KeyError: 'merge_intervals'",
+          "single failed"
+        ],
+        "correct": false
+      },
+      "artifact_head": "# Gap report \u2014 coding-merge-swarm_phased-1796367447\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 The provided implementation defines `solve` as a fail-closed stub that raises `NotImplementedError`; it does not define `merge_intervals` or implement merging, sorting, touching-interval handling, or empty-list behavior.\n\n## Last result under review\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 1\n\n## Implementation\n\n```python\ndef solve(*args: object, **kwargs: object) -> None:\n    \"\"\"Fail-closed stub: the deterministic harness could not draft this task.\"\"\"\n    raise NotImplementedError(\"offline harness cannot synthesize this task\")\n```\n\n## Tests\n\n```python-tests\nfrom src.main import solve\n\ndef test_module_has_docstring():\n    import src.main as module\n    assert module.__doc__ is not None\n```\n\n\n## A",
+      "repeat": 1
+    },
+    {
+      "task": "merge",
+      "mode": "swarm_phased",
+      "task_id": "coding-merge-swarm_phased-1796367462",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 15.2,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 0,
+        "tests": 5,
+        "errors": [
+          "overlap raised KeyError: 'merge_intervals'",
+          "overlap failed",
+          "touching raised KeyError: 'merge_intervals'",
+          "touching failed",
+          "unsorted raised KeyError: 'merge_intervals'",
+          "unsorted failed",
+          "empty raised KeyError: 'merge_intervals'",
+          "empty failed",
+          "single raised KeyError: 'merge_intervals'",
+          "single failed"
+        ],
+        "correct": false
+      },
+      "artifact_head": "# Gap report \u2014 coding-merge-swarm_phased-1796367462\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 No merge_intervals implementation; the provided solve stub raises NotImplementedError and does not satisfy unsorted merging, touching-interval merging, empty-list handling, or sorted output requirements.\n\n## Last result under review\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 1\n\n## Implementation\n\n```python\ndef solve(*args: object, **kwargs: object) -> None:\n    \"\"\"Fail-closed stub: the deterministic harness could not draft this task.\"\"\"\n    raise NotImplementedError(\"offline harness cannot synthesize this task\")\n```\n\n## Tests\n\n```python-tests\nfrom src.main import solve\n\ndef test_module_has_docstring():\n    import src.main as module\n    assert module.__doc__ is not None\n```\n\n\n## Attempts\n\n- attemp",
+      "repeat": 2
+    },
+    {
+      "task": "merge",
+      "mode": "swarm_phased",
+      "task_id": "coding-merge-swarm_phased-1796367477",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 14.5,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 0,
+        "tests": 5,
+        "errors": [
+          "overlap raised KeyError: 'merge_intervals'",
+          "overlap failed",
+          "touching raised KeyError: 'merge_intervals'",
+          "touching failed",
+          "unsorted raised KeyError: 'merge_intervals'",
+          "unsorted failed",
+          "empty raised KeyError: 'merge_intervals'",
+          "empty failed",
+          "single raised KeyError: 'merge_intervals'",
+          "single failed"
+        ],
+        "correct": false
+      },
+      "artifact_head": "# Gap report \u2014 coding-merge-swarm_phased-1796367477\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 The result does not implement `merge_intervals`; it only defines a `solve` stub that raises `NotImplementedError`, and the tests do not exercise the required function.\n\n## Last result under review\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 1\n\n## Implementation\n\n```python\ndef solve(*args: object, **kwargs: object) -> None:\n    \"\"\"Fail-closed stub: the deterministic harness could not draft this task.\"\"\"\n    raise NotImplementedError(\"offline harness cannot synthesize this task\")\n```\n\n## Tests\n\n```python-tests\nfrom src.main import solve\n\ndef test_module_has_docstring():\n    import src.main as module\n    assert module.__doc__ is not None\n```\n\n\n## Attempts\n\n- attempt 1: rejected \u2014 VERDICT: REJECT \u2014 Th",
+      "repeat": 3
+    },
+    {
+      "task": "semver",
+      "mode": "swarm_phased",
+      "task_id": "coding-semver-swarm_phased-1796367491",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 14.6,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 0,
+        "tests": 4,
+        "errors": [
+          "numeric raised KeyError: 'compare_versions'",
+          "numeric failed",
+          "equal-pad raised KeyError: 'compare_versions'",
+          "equal-pad failed",
+          "greater raised KeyError: 'compare_versions'",
+          "greater failed",
+          "reversed raised KeyError: 'compare_versions'",
+          "reversed failed"
+        ],
+        "correct": false
+      },
+      "artifact_head": "# Gap report \u2014 coding-semver-swarm_phased-1796367491\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 The required `compare_versions(a, b)` function is not implemented; the submitted `solve` is a stub raising `NotImplementedError`.\n\n## Last result under review\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 1\n\n## Implementation\n\n```python\ndef solve(*args: object, **kwargs: object) -> None:\n    \"\"\"Fail-closed stub: the deterministic harness could not draft this task.\"\"\"\n    raise NotImplementedError(\"offline harness cannot synthesize this task\")\n```\n\n## Tests\n\n```python-tests\nfrom src.main import solve\n\ndef test_module_has_docstring():\n    import src.main as module\n    assert module.__doc__ is not None\n```\n\n\n## Attempts\n\n- attempt 1: rejected \u2014 VERDICT: REJECT \u2014 The required `compare_versions(a, b)` f",
+      "repeat": 1
+    },
+    {
+      "task": "semver",
+      "mode": "swarm_phased",
+      "task_id": "coding-semver-swarm_phased-1796367506",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 15.5,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 0,
+        "tests": 4,
+        "errors": [
+          "numeric raised KeyError: 'compare_versions'",
+          "numeric failed",
+          "equal-pad raised KeyError: 'compare_versions'",
+          "equal-pad failed",
+          "greater raised KeyError: 'compare_versions'",
+          "greater failed",
+          "reversed raised KeyError: 'compare_versions'",
+          "reversed failed"
+        ],
+        "correct": false
+      },
+      "artifact_head": "# Gap report \u2014 coding-semver-swarm_phased-1796367506\n\nVerdict: REJECT\nReason: VERDICT: REJECT \u2014 The result does not implement `compare_versions(a, b)` at all; it defines an unrelated fail-closed `solve` stub that raises `NotImplementedError`, and its test does not test version comparison.\n\n## Last result under review\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 1\n\n## Implementation\n\n```python\ndef solve(*args: object, **kwargs: object) -> None:\n    \"\"\"Fail-closed stub: the deterministic harness could not draft this task.\"\"\"\n    raise NotImplementedError(\"offline harness cannot synthesize this task\")\n```\n\n## Tests\n\n```python-tests\nfrom src.main import solve\n\ndef test_module_has_docstring():\n    import src.main as module\n    assert module.__doc__ is not None\n```\n\n\n## Attempts\n\n- attempt 1: reje",
+      "repeat": 2
+    },
+    {
+      "task": "semver",
+      "mode": "swarm_phased",
+      "task_id": "coding-semver-swarm_phased-1796367521",
+      "status": "exhausted",
+      "verdict": "REJECT",
+      "elapsed_s": 15.8,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 0,
+        "tests": 4,
+        "errors": [
+          "numeric raised KeyError: 'compare_versions'",
+          "numeric failed",
+          "equal-pad raised KeyError: 'compare_versions'",
+          "equal-pad failed",
+          "greater raised KeyError: 'compare_versions'",
+          "greater failed",
+          "reversed raised KeyError: 'compare_versions'",
+          "reversed failed"
+        ],
+        "correct": false
+      },
+      "artifact_head": "# Gap report \u2014 coding-semver-swarm_phased-1796367521\n\nVerdict: REJECT\nReason: VERDICT: REJECT missing `compare_versions(a, b)` implementation; the provided `solve` stub raises `NotImplementedError` and does not compare dotted numeric versions.\n\n## Last result under review\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 1\n\n## Implementation\n\n```python\ndef solve(*args: object, **kwargs: object) -> None:\n    \"\"\"Fail-closed stub: the deterministic harness could not draft this task.\"\"\"\n    raise NotImplementedError(\"offline harness cannot synthesize this task\")\n```\n\n## Tests\n\n```python-tests\nfrom src.main import solve\n\ndef test_module_has_docstring():\n    import src.main as module\n    assert module.__doc__ is not None\n```\n\n\n## Attempts\n\n- attempt 1: rejected \u2014 VERDICT: REJECT missing `compare_versio",
+      "repeat": 3
+    }
+  ]
+}

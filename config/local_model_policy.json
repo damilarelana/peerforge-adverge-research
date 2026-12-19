@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "canonical_name": "PeerForge Local Model Policy v1",
+  "active": {
+    "engine": "ollama",
+    "model": "minicpm5-2b:q4",
+    "context_window": 4096
+  },
+  "fallback_roster": [
+    "minicpm5-2b:q4",
+    "lfm2.5-thinking:1.2b"
+  ],
+  "context": {
+    "local_window": 4096,
+    "local_ceiling": 8192,
+    "unknown_local_window": 4096
+  },
+  "strata": {
+    "mode": "manual",
+    "exclusive": true,
+    "context_window": 32768,
+    "fallback": false
+  },
+  "providers": {
+    "ollama": {
+      "enabled": true,
+      "kind": "local",
+      "base_url": "http://127.0.0.1:11434",
+      "context_window": 4096,
+      "max_tokens": 2048,
+      "models": [
+        "minicpm5-2b:q4",
+        "lfm2.5-thinking:1.2b"
+      ]
+    },
+    "llamacpp": {
+      "enabled": true,
+      "kind": "local",
+      "base_url": "http://127.0.0.1:8081",
+      "context_window": 4096,
+      "max_tokens": 2048,
+      "models": [
+        "local"
+      ]
+    },
+    "vllm": {
+      "enabled": true,
+      "kind": "local",
+      "base_url": "http://127.0.0.1:8000",
+      "context_window": 4096,
+      "max_tokens": 2048,
+      "models": [
+        "Qwen/Qwen2.5-1.5B-Instruct"
+      ]
+    },
+    "strata": {
+      "enabled": true,
+      "kind": "local",
+      "base_url": "http://127.0.0.1:8080",
+      "context_window": 32768,
+      "manual": true,
+      "exclusive": true,
+      "fallback": false,
+      "models": [
+        "qwen4-35b-a3b-compact"
+      ]
+    },
+    "magnitude": {
+      "enabled": true,
+      "kind": "local",
+      "base_url": "http://127.0.0.1:10100/inference/v1",
+      "context_window": 262144,
+      "manual": true,
+      "exclusive": true,
+      "fallback": false,
+      "models": [
+        "hf:ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf"
+      ]
+    },
+    "token-harbour": {
+      "enabled": true,
+      "kind": "cloud",
+      "tier": "free",
+      "base_url": "https://tokenharbor.ai/v1",
+      "api_key_env": "TOKEN_HABOUR_API_KEY",
+      "models": [
+        "mimo-v2.6-flash:free",
+        "deepseek-v4.1-flash:free",
+        "deepseek-v4-flash:free",
+        "mimo-v2.5:free"
+      ]
+    },
+    "nvidia": {
+      "enabled": true,
+      "kind": "cloud",
+      "tier": "free",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "api_key_env": "NVIDIA_API_KEY",
+      "models": [
+        "deepseek-ai/deepseek-v4.1-flash"
+      ]
+    },
+    "amd": {
+      "enabled": true,
+      "kind": "cloud",
+      "tier": "free",
+      "base_url": "https://developer.amd.com.cn/radeon/api/v1",
+      "api_key_env": "AMD_API_KEY",
+      "models": [
+        "DeepSeek-V4.1-Flash"
+      ]
+    },
+    "openrouter": {
+      "enabled": true,
+      "kind": "cloud",
+      "tier": "free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "models": [
+        "google/gemma-4-26b-a4b-it:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "liquid/lfm-3-1.7b:free"
+      ]
+    }
+  },
+  "notes": "One policy for all five applications. The active local model is MiniCPM5-2B at 4K; LFM2.5-1.2B is the smaller tool fallback and is not relied on for JSON. Two tuned engines share the 8 GiB card and hold it exclusively: Magnitude (http://127.0.0.1:10100/inference/v1, Qwen4 35B-A3B IQ2_S, 262144 context) and Strata (http://127.0.0.1:8080/v1, qwen4-35b-a3b-compact, 32768 context). Only one is loaded at a time; every state change goes through ~/.local/share/local-llm/local-llm (use/ensure) per the HARNESS briefs. They are manual and never sit in a fallback chain. Cloud provider windows are unchanged and are not part of the local ceiling."
+}

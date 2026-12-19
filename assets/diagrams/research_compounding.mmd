@@ -1,0 +1,32 @@
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#4DD0E1','lineColor':'#8B949E','background':'#1A1A2E','mainBkg':'#1A1A2E'}}}%%
+flowchart TB
+    classDef blind fill:#1A1A2E,stroke:#64B5F6,stroke-width:2px,color:#F8F8F2
+    classDef obs fill:#1A1A2E,stroke:#81C784,stroke-width:2px,color:#F8F8F2
+    classDef inf fill:#1A1A2E,stroke:#F1FA8C,stroke-width:2px,color:#F8F8F2
+    classDef str fill:#1A1A2E,stroke:#CE93D8,stroke-width:2px,color:#F8F8F2
+
+    subgraph BlindP["blind phase"]
+        B1["base round-1 weights<br/>no augmentation"]:::blind
+        B2["default round-3 queries"]:::blind
+    end
+    subgraph ObsP["observe phase"]
+        O1["Observatory.collect(session)<br/>→ adverge/retrieval/pattern_data/*.json"]:::obs
+        O2["Atlas.log_failure(question, category, failure_type, details)<br/>→ adverge/retrieval/blind_spots/*.json"]:::obs
+    end
+    subgraph InfP["informed phase"]
+        I1["round1_weights(category, phase, observatory)<br/>× (1 + high_quality/count) per adapter, then normalise"]:::inf
+        I2["round3_queries(base, blind_spot_warning)<br/>append OR-terms from ROUND3_AUGMENT[failure_type]"]:::inf
+    end
+    subgraph Store["persistent stores"]
+        S1[("pattern_data/*.json")]:::str
+        S2[("blind_spots/*.json")]:::str
+        S3[("magero_state.json")]:::str
+    end
+
+    BlindP --> ObsP --> InfP --> BlindP
+    O1 --> S1
+    O2 --> S2
+    InfP --> S1
+    InfP --> S2
+    ObsP --> S3
+    InfP --> S3

@@ -1,0 +1,9 @@
+PART 373 — surfaces\n\nflowchart LR
+  G[web console] --> API[route handlers]
+  C[CLI] --> API
+  M[MCP JSON-RPC] --> API
+  API --> A[(tasks/task_id artifacts)]
+  A --> G
+  A --> C
+  A --> M
+  API --> L[retrieval loop]

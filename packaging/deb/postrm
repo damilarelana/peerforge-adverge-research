@@ -1,0 +1,23 @@
+#!/bin/sh
+# /DEBIAN/postrm — PART 336 §336.4
+#
+# `dpkg --purge` removes the state directory and the system user; a plain remove
+# keeps both, because runs, the ledger and the settings belong to the operator,
+# not to the package version that happens to be installed.
+set -u
+
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload >/dev/null 2>&1 || true
+fi
+
+if [ "${1:-}" = "purge" ]; then
+    rm -rf /var/lib/peerforge /var/log/peerforge
+    if getent passwd peerforge >/dev/null 2>&1; then
+        userdel peerforge >/dev/null 2>&1 || true
+    fi
+    if getent group peerforge >/dev/null 2>&1; then
+        groupdel peerforge >/dev/null 2>&1 || true
+    fi
+fi
+
+exit 0

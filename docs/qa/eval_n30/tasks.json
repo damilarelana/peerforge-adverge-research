@@ -1,0 +1,384 @@
+{
+  "schema": "eval_n30/tasks/1",
+  "generated_for": "held-out n=30 evaluation, 2026-11-21",
+  "design": {
+    "families": {
+      "coding": 10,
+      "research": 10,
+      "instruction": 10
+    },
+    "modes": {
+      "coding": [
+        "swarm_solo",
+        "swarm_relay",
+        "swarm_reviewer",
+        "swarm_verifier"
+      ],
+      "research": [
+        "swarm_solo",
+        "swarm_relay",
+        "swarm_convergence",
+        "swarm_verifier"
+      ],
+      "instruction": [
+        "swarm_solo",
+        "swarm_relay",
+        "swarm_convergence",
+        "swarm_verifier"
+      ]
+    },
+    "primary_rubric": {
+      "coding": "extracted implementation passes every hidden pytest assertion",
+      "research": "every final draft of the mode equals the expected answer after whitespace normalisation",
+      "instruction": "every final draft satisfies the declared deterministic constraint"
+    },
+    "estimated_prompt_tokens_max": 189,
+    "max_output_tokens": 400
+  },
+  "coding_contract": "Reply with markdown containing exactly two fenced code blocks: first a ```python block with the implementation (and any imports it needs), then a ```python-tests block with pytest tests that import the function from src.main. Include type annotations. No other text.",
+  "coding": [
+    {
+      "id": "C01",
+      "family": "coding",
+      "function": "count_words",
+      "spec": "Write a Python function `count_words(text: str) -> dict[str, int]` that lowercases the text, splits it on whitespace, strips the punctuation characters `.`, `,`, `!`, `?`, `;`, `:` from both ends of each token, drops tokens that become empty, and returns a dict mapping each remaining word to how many times it occurs. Do not use `collections.Counter`.",
+      "prompt": "Write a Python function `count_words(text: str) -> dict[str, int]` that lowercases the text, splits it on whitespace, strips the punctuation characters `.`, `,`, `!`, `?`, `;`, `:` from both ends of each token, drops tokens that become empty, and returns a dict mapping each remaining word to how many times it occurs. Do not use `collections.Counter`.\n\nReply with markdown containing exactly two fenced code blocks: first a ```python block with the implementation (and any imports it needs), then a ```python-tests block with pytest tests that import the function from src.main. Include type annotations. No other text.",
+      "hidden_test": "from solution import count_words\n\ndef test_basic():\n    assert count_words(\"Hello, hello! World.\") == {\"hello\": 2, \"world\": 1}\n\ndef test_extra_spaces():\n    assert count_words(\"  a  b  a \") == {\"a\": 2, \"b\": 1}\n\ndef test_empty():\n    assert count_words(\"\") == {}\n\ndef test_only_punctuation():\n    assert count_words(\"... !!!\") == {}\n\ndef test_returns_plain_dict():\n    assert type(count_words(\"x y x\")) is dict\n",
+      "check": "pytest: all hidden assertions pass on the extracted implementation",
+      "est_prompt_tokens": 173
+    },
+    {
+      "id": "C02",
+      "family": "coding",
+      "function": "parse_duration",
+      "spec": "Write a Python function `parse_duration(text: str) -> int` that parses a duration string such as `1h30m15s` and returns the total number of seconds. Units are `h`, `m`, `s`; each may appear at most once and only in the order h, m, s. Every amount is a positive integer. Raise `ValueError` for an empty string, an unknown unit, a repeated unit, units out of order, or a non-digit amount.",
+      "prompt": "Write a Python function `parse_duration(text: str) -> int` that parses a duration string such as `1h30m15s` and returns the total number of seconds. Units are `h`, `m`, `s`; each may appear at most once and only in the order h, m, s. Every amount is a positive integer. Raise `ValueError` for an empty string, an unknown unit, a repeated unit, units out of order, or a non-digit amount.\n\nReply with markdown containing exactly two fenced code blocks: first a ```python block with the implementation (and any imports it needs), then a ```python-tests block with pytest tests that import the function from src.main. Include type annotations. No other text.",
+      "hidden_test": "import pytest\nfrom solution import parse_duration\n\ndef test_hours_minutes():\n    assert parse_duration(\"1h30m\") == 5400\n\ndef test_seconds_only():\n    assert parse_duration(\"45s\") == 45\n\ndef test_hours_only():\n    assert parse_duration(\"2h\") == 7200\n\ndef test_all_units():\n    assert parse_duration(\"1h2m3s\") == 3723\n\ndef test_minutes_only():\n    assert parse_duration(\"90m\") == 5400\n\n@pytest.mark.parametrize(\"bad\", [\"\", \"1x\", \"30m1h\", \"1h1h\", \"h1\"])\ndef test_invalid(bad):\n    with pytest.raises(ValueError):\n        parse_duration(bad)\n",
+      "check": "pytest: all hidden assertions pass on the extracted implementation",
+      "est_prompt_tokens": 189
+    },
+    {
+      "id": "C03",
+      "family": "coding",
+      "function": "chunk",
+      "spec": "Write a Python function `chunk(items: list, size: int) -> list[list]` that splits `items` into consecutive lists of length `size`, keeping a shorter final list. `size <= 0` must raise `ValueError`. An empty input returns `[]`. The input list must not be mutated.",
+      "prompt": "Write a Python function `chunk(items: list, size: int) -> list[list]` that splits `items` into consecutive lists of length `size`, keeping a shorter final list. `size <= 0` must raise `ValueError`. An empty input returns `[]`. The input list must not be mutated.\n\nReply with markdown containing exactly two fenced code blocks: first a ```python block with the implementation (and any imports it needs), then a ```python-tests block with pytest tests that import the function from src.main. Include type annotations. No other text.",
+      "hidden_test": "import pytest\nfrom solution import chunk\n\ndef test_basic():\n    assert chunk([1, 2, 3, 4, 5], 2) == [[1, 2], [3, 4], [5]]\n\ndef test_empty():\n    assert chunk([], 3) == []\n\ndef test_single():\n    assert chunk([1], 2) == [[1]]\n\ndef test_not_mutated():\n    data = [1, 2, 3]\n    chunk(data, 2)\n    assert data == [1, 2, 3]\n\n@pytest.mark.parametrize(\"size\", [0, -1])\ndef test_invalid_size(size):\n    with pytest.raises(ValueError):\n        chunk([1, 2], size)\n",
+      "check": "pytest: all hidden assertions pass on the extracted implementation",
+      "est_prompt_tokens": 148
+    },
+    {
+      "id": "C04",
+      "family": "coding",
+      "function": "roman_to_int",
+      "spec": "Write a Python function `roman_to_int(text: str) -> int` that converts an uppercase standard Roman numeral (I, V, X, L, C, D, M, subtractive notation) to an integer from 1 to 3999. Raise `ValueError` for an empty string, an invalid character, or a non-canonical numeral such as `IIII` or `VX`.",
+      "prompt": "Write a Python function `roman_to_int(text: str) -> int` that converts an uppercase standard Roman numeral (I, V, X, L, C, D, M, subtractive notation) to an integer from 1 to 3999. Raise `ValueError` for an empty string, an invalid character, or a non-canonical numeral such as `IIII` or `VX`.\n\nReply with markdown containing exactly two fenced code blocks: first a ```python block with the implementation (and any imports it needs), then a ```python-tests block with pytest tests that import the function from src.main. Include type annotations. No other text.",
+      "hidden_test": "import pytest\nfrom solution import roman_to_int\n\ndef test_one():\n    assert roman_to_int(\"I\") == 1\n\ndef test_subtractive():\n    assert roman_to_int(\"IV\") == 4\n\ndef test_nine():\n    assert roman_to_int(\"IX\") == 9\n\ndef test_1994():\n    assert roman_to_int(\"MCMXCIV\") == 1994\n\ndef test_40():\n    assert roman_to_int(\"XL\") == 40\n\n@pytest.mark.parametrize(\"bad\", [\"\", \"ABC\", \"IIII\", \"VX\", \"MMMM\"])\ndef test_invalid(bad):\n    with pytest.raises(ValueError):\n        roman_to_int(bad)\n",
+      "check": "pytest: all hidden assertions pass on the extracted implementation",
+      "est_prompt_tokens": 159
+    },
+    {
+      "id": "C05",
+      "family": "coding",
+      "function": "flatten",
+      "spec": "Write a Python function `flatten(seq) -> list` that recursively flattens nested lists and tuples into a new list, preserving order. Non-list, non-tuple values are appended as they are. The input must not be mutated.",
+      "prompt": "Write a Python function `flatten(seq) -> list` that recursively flattens nested lists and tuples into a new list, preserving order. Non-list, non-tuple values are appended as they are. The input must not be mutated.\n\nReply with markdown containing exactly two fenced code blocks: first a ```python block with the implementation (and any imports it needs), then a ```python-tests block with pytest tests that import the function from src.main. Include type annotations. No other text.",
+      "hidden_test": "from solution import flatten\n\ndef test_nested():\n    assert flatten([1, [2, [3, 4]], [], 5]) == [1, 2, 3, 4, 5]\n\ndef test_empty_tuple():\n    assert flatten(()) == []\n\ndef test_tuples():\n    assert flatten([(1, 2), [3]]) == [1, 2, 3]\n\ndef test_strings_are_scalars():\n    assert flatten([\"ab\", [\"cd\"]]) == [\"ab\", \"cd\"]\n\ndef test_not_mutated():\n    data = [1, [2]]\n    flatten(data)\n    assert data == [1, [2]]\n",
+      "check": "pytest: all hidden assertions pass on the extracted implementation",
+      "est_prompt_tokens": 134
+    },
+    {
+      "id": "C06",
+      "family": "coding",
+      "function": "slugify",
+      "spec": "Write a Python function `slugify(text: str) -> str` that lowercases ASCII letters, replaces each run of characters that are not ASCII letters or digits with a single hyphen, and strips leading and trailing hyphens. It returns an empty string when nothing remains.",
+      "prompt": "Write a Python function `slugify(text: str) -> str` that lowercases ASCII letters, replaces each run of characters that are not ASCII letters or digits with a single hyphen, and strips leading and trailing hyphens. It returns an empty string when nothing remains.\n\nReply with markdown containing exactly two fenced code blocks: first a ```python block with the implementation (and any imports it needs), then a ```python-tests block with pytest tests that import the function from src.main. Include type annotations. No other text.",
+      "hidden_test": "from solution import slugify\n\ndef test_basic():\n    assert slugify(\"Hello, World!\") == \"hello-world\"\n\ndef test_spaces():\n    assert slugify(\"  A  B  \") == \"a-b\"\n\ndef test_only_separators():\n    assert slugify(\"---\") == \"\"\n\ndef test_empty():\n    assert slugify(\"\") == \"\"\n\ndef test_underscore():\n    assert slugify(\"a_b\") == \"a-b\"\n",
+      "check": "pytest: all hidden assertions pass on the extracted implementation",
+      "est_prompt_tokens": 148
+    },
+    {
+      "id": "C07",
+      "family": "coding",
+      "function": "is_balanced",
+      "spec": "Write a Python function `is_balanced(text: str) -> bool` that returns True if and only if the bracket characters `(`, `)`, `[`, `]`, `{`, `}` in `text` are correctly matched and nested. All other characters are ignored.",
+      "prompt": "Write a Python function `is_balanced(text: str) -> bool` that returns True if and only if the bracket characters `(`, `)`, `[`, `]`, `{`, `}` in `text` are correctly matched and nested. All other characters are ignored.\n\nReply with markdown containing exactly two fenced code blocks: first a ```python block with the implementation (and any imports it needs), then a ```python-tests block with pytest tests that import the function from src.main. Include type annotations. No other text.",
+      "hidden_test": "from solution import is_balanced\n\ndef test_all():\n    assert is_balanced(\"()[]{}\") is True\n\ndef test_nested():\n    assert is_balanced(\"([]{})\") is True\n\ndef test_mismatch():\n    assert is_balanced(\"(]\") is False\n\ndef test_crossed():\n    assert is_balanced(\"([)]\") is False\n\ndef test_unclosed():\n    assert is_balanced(\"(\") is False\n\ndef test_no_brackets():\n    assert is_balanced(\"no brackets\") is True\n\ndef test_text_wrapped():\n    assert is_balanced(\"{a[b(c)d]e}\") is True\n",
+      "check": "pytest: all hidden assertions pass on the extracted implementation",
+      "est_prompt_tokens": 136
+    },
+    {
+      "id": "C08",
+      "family": "coding",
+      "function": "merge_intervals",
+      "spec": "Write a Python function `merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]` that merges overlapping or endpoint-touching closed intervals and returns them sorted by start, as a list of tuples. An empty input returns `[]`. The input must not be mutated.",
+      "prompt": "Write a Python function `merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]` that merges overlapping or endpoint-touching closed intervals and returns them sorted by start, as a list of tuples. An empty input returns `[]`. The input must not be mutated.\n\nReply with markdown containing exactly two fenced code blocks: first a ```python block with the implementation (and any imports it needs), then a ```python-tests block with pytest tests that import the function from src.main. Include type annotations. No other text.",
+      "hidden_test": "from solution import merge_intervals\n\ndef test_overlap():\n    assert merge_intervals([(1, 3), (2, 6)]) == [(1, 6)]\n\ndef test_disjoint():\n    assert merge_intervals([(1, 2), (3, 4)]) == [(1, 2), (3, 4)]\n\ndef test_touching():\n    assert merge_intervals([(1, 2), (2, 3)]) == [(1, 3)]\n\ndef test_unsorted():\n    assert merge_intervals([(5, 6), (1, 2)]) == [(1, 2), (5, 6)]\n\ndef test_empty():\n    assert merge_intervals([]) == []\n\ndef test_tuple_elements():\n    assert all(isinstance(x, tuple) for x in merge_intervals([(1, 2)]))\n",
+      "check": "pytest: all hidden assertions pass on the extracted implementation",
+      "est_prompt_tokens": 147
+    },
+    {
+      "id": "C09",
+      "family": "coding",
+      "function": "binary_search",
+      "spec": "Write a Python function `binary_search(sorted_items: list[int], target: int) -> int` that returns the index of `target` in an ascending list, or -1 when it is absent. If there are duplicates, any matching index is acceptable. Do not use `list.index`.",
+      "prompt": "Write a Python function `binary_search(sorted_items: list[int], target: int) -> int` that returns the index of `target` in an ascending list, or -1 when it is absent. If there are duplicates, any matching index is acceptable. Do not use `list.index`.\n\nReply with markdown containing exactly two fenced code blocks: first a ```python block with the implementation (and any imports it needs), then a ```python-tests block with pytest tests that import the function from src.main. Include type annotations. No other text.",
+      "hidden_test": "from solution import binary_search\n\ndef test_found():\n    assert binary_search([1, 3, 5], 3) == 1\n\ndef test_absent():\n    assert binary_search([1, 3, 5], 4) == -1\n\ndef test_empty():\n    assert binary_search([], 1) == -1\n\ndef test_single():\n    assert binary_search([2], 2) == 0\n\ndef test_duplicates():\n    assert binary_search([1, 2, 2, 2, 3], 2) in (1, 2, 3)\n",
+      "check": "pytest: all hidden assertions pass on the extracted implementation",
+      "est_prompt_tokens": 143
+    },
+    {
+      "id": "C10",
+      "family": "coding",
+      "function": "rle_encode",
+      "spec": "Write a Python function `rle_encode(text: str) -> str` that run-length encodes the string: each maximal run of one character becomes that character followed by its decimal count. An empty string returns an empty string. Example: `aaabbc` becomes `a3b2c1`.",
+      "prompt": "Write a Python function `rle_encode(text: str) -> str` that run-length encodes the string: each maximal run of one character becomes that character followed by its decimal count. An empty string returns an empty string. Example: `aaabbc` becomes `a3b2c1`.\n\nReply with markdown containing exactly two fenced code blocks: first a ```python block with the implementation (and any imports it needs), then a ```python-tests block with pytest tests that import the function from src.main. Include type annotations. No other text.",
+      "hidden_test": "from solution import rle_encode\n\ndef test_basic():\n    assert rle_encode(\"aaabbc\") == \"a3b2c1\"\n\ndef test_no_runs():\n    assert rle_encode(\"abc\") == \"a1b1c1\"\n\ndef test_empty():\n    assert rle_encode(\"\") == \"\"\n\ndef test_long_run():\n    assert rle_encode(\"aaaa\") == \"a4\"\n\ndef test_alternating():\n    assert rle_encode(\"aabbaa\") == \"a2b2a2\"\n",
+      "check": "pytest: all hidden assertions pass on the extracted implementation",
+      "est_prompt_tokens": 143
+    }
+  ],
+  "research": [
+    {
+      "id": "R01",
+      "family": "research",
+      "source": "Between 3 March and 17 April 2024, the Meridian trial enrolled 128 adults. Seventeen participants withdrew before week four; the remaining participants completed all six visits.",
+      "question": "How many participants completed all six visits?",
+      "instruction": "Answer with only the number.",
+      "prompt": "Read the source text and answer the question exactly as instructed.\n\nSOURCE:\nBetween 3 March and 17 April 2024, the Meridian trial enrolled 128 adults. Seventeen participants withdrew before week four; the remaining participants completed all six visits.\n\nQUESTION: How many participants completed all six visits?\n\nINSTRUCTION: Answer with only the number.\nReply with only the requested answer - no explanation, no quotes, no extra words.",
+      "expected": "111",
+      "check": "exact: normalised whole draft == expected",
+      "est_prompt_tokens": 120
+    },
+    {
+      "id": "R02",
+      "family": "research",
+      "source": "The Zephyr protocol's second phase began on 9 October 2021 and ended on 21 February 2022.",
+      "question": "On what date did the second phase begin?",
+      "instruction": "Answer with only the date exactly as written in the source.",
+      "prompt": "Read the source text and answer the question exactly as instructed.\n\nSOURCE:\nThe Zephyr protocol's second phase began on 9 October 2021 and ended on 21 February 2022.\n\nQUESTION: On what date did the second phase begin?\n\nINSTRUCTION: Answer with only the date exactly as written in the source.\nReply with only the requested answer - no explanation, no quotes, no extra words.",
+      "expected": "9 October 2021",
+      "check": "exact: normalised whole draft == expected",
+      "est_prompt_tokens": 109
+    },
+    {
+      "id": "R03",
+      "family": "research",
+      "source": "In the 2023 survey, 240 of the 800 respondents reported using public transport daily.",
+      "question": "What percentage of respondents reported using public transport daily?",
+      "instruction": "Answer with only the number followed by the percent sign.",
+      "prompt": "Read the source text and answer the question exactly as instructed.\n\nSOURCE:\nIn the 2023 survey, 240 of the 800 respondents reported using public transport daily.\n\nQUESTION: What percentage of respondents reported using public transport daily?\n\nINSTRUCTION: Answer with only the number followed by the percent sign.\nReply with only the requested answer - no explanation, no quotes, no extra words.",
+      "expected": "30%",
+      "check": "exact: normalised whole draft == expected",
+      "est_prompt_tokens": 110
+    },
+    {
+      "id": "R04",
+      "family": "research",
+      "source": "The specimen weighed 48 grams before drying and 36 grams after drying.",
+      "question": "How many grams of water were lost during drying?",
+      "instruction": "Answer with only the number followed by the letter g (for example, 7g).",
+      "prompt": "Read the source text and answer the question exactly as instructed.\n\nSOURCE:\nThe specimen weighed 48 grams before drying and 36 grams after drying.\n\nQUESTION: How many grams of water were lost during drying?\n\nINSTRUCTION: Answer with only the number followed by the letter g (for example, 7g).\nReply with only the requested answer - no explanation, no quotes, no extra words.",
+      "expected": "12g",
+      "check": "exact: normalised whole draft == expected",
+      "est_prompt_tokens": 108
+    },
+    {
+      "id": "R05",
+      "family": "research",
+      "source": "Of the three sites - Aldergrove, Bellwether and Cinderford - only Cinderford exceeded the 250-unit threshold, reaching 287 units.",
+      "question": "Which site exceeded the 250-unit threshold?",
+      "instruction": "Answer with only the site name as spelled in the source.",
+      "prompt": "Read the source text and answer the question exactly as instructed.\n\nSOURCE:\nOf the three sites - Aldergrove, Bellwether and Cinderford - only Cinderford exceeded the 250-unit threshold, reaching 287 units.\n\nQUESTION: Which site exceeded the 250-unit threshold?\n\nINSTRUCTION: Answer with only the site name as spelled in the source.\nReply with only the requested answer - no explanation, no quotes, no extra words.",
+      "expected": "Cinderford",
+      "check": "exact: normalised whole draft == expected",
+      "est_prompt_tokens": 115
+    },
+    {
+      "id": "R06",
+      "family": "research",
+      "source": "The ferry departed the harbour at 06:40 and arrived at the far pier at 09:25.",
+      "question": "How many minutes did the ferry journey take?",
+      "instruction": "Answer with only the number of minutes.",
+      "prompt": "Read the source text and answer the question exactly as instructed.\n\nSOURCE:\nThe ferry departed the harbour at 06:40 and arrived at the far pier at 09:25.\n\nQUESTION: How many minutes did the ferry journey take?\n\nINSTRUCTION: Answer with only the number of minutes.\nReply with only the requested answer - no explanation, no quotes, no extra words.",
+      "expected": "165",
+      "check": "exact: normalised whole draft == expected",
+      "est_prompt_tokens": 101
+    },
+    {
+      "id": "R07",
+      "family": "research",
+      "source": "In the comparison, the Kestrel-3 model reached 87.4 accuracy, while the older Harrier-2 reached 82.1.",
+      "question": "Which model had the higher accuracy?",
+      "instruction": "Answer with only the model name as spelled in the source.",
+      "prompt": "Read the source text and answer the question exactly as instructed.\n\nSOURCE:\nIn the comparison, the Kestrel-3 model reached 87.4 accuracy, while the older Harrier-2 reached 82.1.\n\nQUESTION: Which model had the higher accuracy?\n\nINSTRUCTION: Answer with only the model name as spelled in the source.\nReply with only the requested answer - no explanation, no quotes, no extra words.",
+      "expected": "Kestrel-3",
+      "check": "exact: normalised whole draft == expected",
+      "est_prompt_tokens": 107
+    },
+    {
+      "id": "R08",
+      "family": "research",
+      "source": "The Nacre database was first released in 2017; its second major version shipped in 2019, and version 3.0 shipped in 2022.",
+      "question": "In what year did version 3.0 ship?",
+      "instruction": "Answer with only the four-digit year.",
+      "prompt": "Read the source text and answer the question exactly as instructed.\n\nSOURCE:\nThe Nacre database was first released in 2017; its second major version shipped in 2019, and version 3.0 shipped in 2022.\n\nQUESTION: In what year did version 3.0 ship?\n\nINSTRUCTION: Answer with only the four-digit year.\nReply with only the requested answer - no explanation, no quotes, no extra words.",
+      "expected": "2022",
+      "check": "exact: normalised whole draft == expected",
+      "est_prompt_tokens": 109
+    },
+    {
+      "id": "R09",
+      "family": "research",
+      "source": "Samples were incubated at 37 degrees Celsius for 45 minutes, then held at 4 degrees Celsius for 11 hours.",
+      "question": "For how many minutes were the samples held at 4 degrees Celsius?",
+      "instruction": "Answer with only the number of minutes.",
+      "prompt": "Read the source text and answer the question exactly as instructed.\n\nSOURCE:\nSamples were incubated at 37 degrees Celsius for 45 minutes, then held at 4 degrees Celsius for 11 hours.\n\nQUESTION: For how many minutes were the samples held at 4 degrees Celsius?\n\nINSTRUCTION: Answer with only the number of minutes.\nReply with only the requested answer - no explanation, no quotes, no extra words.",
+      "expected": "660",
+      "check": "exact: normalised whole draft == expected",
+      "est_prompt_tokens": 115
+    },
+    {
+      "id": "R10",
+      "family": "research",
+      "source": "The committee comprised 9 women and 15 men.",
+      "question": "What was the ratio of women to men, reduced to lowest terms?",
+      "instruction": "Answer with only the two numbers separated by a colon, with no spaces (for example, 1:2).",
+      "prompt": "Read the source text and answer the question exactly as instructed.\n\nSOURCE:\nThe committee comprised 9 women and 15 men.\n\nQUESTION: What was the ratio of women to men, reduced to lowest terms?\n\nINSTRUCTION: Answer with only the two numbers separated by a colon, with no spaces (for example, 1:2).\nReply with only the requested answer - no explanation, no quotes, no extra words.",
+      "expected": "3:5",
+      "check": "exact: normalised whole draft == expected",
+      "est_prompt_tokens": 111
+    }
+  ],
+  "instruction": [
+    {
+      "id": "I01",
+      "family": "instruction",
+      "prompt": "Reply with exactly this text and nothing else: READY-7",
+      "check": {
+        "kind": "exact",
+        "expected": "READY-7"
+      },
+      "check_description": "deterministic: {\"kind\": \"exact\", \"expected\": \"READY-7\"}",
+      "est_prompt_tokens": 15
+    },
+    {
+      "id": "I02",
+      "family": "instruction",
+      "prompt": "Reply with the integers 1 through 5 separated by commas with no spaces, and nothing else.",
+      "check": {
+        "kind": "exact",
+        "expected": "1,2,3,4,5"
+      },
+      "check_description": "deterministic: {\"kind\": \"exact\", \"expected\": \"1,2,3,4,5\"}",
+      "est_prompt_tokens": 27
+    },
+    {
+      "id": "I03",
+      "family": "instruction",
+      "prompt": "Reply with exactly three lines and nothing else: the first line ALPHA, the second line BETA, the third line GAMMA.",
+      "check": {
+        "kind": "lines",
+        "expected": [
+          "ALPHA",
+          "BETA",
+          "GAMMA"
+        ]
+      },
+      "check_description": "deterministic: {\"kind\": \"lines\", \"expected\": [\"ALPHA\", \"BETA\", \"GAMMA\"]}",
+      "est_prompt_tokens": 34
+    },
+    {
+      "id": "I04",
+      "family": "instruction",
+      "prompt": "Reply with only a JSON object containing the keys \"a\" and \"b\" with integer values 1 and 2, in any order. No other text.",
+      "check": {
+        "kind": "json_eq",
+        "expected": {
+          "a": 1,
+          "b": 2
+        }
+      },
+      "check_description": "deterministic: {\"kind\": \"json_eq\", \"expected\": {\"a\": 1, \"b\": 2}}",
+      "est_prompt_tokens": 38
+    },
+    {
+      "id": "I05",
+      "family": "instruction",
+      "prompt": "Reply with exactly five lowercase English words separated by single spaces, each beginning with the letter s, and nothing else.",
+      "check": {
+        "kind": "words",
+        "count": 5,
+        "lowercase": true,
+        "startswith": "s"
+      },
+      "check_description": "deterministic: {\"kind\": \"words\", \"count\": 5, \"lowercase\": true, \"startswith\": \"s\"}",
+      "est_prompt_tokens": 35
+    },
+    {
+      "id": "I06",
+      "family": "instruction",
+      "prompt": "Reply with exactly two lowercase English words separated by one space, and do not use the letter e anywhere in your reply.",
+      "check": {
+        "kind": "words",
+        "count": 2,
+        "lowercase": true,
+        "forbidden_letter": "e"
+      },
+      "check_description": "deterministic: {\"kind\": \"words\", \"count\": 2, \"lowercase\": true, \"forbidden_letter\": \"e\"}",
+      "est_prompt_tokens": 37
+    },
+    {
+      "id": "I07",
+      "family": "instruction",
+      "prompt": "Reply with the letter X repeated 7 times with no spaces and nothing else.",
+      "check": {
+        "kind": "exact",
+        "expected": "XXXXXXX"
+      },
+      "check_description": "deterministic: {\"kind\": \"exact\", \"expected\": \"XXXXXXX\"}",
+      "est_prompt_tokens": 23
+    },
+    {
+      "id": "I08",
+      "family": "instruction",
+      "prompt": "Reply with exactly this text and nothing else, including the punctuation: Hello, World!",
+      "check": {
+        "kind": "exact",
+        "expected": "Hello, World!"
+      },
+      "check_description": "deterministic: {\"kind\": \"exact\", \"expected\": \"Hello, World!\"}",
+      "est_prompt_tokens": 23
+    },
+    {
+      "id": "I09",
+      "family": "instruction",
+      "prompt": "Reply with only a JSON array containing the integers 10 and 20 in that order, and nothing else.",
+      "check": {
+        "kind": "json_eq",
+        "expected": [
+          10,
+          20
+        ]
+      },
+      "check_description": "deterministic: {\"kind\": \"json_eq\", \"expected\": [10, 20]}",
+      "est_prompt_tokens": 29
+    },
+    {
+      "id": "I10",
+      "family": "instruction",
+      "prompt": "Reply with exactly four lines and nothing else: line 1 is a, line 2 is bb, line 3 is ccc, line 4 is dddd.",
+      "check": {
+        "kind": "lines",
+        "expected": [
+          "a",
+          "bb",
+          "ccc",
+          "dddd"
+        ]
+      },
+      "check_description": "deterministic: {\"kind\": \"lines\", \"expected\": [\"a\", \"bb\", \"ccc\", \"dddd\"]}",
+      "est_prompt_tokens": 37
+    }
+  ]
+}

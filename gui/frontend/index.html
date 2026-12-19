@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<!-- /peerforge-adverge-research/gui/frontend/index.html -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Assets resolve from the site root so a deep link (/runs, /observatory)
+       loads the same theme and modules as the hub. Without this, any
+       destination route renders unstyled and every panel shows at once. -->
+  <base href="/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'">
+  <title>PeerForge Adverge</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="density.css">
+  <link rel="stylesheet" href="pf-doc-style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="pf-skip" href="#main" data-i18n="app.skip" data-i18n-title="app.skip_hint" title="Skip to main content — moves focus past the header and the rail; use once per page">Skip to main content</a>
+
+  <header class="pf-header" aria-label="Destinations and run state">
+    <a class="pf-brand" href="/research" title="Research — the destination a new session starts on">PeerForge Adverge</a>
+    <nav class="pf-header-nav" aria-label="Primary" data-i18n-aria="nav.primary">
+      <a href="/research" data-destination="research" data-i18n="nav.research"
+         data-i18n-title="nav.research.hint" title="Research — Start, inspect and steer research runs">Research</a>
+      <a href="/runs" data-destination="runs" data-i18n="nav.runs"
+         data-i18n-title="nav.runs.hint" title="Runs — Live agents, phases, traces and verification">Runs</a>
+      <a href="/library" data-destination="library" data-i18n="nav.library"
+         data-i18n-title="nav.library.hint" title="Library — Knowledge, compounding, skills and reports">Library</a>
+      <a href="/observatory" data-destination="observatory" data-i18n="nav.observatory"
+         data-i18n-title="nav.observatory.hint" title="Observatory — Patterns, metrics, integrity and architecture">Observatory</a>
+      <a href="/settings" data-destination="settings" data-i18n="nav.settings"
+         data-i18n-title="nav.settings.hint" title="Settings — Providers, routing, budgets and appearance">Settings</a>
+      <a href="/docs/user-guide/" data-i18n="nav.guide"
+         data-i18n-title="nav.guide.hint" title="User guide — the illustrated walkthrough, printable PDF, Markdown and generated reference">Guide</a>
+    </nav>
+    <span class="pf-run-runtime" id="pf-run-runtime" hidden role="status"
+          aria-live="polite" title="Live sub-agents and background jobs in this run"></span>
+    <span class="pf-run-indicator" id="pf-run-indicator" aria-live="polite"
+          data-i18n="status.idle" data-i18n-title="app.run_indicator_hint" title="Current run state — read from the launcher's record, not a liveness probe">idle</span>
+    <button type="button" class="pf-command" id="pf-command"
+            title="Command palette (Ctrl/Cmd+K) — jumps to any panel by name; use it once you know which panel you want">Ctrl K</button>
+    <button type="button" class="pf-theme-toggle" id="pf-theme-toggle"
+            data-i18n="theme.label" data-i18n-title="theme.hint"
+            title="Theme — cycles dark, light, then follow the operating system; stored in this browser only">Theme</button>
+    <select id="locale-switcher" class="pf-locale" aria-label="Language" data-i18n-title="locale.hint"
+            title="Language — translates the header, rail, hub frame and status strip; some panel copy stays English">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+  </header>
+
+  <!-- PART 358 §358.2: the header vitals band. One cell per fact for the active
+       destination — micro-label above a tabular value, toned left edge, and the
+       route the number was read from in the tooltip. It is a band rather than a
+       second row inside .pf-header so it can scroll on a narrow viewport
+       without pushing the destination links off screen. -->
+  <div class="pf-vitals" id="pf-vitals" aria-label="Vitals for this destination" hidden></div>
+
+  <div class="pf-layout">
+    <aside class="pf-rail" aria-label="Panels for the active destination"></aside>
+
+    <main class="pf-main" id="main" tabindex="-1" aria-label="Active surface">
+      <section class="pf-view" data-destination="research" aria-label="Research">
+        <div id="pf-hub-research" class="pf-hub-host"></div>
+        <div id="pf-sources-host" class="pf-sources-host" aria-label="Curated sources workspace"></div>
+        <div class="pf-mounts" id="pf-mounts-research">
+          <section id="panel-research" data-panel="research" data-i18n="panels.research.title" class="pf-panel pf-research-panel" aria-label="Research panel">
+        <h2 class="pf-research-header">Research workbench <button type="button" data-role="toggle" data-i18n="ui.toggle" aria-label="Collapse research panel" title="Collapse research panel — The plan, report, evidence and loop state of this investigation.">Toggle</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <!-- PART 365: the rail calls this panel "Ask and run" and the hub's first step is
+             "Describe". This form is the input that promise needed; the body below stays
+             the loop's own renderer and is replaced on every frame, so the form never
+             lives inside it. -->
+        <form data-role="ask" class="pf-ask" autocomplete="off" novalidate>
+          <label class="pf-ask-label" for="pf-ask-task" data-i18n="research.ask.label">What should it investigate?</label>
+          <textarea id="pf-ask-task" name="task" rows="3" maxlength="20000"
+                    title="Task — state what to investigate; the mode below decides agents, critique rounds and verification"></textarea>
+          <p class="pf-hint" data-role="ask-counter" aria-live="off"></p>
+          <div class="pf-ask-row">
+            <div class="pf-ask-controls" role="group" aria-label="Run settings">
+              <label for="pf-ask-mode" data-i18n="research.ask.mode">AC mode</label>
+              <select id="pf-ask-mode" name="mode"
+                      title="AC mode — sets how many agents, critique rounds and verification passes the run uses; the selection is sent with the form and is not written to the URL"><option value="swarm_convergence" title="Agents critique each other in parallel until they agree. Default.">Swarm · Convergence</option></select>
+              <label class="pf-ask-toggle" for="pf-ask-utility"
+                     title="AC for utilities — routes a registered utility call through the selected mode's utility role; off keeps the normal route">
+                <input type="checkbox" id="pf-ask-utility" name="utility" />
+                <span data-i18n="research.ask.utility">AC for utilities</span>
+              </label>
+              <label for="pf-ask-depth" data-i18n="research.ask.depth">Effort</label>
+              <select id="pf-ask-depth" name="depth" title="Effort — research depth (Standard uses the configured fetch ceiling; Deep doubles it for this run). This is not the model’s thinking/reasoning effort; that is a provider/model default today.">
+                <option value="standard" data-i18n="research.depth.standard">Standard</option>
+                <option value="deep" data-i18n="research.depth.deep">Deep</option>
+              </select>
+            </div>
+            <div class="pf-ask-actions" role="group" aria-label="Run actions">
+              <a class="pf-ask-plan-link pf-btn pf-btn-ghost" href="/settings#agents" data-role="ask-agent-plan-link"
+                 title="Plan agents — opens the Agents page in Settings; edits there are saved only when you press Save">Plan agents</a>
+              <button type="submit" class="pf-ask-submit pf-btn pf-btn-primary" data-role="ask-submit" data-i18n="research.ask.submit"
+                      title="Ask and run — sends the task and mode above; disabled until a task is written">Ask and run</button>
+              <button type="button" class="pf-ask-stop pf-btn pf-btn-outline" data-role="ask-stop" data-i18n="research.ask.stop" hidden
+                      title="Stop — ends the active run and keeps its draft and evidence for review">Stop</button>
+              <button type="button" class="pf-ask-inject pf-btn pf-btn-secondary" data-role="ask-inject" hidden
+                      title="Inject follow-up — the loop consumes it at the next round boundary; history is kept">Inject</button>
+            </div>
+          </div>
+          <p class="pf-ask-route" data-role="ask-route">
+            <span data-i18n="research.ask.model">Model</span>
+            <a href="/settings#providers" data-role="ask-model-route"
+               title="Retrieval calls no model until synthesis; the selected mode's synthesis panel reads the provider route saved here">Settings · Providers &amp; routing</a>
+          </p>
+          <!-- The mode select is shared with the AC engine, but the research
+               loop now executes the selected mode as a synthesis panel: the
+               mode changes how many grounded drafts/revisions are attempted. -->
+          <p class="pf-hint" data-role="ask-mode-note"
+             data-i18n="research.ask.mode_note">Modes shape the panel. Sequential dispatches an ordered harness chain. Gates never relax.</p>
+          <!-- PART 401: the stage matrix is rendered from /modes (`stages`),
+               not from a second list in the page. Only M stages get a select;
+               deterministic/external gates are stated as gates, not controls. -->
+          <div class="pf-stage-matrix" data-role="ask-stage-matrix" hidden></div>
+          <details class="pf-ask-options">
+            <summary data-i18n="research.ask.options">Options — defaults: Web + Academic, prose, live</summary>
+            <label for="pf-ask-category" data-i18n="research.ask.category">Category</label>
+            <input id="pf-ask-category" name="category" value="general"
+                   title="Category — a label stored with the task for later filtering; general is the default" />
+            <label for="pf-ask-agents" data-role="ask-agents-label" data-i18n="research.ask.agents">Agents (blank: the pool)</label>
+            <input id="pf-ask-agents" name="agents"
+                   title="Agents — how many agents to draw from the pool; blank uses the configured pool" />
+            <!-- PART 374 (plan §6.6.1): the sequence strip lives inside the composer, directly
+                 below the input it reinterprets. It is hidden for every mode except
+                 Swarm · Sequential, where the same input is relabelled "ordered sequence" and
+                 posts `sequence`, never `agents`. The controls use the existing dense grammar
+                 (`.pf-ask-row` wrapping, `.pf-badge` pills, the one control type scale), so no new
+                 colour, font size or fixed-width panel is introduced. -->
+            <p class="pf-hint" data-role="ask-sequence-help" hidden
+               data-i18n="research.ask.sequence.input_hint">One harness per step, in order. Needs at least two.</p>
+            <div class="pf-ask-sequence" data-role="ask-sequence" hidden
+                 aria-describedby="pf-ask-sequence-status pf-ask-sequence-error">
+              <p class="pf-micro" data-role="ask-sequence-summary" aria-live="polite"></p>
+              <div class="pf-ask-row" data-role="ask-sequence-chips" role="list"
+                   aria-label="Selected harnesses in order"
+                   aria-describedby="pf-ask-sequence-status pf-ask-sequence-error"></div>
+              <div class="pf-ask-row" data-role="ask-sequence-add-row" hidden>
+                <label for="pf-ask-sequence-add" data-i18n="research.ask.sequence.add">Add harness</label>
+                <select id="pf-ask-sequence-add" data-role="ask-sequence-add"></select>
+                <button type="button" data-role="ask-sequence-add-button" data-i18n="research.ask.sequence.add_button">Add</button>
+                <button type="button" data-role="ask-sequence-refresh" data-i18n="research.ask.sequence.refresh">Re-read the active pool</button>
+              </div>
+              <p class="pf-hint" data-role="ask-sequence-status" id="pf-ask-sequence-status" aria-live="polite"></p>
+              <p class="pf-hint" data-role="ask-sequence-error" id="pf-ask-sequence-error" role="alert"></p>
+              <div class="pf-ask-row" data-role="ask-sequence-actions">
+                <button type="button" class="pf-ask-stop" data-role="ask-sequence-stop"
+                        data-i18n="research.ask.sequence.stop_chain" hidden>Stop chain</button>
+                <button type="button" class="pf-ask-submit" data-role="ask-sequence-apply"
+                        data-i18n="research.ask.sequence.apply" hidden>Apply</button>
+                <span class="pf-hint" data-role="ask-sequence-apply-reason"></span>
+              </div>
+              <p class="pf-hint" data-role="ask-sequence-run" aria-live="polite"></p>
+            </div>
+            <fieldset class="pf-ask-sources" name="source_types">
+              <legend data-i18n="research.ask.sources" title="Where to look — the retrieval gate applies this before an agent runs. Web and Academic are the defaults; the rest widen the search.">Where to look</legend>
+              <label><input type="checkbox" name="source_types" value="web" checked><span data-i18n="research.source.web">Web</span></label>
+              <label><input type="checkbox" name="source_types" value="academic" checked><span data-i18n="research.source.academic">Academic</span></label>
+              <label><input type="checkbox" name="source_types" value="biomedical"><span data-i18n="research.source.biomedical">Biomedical</span></label>
+              <label><input type="checkbox" name="source_types" value="clinical_trials"><span data-i18n="research.source.clinical_trials">Trials</span></label>
+              <label><input type="checkbox" name="source_types" value="regulatory"><span data-i18n="research.source.regulatory">Regulatory</span></label>
+              <label><input type="checkbox" name="source_types" value="library"><span data-i18n="research.source.library">Library</span></label>
+              <label><input type="checkbox" name="source_types" value="user_documents"><span data-i18n="research.source.user_documents">Your documents</span></label>
+            </fieldset>
+            <label for="pf-ask-output" data-i18n="research.ask.output">Output</label>
+            <select id="pf-ask-output" name="output_format" title="Output — prose, an extracted table, or both">
+              <option value="prose" data-i18n="research.output.prose">Prose</option>
+              <option value="table" data-i18n="research.output.table">Table</option>
+              <option value="both" data-i18n="research.output.both">Both</option>
+            </select>
+            <label for="pf-ask-run-mode" data-i18n="research.ask.run_mode">Run mode</label>
+            <select id="pf-ask-run-mode" name="run_mode" title="Run mode — live follows the run; background detaches; auto-kill stops at the run budget">
+              <option value="live" data-i18n="research.run_mode.live">Live</option>
+              <option value="background" data-i18n="research.run_mode.background">Background</option>
+              <option value="auto_kill" data-i18n="research.run_mode.auto_kill">Auto-kill</option>
+            </select>
+          </details>
+          <p class="pf-state" data-role="ask-status" aria-live="polite"></p>
+          <p class="pf-hint" data-role="ask-agent-plan-summary" aria-live="polite"></p>
+          <div data-role="ask-plan" class="pf-ask-plan" hidden></div>
+        </form>
+        <!-- Directly under the composer: the run this page started (or the run
+             that already holds the lock), with phase, stage progress, elapsed
+             time and the newest stage event. It is the immediate evidence a
+             click produced something, before the panel's next stream frame. -->
+        <div data-role="ask-activity" class="pf-ask-activity" aria-live="polite" hidden></div>
+        <!-- PART 373: tree | report | evidence. The shell already has three
+             panes; this is the same grammar inside the Research subject. It
+             owns no stream and no state: research-panel.js dispatches the
+             status frame, and the workbench reads the two artifacts. -->
+        <!-- PART 385: the spine the run is on. It reads the same status frame
+             the panel reads, and selecting a stage filters the terminal log
+             under it; it is not a second stream or a second source of truth. -->
+        <div data-role="pipeline" class="pf-pipeline-host" aria-label="Research pipeline"></div>
+        <div data-role="workbench" class="pf-workbench-host" aria-label="Research workbench"></div>
+        <div data-role="body" class="pf-research-body"><ul class="pf-list" data-role="list"></ul></div>
+      </section>
+        </div>
+      </section>
+      <section class="pf-view" data-destination="runs" aria-label="Runs">
+        <div id="pf-hub-runs" class="pf-hub-host"></div>
+        <div class="pf-mounts" id="pf-mounts-runs">
+          <section id="panel-collab" data-panel="collab" data-i18n="panels.collab.title" class="pf-panel pf-collab-panel" aria-label="Collaboration panel">
+        <h2 class="pf-collab-header">Collaboration <button type="button" data-role="toggle" data-i18n="ui.toggle" aria-label="Collapse collaboration panel" title="Collapse collaboration panel — Peer sessions and shared branches. Open when another operator is working here.">Toggle</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="body" class="pf-collab-body"><ul class="pf-list" data-role="list"></ul></div>
+      </section>
+          <section id="panel-admission" data-panel="admission" data-i18n="panels.admission.title" class="pf-panel pf-admission-panel" aria-label="Admission gate panel">
+        <h2 class="pf-admission-header">Admission Gate <button type="button" data-role="toggle" data-i18n="ui.toggle" aria-label="Collapse admission panel" title="Collapse admission panel — Which candidates entered the run and why. Open when something was rejected.">Toggle</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="body" class="pf-admission-body"><ul class="pf-list" data-role="list"></ul></div>
+      </section>
+          <section id="panel-agents-view" data-panel="agents-view" class="pf-panel pf-agents-panel" aria-label="Agents panel">
+        <h2 class="pf-agents-header">Agents</h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="pf-agents-body" class="pf-agents-body"></div>
+        <div data-role="pf-swarm-map" class="pf-swarm-map-host"></div>
+        <div data-role="pf-recent-runs" class="pf-recent-runs-host"></div>
+      </section>
+        </div>
+      </section>
+      <section class="pf-view" data-destination="library" aria-label="Library">
+        <div id="pf-hub-library" class="pf-hub-host"></div>
+        <div class="pf-mounts" id="pf-mounts-library">
+          <section id="panel-docs" data-panel="docs" data-i18n="panels.docs.title" class="pf-panel pf-docs-panel" aria-label="Docs panel">
+        <h2 class="pf-docs-header">Docs <button type="button" data-role="toggle" data-i18n="ui.toggle" aria-label="Collapse docs panel" title="Collapse docs panel — Generated wiki and reports. Open to read what the last run produced.">Toggle</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="body" class="pf-docs-body"><ul class="pf-list" data-role="list"></ul></div>
+      </section>
+          <section id="panel-scheduled-compaction" data-panel="scheduled-compaction" data-i18n="panels.compaction.title" class="pf-panel pf-schedule-panel" aria-label="Scheduled compaction panel">
+        <h2 class="pf-schedule-header">Scheduled Compaction <button type="button" data-role="toggle" data-i18n="ui.toggle" aria-label="Collapse compaction panel" title="Collapse compaction panel — Compaction jobs and their schedule. Open when memory cost climbs.">Toggle</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="body" class="pf-schedule-body"><ul class="pf-list" data-role="list"></ul></div>
+      </section>
+        </div>
+      </section>
+      <section class="pf-view" data-destination="observatory" aria-label="Observatory">
+        <div id="pf-hub-observatory" class="pf-hub-host"></div>
+        <div class="pf-mounts" id="pf-mounts-observatory">
+          <section id="panel-observability" data-panel="observability" data-i18n="panels.observability.title" class="pf-panel pf-observability-panel" aria-label="Observability panel">
+        <h2 class="pf-observability-header">Observability <button type="button" data-role="toggle" data-i18n="ui.toggle" aria-label="Collapse observability panel" title="Collapse observability panel — Health, throughput and cost for every run. Open when a number looks wrong.">Toggle</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="body" class="pf-observability-body"><ul class="pf-list" data-role="list"></ul></div>
+      </section>
+          <section id="panel-security-supply-chain" data-panel="security-supply-chain" data-i18n="panels.security.title" class="pf-panel pf-security-panel" aria-label="Security supply chain panel">
+        <h2 class="pf-security-header">Security Supply Chain <button type="button" data-role="toggle" data-i18n="ui.toggle" aria-label="Collapse security panel" title="Collapse security panel — Dependency and feed risk. Open before shipping generated code.">Toggle</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="body" class="pf-security-body"><ul class="pf-list" data-role="list"></ul></div>
+      </section>
+          <section id="panel-distributed" data-panel="distributed" data-i18n="panels.distributed.title" class="pf-panel pf-distributed-panel" aria-label="Distributed inference panel">
+        <h2 class="pf-distributed-header">Distributed Inference <button type="button" data-role="toggle" data-i18n="ui.toggle" aria-label="Collapse distributed panel" title="Collapse distributed panel — Remote inference workers and their state. Open when a local GPU is short.">Toggle</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="body" class="pf-distributed-body"><ul class="pf-list" data-role="list"></ul></div>
+      </section>
+          <section id="panel-chaos" data-panel="chaos" data-i18n="panels.chaos.title" class="pf-panel pf-chaos-panel" aria-label="Chaos engineering panel">
+        <h2 class="pf-chaos-header">Chaos Engineering <button type="button" data-role="toggle" data-i18n="ui.toggle" aria-label="Collapse chaos panel" title="Collapse chaos panel — Fault-injection results. Open after an unexplained failure.">Toggle</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="body" class="pf-chaos-body"><ul class="pf-list" data-role="list"></ul></div>
+      </section>
+          <section id="panel-testing" data-panel="testing" data-i18n="panels.testing.title" class="pf-panel pf-testing-panel" aria-label="Testing panel">
+        <h2 class="pf-testing-header">Testing <button type="button" data-role="toggle" data-i18n="ui.toggle" aria-label="Collapse testing panel" title="Collapse testing panel — Test suites and their last verdicts. Open when verification is red.">Toggle</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="body" class="pf-testing-body"><ul class="pf-list" data-role="list"></ul></div>
+      </section>
+          <section id="panel-integrity" data-panel="integrity" class="pf-panel" aria-label="Execution integrity panel">
+        <h2 class="pf-integrity-header">Execution Integrity <button type="button" data-role="refresh" aria-label="Reload the integrity panel" title="Reload the integrity panel — re-reads the excluded-vendor check, pool independence, the artifact chain and the run's violations">Reload</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="body" class="pf-integrity-body"></div>
+      </section>
+          <section id="panel-architecture" data-panel="architecture" class="pf-panel" aria-label="Architecture panel">
+        <h2 class="pf-arch-header">Architecture <button type="button" data-role="refresh" aria-label="Reload the architecture panel" title="Reload the architecture panel — re-reads the module graph after a change">Reload</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="body" class="pf-arch-body"></div>
+      </section>
+        </div>
+      </section>
+      <section class="pf-view" data-destination="settings" aria-label="Settings">
+        <div id="pf-hub-settings" class="pf-hub-host"></div>
+        <div class="pf-mounts" id="pf-mounts-settings">
+          <section id="panel-settings" data-panel="settings" class="pf-panel pf-settings-panel" aria-label="Settings panel">
+        <h2 class="pf-settings-header">Configuration <button type="button" data-role="toggle" data-i18n="ui.toggle" aria-label="Collapse settings panel" title="Collapse settings panel — Every setting this build reads, by section. Open when a default is wrong for your machine.">Toggle</button></h2>
+        <div data-role="body" class="pf-settings-body"><div id="pf-settings-panel" class="pf-settings-page-host"></div></div>
+      </section>
+          <section id="panel-dx" data-panel="dx" data-i18n="panels.dx.title" class="pf-panel pf-dx-panel" aria-label="Developer experience panel">
+        <h2 class="pf-dx-header">Developer Experience <button type="button" data-role="toggle" data-i18n="ui.toggle" aria-label="Collapse developer experience panel" title="Collapse developer experience panel — Linters, formatters and editor hooks. Open when generated code will not build.">Toggle</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="body" class="pf-dx-body"><ul class="pf-list" data-role="list"></ul></div>
+      </section>
+          <section id="panel-deployment" data-panel="deployment" data-i18n="panels.deployment.title" class="pf-panel pf-deploy-panel" aria-label="Deployment panel">
+        <h2 class="pf-deploy-header">Deployment <button type="button" data-role="toggle" data-i18n="ui.toggle" aria-label="Collapse deployment panel" title="Collapse deployment panel — Packaging and install targets. Open only when you are shipping.">Toggle</button></h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="body" class="pf-deploy-body"><ul class="pf-list" data-role="list"></ul></div>
+      </section>
+          <section id="panel-matrix-config" data-panel="matrix-config" class="pf-panel pf-matrix-panel" aria-label="Matrix configuration panel">
+        <h2 class="pf-matrix-header">Matrix</h2>
+        <p class="pf-state" data-role="state" aria-live="polite">loading</p>
+        <div data-role="pf-agents-body" class="pf-matrix-body"></div>
+      </section>
+        </div>
+      </section>
+    </main>
+
+    <aside class="pf-inspector" aria-label="Inspector">
+      <h2 class="pf-micro">Inspector</h2>
+      <p class="pf-row-meta" title="Select a row or a rail link to see what it holds. Actions that need a selection live here rather than in a toolbar, so nothing on this page is dead until you pick something.">
+        Select a row or a rail link to see what it holds. Actions that need a
+        selection live here rather than in a toolbar, so nothing on this page is
+        dead until you pick something.
+      </p>
+    </aside>
+  </div>
+
+  <footer class="pf-statusbar" aria-label="Run facts">
+    <span id="pf-status-run" data-i18n-title="status.run_hint"
+          title="Run state — read from the research status route; a live run shows running">run: idle</span>
+    <span id="pf-status-task" data-i18n-title="status.workspace_hint"
+          title="Workspace — the recorded directory every surface reads">workspace: none</span>
+    <span id="pf-status-providers" data-i18n-title="status.providers_hint"
+          title="Providers — how many configured providers have a key present">providers: unknown</span>
+    <span id="pf-status-destination" data-i18n-title="status.destination_hint"
+          title="Destination — the one you are on; press g then r/n/l/o/s to switch">destination: research</span>
+    <!-- PART 358 §358.21: which build this page is. Two consoles can run at once
+         (a packaged service and a checkout), and a tab that cannot name its
+         build cannot be told from the one that was replaced an hour ago. -->
+    <span id="pf-status-build" class="pf-build-stamp"
+          title="Build — the commit and tree this console was served from">build: reading</span>
+  </footer>
+
+  <script src="runtime-chip.js"></script>
+  <script src="tip.js"></script>
+  <script src="nav.js"></script>
+  <script src="rail-tiers.js"></script>
+  <script src="hub.js"></script>
+  <script src="shell.js"></script>
+  <script src="vitals.js"></script>
+  <script src="trace-panel.js"></script>
+  <script src="sources-workspace.js"></script>
+  <script src="agents-region.js"></script>
+  <script src="matrix-editor.js"></script>
+  <script src="panel-modules.js"></script>
+  <script src="settings-map.js"></script>
+  <script src="agent-plan-panel.js"></script>
+  <script src="settings-page.js"></script>
+  <script src="swarm-map.js"></script>
+  <script src="agents-panels.js"></script>
+  <script src="pf-dialog.js"></script>
+  <script src="research-panel.js"></script>
+  <script src="vendor/temml.min.js"></script>
+  <script src="pf-doc-style.js"></script>
+  <script src="research-workbench.js"></script>
+  <script src="pipeline.js"></script>
+  <script src="ask-composer.js"></script>
+  <script src="panels.js"></script>
+  <script src="toast.js"></script>
+  <script src="v96-statusbar.js"></script>
+  <script src="integrity-panel.js"></script>
+  <script src="architecture-panel.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n.js"></script>
+  <script src="http.js"></script>
+  <script src="palette.js"></script>
+  <script src="progress-dock.js"></script>
+  <script src="boot.js"></script>
+</body>
+</html>

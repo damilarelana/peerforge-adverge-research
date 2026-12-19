@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant Adapter
+    participant Registry as Activity registry
+    participant Log as tasks/id/runtime/events.jsonl
+    participant Server
+    participant GUI
+    Adapter->>Registry: unit(kind, label, owner)
+    Registry-->>Log: unit_created / unit_started
+    Adapter->>Registry: progress(line), append_output(chunk)
+    Registry-->>Log: unit_progress
+    Adapter->>Registry: settle(completed or failed)
+    Registry-->>Log: unit_settled (first-wins)
+    Note over Adapter,Log: InvocationScope records runtime_id/parent_id
+    GUI->>Server: runtime endpoint
+    Server->>Log: snapshot_from_events()
+    Log-->>Server: last state per unit
+    Note over Server,Log: first poll replays; later polls read appended bytes only
+    Server-->>GUI: owner, counts, live, units
+    GUI->>GUI: quiet chip: N sub-agents, M background jobs

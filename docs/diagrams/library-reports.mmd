@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    actor Operator
+    participant Library as Library panel (panels.js)
+    participant Router as stdlib router (main.py)
+    participant Reports as research_routes.h_research_reports
+    participant Tasks as tasks/<task_id>/report.md
+
+    Operator->>Library: open Library
+    Library->>Router: POST /api/v3/research/reports {}
+    Router->>Reports: body = {}
+    Reports->>Tasks: glob("*/report.md"), newest 25
+    Reports-->>Library: {reports: [{task_id, title, path, bytes, written_at}]}
+    Operator->>Library: click a report row
+    Library->>Router: POST /api/v3/research/reports {task_id}
+    Router->>Reports: body.task_id
+    Reports->>Reports: fullmatch [A-Za-z0-9][A-Za-z0-9._-]{0,200}
+    alt task id is not one path segment
+        Reports-->>Library: 400 validation_failed
+    else resolved under the tasks root
+        Reports->>Tasks: read_bytes()[:262144]
+        Reports-->>Library: {task_id, name, bytes, markdown}
+        Library-->>Operator: structured Markdown reader, Close
+    end

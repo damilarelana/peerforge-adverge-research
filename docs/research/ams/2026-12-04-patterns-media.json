@@ -1,0 +1,1074 @@
+{
+  "rows": [
+    {
+      "task": "image-lighthouse",
+      "kind": "image_generation",
+      "strategy": "baseline",
+      "run": {
+        "text": "**Image-generation brief: Children\u2019s book cover \u2014 \u201cWarm Lighthouse at Dusk\u201d**\n\n**Format:** Portrait book-cover orientation, 2:3 aspect ratio. No text, lettering, numbers, signage, logos or watermarks anywhere in the image.\n\n**Subject:** A friendly, sturdy lighthouse on a gentle grassy headland, with a small attached keeper\u2019s cottage. The lighthouse is rounded and welcoming, with a soft white/cream tower, a warm red roof and lantern room, and glowing amber windows. A soft golden beam sweeps out to sea. Optional subtle details: a wisp of chimney smoke, a few calm seagulls, tiny wildflowers in the grass.\n\n**Setting:** Coastal dusk on a calm, safe evening. Gentle sea with soft ripples, a curving shoreline, low grassy slopes, and a clear twilight sky. The mood is peaceful, cozy and inviting \u2014 not wild or remote.\n\n**Lighting:** Warm dusk light. Peach-gold glow on the horizon, soft lavender-blue sky above, amber light spilling from lighthouse and cottage windows, and a gentle golden lighthouse beam. Use soft, rounded shadows and a warm rim light on the lighthouse. Avoid harsh contrast or dramatic darkness.\n\n**Colour palette:** Warm cream, honey gold, amber, peach, coral, soft terracotta red, mint/olive green grass, twilight blue, lavender and dusty violet. Keep colours harmonious, gentle and child-friendly, with warm accents against cool dusk blues.\n\n**Composition:** Central lighthouse slightly off-centre, rising into the upper half of the frame. Keep a clean, uncluttered expanse of sky in the upper third and calm foreground at the bottom for later cover typography \u2014 but render no text. Include the cottage at the lighthouse base for warmth. Use rounded, stable shapes and a clear focal point. The beam can lead the eye gently across the sky.\n\n**Style:** Whimsical children\u2019s storybook illustration, soft gouache/watercolour texture, gentle linework, rounded forms, warm and inviting. Slightly stylised, not photorealistic. Charming and accessible for young readers.\n\n**Details to avoid:** No text, title, author name, letters, numbers, signs or labels. No logos or watermarks. No dark storm, lightning, heavy fog, crashing waves, jagged rocks, shipwrecks, eerie silhouettes, scary shadows, harsh red beam, blinding light, photorealistic rendering, 3D-render look, neon colours, cluttered details, or overly complex architecture. Avoid a cold, lonely or mysterious mood."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "subject",
+            "hit": true
+          },
+          {
+            "check": "dusk/twilight",
+            "hit": true
+          },
+          {
+            "check": "warm light",
+            "hit": true
+          },
+          {
+            "check": "palette",
+            "hit": true
+          },
+          {
+            "check": "composition",
+            "hit": true
+          },
+          {
+            "check": "avoid text",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 10.8,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "image-lighthouse",
+      "kind": "image_generation",
+      "strategy": "baseline",
+      "run": {
+        "text": "**Image-generation brief: Children\u2019s book cover artwork \u2014 lighthouse at dusk, warm and welcoming, no text**\n\n**Format / intent**  \nVertical children\u2019s picture-book cover artwork, approximately 2:3 aspect ratio. Warm, cozy, inviting, storybook feel. Artwork only \u2014 no typography, title, author name, signage, logos, or watermarks. Leave a clean, uncluttered area of sky in the upper third for later title placement, but do not render any text.\n\n**Subject**  \nA friendly, sturdy lighthouse with a rounded cream-and-coral-banded tower, teal lantern room, and a broad, soft golden beam sweeping gently across the sky. Attached or adjacent is a small stone keeper\u2019s cottage with a slate-blue roof, glowing amber windows, flower boxes, a wooden door, and a tidy path. Optional charming details: a few seagulls, wildflowers, a tiny rowboat on calm water, and a small garden.\n\n**Setting**  \nA grassy clifftop at dusk beside a calm sea. Gentle waves, distant soft headlands, a few early stars, and pillowy dusk clouds. The scene should feel safe and inviting, not wild or remote.\n\n**Lighting**  \nLate golden hour fading into blue hour. Warm honey-amber light pours from the lighthouse lantern and cottage windows; the beacon beam glows softly rather than blinding. Sky gradient from peach and coral near the horizon to dusty lavender and soft teal above. Cool ambient shadows, gentle glow, no harsh contrast.\n\n**Colour palette**  \nWarm amber, honey, peach, coral, cream, and warm off-white; balanced with soft teal, seafoam, dusty blue, lavender, and muted navy. Rich but gentle, storybook-soft, no harsh black.\n\n**Composition**  \nCover-friendly vertical layout. Lighthouse placed slightly right of centre, fully visible, with the beam arcing upward and left to create movement. Cottage nestled lower-left or lower-right. Low horizon, generous clean sky at top for title space. Foreground wildflowers and grasses frame the bottom edge. Seagulls or the beam lead the eye through the image. Balanced, uncluttered, child-friendly.\n\n**Style**  \nWarm painterly children\u2019s picture-book illustration: soft gouache/watercolor texture with subtle coloured-pencil detail, rounded friendly shapes, gentle outlines, cozy whimsy, print-ready finish. Charming and inviting rather than babyish or overly detailed.\n\n**Details to avoid**  \nNo text, letters, numbers, signage, logos, watermarks, book-title mockups, barcodes, or spine elements. No stormy seas, darkness, scary shadows, horror mood, harsh neon, photorealistic style, 3D-render look, cluttered details, sharp jagged rocks, industrial elements, multiple lighthouses, distorted architecture, floating objects, or AI artifacts. Keep the mood safe, warm, and welcoming."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "subject",
+            "hit": true
+          },
+          {
+            "check": "dusk/twilight",
+            "hit": true
+          },
+          {
+            "check": "warm light",
+            "hit": true
+          },
+          {
+            "check": "palette",
+            "hit": true
+          },
+          {
+            "check": "composition",
+            "hit": true
+          },
+          {
+            "check": "avoid text",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 14.5,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "image-lighthouse",
+      "kind": "image_generation",
+      "strategy": "pattern",
+      "run": {
+        "text": "I don't have an image-generation tool available in this session, so I can't render and present the actual image file. Rather than fabricate one, here's the finalized direction and ready-to-use prompt.\n\n**The Door Left Open \u2014 a welcoming lighthouse at dusk.** The cover places a weathered cream lighthouse in the right third of the frame, its open doorway spilling honey-amber light onto wet stone where a keeper's gentle silhouette offers quiet welcome, while a small scarf-wrapped child with a glowing lantern and a shaggy dog climb the mossy path toward it. The palette stays in dusky teal, lavender-rose, terracotta, moss green, weathered cream, and glowing amber, rendered in handcrafted gouache-and-colored-pencil texture with visible paper grain and soft chalky edges\u2014warm, safe, and quietly magical, with no lettering anywhere.\n\n**Final prompt:**\nChildren's book cover illustration, portrait orientation, of a welcoming lighthouse at dusk. A weathered cream lighthouse rises in the right third of the frame on a rocky coastal cliff, with a winding mossy stone path leading from the lower-left foreground up to a small open doorway at its base. Honey-amber light spills from the open door and round windows, pooling warmly on wet stone. In the doorway, a keeper's gentle silhouette with a weathered hand on the door offers a quiet welcome. On the path, a small child in a knitted scarf and coat carries a glowing lantern, accompanied by a shaggy dog. The sea is deep dusky teal, the sky a soft lavender-rose dusk with gentle mist, and the lighthouse beam sweeps as a translucent golden wash across the upper-left sky. Slightly low eye-level, medium-wide framing; lighthouse anchored right, path acting as a leading line, generous uncluttered sky negative space but no lettering. Lighting is blue-hour ambience with cool teal-violet shadows against warm honey-amber practical light and soft warm rim light on the path, rocks, child, and dog. Style: handcrafted storybook illustration with gouache and colored-pencil texture, visible paper grain, soft chalky edges, slightly imperfect linework, chipped paint, and a muted comforting palette of dusky teal, lavender, terracotta, moss green, weathered cream, and glowing amber. Mood: warm, safe, quietly magical arrival at dusk. Avoid any text, lettering, typography, signage, logos, or watermarks; avoid harsh storms, menacing cliffs, photorealistic or glossy 3D rendering, neon colors, heavy black shadows, clutter, or extra characters.\n\nIf you can enable an image tool (or let me know you'd like me to hand this off to the rendering agent), I'll generate the illustration from this prompt immediately.",
+        "status": "completed",
+        "calls": 6,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "subject",
+            "hit": true
+          },
+          {
+            "check": "dusk/twilight",
+            "hit": true
+          },
+          {
+            "check": "warm light",
+            "hit": true
+          },
+          {
+            "check": "palette",
+            "hit": true
+          },
+          {
+            "check": "composition",
+            "hit": true
+          },
+          {
+            "check": "avoid text",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 42.4,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "image-lighthouse",
+      "kind": "image_generation",
+      "strategy": "pattern",
+      "run": {
+        "text": "<|assistant to=image_generation>{\"prompt\":\"Portrait 3:4 children\u2019s-book cover illustration, wordless cover art with no text or lettering. A friendly lighthouse stands just off-centre on a rounded cliff, its tower gently tapering inward like a welcoming lean. A winding stone path leads from moss-green and coral wildflowers in the foreground up to a small open wooden door that spills honey-gold light onto the grass. At the threshold stands a tiny bundled child lighthouse-keeper in a mustard-yellow raincoat, holding a glowing lantern. A round window above glows warm, and the lantern room near the upper third of the composition shines apricot-gold; its soft beam sweeps gently across the water, not harsh or warning-like. Child-height, slightly low eye-level view, medium-wide framing: the lighthouse fills the cover while the path and foreground flowers create a soft framing arc. Dusk sky in apricot-to-rose fading into deep blues and violets; dusty teal sea and plum-blue shadows. The open doorway and child\u2019s lantern form two warm \u201chearts,\u201d echoed by the glowing lantern room above and connected by the tower. Handcrafted gouache and coloured-pencil texture on rough paper, visible brush grain, imperfect outlines, soft chalky edges, cozy and quietly magical mood, safe and hopeful like being invited inside just before the stars appear. Avoid: any text, lettering, signage, logos, or watermarks; harsh searchlight glare; stormy or threatening sea; scary darkness; cluttered composition; extra characters; photorealistic, glossy 3D-render, or overly slick digital look; neon colours.\",\"size\":\"1024x1536\",\"n\":1}</\uff5c\uff5cDSML\uff5c\uff5c parameter>\n</\uff5c\uff5cDSML\uff5c\uff5c invoke>\n</\uff5c\uff5cDSML\uff5c\uff5c calls>",
+        "status": "completed",
+        "calls": 6,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "subject",
+            "hit": true
+          },
+          {
+            "check": "dusk/twilight",
+            "hit": true
+          },
+          {
+            "check": "warm light",
+            "hit": true
+          },
+          {
+            "check": "palette",
+            "hit": true
+          },
+          {
+            "check": "composition",
+            "hit": true
+          },
+          {
+            "check": "avoid text",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 41.2,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "image-laboratory",
+      "kind": "image_generation",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Image-Generation Brief\n\n**Subject:** A quiet research laboratory at night, viewed from outside through a rain-covered window. No people, no human figures, no silhouettes. The lab is empty but recently used: an empty lab stool slightly pulled out, a notebook open on the bench, a microscope, glassware, sample racks, a centrifuge, a fume hood, and one monitor glowing faintly with unreadable blurred data.\n\n**Setting:** Interior of a modern but lived-in research lab, seen through wet exterior glass. Dark corridor edge and window frame visible in foreground; rain beads, streaks, and condensation distort and soften the interior. Faint reflection of a cool streetlamp or overcast night sky on the glass. The lab recedes into depth with benches, shelves, and equipment. Rain outside only\u2014no rain indoors.\n\n**Lighting:** Low-key, cool cinematic lighting. Dim overhead fluorescent strips with slightly green-cyan cast, pools of light on stainless steel and glass, faint monitor glow as secondary source, tiny amber/red indicator LEDs as accents. Deep blue-black shadows. No warm cozy lamps, no sunlight, no dramatic lightning.\n\n**Colour palette:** Desaturated cool tones: steel blue, teal, cyan-grey, blue-black, pale glass green, muted stainless steel. Small restrained accents of amber and red from equipment LEDs. Avoid warm oranges, saturated neon, or candy colours.\n\n**Composition:** Eye-level exterior view through the window, window frame and vertical mullion subtly framing the scene. Rain droplets in sharp foreground, lab interior slightly softened by wet glass. Central bench and glowing monitor as focal point; equipment recedes into shallow depth. 35\u201350mm lens look, shallow depth of field, natural perspective, no fisheye. Aspect ratio 16:9 or 3:2.\n\n**Style:** Photorealistic cinematic still, restrained film grain, subtle halation on highlights, natural lens imperfections, quiet atmospheric realism. Cool, clinical, melancholic, suspenseful but not horror. No illustration or painterly look.\n\n**Details to avoid:** People, faces, hands, silhouettes, reflections of a photographer; readable text, logos, brand names; cyberpunk neon, holograms, sci-fi UI, horror gore; warm cozy lighting, sunlight, dramatic lightning; excessive fog/smoke; overcluttered benches; cartoon, anime, watercolour, 3D-render look; fisheye distortion; rain inside the lab; broken glass; floating objects; oversaturated teal/orange grading; overexposed highlights; obvious AI artifacts, distorted equipment, extra fingers\u2014none present.\n\n**Ready-to-use prompt:** Photorealistic cinematic still, view from outside at night through a rain-streaked window into an empty research laboratory. No people, no human figures, no silhouettes. Modern lived-in lab interior: benches, microscope, glassware, sample racks, centrifuge, fume hood, open notebook, empty stool slightly pulled out, one faintly glowing monitor with unreadable blurred data. Rain droplets and condensation on exterior glass, faint cool streetlamp reflection, slight refraction and soft distortion. Low-key cool lighting: dim cyan-green fluorescent strips, pools of light on stainless steel and glass, faint monitor glow, tiny amber and red indicator LEDs, deep blue-black shadows. Desaturated steel-blue, teal, cyan-grey and pale glass-green palette with restrained warm LED accents. Eye-level 35\u201350mm view, window frame subtly framing the scene, shallow depth of field, natural perspective, 16:9. Restrained film grain, subtle halation, quiet clinical atmosphere. Avoid people, readable text, logos, cyberpunk neon, holograms, horror, warm cozy light, sunlight, clutter, cartoon, illustration, fisheye, rain indoors, broken glass, oversaturation, AI artifacts."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "subject laboratory",
+            "hit": true
+          },
+          {
+            "check": "night/rain",
+            "hit": true
+          },
+          {
+            "check": "cool palette",
+            "hit": true
+          },
+          {
+            "check": "cinematic",
+            "hit": true
+          },
+          {
+            "check": "composition",
+            "hit": true
+          },
+          {
+            "check": "avoid people",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 12.4,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "image-laboratory",
+      "kind": "image_generation",
+      "strategy": "baseline",
+      "run": {
+        "text": "**Image-generation brief**\n\n**Subject:** An empty, quiet research laboratory at night, viewed from outside through a rain-covered window. No people, no silhouettes, no occupants. The lab interior is visible but slightly softened by wet glass; raindrops and streaks on the window are the sharp foreground layer.\n\n**Setting:** A modest modern research lab: long black-lab benches, fume hood, microscopes, glassware, a centrifuge, racks of sample tubes, closed notebooks, a wall of reagent bottles, an oscilloscope, and a couple of dormant monitors. Fluorescent ceiling strips are mostly off; one or two remain on at low intensity. A single monitor or instrument panel glows cool cyan. The room feels ordered, still, and recently left.\n\n**Lighting:** Low-key, cool cinematic lighting. Dim overhead fluorescents, cyan/steel-blue monitor glow, faint teal light spill across stainless steel and glass. Wet-window highlights and rain bokeh catch the light. Deep shadows in the room\u2019s corners. No warm cozy lamps; at most a tiny, distant amber standby LED for contrast.\n\n**Colour palette:** Desaturated cool tones: steel blue, cyan, teal, slate grey, deep charcoal, black, muted green-grey, and wet-glass silver highlights. Very restrained; no vivid colours except a small instrument LED.\n\n**Composition:** Exterior viewpoint looking inward through the rain-streaked window. Window frame and mullions create a natural border; raindrops in crisp foreground focus, lab interior slightly defocused beyond. One-point perspective down the lab aisle, leading lines from benches and ceiling fixtures. Strong negative space, quiet tension, cinematic 16:9 framing. 35\u201350mm lens equivalent, shallow depth of field, subtle anamorphic feel.\n\n**Style:** Photorealistic cinematic still, moody night photography, cool color grade, fine film grain, natural lens bokeh, rain distortion and condensation, high dynamic range but restrained contrast. Quiet, clinical, atmospheric \u2014 not horror, not sci-fi spectacle.\n\n**Details to avoid:** No people, faces, silhouettes, hands, or reflections of a photographer. No text, logos, labels, or readable signage. No warm orange office lighting, no cozy domestic feel, no neon cyberpunk overkill, no fantasy or horror elements, no cartoon/illustration/watercolor look, no excessive lens flare, no oversaturated colours, no messy clutter, no dramatic action, no open flames, no smoke, no animals, no visible camera equipment."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "subject laboratory",
+            "hit": true
+          },
+          {
+            "check": "night/rain",
+            "hit": true
+          },
+          {
+            "check": "cool palette",
+            "hit": true
+          },
+          {
+            "check": "cinematic",
+            "hit": true
+          },
+          {
+            "check": "composition",
+            "hit": true
+          },
+          {
+            "check": "avoid people",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 8.6,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "image-laboratory",
+      "kind": "image_generation",
+      "strategy": "pattern",
+      "run": {
+        "text": "<\uff5c\uff5cDSML\uff5c\uff5c calls>\n<\uff5c\uff5cDSML\uff5c\uff5c invoke name=\"image_generation\">\n{\"prompt\":\"Cinematic exterior wide shot of a quiet research laboratory at night, viewed through rain-streaked window glass. Empty lab, no people. Slight low angle, 24mm anamorphic lens, 2.39:1 widescreen. The wet window fills the dark blurred foreground; a black window mullion cuts one-third across the frame, off-centering the lab\u2019s near one-point perspective. Inside, a long central aisle recedes past rows of laboratory benches, enclosed equipment, and repeating ceiling fixtures into depth. Cold cyan-white ceiling strips cast rhythmic pools of light down the aisle; deep near-black shadows swallow the edges and under-bench spaces. A distant instrument or monitor glows faintly at the far end, with a single small amber status light as the only warm accent. Focal detail: a rain-beaded droplet trail on the glass distorts and fractures the far glowing instrument into a soft shimmer. Palette: petrol blue, steel grey, desaturated cyan, near-black shadows, pinprick amber. Mood: hushed, clinical, lonely, cinematic stillness, paused mid-experiment. Photorealistic, cool cinematic color grade, realistic rain-on-glass optics, shallow foreground blur, crisp interior depth, high detail. Avoid: people, silhouettes, faces, hands; warm cozy desk lamp; storybook or gouache texture; paper grain; visible brushstrokes; vertical poster layout; text or labels; clutter; daylight; oversaturated colors; purple neon; fantasy sci-fi machinery; dry window; camera or photographer reflection; watermarks.\",\"aspect_ratio\":\"21:9\"}\n</\uff5c\uff5cDSML\uff5c\uff5c parameter>\n</\uff5c\uff5cDSML\uff5c\uff5c invoke>\n</\uff5c\uff5cDSML\uff5c\uff5c calls>",
+        "status": "completed",
+        "calls": 6,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "subject laboratory",
+            "hit": true
+          },
+          {
+            "check": "night/rain",
+            "hit": true
+          },
+          {
+            "check": "cool palette",
+            "hit": true
+          },
+          {
+            "check": "cinematic",
+            "hit": true
+          },
+          {
+            "check": "composition",
+            "hit": true
+          },
+          {
+            "check": "avoid people",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 35.2,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "image-laboratory",
+      "kind": "image_generation",
+      "strategy": "pattern",
+      "run": {
+        "text": "<tool_call>\n{\"name\":\"image_generation\",\"arguments\":{\"prompt\":\"Cinematic photorealistic wide shot, 2.39:1, empty research laboratory at night viewed from outside through a rain-streaked window. Camera just above the window sill and slightly off-axis, dark window frame and wet mullions boxing the image. Foreground rain droplets on glass: some tack-sharp, some smeared into vertical trails, slightly refracting the scene. Beyond the glass, the lab interior is crisply legible and cavernous: rows of benches, tall ceiling, cold-storage units, hanging fixtures, glassware and steel equipment receding in deep perspective. No people. Lighting high-contrast and cool: a half-alive bank of overhead fluorescents casts sickly cyan light down the central aisle; one low amber task lamp glows over a central bench, creating a warm island in blue-grey darkness; outside, a sodium streetlamp rakes across the wet glass, throwing moving caustic patterns and long shadows into the room. Deep shadows swallow corners and ceiling. Palette: desaturated teal, slate blue, near-black, cold cyan highlights, restrained amber accent, faint red LED dots, silvery refractive rain sheen. Focal detail: at center, a single glass beaker/vial rack under the amber lamp, its reflection doubled and distorted by a thick raindrop sliding down the pane. Mood: hushed, suspended, clinically melancholic\u2014an aquarium of quiet science, empty but still humming. Style: atmospheric cinematic still, natural lens imperfection, shallow-to-deep layered depth, realistic wet glass, high dynamic range but controlled highlights. Avoid people, human silhouettes, warm cozy storybook illustration, gouache texture, hand-drawn ink contours, vertical poster composition, flat graphic silhouettes, neon cyberpunk color, bright daylight, dry window, fisheye distortion, exaggerated clutter, steaming mugs, whimsical props, text/labels/watermarks, cartoon or fantasy elements, overexposed interior, HDR halos.\",\"aspect_ratio\":\"2.39:1\"}}\n</tool_call>",
+        "status": "completed",
+        "calls": 6,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "subject laboratory",
+            "hit": true
+          },
+          {
+            "check": "night/rain",
+            "hit": true
+          },
+          {
+            "check": "cool palette",
+            "hit": true
+          },
+          {
+            "check": "cinematic",
+            "hit": true
+          },
+          {
+            "check": "composition",
+            "hit": true
+          },
+          {
+            "check": "avoid people",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 39.9,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "image-market",
+      "kind": "image_generation",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Image-Generation Brief: Noon Spice Market, Documentary Style\n\n**Format:** 3:2 horizontal photograph, high resolution.\n\n**Subject:** A candid, crowded spice-market scene. An adult vendor in rolled-up sleeves scoops bright turmeric from an unlabeled burlap sack with a brass scoop; a customer holds a small cloth bag, and another shopper leans in behind. Hands, spice mounds, and the vendor\u2019s working gesture are prominent. Natural, unposed expressions; no direct eye contact with camera. Dense foot traffic, shoulder-to-shoulder but readable.\n\n**Setting:** A narrow historic market lane with wooden stalls on both sides, canvas/tarp awnings overhead, open burlap sacks of spices, woven baskets, brass scales, wooden crates, and hanging strings of dried chilies. Sacks and containers are plain and unlabeled. Dusty air, worn surfaces, real market clutter.\n\n**Lighting:** Harsh overhead noon sunlight, hard-edged shadows, bright highlights on spice mounds, deep shade under awnings, warm color bounce from fabrics and spices, slight atmospheric dust haze. No golden hour, no studio lighting.\n\n**Colour palette:** Saturated but natural: turmeric yellow, paprika red, saffron orange, cumin brown, coriander green, dried-rose pink, burlap beige, cobalt-blue clothing/awning accents, deep neutral shadows. Rich and vivid, not neon.\n\n**Composition:** Eye-level documentary framing, 35mm lens, f/4\u20135.6, layered depth. Foreground: large spice mound and brass scoop low in frame. Midground: vendor\u2019s hands, scale, customer interaction. Background: compressed crowd and stall geometry. Off-center, candid, slightly imperfect framing; no symmetry, no staged lineup.\n\n**Style:** Photojournalistic documentary realism, natural candid moment, 35mm film aesthetic, fine grain, high micro-contrast, realistic textures, saturated natural color grade. No HDR, no heavy filters, no cinematic teal-orange grade.\n\n**Details to include:** Spice grains, dust, burlap fibers, brass patina, wood grain, creased cotton clothing, scale weights, woven baskets, hand gestures, small bags, crowded bodies.\n\n**Details to avoid:** No text, logos, brand names, labels, price tags, chalkboards, posters, signage, watermarks, captions, or pseudo-script. Avoid staged poses, direct camera stares, stock-photo smiles, fantasy/Orientalist bazaar styling, neon oversaturation, HDR, heavy vignette, fisheye distortion, plastic skin, distorted hands/faces, extra fingers, duplicated people, empty market, golden hour, studio lighting, excessive smoke/steam, and floating spices.\n\n**Ready-to-use prompt:** Documentary photograph, 3:2 horizontal: a crowded spice market at noon. Candid scene of an adult vendor in rolled-up sleeves scooping turmeric from an unlabeled burlap sack with a brass scoop; a customer holds a small cloth bag while another shopper leans in behind; dense foot traffic. Narrow market lane with wooden stalls, canvas awnings, woven baskets, brass scales, open sacks of paprika, chili, cumin, saffron, star anise, and coriander; dusty air. Hard overhead noon sunlight, sharp shadows, bright highlights on spice mounds, warm bounce under awnings. Saturated natural palette: turmeric yellow, paprika red, saffron orange, cumin brown, coriander green, burlap beige, cobalt blue accents, deep shadows. Eye-level 35mm lens, f/4, layered foreground-midground-background, off-center candid composition, photojournalistic realism, 35mm film grain, realistic textures. No text, no logos, no brand labels, no signage, no watermarks; all sacks and containers unlabeled. Avoid staged poses, direct eye contact, distorted hands/faces, extra fingers, duplicated people, plastic skin, HDR, neon colors, heavy vignette, fisheye, fantasy/Orientalist styling, golden hour, and studio lighting."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "subject market",
+            "hit": true
+          },
+          {
+            "check": "noon light",
+            "hit": true
+          },
+          {
+            "check": "saturated",
+            "hit": true
+          },
+          {
+            "check": "documentary",
+            "hit": true
+          },
+          {
+            "check": "composition",
+            "hit": true
+          },
+          {
+            "check": "avoid text",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 20.4,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "image-market",
+      "kind": "image_generation",
+      "strategy": "baseline",
+      "run": {
+        "text": "**Image-Generation Brief: Noon Spice Market**\n\n**Subject:** A candid, crowded spice market at midday. A vendor in simple work clothes leans over open burlap sacks, scooping bright red chili powder with a metal scoop; a customer in everyday clothing hands over coins or a small container. Surrounding them: dense layers of shoppers, vendors, baskets, brass scoops, weighing scales, and mounds of spices. People are mid-action, not posing.\n\n**Setting:** A narrow, busy market aisle lined with open sacks and shallow crates of spices. Canvas awnings and tarps cast hard-edged shade; plain unlabeled sacks and containers only. The market should feel real, worn, dusty, and active\u2014not styled or pristine.\n\n**Lighting:** Harsh overhead noon sunlight, high contrast, short shadows, bright highlights on spice dust and metal scoops. Deep shade under awnings with warm bounce light from the spice mounds. Natural daylight only; no golden-hour glow, no studio lighting.\n\n**Colour palette:** Saturated but natural: turmeric yellow, paprika red, chili crimson, saffron orange, cumin brown, coriander green, warm ochre, rust, and deep shadow browns. Small cool accents from plain blue crates or cloth are allowed, but no branded colours or packaging.\n\n**Composition:** Horizontal 3:2, eye-level, approximately 35mm documentary lens. Layered depth: foreground spice sacks framing the scene; midground vendor-customer interaction; background crowd and market stalls. Candid cropping, natural motion, sharp focus on the midground, slight blur in the moving crowd. Avoid a centered hero pose or symmetrical stock-photo arrangement.\n\n**Style:** Photojournalistic documentary photography, realistic skin and fabric textures, natural grain, slight dust haze, unposed expressions, believable crowded-market chaos. Saturated colours should feel rich and true-to-life, not neon or HDR.\n\n**Details to avoid:** Any text, letters, numbers, logos, brand names, price tags, readable signage, packaging with writing, or gibberish text-like marks. Avoid watermarks, stock-photo poses, smiling models looking at camera, studio lighting, golden-hour light, fantasy/CGI look, over-saturated HDR, excessive vignette, plastic skin, distorted hands or faces, extra limbs, duplicated people, empty or sterile market, floating objects, and overly clean clothing or surfaces. Keep all sacks, containers, and signage plain and unlabeled."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "subject market",
+            "hit": true
+          },
+          {
+            "check": "noon light",
+            "hit": true
+          },
+          {
+            "check": "saturated",
+            "hit": true
+          },
+          {
+            "check": "documentary",
+            "hit": true
+          },
+          {
+            "check": "composition",
+            "hit": true
+          },
+          {
+            "check": "avoid text",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 10.3,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "image-market",
+      "kind": "image_generation",
+      "strategy": "pattern",
+      "run": {
+        "text": "<\uff5c\uff5cDSML\uff5c\uff5c calls>\n<\uff5c\uff5cDSML\uff5c\uff5c invoke name=\"image_generation\">\n<\uff5c\uff5cDSML\uff5c\uff5c parameter name=\"prompt\" string=\"true\">Photorealistic documentary photograph of a crowded spice market at noon, shot on a 24 mm lens from the mouth of a narrow aisle, camera slightly elevated on a crate and looking deep into the crowd. Dark canvas awnings and hanging sacks frame the top and edges; the aisle converges toward a bright, chaotic crush of shoppers and stalls. Foreground left: a conical mound of crimson chili powder anchors the frame, with a weathered vendor's hand frozen mid-scoop and a brass scoop catching a hard sun glint; the crowd recedes behind it in layered depth. Hard noon sunlight rips through gaps in the tarpaulins as visible dusty shafts, creating hot highlights on spice mounds, deep saturated shade under the awnings, and a warm bounce off turmeric-dusted ground that lifts faces in the midground. Saturated documentary palette: saffron, turmeric yellow, paprika red, emerald burlap, cobalt tarps, warm skin tones, near-black shadows\u2014rich and natural, not candy-colored. Immersive, bustling, tactile, slightly overwhelming; hot, dusty, sensory, as if stepping into the market. Natural film-like color, deep focus, realistic textures, no readable writing anywhere. No text, logos, signage, labels, price tags, brand marks, watermarks, posters; not cartoon, illustration, painterly, 3D render, no staged posing, no studio lighting, no soft diffused light, no clean empty aisle, no neon candy colors, no HDR halos, no heavy bokeh, no fisheye distortion.</\uff5c\uff5cDSML\uff5c\uff5c parameter>\n</\uff5c\uff5cDSML\uff5c\uff5c invoke>\n</\uff5c\uff5cDSML\uff5c\uff5c calls>",
+        "status": "completed",
+        "calls": 6,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "subject market",
+            "hit": true
+          },
+          {
+            "check": "noon light",
+            "hit": true
+          },
+          {
+            "check": "saturated",
+            "hit": true
+          },
+          {
+            "check": "documentary",
+            "hit": true
+          },
+          {
+            "check": "composition",
+            "hit": true
+          },
+          {
+            "check": "avoid text",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 24.9,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "image-market",
+      "kind": "image_generation",
+      "strategy": "pattern",
+      "run": {
+        "text": "**Re: revision objection \u2014 \"painterly sense of scale\" removed.** In the prompt below, scale is now achieved only through photographic means (24mm wide-angle compression, layered occlusion, atmospheric haze falloff, and a crowded receding depth of field); every stylization term is replaced with explicit lens/light language, and \"painterly,\" \"illustrative,\" and their cognates are negated outright.\n\n<tool call: generate_image>\nprompt: \"Photorealistic documentary reportage photograph, shot on a full-frame camera with a 24mm lens, 2.39:1 cinematic widescreen framing. A crowded spice market aisle at harsh noon, seen from a single elevated static vantage at a balcony corner, looking steeply down the length of the aisle; the balcony lip is cropped by the bottom edge of the frame so the composition reads as unstaged, observational, caught rather than arranged. The frame is densely packed with layered vendor stalls, hanging burlap sacks, and conical mounds of ground spice, with a river of shoppers receding into hazy, dust-softened depth \u2014 monumental scale conveyed purely by optical compression, overlapping occlusion, and atmospheric falloff, never by stylization. Hard noon sun blasts through torn canvas and slatted awning gaps, cutting sharp diagonal shafts through visible airborne dust and spice particulate; specular highlights bloom slightly on the powder surfaces while deep cool shadows pool inside stall interiors and around the crowd. Mild overexposure inside the light shafts gives the air a tactile, particulate presence. Color is hyper-saturated but physically plausible: saffron, turmeric yellow, paprika red, burnt cumin brown, emerald dried herbs, and isolated flashes of cobalt blue tarpaulin, all grounded in dusty ochre haze and warm natural skin tones. Near foreground focal detail: a cone of chili-red powder catches a sunbeam at the frame's lower third, and a weathered vendor's hand enters from the right edge holding a dull metal scoop, leveling the mound \u2014 the rest of the market falling into a dense, sun-struck tapestry of soft-focus detail behind it. Natural available light only, realistic color science, true-to-life micro-texture on skin, cloth, burlap weave, powder grain, and metal. Realistic photograph, not illustrative. Absolutely no painterly rendering, no painting-like brushwork, no illustration, no drawing, no digital art, no poster or graphic silhouette, no gouache, no paper grain, no stylized or handcrafted textures, no fantasy or concept-art finish, no text, labels, logos, watermarks, captions, borders, or readable signage of any kind.\"</tool call>\n\n**Direction chosen:** an unsentimental 24mm documentary wide from a balcony corner at high noon, where the market's scale comes entirely from lens compression, stacked occlusion, and dust-thick atmospheric falloff rather than any painted or stylized treatment. Hard sun shafts cut through the aisle while a single chili-red powder cone and an entering vendor's scoop anchor the near foreground, holding the image in explicit photographic realism.",
+        "status": "completed",
+        "calls": 8,
+        "retries": 1,
+        "unresolved": [
+          "VERDICT: REJECT \u2014 exact ambiguity: \u201cpainterly sense of scale\u201d is a conflicting style cue against \u201cdocumentary street photography\u2026 realistic rather than illustrative\u201d and \u201cavoid illustration.\u201d"
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "subject market",
+            "hit": true
+          },
+          {
+            "check": "noon light",
+            "hit": true
+          },
+          {
+            "check": "saturated",
+            "hit": true
+          },
+          {
+            "check": "documentary",
+            "hit": true
+          },
+          {
+            "check": "composition",
+            "hit": true
+          },
+          {
+            "check": "avoid text",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 49.5,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "story-lighthouse",
+      "kind": "creative_writing",
+      "strategy": "baseline",
+      "run": {
+        "text": "**The Last Light at Gull\u2019s Point**\n\nMaren Voss had kept Gull\u2019s Point Light for twenty-six years, long enough to know every crack in the gallery rail and every mood of the sea. The Lighthouse Board had sent a letter in April: the station would be automated in October. She would lose her post. She had not cried until she read the line \u201cplease vacate the keeper\u2019s cottage by the fifteenth.\u201d Then she had taken the brass compass from its hook and held it until the metal warmed.\n\nThe compass had been her brother Cal\u2019s. When he shipped out on the *Marrow* at nineteen, he pressed it into her palm. \u201cKeep the light for me,\u201d he\u2019d said. \u201cEvery night. Till I come back.\u201d She had promised. The *Marrow* went down off Sable Bank that winter. No bodies. No goodbyes. So Maren kept the light, first as assistant, then keeper, as if a beam could argue with the sea. The compass never pointed north anymore, not truly; it trembled toward the harbor mouth, where Cal had last waved.\n\nOn the first of October, a gale combed the beach. At low tide Maren found a green bottle wedged in the kelp, wax sealing its neck. Inside was a letter, damp at the folds, addressed in a careful stranger\u2019s hand: *To Maren, Keeper of Gull\u2019s Point Light.* Her hands shook. The letter was dated three years earlier. It was from Cal. He had survived the wreck, been picked up by a Chilean bark, lost his memory, then his name, then found it again in a hospital in Valpara\u00edso. He was coming home. \u201cIf you are still there,\u201d he wrote, \u201cleave a lamp in the north window. I will find you. Bring my compass.\u201d\n\nMaren read it four times. The post was already gone, in a sense; the automation crew would arrive Friday. But the Board required her to remain until the handover, to keep the light and sign the final log. If she left early, she forfeited her post and her pension. If she stayed, she might miss the ship that carried Cal up the coast; the letter named a wharf and a date, and the date was tomorrow.\n\nThat night she climbed the tower. The lamp turned, gold and patient. She thought of her promise: *Keep the light for me.* She had kept it for a ghost. Now the ghost had a heartbeat somewhere north, and the light had become a cage with a brass compass for a lock.\n\nAt dawn she set the spare lamp to burn on its timer, packed a canvas bag, and left the keeper\u2019s log open on the table. She wrote one line: *Gone to meet my brother. The light is yours now.* She took the compass. At the foot of the tower she turned north, and the needle swung with her, steady as a promise kept.\n\nShe caught the morning ferry. By noon the Board had wired the harbor master: Maren Voss was relieved of her post, effective immediately, pension forfeit. She read the telegram on the wharf and laughed once, without bitterness. She was no longer keeper of Gull\u2019s Point. But at the end of the pier, a thin man in a borrowed coat stood holding a battered sea bag, and when she lifted the brass compass, he raised one hand.\n\nShe had chosen her brother over the light. The consequence was plain: her name was struck from the registry, her pension was gone, and the lamp would burn without her. Cal crossed the distance between them at a run."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: lighthouse",
+            "hit": true
+          },
+          {
+            "check": "required: letter",
+            "hit": true
+          },
+          {
+            "check": "required: compass",
+            "hit": true
+          },
+          {
+            "check": "required: sister|brother|sibling",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 30.5,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "story-lighthouse",
+      "kind": "creative_writing",
+      "strategy": "baseline",
+      "run": {
+        "text": "**The Light Beyond the Promise**\n\nMaren had kept the Sorrow Point light for twenty-two years. The letter from the Northern Lights Board arrived on a Tuesday: the station would be automated by October, and her post abolished. She read it standing in the lantern room, one hand on the cold brass rail. Below, the sea worked its old business against the rocks. She had promised her sister, Ines, that she would keep the lamp burning until Ines came home from the herring boats. Ines had not come home. The brass compass Ines had pressed into her palm the morning she sailed still lived in Maren\u2019s coat pocket, its needle always finding north.\n\nAfter the equinox gale, Maren walked the cove at low tide. Among the wrack and rope she found a bottle, green glass clouded with salt. Inside was a letter, folded tight. The address stopped her: \u201cTo Maren, keeper of Sorrow Point.\u201d The handwriting was Ines\u2019s\u2014slanted, hurried, the g\u2019s looped like little hooks.\n\nShe broke the bottle on a rock. The letter was dated three days before the boat went down.\n\n\u201cI know what I made you promise,\u201d Ines had written. \u201cI was afraid of the dark crossing, and I wanted a light that was mine. But I am not coming back, Maren. Don\u2019t keep the light for me. Keep it for the ships. Then let it go.\u201d\n\nMaren sat on the wet stones until the tide touched her boots. She took out the compass. For years she had believed its needle pointed toward Ines, toward the lost boat, toward the promise. It pointed north, as it always had. It did not know her sister\u2019s name.\n\nThe Board sent engineers the next week. They tested the automated lamp, a white eye on a steel mast, and told Maren she had until Friday to vacate the keeper\u2019s cottage. On Thursday night, a gale came up faster than forecast. Maren watched from the cottage as the new beacon flickered, dimmed, and steadied, then flickered again. The old lamp waited in the tower, dry and clean, though she had been forbidden to light it. If she touched it, the Board would call it insubordination. She might lose her pension as well as her post.\n\nShe thought of Ines\u2019s letter. Don\u2019t keep the light for me. Keep it for the ships. Then let it go.\n\nMaren put the compass in her pocket and climbed the tower. She chose to light the old lamp beside the automated one, just until dawn. The mechanism groaned, then caught. The great lens threw its blade of light across the water. Rain hissed on the gallery. She stayed until gray morning, winding the clockwork, watching the sea.\n\nAt dawn the coast guard cutter Meridian passed Sorrow Point. Its log later noted that the automated beacon had failed for eleven minutes and that an auxiliary light had shown from the tower. The crew never knew who had lit it.\n\nThe Board knew. They dismissed Maren for disobeying the automated-station order and withheld her pension. She packed the compass, the letter, and little else. As she walked down the hill, the engineers switched on the new lamp. It burned steadily, remote and bright.\n\nShe had chosen the light over the post. The consequence was this: the Meridian\u2019s crew went home; Maren lost the post she had kept for twenty-two years; and on her first night ashore, she slept without listening for the sea. In the morning, she set the brass compass on the windowsill. It pointed north, toward no one, and she let it."
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 6,
+        "coverage": 0.833,
+        "checks": [
+          {
+            "check": "required: lighthouse",
+            "hit": false
+          },
+          {
+            "check": "required: letter",
+            "hit": true
+          },
+          {
+            "check": "required: compass",
+            "hit": true
+          },
+          {
+            "check": "required: sister|brother|sibling",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 38.9,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "story-lighthouse",
+      "kind": "creative_writing",
+      "strategy": "pattern",
+      "run": {
+        "text": "# Three Long Pulses\n\nThe storm came up the channel like a black hand. From the lamp room I watched the refugee boat\u2019s running lights stutter inside the outer buoy. She was low and crowded, too heavy for the swell. I had charted that reef for twenty years; I knew how little water lay under her keel. Below in the office, the decommissioning order sat under a paperweight, effective at dawn.\n\nOn the table lay a salt-stained letter that had come up in a fishing net three days before, addressed to me in a stranger\u2019s careful hand. Beside it was my father\u2019s brass compass, its needle quivering. The letter thanked me for the water I\u2019d left under the pier last spring. Then it named the officer who had sealed the reef charts: my brother, Nikos. He had signed the order that erased the safe channel from every public map, and the survey claiming the reef had shifted was false. My loyalty turned in my chest like a key.\n\nThe radio crackled. \u201cEleni. The automation crew comes at dawn. Stay dark. You promised me.\u201d\n\nI had. After Father drowned\u2014after the inquiry blamed him for lighting a smuggler through the gap\u2014I promised Nikos I would never aid an unauthorized crossing. For fifteen years I had kept the light by obeying orders.\n\nBelow, the boat swung sideways. Someone screamed. The outer buoy rang against the hull.\n\nThe forbidden beacon was old, a signal lamp mounted beside the main light, its shutter stiff with paint. One flash would expose me. Three long pulses would show the channel Father had marked on the compass roses\u2014the channel Nikos had ordered erased. I put my hand on the shutter. The choice was in my wrist, my breath, the floor trembling under the sea.\n\n\u201cEleni,\u201d Nikos said. \u201cDo not.\u201d\n\nI thought of the letter\u2019s last line: *They are people.* I thought of the compass, still pointing north as if north were a promise. I thought of my uniform behind the door, my keys on the hook.\n\nI opened the shutter.\n\nThree long pulses. Then three again. The beam cut through the rain and laid a white road across the water. The boat\u2019s lights steadied. I held the shutter until my arm burned and watched the hull slide past the black teeth of the reef, past the place where the chart said there was only rock, into the calm behind the breakwater.\n\nBy morning the storm had gone. So had my post. The harbor master took my keys without meeting my eyes; the automation crew stood in the yard with their crates. The refugees were ashore, wrapped in blankets, and none looked up at the lamp room. Nikos did not answer my calls. The letter and the compass went to the harbor inquiry in a sealed plastic bag.\n\nI am no longer the woman who kept the light by obeying orders. I used it once, against everything I had promised. They can take the keys. They cannot make me silent again.",
+        "status": "completed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 6,
+        "coverage": 0.833,
+        "checks": [
+          {
+            "check": "required: lighthouse",
+            "hit": false
+          },
+          {
+            "check": "required: letter",
+            "hit": true
+          },
+          {
+            "check": "required: compass",
+            "hit": true
+          },
+          {
+            "check": "required: sister|brother|sibling",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 58.3,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "story-lighthouse",
+      "kind": "creative_writing",
+      "strategy": "pattern",
+      "run": {
+        "text": "**The Light I Chose**\n\nI stand in the lantern room with the bottle letter trembling in one hand and the cracked brass compass in the other. Below, the trustees\u2019 laughter rises from the causeway. Above, the new automatic lamp ticks toward its first public turn.\n\nThe letter is in Nia\u2019s handwriting. My twin has been dead eleven years, but her capital *N*s still lean like they\u2019re trying to get somewhere fast. The bottle came up in a fisherman\u2019s net three days ago; I didn\u2019t open it until tonight.\n\nIt begins: *Sana, if you\u2019re reading this, they\u2019ve come to make a museum of us.*\n\nI know the phrase. The night we cracked our compasses on the breakwater, Nia whispered it against my ear while the sea slapped the stones: \u201cNever let them turn our light into a museum.\u201d We were fourteen. We thought promises had to be sharp to count, so we broke the compasses and swapped halves. Mine is the one with the needle stuck north-northwest.\n\nThe letter tells me exactly what to do: jam the rotating gear with the compass arm, loosen two gallery bolts on the seaward side. At dawn the inspection will condemn the tower as unsafe. The trust will cancel the inn. No ribbon, no tours, no tea towels printed with our lighthouse.\n\nMy hand shakes. If I obey, I keep the promise\u2014and destroy the only home and job I have left, and risk dropping the gallery on someone below. If I refuse, I admit the letter may be a hoax in a dead girl\u2019s hand and betray the twin I have mourned for eleven years.\n\nBelow, a trustee practices the word *heritage*, as if the tower were already a photograph. I imagine the gear seizing, the bolts dropping, the gallery screaming. I imagine the letter in my pocket like a second pulse. A ghost cannot give permission. A ghost cannot take it back.\n\n\u201cSana!\u201d a trustee calls up the spiral stair. \u201cRibbon!\u201d\n\nThe lamp ticks. I think of Nia\u2019s voice, salt on her cheek. I think of the light sweeping over the water\u2014not an exhibit but a warning, a welcome, a thing that saves people.\n\nI do not touch the gear.\n\nI walk to the inspection table. The trustees are arranged there with scissors and a camera. I set the compass beside their clipboard and read the letter aloud, all of it, including the phrase. My voice breaks once.\n\nWhen I finish, I say, \u201cI won\u2019t let a ghost\u2014real or manufactured\u2014make me sabotage a light I love. If there is a problem with this tower, you\u2019ll find it honestly. If there isn\u2019t, you\u2019ll open it honestly. But not like this.\u201d\n\nBy morning the reopening is suspended. The trust\u2019s maintenance records are under review. Half the town calls me a whistleblower; the other half calls me the keeper who chose a public fight over a private reunion. My post is uncertain. The tower\u2019s future is no longer something I can protect alone.\n\nI leave the compass on the table. Let them inspect it. Let them inspect everything.",
+        "status": "completed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 6,
+        "coverage": 0.833,
+        "checks": [
+          {
+            "check": "required: lighthouse",
+            "hit": true
+          },
+          {
+            "check": "required: letter",
+            "hit": true
+          },
+          {
+            "check": "required: compass",
+            "hit": true
+          },
+          {
+            "check": "required: sister|brother|sibling",
+            "hit": false
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 80.0,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "story-cartographer",
+      "kind": "creative_writing",
+      "strategy": "baseline",
+      "run": {
+        "text": "**The Cartographer\u2019s Brass Ruler**\n\nI came to Vey to draw it. That was the job: a clean sheet, a reliable scale, a brass ruler my grandfather had used to measure railway cuts. Vey was small, gray, built around a square with a well and a clock that ran four minutes fast. By daylight it behaved like any town. By night it didn\u2019t.\n\nFirst night I heard the scrape. I looked out of the inn and saw the lane outside my window sliding sideways, cobbles grinding, the bakery edging past the smithy. I thought wine. Then I saw the church spire tilt and settle behind the tannery. In the morning the streets were different. Not wildly\u2014just enough that my morning walk missed the square twice.\n\nI began mapping at dusk. I set a fixed point at the well, drove stakes, and used the brass ruler to measure from lane to lane. The ruler didn\u2019t lie, but the town did. Each night the lanes rearranged themselves around the well, quietly, like people turning in sleep. The bakery returned by dawn, but to a different corner. The clock stayed four minutes fast. The well never moved.\n\nI made two maps: one of daylight Vey and one of the night town. The night map was a tangle of streets that no mayor would recognize. I numbered the lanes with chalk, but the chalk marks migrated too. The brass ruler grew warm in my hand when I measured the moving edge of the square. By the fifth night I understood: the town wasn\u2019t built on ground. It was built on a bargain, or a dream, and it only held its shape because nobody looked too closely.\n\nThe mayor, Mr. Harrow, found my maps. He was a broad man with a careful smile. \u201cYou\u2019ve drawn it wrong,\u201d he said. \u201cVey doesn\u2019t move.\u201d\n\n\u201cAt night it does.\u201d\n\n\u201cThen don\u2019t look at night.\u201d\n\nHe offered me money for the maps. More than the commission. He said the town council would prefer a single, correct version. I could feel the brass ruler in my pocket, cold now. I knew what telling him would mean. If the mayor knew I had seen the town move, he would either silence me or force the town to settle. I didn\u2019t know which was worse.\n\nBut I was a cartographer. A map that lied was worse than no map. I chose to tell the mayor. I laid both maps on his desk, the daylight one and the night one, and I explained what I had measured: the sliding lanes, the fixed well, the clock that never changed. I told him Vey was not a place so much as a habit, and habits can be broken.\n\nHarrow listened with his hands folded. Then he stood, very slowly, and opened the window. The square was empty. The clock struck four minutes late.\n\n\u201cThank you,\u201d he said.\n\nThat night the scraping was louder. I didn\u2019t look out. I sat with the brass ruler across my knees and listened to the streets rearrange themselves around the well. In the morning, I went down for breakfast. The inn was gone. The lane was gone. The square was gone. Where Vey had been, there was only a flat gray field and my boots in the wet grass. I unfolded the daylight map. It was blank.\n\nI had told the mayor. By dawn, the town had disappeared."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: cartographer|map",
+            "hit": true
+          },
+          {
+            "check": "required: ruler|brass",
+            "hit": true
+          },
+          {
+            "check": "required: mayor",
+            "hit": true
+          },
+          {
+            "check": "required: town",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 17.1,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "story-cartographer",
+      "kind": "creative_writing",
+      "strategy": "baseline",
+      "run": {
+        "text": "## The Brass Ruler\n\nMira Vale arrived in Ashfold with three pens, a theodolite, and her grandfather\u2019s brass ruler. The town was small enough to walk end to end before lunch: a bakery, a chapel, a square with a dry fountain, and forty-one houses leaning together like old men sharing secrets. By afternoon she had sketched the streets. By midnight she understood the trouble.\n\nShe woke to a grinding sound, low and patient, like a millstone turning under the earth. From the inn window she watched the bakery slide left across the square. The chapel rotated a quarter turn. The dry fountain followed, dragging its shadow after it. No one else woke. No dogs barked. The moon lit empty cobbles that rearranged themselves with the calm of a chess player.\n\nMira dressed and went out with her brass ruler. She laid it against the bakery\u2019s west wall, marked the edge of the fountain, paced from the chapel door to the well. The town was not random. Every street kept its length. Every house kept its neighbors. Ashfold did not scramble; it migrated, whole and deliberate, nine inches at a time. She checked the ruler twice, then a third time. The brass was cold, but the markings seemed to tremble.\n\nFor six nights she mapped it. By day she drew the town as it stood. By night she followed its slow crawl, measuring with the brass ruler, noting how the square drifted north, how the bakery always led. Her maps began to look like a stack of ghost towns lying on top of one another.\n\nOn the seventh morning the mayor found her in the square, sleeves ink-stained, maps spread across the fountain\u2019s rim. He was a broad man with a worried mouth. \u201cYou\u2019ve been surveying,\u201d he said. \u201cPeople talk. What have you found?\u201d\n\nMira looked at her maps. She could lie. She could finish the survey alone, keep the night-town secret, and leave Ashfold with the finest cartographic puzzle of her career. Or she could tell him.\n\nShe chose to tell him.\n\nShe showed him the routes, the nine-inch shifts, the way the town crept north each night as if following a road only it could see. The mayor listened without blinking. Then he called a town meeting and read her notes aloud. He ordered every door nailed shut at dusk and every cart chained to its axle. \u201cWe\u2019ll hold it still,\u201d he said. \u201cWe\u2019ll make it stay.\u201d\n\nThat night the grinding began early. Mira stood in her window with the brass ruler in her hand. The bakery moved first. Then the chapel. Then the houses, all together, faster than before, like a herd startled by lantern light. The fountain groaned across the square. The inn shuddered beneath her.\n\nBy dawn Ashfold was gone.\n\nWhere the town had stood, there was only a wide field of wet grass and forty-one rectangular dents in the earth. Mira\u2019s maps lay in the fountain\u2019s circular print. Her theodolite pointed at nothing. The brass ruler was warm in her pocket.\n\nShe had told the mayor the truth. By morning, the town had disappeared."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: cartographer|map",
+            "hit": true
+          },
+          {
+            "check": "required: ruler|brass",
+            "hit": true
+          },
+          {
+            "check": "required: mayor",
+            "hit": true
+          },
+          {
+            "check": "required: town",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 11.6,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "story-cartographer",
+      "kind": "creative_writing",
+      "strategy": "pattern",
+      "run": {
+        "text": "**The Final Line**\n\nAt four in the morning, Mayor Aldern\u2014the man who taught me to read contour lines\u2014slides a sheet across his desk. The evacuation list. Names from the poor district are inked out, black as drowned cellars. The lamp gutters. He has not offered me a chair. Through the window, the first empty foundations are already filling with seawater; the tide comes up through the bricks as if the town were a mouth learning to drink.\n\n\u201cYou have the pattern,\u201d he says gently. \u201cGive it to me. We can save who can be saved.\u201d\n\nThe brass ruler in my pocket is warm. I have been gripping it since midnight. For six weeks I have followed streets that move after midnight\u2014not walking, but shrugging loose, one block at a time, leaving salt in the cellars and doors opening onto water. I know the baker\u2019s roof will go at 4:40, the schoolyard at 5:10, the poor district at 5:35. Aldern knows I know. He also knows what I owe him: my first map, my first job, the patient hand on my shoulder when I misread a ridge. For a moment I am nine again, tracing a ridge under his finger. Then I look at the inked-out names and see the baker\u2019s daughter among them.\n\nI unfold the oilcloth and take out the ruler. My hands shake; the brass does not. Its edge bites the cloth, steady as a compass. I draw the whole sequence\u2014every vanishing, every safe interval, every place a household must stand when the next street slides. He watches, satisfied, until I roll the cloth up and walk out.\n\nThe miners\u2019 union hall is two streets over, its door scarred by decades of notices. I pin the oilcloth there and climb the steps. A crowd has gathered: night-shift men, mothers with children wrapped in blankets, the rich couple from the hill who never speak to me. A boy holds the door without being asked. They all look at me the same way\u2014waiting.\n\nI read the route aloud. I tell the baker to stand at Ninth and Vale. I tell the poor district to cross the canal bridge before five. I tell the hill households to open their gates and keep them open. I name every street I have measured, even the ones with no names on the mayor\u2019s list. My voice breaks once, then holds. Nobody asks whether the mayor approved. They trust the map more than the office that commissioned it. They start moving.\n\nBy dawn, Aldern stands in the square with his useless list. The people he meant to leave behind are already climbing the hill with the rest. His authority goes out with the streetlamps. He looks at me once\u2014not angry, worse: closed. The mentorship is over. He does not call me back. I would not turn.\n\nWe cross the hill together, rich and poor, carrying what we can. Behind us the town empties itself street by street. Roofs fold into water. The schoolyard goes. The poor district goes. The mayor\u2019s office goes. The butcher\u2019s awning. The chapel bell. The street where I learned to draw. I keep the brass ruler in my hand and draw one last line in the air\u2014the road over the hill\u2014where everyone can see it. Behind us, the oilcloth flaps once against the union door, then is gone.\n\nAt the top, I turn back. There is nothing below but a shining grid fading into the sea. The town vanishes street by street until only the brass ruler\u2019s final line remains, pointing us forward.",
+        "status": "completed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: cartographer|map",
+            "hit": true
+          },
+          {
+            "check": "required: ruler|brass",
+            "hit": true
+          },
+          {
+            "check": "required: mayor",
+            "hit": true
+          },
+          {
+            "check": "required: town",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 63.4,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "story-cartographer",
+      "kind": "creative_writing",
+      "strategy": "pattern",
+      "run": {
+        "text": "# Follow Me and Keep Moving\n\nAt 11:40 p.m., the border town begins to loosen. In the survey office, my map dries on the table while cobblestones slide sideways outside and a bakery sign drifts past the window like a boat. I have mapped this movement for six years, always at night, always with the brass ruler my brother Fenn left warm in my palm.\n\nThe mayor\u2019s clerk waits with an uncapped pen. At dawn, he says, the patrol will freeze the grid. If I surrender the ruler\u2014and the safe routes visible only while the town is in motion\u2014the mayor will give my family a protected address. My mother, my aunt, the twins. A real number on a street that stays. The clock above the door clicks toward midnight.\n\nWhat the clerk doesn\u2019t know: the routes are Fenn\u2019s. He scratched them into the brass before he vanished\u2014tiny arrows, his initials F.L. beside a corridor that will close in twenty minutes. The ruler warms against my thumb, spelling them. I can feel how easy it would be to let someone else carry it.\n\nThree blocks east, refugees are packed into the church basement. If the grid freezes, they\u2019ll be caught between streets that no longer agree. The clerk taps his pen. \u201cYour family,\u201d he says, \u201cor a town that won\u2019t stay put.\u201d\n\nFenn used to say a map is a promise you make to a place. But a promise can be a leash, and the mayor wants to sell it. I pick up the finished map\u2014beautiful, honest, dangerous\u2014and carry it to the town-hall stove. Every safe route inked in careful red curls and blackens. The clerk shouts. I press the warm ruler to the mayor\u2019s desk, leaving a ruler-shaped burn, then pocket it and run.\n\nAt the church, refugees watch from the basement stairs. With Fenn\u2019s knife, I scratch one line on the door: FOLLOW ME AND KEEP MOVING. Then I step into the alley beside the church\u2014an alley that will exist for four more minutes\u2014and they follow. The first family is a woman with a baby and a boy holding her sleeve. I don\u2019t look back. I count the turns out loud.\n\nAfterward there is no official survey, no proof the town ever existed on paper. By morning it has vanished from every official map but the one in my head. The mayor cannot sell what he cannot locate. The patrol arrives at dawn to an empty grid and a ruler-shaped burn on the mayor\u2019s desk. My office is swept clean, the stove still warm.\n\nNow I guide families through corridors that open like breath and close behind us. I keep the ruler in my coat. It stays warm. Sometimes it spells Fenn\u2019s initials, and I follow.",
+        "status": "completed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 6,
+        "coverage": 0.833,
+        "checks": [
+          {
+            "check": "required: cartographer|map",
+            "hit": true
+          },
+          {
+            "check": "required: ruler|brass",
+            "hit": true
+          },
+          {
+            "check": "required: mayor",
+            "hit": true
+          },
+          {
+            "check": "required: town",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": false
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 56.9,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "story-clockmaker",
+      "kind": "creative_writing",
+      "strategy": "baseline",
+      "run": {
+        "text": "**The One-Second City**\n\nElias Voss had heard the extra second since he was a boy. Every midnight, after the last stroke of the city clock, there came a tick no one else noticed\u2014soft as a moth against glass, separate from every measured thing. He had tried to count it. It was one second, exactly, though no clock admitted it.\n\nNow it was longer. Last night he timed it with his brass metronome: seven beats. The night before, five. It was growing. He could feel it at the edge of midnight, a held breath before the world resumed.\n\nHe told no one. Who would believe a clockmaker? The city ran on schedules. Trams, cannery whistles, bank vaults, the hospital\u2019s night shift\u2014all obeyed the tower clock. If time had grown a tail, the city would feel it first in missed connections and spoiled shipments. But panic was worse than a slow clock. He kept his shop open, repaired watches, and listened each midnight.\n\nThe silver key hung around his neck. His old master had given it to him with shaking hands. \u201cFor the regulator,\u201d he said. \u201cOnly if midnight hesitates.\u201d Elias had never used it. The key fit the tower\u2019s regulator room, where the great escapement counted the city\u2019s breaths. He could open it. He could ring the alarm bell. He could warn them.\n\nHe practiced the warning in his head. He would stand on the tower steps and say: There is a second at midnight that does not belong to us. It is growing. We must stop it. But stop it how? The clocks were not wrong; time itself had developed a pocket. Some nights he thought silence was mercy. A city that did not know its minutes were leaking might sleep.\n\nThen came a midnight when the extra second lasted long enough for him to hear a dog bark twice, a cart rattle down Lantern Street, and his own heart stumble. Nine beats. Ten. The city\u2019s clocks ticked on as if nothing had happened. Elias understood: the gap was not waiting for him. It was widening.\n\nHe climbed the tower with the silver key cold in his palm. The stairs smelled of dust and brass. The regulator room was a cage of gears, the pendulum swinging like a slow silver tongue. He inserted the key. It turned with a click. Below, the city glowed\u2014tram depot, hospital, bakery where the night man was pulling loaves. All of them trusting the hour.\n\nAt midnight the great bell began to swing. Elias counted the strokes. One. Two. Three. \u2026 Twelve.\n\nThen the extra second came. It was not one second now. It was long enough for him to hear the bell\u2019s echo fade and return. He grabbed the alarm rope. His choice was simple and terrible: warn them, and risk the city\u2019s panic; stay silent, and let the second keep growing until midnight became a hallway with no end.\n\nHe pulled.\n\nThe alarm bell cracked open the night. Lights came on in windows. People stepped into the street, looking up. Inside the extra second, the bell\u2019s clang stretched and stretched and did not die. Elias watched the tower clock\u2019s hands stop at one second past twelve.\n\nDown below, the city had begun to listen. And the second, fed by all those ears, kept growing."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: clockmaker|clock",
+            "hit": true
+          },
+          {
+            "check": "required: silver key|key",
+            "hit": true
+          },
+          {
+            "check": "required: city",
+            "hit": true
+          },
+          {
+            "check": "required: second",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 29.9,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "story-clockmaker",
+      "kind": "creative_writing",
+      "strategy": "baseline",
+      "run": {
+        "text": "**The Second Between**\n\nElias Voss, clockmaker in Bellwether, could hear the extra second. Every midnight, after the city clock\u2019s twelve strokes, there was a pause not printed in any almanac: a soft, silver note like a fork struck against velvet. It lasted one second exactly. He had inherited a silver key from his master, too small for any door he knew. At forty-one, after decades, he found its lock: a keyhole under the clock tower\u2019s seventh stair. It opened a shaft where a glass bulb collected the extra seconds. The key wound a small governor.\n\nAt first, one second. Then two. Then nine. The city didn\u2019t notice because the extra second fell outside official time; clocks resumed as if nothing happened. But Elias measured. At midnight, he heard the second stretch: a held breath, a creak in the tower\u2019s bones. People on the street paused mid-step without knowing. The bulb glowed fuller. The second grew to forty-one seconds. On the winter solstice, it lasted two minutes. The tower\u2019s regulator began to skip. If it kept growing, midnight would become a gulf; the city\u2019s clocks would be swallowed by a pause that never ended.\n\nHe had the silver key. He could open the warning bell\u2014the great cracked bell, silent for a century\u2014and ring it at the edge of the extra second. The old rules said the bell was only for invasion, fire, or the end of time. He considered not warning. The city slept peacefully. If he did nothing, perhaps the second would simply become another part of night. But he had seen a bird suspended over the square, wings beating in a frozen second. He had seen rain hang. The extra second wasn\u2019t a gift; it was a debt.\n\nHe wrote a notice: \u201cAt midnight, when the clock stops, do not move. Do not breathe. I will ring the bell.\u201d He nailed it to the guildhall door. People laughed. The mayor threatened to have him committed. Still, at 11:59, he climbed the tower with the silver key. The cold air smelled of iron. He inserted the key into the bell\u2019s lock. Inside the regulator room, the extra second was already unspooling\u2014a low hum that made his teeth ache. The city below was a constellation of lit windows.\n\nAt the last stroke of twelve, he turned the key. The warning bell swung once. Its note cracked the pause open. The extra second shattered into ordinary ticks. He felt every clock in Bellwether jolt forward. Windows flew open; dogs barked; the mayor shouted from the square. The midnight that should have lasted one second lasted nine minutes, because the bell had to burn through all the stored time. When it ended, the city was awake, frightened, and late.\n\nElias descended to a crowd. They did not thank him. They fined him for disturbing the peace and broke the silver key in the guildhall press. But the next midnight, the extra second was gone; the clocks ran clean. He listened and heard only twelve strokes. That was the consequence: he had warned the city, and in saving its time, he lost the only silence that had ever sounded like his own."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: clockmaker|clock",
+            "hit": true
+          },
+          {
+            "check": "required: silver key|key",
+            "hit": true
+          },
+          {
+            "check": "required: city",
+            "hit": true
+          },
+          {
+            "check": "required: second",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 22.6,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "story-clockmaker",
+      "kind": "creative_writing",
+      "strategy": "pattern",
+      "run": {
+        "text": "**The Extra Second**\n\nI have spent forty years making clocks that lie at the right speed. Every midnight I hear the second no dial records\u2014a low hum behind the tick, a room the world steps through and forgets. Since the ministry began its \u201ccivic synchronization,\u201d that second has grown. The night before, it lasted four minutes. No one noticed but me.\n\nAt 11:59:52, as the stretched midnight second began, I stood in the old radio tower with my father\u2019s silver key warm in my palm. He had cut it for the tower\u2019s manual override. My brother Elias had left it in my shop with a note: *Don\u2019t.* Elias was chief engineer of the government\u2019s Time Experiment. His voice now crackled from the maintenance channel. \u201cThe overlap is stable. Touch that switch and every district remembers the curfew arrests. They\u2019ll tear the ministry apart\u2014and hang it on me.\u201d\n\nBelow, the city was already forgetting. From the tower windows I watched the eastern district dim\u2014not its lights, its memory. Curfew vans had taken forty-one neighbors at 10:40. By 11:59 they stood at their windows, calm, unable to say why their apartments felt emptier. The stretched second was stitching the districts into obedience, one erased minute at a time.\n\nThe extra second deepened. It was no longer a hum but a tide, pulling the last minutes off the clock. My father used to say a clockmaker\u2019s job is to keep time honest. I had thought that meant precision. In the tower, I understood it meant witness.\n\n\u201cPlease,\u201d Elias said. \u201cStay silent. I\u2019ll come home. We\u2019ll fix it from inside.\u201d\n\nIf I stayed silent, the experiment would keep going. Elias would keep his job, his name, our mother\u2019s pride. The city would wake lighter and never know why. If I broadcast, I would expose the ministry, the overlap, the erased arrests\u2014and my brother, whose signature was on every ledger. The silver key would open the transmitter and lock him out of his life.\n\nAt 11:59:59 I threw the switch.\n\nThe transmitter warmed under my hands. I read the measurements aloud because numbers were the only language I trusted: \u201cOverlap, four minutes twelve seconds and increasing. Memory loss coincident with interval. Curfew arrests, eastern district, forty-one persons.\u201d My voice cracked on the last number. Elias went quiet on the maintenance channel. I kept reading until the extra second ended and the city snapped back into ordinary time.\n\nBy dawn every district radio had carried my voice. The city remembered the vans, the names, the locked doors. The experiment was shut down and sealed. They came for Elias at sunrise. I watched from the tower window as he was led out in handcuffs. He didn\u2019t look up. That was worse than if he had.\n\nI am the witness the government cannot erase now. My shop is a pilgrimage site; my clocks are evidence. But at family dinners my mother sets one fewer place, and my brother\u2019s name is a door no one opens. Every midnight I still hear the extra second. It is longer now. I listen alone\u2014and my family does not forgive me.",
+        "status": "completed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: clockmaker|clock",
+            "hit": true
+          },
+          {
+            "check": "required: silver key|key",
+            "hit": true
+          },
+          {
+            "check": "required: city",
+            "hit": true
+          },
+          {
+            "check": "required: second",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 58.8,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "story-clockmaker",
+      "kind": "creative_writing",
+      "strategy": "pattern",
+      "run": {
+        "text": "**The Extra Second**\n\nAt 11:59 on the third night, Cora sat between Nell\u2019s coma bed and the sealed tower shaft. The silver key from her father\u2019s watch case bit into her palm. She was a clockmaker; she knew a machine could be lied to. For three midnights she had heard the extra second\u2014a held breath before the next tick. On the first night she blamed grief. On the second she measured it against her father\u2019s watch, Nell\u2019s monitor, and the wall clock that lagged, then jumped. On the third she knew it was lengthening.\n\nThe ward already felt it. Nurses dozed standing. Clocks disagreed by a blink. Three children in the east wing had fallen into comas that month, and the hospital called the wing \u201cquiet.\u201d Cora had found transfer sheets in billing: names moved to \u201cobservation,\u201d beds moved out of sight. The hospital was quietly warehousing coma cases to protect its reputation. The private specialist in the glass office had promised Nell a cure\u2014and discretion. The city, he said, panicked easily.\n\nHer father\u2019s key was cut for the tower bell. The shaft was sealed, but the bell still hung above, wired to the old clock. One turn would wake it. The bell would prove the second was lengthening\u2014every tower clock in the city would disagree with official time\u2014and the hidden cases would break open. The epidemic would have a name. Nell\u2019s name would go on the public case list.\n\nCora looked at her daughter. Nell\u2019s lashes lay still. At midnight the monitor skipped a beat, and the extra second slid past like a fish under ice. Cora closed her hand until the key\u2019s wards bit. If she rang the bell, the city would wake and the hidden epidemic would break open, but Nell would become a public case and the specialist who had promised a cure would vanish. If she stayed silent, the lengthening second would keep stealing sleep from children whose families had no private doctor at all.\n\nShe climbed. The stairs were cold and narrow; the key warmed in her hand. At the top, the bell hung huge and dusty, a forgotten mouth. She fitted the key, felt the old screw catch, and pulled the rope once.\n\nThe sound went out over the roofs\u2014a bronze groan that shivered windows and set dogs barking. Below, lights came on in rows. A nurse ran past with a tray. Someone shouted for more cots. By dawn the east wing was open and cots were being wheeled into the corridors. Nell\u2019s chart carried a red public-case tag. The specialist\u2019s office sent a form instead of an appointment.\n\nCora kept the key on its chain. At midnight the extra second still came, longer still. But it no longer felt like something only she could hear. The whole city was listening.",
+        "status": "completed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 6,
+        "coverage": 0.833,
+        "checks": [
+          {
+            "check": "required: clockmaker|clock",
+            "hit": true
+          },
+          {
+            "check": "required: silver key|key",
+            "hit": true
+          },
+          {
+            "check": "required: city",
+            "hit": true
+          },
+          {
+            "check": "required: second",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": false
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 76.3,
+      "error": "",
+      "repeat": 2
+    }
+  ]
+}

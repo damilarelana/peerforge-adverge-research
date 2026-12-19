@@ -1,0 +1,30 @@
+[Unit]
+Description=PeerForge Rocq4All warm loopback checker
+Documentation=file:/opt/rocq4all/INSTALL_NOTES.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=peerforge
+Group=peerforge
+WorkingDirectory=/var/lib/peerforge-rocq4all
+ExecStart=/usr/bin/python3 /opt/rocq4all/bin/rocq4all-service --host 127.0.0.1 --port 8796 --checker /opt/rocq4all/bin/rocq4all-checker
+Environment=PYTHONUNBUFFERED=1
+Environment=PEERFORGE_ROCQ4ALL_STATE=/var/lib/peerforge-rocq4all
+Environment=PEERFORGE_ROCQ4ALL_TOKEN_FILE=/run/peerforge-rocq4all/token
+Environment=PEERFORGE_ROCQ4ALL_TOKEN_MODE=0644
+RuntimeDirectory=peerforge-rocq4all
+RuntimeDirectoryMode=0755
+StateDirectory=peerforge-rocq4all
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/peerforge-rocq4all /run/peerforge-rocq4all
+
+[Install]
+WantedBy=multi-user.target

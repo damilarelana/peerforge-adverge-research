@@ -1,0 +1,14 @@
+{
+  "schema": "peerforge-autosim-pins/1",
+  "note": "Pinned runtime for the system AutoSim broker (option A). This file records what the broker may run; scripts/autosim_provision.py --check enforces it. Nothing here downloads: the operator assembles the trees from the distributions they trust and the provisioner seals their hashes in MANIFEST.json.",
+  "autosim": "0.1.1",
+  "pi": "1.8.0",
+  "node": ">=22",
+  "agent": "",
+  "dest": "/opt/peerforge-autosim",
+  "state": "/var/lib/peerforge-autosim",
+  "unit": "peerforge-autosim.service",
+  "port": 8795,
+  "service_user": "peerforge",
+  "sandbox": "bubblewrap (refuse rather than fall back)"
+}

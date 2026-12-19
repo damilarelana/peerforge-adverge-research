@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connections — PeerForge Adverge</title>
+  <link rel="stylesheet" href="pf-tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="connections.css">
+</head>
+<body class="pf-conn-body">
+  <header class="pf-conn-head">
+    <a class="pf-conn-back" href="/settings">← Settings</a>
+    <h1>Connections</h1>
+    <p class="pf-conn-lede">
+      Point another agent at this console. One model, one OpenAI-compatible
+      endpoint, and the command your <code>agents.yaml</code> already declares.
+    </p>
+  </header>
+
+  <main class="pf-conn-main">
+    <section class="pf-conn-card" aria-labelledby="pf-conn-shim-title">
+      <h2 id="pf-conn-shim-title">The shim</h2>
+      <p class="pf-conn-note">
+        A completion through this path is a direct model call, not an AC run.
+        The key is resolved server-side; this page never displays it.
+      </p>
+      <dl class="pf-conn-facts">
+        <dt>Base URL</dt><dd><code id="pf-conn-base">…</code></dd>
+        <dt>Chat completions</dt><dd><code id="pf-conn-chat">…</code></dd>
+        <dt>Models</dt><dd><code id="pf-conn-models">…</code></dd>
+      </dl>
+    </section>
+
+    <section class="pf-conn-card" aria-labelledby="pf-conn-model-title">
+      <h2 id="pf-conn-model-title">One model</h2>
+      <label class="pf-conn-label" for="pf-conn-model">Model</label>
+      <select id="pf-conn-model" class="pf-conn-select"></select>
+      <p class="pf-conn-note" id="pf-conn-model-note"></p>
+      <h3>Copyable curl</h3>
+      <pre class="pf-conn-code" id="pf-conn-curl"></pre>
+      <button type="button" class="pf-conn-button" id="pf-conn-copy-curl">Copy curl</button>
+    </section>
+
+    <section class="pf-conn-card" aria-labelledby="pf-conn-harness-title">
+      <h2 id="pf-conn-harness-title">Harnesses</h2>
+      <p class="pf-conn-note">
+        The command is the one <code>agents.yaml</code> declares, not a guessed
+        flag. Point it at the shim with the environment lines; the shim accepts
+        any loopback client key.
+      </p>
+      <div id="pf-conn-harnesses" class="pf-conn-harnesses"></div>
+    </section>
+
+    <section class="pf-conn-card" aria-labelledby="pf-conn-hardware-title">
+      <h2 id="pf-conn-hardware-title">Hardware envelope</h2>
+      <p class="pf-conn-note">
+        Measured reference rows for the six named tiers. A dollar figure is one
+        million generated (output) tokens on that tier at the measured decode
+        rate; it is not a prompt price and not a bill. A tier with no resolved
+        row shows why, not a zero.
+      </p>
+      <div id="pf-conn-hardware" class="pf-conn-hardware" aria-busy="true">
+        <span class="pf-visually-hidden" role="status">Reading the hardware envelope…</span>
+        <table aria-hidden="true" class="pf-hardware-skeleton">
+          <thead><tr><th>Tier</th><th>Strongest model</th><th>$/h</th><th>Tok/s</th><th>$/M</th><th>Provenance</th></tr></thead>
+          <tbody><tr><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td></tr><tr><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td></tr><tr><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td></tr><tr><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td></tr><tr><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td></tr><tr><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td><td><span class="pf-skeleton-line"></span></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pf-conn-card" aria-labelledby="pf-conn-autosim-title">
+      <h2 id="pf-conn-autosim-title">Program discovery</h2>
+      <p class="pf-conn-note">
+        AutoSim searches for a program that reproduces a dataset, and keeps the
+        admitted versions in a local knowledge base. This console does not
+        install it: a loopback broker owns the runtime, the token and the
+        viewer. A run uses the agent below — the workflow model unless you pin
+        another — and starts only when you press the button.
+      </p>
+      <div id="pf-conn-autosim" class="pf-conn-autosim" aria-busy="true">
+        <p class="pf-conn-autosim-state" id="pf-conn-autosim-state">Reading the broker…</p>
+        <form id="pf-conn-autosim-form" class="pf-conn-autosim-form" hidden>
+          <label class="pf-conn-label" for="pf-conn-autosim-app">Application</label>
+          <select id="pf-conn-autosim-app" class="pf-conn-select"></select>
+          <label class="pf-conn-label" for="pf-conn-autosim-dataset">Dataset id</label>
+          <input id="pf-conn-autosim-dataset" class="pf-conn-input" type="text"
+                 autocomplete="off" spellcheck="false" required>
+          <label class="pf-conn-label" for="pf-conn-autosim-iterations">Iterations</label>
+          <input id="pf-conn-autosim-iterations" class="pf-conn-input" type="number"
+                 min="1" max="20" step="1" value="2" required>
+          <label class="pf-conn-label" for="pf-conn-autosim-agent-pin">Model</label>
+          <select id="pf-conn-autosim-agent-pin" class="pf-conn-select"></select>
+          <label class="pf-conn-check">
+            <input type="checkbox" id="pf-conn-autosim-allow-unverified">
+            Allow unverified models
+          </label>
+          <button type="button" class="pf-conn-button" id="pf-conn-autosim-agent-save">Save model</button>
+          <p class="pf-conn-note" id="pf-conn-autosim-agent-note"></p>
+          <button type="submit" class="pf-conn-button" id="pf-conn-autosim-start">Start discovery</button>
+        </form>
+        <p class="pf-conn-autosim-refusal" id="pf-conn-autosim-refusal" hidden></p>
+        <ul class="pf-conn-autosim-runs" id="pf-conn-autosim-runs"></ul>
+      </div>
+    </section>
+
+    <section class="pf-conn-card" aria-labelledby="pf-conn-config-title">
+      <h2 id="pf-conn-config-title">Config files</h2>
+      <details class="pf-conn-details">
+        <summary>Where the records and commands are kept</summary>
+        <ul id="pf-conn-config" class="pf-conn-config"></ul>
+      </details>
+      <p class="pf-conn-note">
+        Opening a file is an operator action. This page reads no key and writes
+        nothing.
+      </p>
+    </section>
+
+    <p class="pf-conn-error" id="pf-conn-error" hidden></p>
+  </main>
+
+  <script src="connections.js"></script>
+</body>
+</html>

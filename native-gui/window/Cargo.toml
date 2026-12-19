@@ -1,0 +1,40 @@
+[package]
+name = "peerforge-window"
+version = "9.10.75"
+edition = "2021"
+build = "build.rs"
+description = "PeerForge Adverge Tauri window binding (needs system WebKit; see scripts/native_deps.sh)"
+license = "MIT"
+
+# This crate is the *window*, not the parity core. It needs the Tauri crates from
+# crates.io and, on Linux, libwebkit2gtk-4.1-dev + libgtk-3-dev. The parity core in
+# `../src-tauri` deliberately has no dependencies and builds offline; keeping the
+# two apart is what lets one be verified on a bare host and the other be honest
+# about what it needs.
+[dependencies]
+tauri = { version = "2", features = [] }
+# The window already links WebKit through Tauri; naming it lets the print bridge
+# call WebKitPrintOperation directly instead of relying on window.print(), which
+# the Linux WebView host does not wire to a dialog.
+webkit2gtk = "2.0"
+gtk = "0.18"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+# `custom-protocol` is what makes `generate_context!()` embed `frontendDist` into the
+# binary instead of pointing the webview at `devUrl`. Without it a release build is a
+# window that needs a development HTTP server running beside it — which is exactly
+# what the first build did, silently, until the server was stopped and the window
+# went blank. Default-on: the artefact we ship is the self-contained one.
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+# The shipped window is one self-contained artifact; these settings keep it
+# small and start it without loading symbol tables the window never reads.
+# `panic = "abort"` is deliberately absent: a window crash keeps its backtrace.
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1

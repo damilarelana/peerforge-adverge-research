@@ -1,0 +1,2317 @@
+{
+  "session_id": "repo-live-1793893551",
+  "timestamp": 1793893587.2007158,
+  "adapter_patterns": [
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 1
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 1
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 1
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "openfda",
+      "verdict": "empty",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 1277611605,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "rate_limited",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openalex",
+      "verdict": "rate_limited",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openfda",
+      "verdict": "empty",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openfda",
+      "verdict": "empty",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openfda",
+      "verdict": "empty",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openfda",
+      "verdict": "empty",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "openfda",
+      "verdict": "empty",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2875474946,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "europe_pmc",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 1
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 1
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 1
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "pubmed",
+      "verdict": "ok",
+      "evidence_level": 5
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openalex",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 3
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "clinical_trials",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "openfda",
+      "verdict": "empty",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 463674076,
+      "adapter": "crossref",
+      "verdict": "ok",
+      "evidence_level": 0
+    }
+  ],
+  "grounding_patterns": [],
+  "refutation_patterns": [
+    {
+      "query_hash": 1938187834,
+      "contradicting_hits": 95
+    }
+  ]
+}

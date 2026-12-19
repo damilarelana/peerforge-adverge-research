@@ -1,0 +1,9 @@
+PART 373 — workbench\n\nflowchart TB
+  SS[(research_session.json)] --> TREE[tree: question > round > source]
+  SS --> REP[report.json / claims.json]
+  TREE --> WB[workbench tree pane]
+  REP --> WBR[workbench report pane]
+  REP --> EVD[evidence drawer]
+  EVD --> SS
+  WB --> PILL[claim pill]
+  PILL --> EVD

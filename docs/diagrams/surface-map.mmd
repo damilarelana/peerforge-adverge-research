@@ -1,0 +1,15 @@
+%% Surface map — peerforge-adverge-research. The ask composer is a route panel on
+%% /research only; elsewhere the right edge collapses to an action. The bottom
+%% status strip is permanent.
+flowchart TD
+  HDR["header: Research / Runs / Library / Observatory / Settings"]
+  HDR --> RESEARCH["/research"]
+  HDR --> RUNS["/runs"]
+  HDR --> LIB["/library"]
+  HDR --> OBS["/observatory"]
+  HDR --> SET["/settings"]
+  RESEARCH --> COMPOSER["ask and run composer"]
+  COMPOSER --> MODESEL["mode select: Swarm · X"]
+  RUNS --> LEDGER["run + receipt readers"]
+  SET --> PROVIDERS["provider/model selects (aria-labelled)"]
+  STATUS["bottom status strip"] --- HDR

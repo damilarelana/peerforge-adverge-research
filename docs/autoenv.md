@@ -1,0 +1,2 @@
+# Validated autoenv mechanisms (v9.6 PART 292)
+Agent-proposed graders must pass on the solution AND fail on a deterministic mutant (`adverge/verification/grader_validator.py`); skill harvesting promotes utilities validated >=3 times through the invariant gate (`adverge/core/skill_harvester.py`, quota 50); frontier generator writes validated benchmark tasks at most daily per category (`adverge/observability/frontier_generator.py`). No RL weight updates; inference-time only. CLI: `peerforge grader validate`, `peerforge skills harvest`. See spec PART 292.

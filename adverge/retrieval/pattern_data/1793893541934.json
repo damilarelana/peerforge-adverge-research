@@ -1,0 +1,37 @@
+{
+  "session_id": "breaker",
+  "timestamp": 1793893541.9343157,
+  "adapter_patterns": [
+    {
+      "query_hash": 2739731563,
+      "adapter": "flaky",
+      "verdict": "error",
+      "evidence_level": 0
+    },
+    {
+      "query_hash": 2739731563,
+      "adapter": "good",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 2011034580,
+      "adapter": "good",
+      "verdict": "ok",
+      "evidence_level": 2
+    },
+    {
+      "query_hash": 1996590057,
+      "adapter": "good",
+      "verdict": "ok",
+      "evidence_level": 2
+    }
+  ],
+  "grounding_patterns": [],
+  "refutation_patterns": [
+    {
+      "query_hash": 722979433,
+      "contradicting_hits": 0
+    }
+  ]
+}

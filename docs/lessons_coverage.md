@@ -1,0 +1,2 @@
+# Phase-boundary learning & coverage (v9.6 PART 289)
+`adverge/learning/lesson_capture.py`: set-difference lessons from winner vs losers, confidence = 6-check pass rate / 6, inject <=3 lessons with confidence >= 0.7, category-scoped, advisory framing ("spec wins on conflict"). `coverage_injection.py`: substring check of REQUIRED outputs, bounded note (<=5 items), advisory only. Zero LLM. See spec PART 289.

@@ -1,0 +1,1 @@
+{"name": "git_commit", "description": "Create an atomic git commit of staged workspace files with a generated message.", "schema": "git_commit(message: str) -> {ok: bool, sha: str}"}

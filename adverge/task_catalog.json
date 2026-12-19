@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "product": "research",
+  "skills": [
+    {
+      "id": "prompt_analysis",
+      "label": "Prompt understanding",
+      "probe": "always"
+    },
+    {
+      "id": "task_breakdown",
+      "label": "Task breakdown and tracking",
+      "probe": "always"
+    },
+    {
+      "id": "exploration",
+      "label": "Independent exploration",
+      "probe": "always"
+    },
+    {
+      "id": "synthesis",
+      "label": "Synthesis and drafting",
+      "probe": "always"
+    },
+    {
+      "id": "critique",
+      "label": "Critique and objection handling",
+      "probe": "always"
+    },
+    {
+      "id": "verification",
+      "label": "Verification and evidence checks",
+      "probe": "always"
+    },
+    {
+      "id": "artifact_assembly",
+      "label": "Deliverable assembly",
+      "probe": "always"
+    },
+    {
+      "id": "document_design",
+      "label": "Document and layout design",
+      "probe": "always"
+    },
+    {
+      "id": "media_generation",
+      "label": "Deterministic media generation",
+      "probe": "always"
+    },
+    {
+      "id": "source_retrieval",
+      "label": "Source retrieval",
+      "probe": "always"
+    },
+    {
+      "id": "research_synthesis",
+      "label": "Research synthesis",
+      "probe": "always"
+    }
+  ],
+  "tools": [
+    {
+      "id": "file_read",
+      "label": "File read",
+      "probe": "always"
+    },
+    {
+      "id": "code_execute",
+      "label": "Python execution",
+      "probe": "command:python3"
+    },
+    {
+      "id": "git",
+      "label": "Git",
+      "probe": "command:git"
+    },
+    {
+      "id": "test_runner",
+      "label": "Test runner",
+      "probe": "command:pytest"
+    },
+    {
+      "id": "web_search",
+      "label": "Web search",
+      "probe": "skill:web_search"
+    },
+    {
+      "id": "academic_search",
+      "label": "Academic search",
+      "probe": "always"
+    },
+    {
+      "id": "medical_search",
+      "label": "Biomedical literature search",
+      "probe": "always"
+    },
+    {
+      "id": "pdfcraft",
+      "label": "PdfCraft (deterministic)",
+      "probe": "command:pdfcraft-cli"
+    },
+    {
+      "id": "vectorcraft",
+      "label": "VectorCraft (deterministic)",
+      "probe": "command:vectorcraft-cli"
+    },
+    {
+      "id": "designcraft",
+      "label": "DesignCraft (deterministic)",
+      "probe": "command:designcraft-cli"
+    },
+    {
+      "id": "deckcraft",
+      "label": "DeckCraft (deterministic)",
+      "probe": "command:deckcraft-cli"
+    },
+    {
+      "id": "figcraft",
+      "label": "FigCraft (deterministic)",
+      "probe": "command:figcraft-cli"
+    },
+    {
+      "id": "gridcraft",
+      "label": "GridCraft (deterministic)",
+      "probe": "command:gridcraft-cli"
+    },
+    {
+      "id": "photocraft",
+      "label": "PhotoCraft (deterministic)",
+      "probe": "command:photocraft-cli"
+    },
+    {
+      "id": "filmcraft",
+      "label": "FilmCraft (deterministic)",
+      "probe": "command:filmcraft-cli"
+    },
+    {
+      "id": "soundcraft",
+      "label": "SoundCraft (deterministic)",
+      "probe": "command:soundcraft-cli"
+    },
+    {
+      "id": "anicraft",
+      "label": "AniCraft (deterministic)",
+      "probe": "command:anicraft-cli"
+    }
+  ],
+  "services": [
+    {
+      "id": "llm_provider",
+      "label": "Configured model provider",
+      "probe": "configured:provider"
+    },
+    {
+      "id": "ollama",
+      "label": "Local Ollama",
+      "probe": "port:127.0.0.1:11434"
+    },
+    {
+      "id": "autosim",
+      "label": "AutoSim broker",
+      "probe": "file:/opt/peerforge-autosim"
+    },
+    {
+      "id": "artcraft",
+      "label": "ArtCraft suite",
+      "probe": "any-command:pdfcraft-cli,vectorcraft-cli"
+    }
+  ]
+}

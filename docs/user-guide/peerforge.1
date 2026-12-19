@@ -1,0 +1,686 @@
+.TH "PEERFORGE" "1" "2026-12-19" "" "User Commands"
+.SH NAME
+peerforge \- PeerForge Adverge — Research
+.SH DESCRIPTION
+Generated from the shipped feature ledger. Every entry names its source file.
+.SH COMMANDS AND SURFACES
+.SS CLI
+.TP
+.B peerforge agent
+options: \-\-help, \-\-json, \-h (source: peerforge/agent_cli.py)
+.TP
+.B peerforge agent add
+options: \-\-help, \-\-llm, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge agent agent
+subcommand (source: peerforge/agent_cli.py:158)
+.TP
+.B peerforge agent assign
+options: \-\-help, \-\-llm, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge agent decision
+subcommand (source: peerforge/agent_cli.py:217)
+.TP
+.B peerforge agent disable
+options: \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge agent enable
+options: \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge agent health
+subcommand (source: peerforge/agent_cli.py:168)
+.TP
+.B peerforge agent hold
+subcommand (source: peerforge/agent_cli.py:222)
+.TP
+.B peerforge agent matrix
+subcommand (source: peerforge/agent_cli.py:163)
+.TP
+.B peerforge agent remove
+options: \-\-help, \-h (source: peerforge/agent_cli.py)
+.TP
+.B peerforge agent restore
+subcommand (source: peerforge/agent_cli.py:209)
+.TP
+.B peerforge agent status
+subcommand (source: peerforge/agent_cli.py:192)
+.TP
+.B peerforge agent unassign
+options: \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge agent withdraw
+subcommand (source: peerforge/agent_cli.py:196)
+.TP
+.B peerforge agent withdraw\-global
+subcommand (source: peerforge/agent_cli.py:204)
+.TP
+.B peerforge agent withdrawals
+subcommand (source: peerforge/agent_cli.py:214)
+.TP
+.B peerforge agent workflow
+subcommand (source: peerforge/agent_cli.py:186)
+.TP
+.B peerforge animation
+options: \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge animation check
+options: \-\-help, \-\-json, \-\-mime, \-\-rendered, \-\-require, \-\-scene, \-\-source, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge branches
+options: \-\-branch\-id, \-\-help, \-\-ledger, \-\-session, \-\-view, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge calibration
+options: \-\-help, \-\-summary, \-\-text, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge doctor
+options: \-\-help, \-\-include\-v96, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge grader
+options: \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge lessons
+options: \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge matrix
+options: \-\-help, \-\-json, \-\-mode, \-\-workflow, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge part311
+options: \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge provider
+options: \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge provider add
+options: \-\-api\-key\-stdin, \-\-base\-url, \-\-display\-name, \-\-help, \-\-model, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge provider bind
+options: \-\-help, \-\-model, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge provider delete
+options: \-\-force, \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge provider discover
+options: \-\-default\-model, \-\-help, \-\-json, \-\-save, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge provider edit
+options: \-\-base\-url, \-\-display\-name, \-\-help, \-\-model, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge provider key
+options: \-\-clear, \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge provider list
+options: \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge provider promote
+options: \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge provider routes
+options: \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge provider select
+options: \-\-curated, \-\-default, \-\-free, \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge provider unbind
+options: \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge refs
+options: \-\-dir, \-\-help, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge research
+options: \-\-allow\-remote\-bind, \-\-help, \-\-host, \-\-port, \-\-workspace, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge research apply
+options: \-\-delete\-branch, \-\-help, \-\-json, \-\-keep\-branch, \-\-merge, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research doctor
+options: \-\-help, \-\-invariants, \-\-probes, \-\-thresholds, \-\-verbose, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research evidence
+options: \-\-claim, \-\-help, \-\-json, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research export
+options: \-\-format, \-\-help, \-\-out, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research gui
+options: \-\-help, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research ingest\-asset
+options: \-\-add\-figure, \-\-caption, \-\-captured\-at, \-\-device, \-\-figure\-id, \-\-help, \-\-id, \-\-json, \-\-kind, \-\-license, \-\-notes, \-\-operator, \-\-poster\-source, \-\-section, \-\-source\-ref, \-\-source\-uri, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research list
+options: \-\-help, \-\-json, \-\-limit, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research logs
+options: \-\-help, \-\-json, \-\-tail, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research plan
+options: \-\-category, \-\-file, \-\-help, \-\-json, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research run
+options: \-\-ablate, \-\-agents, \-\-assurance, \-\-category, \-\-depth, \-\-file, \-\-help, \-\-host, \-\-json, \-\-mode, \-\-no\-assurance, \-\-output\-format, \-\-plan, \-\-port, \-\-run\-mode, \-\-sequence, \-\-source\-types, \-\-stage\-mode, \-\-task, \-\-task\-id, \-\-utility, \-\-utility\-mode, \-\-workspace, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research status
+options: \-\-help, \-\-host, \-\-json, \-\-port, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research steer
+options: \-\-help, \-\-instruction, \-\-json, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research stop
+options: \-\-help, \-\-json, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research tree
+options: \-\-help, \-\-json, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge research version
+options: \-\-help, \-h (source: adverge/retrieval/cli.py)
+.TP
+.B peerforge serve
+options: \-\-allow\-remote\-bind, \-\-headless, \-\-help, \-\-host, \-\-port, \-\-wait, \-\-workspace, \-h (source: peerforge/cli.py)
+.TP
+.B peerforge skills
+options: \-\-dir, \-\-file, \-\-help, \-\-name, \-\-validations, \-h (source: peerforge/cli.py)
+.SS API
+.TP
+.B GET /api/v3/admission/status
+h_admission_status (source: gui/backend/main.py:429)
+.TP
+.B GET /api/v3/agent\-plan
+h_agent_plan_get (source: gui/backend/agent_plan_routes.py:206)
+.TP
+.B GET /api/v3/agents/status
+h_agents_status (source: gui/backend/agents_routes.py:42)
+.TP
+.B GET /api/v3/architecture/status
+h_architecture_status (source: gui/backend/main.py:551)
+.TP
+.B GET /api/v3/autosim/agent
+h_agent (source: gui/backend/autosim_routes.py:214)
+.TP
+.B GET /api/v3/autosim/status
+h_status (source: gui/backend/autosim_routes.py:94)
+.TP
+.B GET /api/v3/calibration/report
+h_calibration_report (source: gui/backend/main.py:575)
+.TP
+.B GET /api/v3/chaos/status
+h_chaos (source: gui/backend/main.py:291)
+.TP
+.B GET /api/v3/collab/status
+h_collab (source: gui/backend/main.py:129)
+.TP
+.B GET /api/v3/compaction/status
+h_compaction_status (source: gui/backend/main.py:435)
+.TP
+.B GET /api/v3/connections
+h_connections (source: gui/backend/connections_routes.py:297)
+.TP
+.B GET /api/v3/deployment/status
+h_deployment (source: gui/backend/main.py:378)
+.TP
+.B GET /api/v3/distributed/status
+h_distributed (source: gui/backend/main.py:256)
+.TP
+.B GET /api/v3/docs/status
+h_docs (source: gui/backend/main.py:314)
+.TP
+.B GET /api/v3/dx/status
+h_dx (source: gui/backend/main.py:280)
+.TP
+.B GET /api/v3/identity
+h_identity (source: gui/backend/main.py:878)
+.TP
+.B GET /api/v3/integrity/status
+h_integrity_status (source: gui/backend/main.py:442)
+.TP
+.B GET /api/v3/lessons/stats
+h_lessons_stats (source: gui/backend/main.py:583)
+.TP
+.B GET /api/v3/models
+h_models (source: gui/backend/connections_routes.py:160)
+.TP
+.B GET /api/v3/observability/status
+h_observability (source: gui/backend/main.py:75)
+.TP
+.B GET /api/v3/part311/budget
+h_part311_budget (source: gui/backend/main.py:633)
+.TP
+.B GET /api/v3/part311/status
+h_part311_status (source: gui/backend/main.py:628)
+.TP
+.B GET /api/v3/providers/discover
+h_providers_discover_local (source: gui/backend/providers_routes.py:362)
+.TP
+.B GET /api/v3/providers/routes
+h_provider_routes (source: gui/backend/providers_routes.py:505)
+.TP
+.B GET /api/v3/providers/status
+h_providers_status (source: gui/backend/providers_routes.py:203)
+.TP
+.B GET /api/v3/references/citation\-graph
+h_references_citation_graph (source: gui/backend/references_routes.py:332)
+.TP
+.B GET /api/v3/references/duplicates
+h_references_duplicates (source: gui/backend/references_routes.py:400)
+.TP
+.B GET /api/v3/references/list
+h_references_list (source: gui/backend/references_routes.py:64)
+.TP
+.B GET /api/v3/references/patterns
+h_references_patterns (source: gui/backend/references_routes.py:199)
+.TP
+.B GET /api/v3/references/search/list
+h_references_search_list (source: gui/backend/references_routes.py:239)
+.TP
+.B GET /api/v3/references/stats
+h_references_stats (source: gui/backend/references_routes.py:76)
+.TP
+.B GET /api/v3/research/facts
+h_research_facts (source: gui/backend/main.py:715)
+.TP
+.B GET /api/v3/research/modes
+h_research_modes (source: gui/backend/ask_routes.py:300)
+.TP
+.B GET /api/v3/research/status
+h_research (source: gui/backend/main.py:93)
+.TP
+.B GET /api/v3/run\-contract
+h_run_contract (source: gui/backend/main.py:882)
+.TP
+.B GET /api/v3/runs/status
+h_runs_status (source: gui/backend/runs_routes.py:86)
+.TP
+.B GET /api/v3/runs/swarm\-map
+h_swarm_map (source: gui/backend/runs_routes.py:95)
+.TP
+.B GET /api/v3/runtime/status
+h_runtime_status (source: gui/backend/main.py:855)
+.TP
+.B GET /api/v3/security/integrity/status
+h_security_integrity (source: gui/backend/main.py:226)
+.TP
+.B GET /api/v3/security/sbom/status
+h_security_sbom (source: gui/backend/main.py:175)
+.TP
+.B GET /api/v3/settings/config
+h_settings_config (source: gui/backend/settings_routes.py:35)
+.TP
+.B GET /api/v3/settings/workspace
+h_settings_workspace (source: gui/backend/settings_routes.py:126)
+.TP
+.B GET /api/v3/tests/status
+h_tests (source: gui/backend/main.py:331)
+.TP
+.B GET /api/v3/trace/timeline
+h_timeline (source: gui/backend/vitals.py:660)
+.TP
+.B GET /api/v3/vitals
+h_vitals (source: gui/backend/vitals.py:635)
+.TP
+.B POST /api/v3/admission/decide
+h_admission (source: gui/backend/main.py:400)
+.TP
+.B POST /api/v3/agent\-plan
+h_agent_plan_post (source: gui/backend/agent_plan_routes.py:218)
+.TP
+.B POST /api/v3/agents/activation
+h_activation (source: gui/backend/membership_routes.py:392)
+.TP
+.B POST /api/v3/agents/health/axes
+h_health_axes (source: gui/backend/membership_routes.py:264)
+.TP
+.B POST /api/v3/agents/init
+h_agents_init (source: gui/backend/agents_routes.py:46)
+.TP
+.B POST /api/v3/agents/matrix
+h_matrix (source: gui/backend/membership_routes.py:81)
+.TP
+.B POST /api/v3/agents/matrix/add
+h_add (source: gui/backend/membership_routes.py:173)
+.TP
+.B POST /api/v3/agents/matrix/assign
+h_assign (source: gui/backend/membership_routes.py:141)
+.TP
+.B POST /api/v3/agents/matrix/enable
+h_enable (source: gui/backend/membership_routes.py:149)
+.TP
+.B POST /api/v3/agents/matrix/remove
+h_remove (source: gui/backend/membership_routes.py:177)
+.TP
+.B POST /api/v3/agents/matrix/seed
+h_matrix_seed (source: gui/backend/membership_routes.py:188)
+.TP
+.B POST /api/v3/agents/matrix/unassign
+h_unassign (source: gui/backend/membership_routes.py:145)
+.TP
+.B POST /api/v3/autosim/agent
+h_agent_save (source: gui/backend/autosim_routes.py:229)
+.TP
+.B POST /api/v3/autosim/discover
+h_discover (source: gui/backend/autosim_routes.py:124)
+.TP
+.B POST /api/v3/autosim/handoff
+h_handoff (source: gui/backend/autosim_routes.py:191)
+.TP
+.B POST /api/v3/autosim/viewer
+h_viewer (source: gui/backend/autosim_routes.py:171)
+.TP
+.B POST /api/v3/branches
+h_branches (source: gui/backend/main.py:613)
+.TP
+.B POST /api/v3/chat/completions
+h_chat_completions (source: gui/backend/connections_routes.py:190)
+.TP
+.B POST /api/v3/compaction/schedule
+h_compaction_schedule (source: gui/backend/main.py:414)
+.TP
+.B POST /api/v3/grader/validate
+h_grader_validate (source: gui/backend/main.py:597)
+.TP
+.B POST /api/v3/membership/decision
+h_decision (source: gui/backend/membership_routes.py:360)
+.TP
+.B POST /api/v3/membership/hold
+h_hold (source: gui/backend/membership_routes.py:381)
+.TP
+.B POST /api/v3/membership/restore
+h_restore (source: gui/backend/membership_routes.py:323)
+.TP
+.B POST /api/v3/membership/state
+h_state (source: gui/backend/membership_routes.py:289)
+.TP
+.B POST /api/v3/membership/withdraw
+h_withdraw (source: gui/backend/membership_routes.py:301)
+.TP
+.B POST /api/v3/membership/withdrawals
+h_withdrawals (source: gui/backend/membership_routes.py:337)
+.TP
+.B POST /api/v3/membership/withdrawals/add
+h_withdraw_durable (source: gui/backend/membership_routes.py:341)
+.TP
+.B POST /api/v3/membership/withdrawals/clear
+h_clear_durable (source: gui/backend/membership_routes.py:351)
+.TP
+.B POST /api/v3/providers/discover
+h_providers_discover (source: gui/backend/providers_routes.py:293)
+.TP
+.B POST /api/v3/providers/discover/use
+h_providers_discover_use (source: gui/backend/providers_routes.py:372)
+.TP
+.B POST /api/v3/providers/records
+h_providers_record_add (source: gui/backend/providers_routes.py:251)
+.TP
+.B POST /api/v3/providers/records/key
+h_providers_record_key (source: gui/backend/providers_routes.py:272)
+.TP
+.B POST /api/v3/providers/records/models
+h_provider_record_models (source: gui/backend/providers_routes.py:610)
+.TP
+.B POST /api/v3/providers/records/promote
+h_provider_record_promote (source: gui/backend/providers_routes.py:587)
+.TP
+.B POST /api/v3/providers/records/remove
+h_providers_record_remove (source: gui/backend/providers_routes.py:255)
+.TP
+.B POST /api/v3/providers/records/revert
+h_providers_record_revert (source: gui/backend/providers_routes.py:259)
+.TP
+.B POST /api/v3/providers/records/selection
+h_provider_record_selection (source: gui/backend/providers_routes.py:639)
+.TP
+.B POST /api/v3/providers/routes/remove
+h_provider_route_remove (source: gui/backend/providers_routes.py:542)
+.TP
+.B POST /api/v3/providers/routes/save
+h_provider_route_save (source: gui/backend/providers_routes.py:509)
+.TP
+.B POST /api/v3/references/citation\-graph
+h_references_citation_graph (source: gui/backend/references_routes.py:332)
+.TP
+.B POST /api/v3/references/distill
+h_references_distill (source: gui/backend/references_routes.py:211)
+.TP
+.B POST /api/v3/references/doi
+h_references_doi (source: gui/backend/references_routes.py:265)
+.TP
+.B POST /api/v3/references/duplicates
+h_references_duplicates (source: gui/backend/references_routes.py:400)
+.TP
+.B POST /api/v3/references/link
+h_references_link (source: gui/backend/references_routes.py:119)
+.TP
+.B POST /api/v3/references/links
+h_references_links (source: gui/backend/references_routes.py:178)
+.TP
+.B POST /api/v3/references/list
+h_references_list (source: gui/backend/references_routes.py:64)
+.TP
+.B POST /api/v3/references/notifications
+h_references_notifications (source: gui/backend/references_routes.py:425)
+.TP
+.B POST /api/v3/references/remove
+h_references_remove (source: gui/backend/references_routes.py:139)
+.TP
+.B POST /api/v3/references/retry
+h_references_retry (source: gui/backend/references_routes.py:130)
+.TP
+.B POST /api/v3/references/search/list
+h_references_search_list (source: gui/backend/references_routes.py:239)
+.TP
+.B POST /api/v3/references/search/remove
+h_references_search_remove (source: gui/backend/references_routes.py:253)
+.TP
+.B POST /api/v3/references/search/run
+h_references_search_run (source: gui/backend/references_routes.py:243)
+.TP
+.B POST /api/v3/references/search/save
+h_references_search_save (source: gui/backend/references_routes.py:225)
+.TP
+.B POST /api/v3/references/tags
+h_references_tags (source: gui/backend/references_routes.py:148)
+.TP
+.B POST /api/v3/references/text
+h_references_text (source: gui/backend/references_routes.py:158)
+.TP
+.B POST /api/v3/references/trash
+h_references_trash (source: gui/backend/references_routes.py:450)
+.TP
+.B POST /api/v3/references/upload
+h_references_upload (source: gui/backend/references_routes.py:80)
+.TP
+.B POST /api/v3/research/apply
+h_research_apply (source: gui/backend/ask_routes.py:594)
+.TP
+.B POST /api/v3/research/ask
+h_research_ask (source: gui/backend/ask_routes.py:349)
+.TP
+.B POST /api/v3/research/assets
+h_research_assets (source: gui/backend/research_ux_routes.py:1011)
+.TP
+.B POST /api/v3/research/assets/ingest
+h_research_asset_ingest (source: gui/backend/research_ux_routes.py:1029)
+.TP
+.B POST /api/v3/research/blind\-spots/refuse
+h_research_blind_spots_refuse (source: gui/backend/research_routes.py:610)
+.TP
+.B POST /api/v3/research/cards
+h_research_cards (source: gui/backend/research_ux_routes.py:274)
+.TP
+.B POST /api/v3/research/claim
+h_research_claim (source: gui/backend/research_ux_routes.py:298)
+.TP
+.B POST /api/v3/research/depth
+h_research_depth (source: gui/backend/research_routes.py:642)
+.TP
+.B POST /api/v3/research/evidence
+h_research_evidence (source: gui/backend/research_ux_routes.py:240)
+.TP
+.B POST /api/v3/research/export
+h_research_export (source: gui/backend/research_ux_routes.py:747)
+.TP
+.B POST /api/v3/research/final\-output
+h_research_final_output (source: gui/backend/research_ux_routes.py:487)
+.TP
+.B POST /api/v3/research/final\-output\-review
+h_research_final_output_review (source: gui/backend/research_ux_routes.py:657)
+.TP
+.B POST /api/v3/research/final\-output\-review\-decision
+h_research_final_output_review_decision (source: gui/backend/research_ux_routes.py:706)
+.TP
+.B POST /api/v3/research/final\-output\-save
+h_research_final_save (source: gui/backend/research_ux_routes.py:892)
+.TP
+.B POST /api/v3/research/final\-output\-tex
+h_research_final_output_tex (source: gui/backend/research_ux_routes.py:1114)
+.TP
+.B POST /api/v3/research/logs
+h_research_logs (source: gui/backend/research_ux_routes.py:727)
+.TP
+.B POST /api/v3/research/magero/rotate
+h_research_magero_rotate (source: gui/backend/research_routes.py:624)
+.TP
+.B POST /api/v3/research/plan
+h_research_plan (source: gui/backend/research_ux_routes.py:65)
+.TP
+.B POST /api/v3/research/report
+h_research_report (source: gui/backend/research_ux_routes.py:251)
+.TP
+.B POST /api/v3/research/reports
+h_research_reports (source: gui/backend/research_routes.py:678)
+.TP
+.B POST /api/v3/research/run\-mode
+h_research_run_mode (source: gui/backend/research_ux_routes.py:117)
+.TP
+.B POST /api/v3/research/status
+h_research_status (source: gui/backend/research_routes.py:535)
+.TP
+.B POST /api/v3/research/steer
+h_research_steer (source: gui/backend/research_ux_routes.py:96)
+.TP
+.B POST /api/v3/research/stop
+h_research_stop (source: gui/backend/ask_routes.py:551)
+.TP
+.B POST /api/v3/research/tree
+h_research_tree (source: gui/backend/research_ux_routes.py:227)
+.TP
+.B POST /api/v3/settings/workspace/open
+h_settings_workspace_open (source: gui/backend/settings_routes.py:131)
+.TP
+.B POST /api/v3/settings/workspace/use\-user
+h_settings_workspace_use_user (source: gui/backend/settings_routes.py:150)
+.TP
+.B POST /api/v3/workflows/members
+h_workflow (source: gui/backend/membership_routes.py:236)
+.SS UI
+.TP
+.B Library — /library
+header destination (source: gui/frontend/nav.js:19)
+.TP
+.B Observatory — /observatory
+header destination (source: gui/frontend/nav.js:21)
+.TP
+.B Research — /research
+header destination (source: gui/frontend/nav.js:15)
+.TP
+.B Runs — /runs
+header destination (source: gui/frontend/nav.js:17)
+.TP
+.B Settings — /settings
+header destination (source: gui/frontend/nav.js:23)
+.SS MODE
+.TP
+.B swarm_convergence
+selectable AC mode (source: adverge/modes/registry.py:1)
+.TP
+.B swarm_phased
+selectable AC mode (source: adverge/modes/registry.py:1)
+.TP
+.B swarm_relay
+selectable AC mode (source: adverge/modes/registry.py:1)
+.TP
+.B swarm_sequential
+selectable AC mode (source: adverge/modes/registry.py:1)
+.TP
+.B swarm_sidekick
+selectable AC mode (source: adverge/modes/registry.py:1)
+.TP
+.B swarm_solo
+selectable AC mode (source: adverge/modes/registry.py:1)
+.TP
+.B swarm_verifier
+selectable AC mode (source: adverge/modes/registry.py:1)
+.SS CAPABILITY
+.TP
+.B Batch — batch
+available=True integral=True entry=adverge.modes.swarm_batch:run_swarm_batch (source: adverge/orchestration/capabilities.py)
+.TP
+.B RSI — rsi
+available=True integral=True entry=adverge.modes.swarm_rsi:run (source: adverge/orchestration/capabilities.py)
+.TP
+.B System — system
+available=True integral=True entry=adverge.modes.swarm_system:run (source: adverge/orchestration/capabilities.py)
+.SS GUIDE
+.TP
+.B 1 · Start a research run
+narrative section #start (source: docs/user\-guide/index.html:84)
+.TP
+.B 10 · If something looks wrong
+narrative section #troubleshooting (source: docs/user\-guide/index.html:131)
+.TP
+.B 2 · Curated sources
+narrative section #sources (source: docs/user\-guide/index.html:89)
+.TP
+.B 3 · Runs, agents and the matrix
+narrative section #runs (source: docs/user\-guide/index.html:94)
+.TP
+.B 4 · Library — read what survived
+narrative section #library (source: docs/user\-guide/index.html:99)
+.TP
+.B 5 · Observatory — is it healthy?
+narrative section #observatory (source: docs/user\-guide/index.html:104)
+.TP
+.B 6 · Settings — providers, keys and tabs
+narrative section #settings (source: docs/user\-guide/index.html:109)
+.TP
+.B 7 · Agent plan and last run
+narrative section #agent\-plan (source: docs/user\-guide/index.html:116)
+.TP
+.B 8 · The API reader (why raw JSON no longer replaces the page)
+narrative section #api\-reader (source: docs/user\-guide/index.html:121)
+.TP
+.B 9 · The native window
+narrative section #native (source: docs/user\-guide/index.html:126)
+.TP
+.B AI use, provenance and limitations
+narrative section #ai\-use\-and\-limitations (source: docs/user\-guide/index.html:142)
+.TP
+.B Hardware envelope (reference)
+narrative section #hardware\-reference (source: docs/user\-guide/index.html:137)
+.TP
+.B How the run reads your question
+narrative section #decision\-models (source: docs/user\-guide/index.html:136)
+.TP
+.B Program discovery (AutoSim)
+narrative section #program\-discovery (source: docs/user\-guide/index.html:139)
+.TP
+.B Reading the final output
+narrative section #final\-output (source: docs/user\-guide/index.html:135)
+.TP
+.B Runtime status and provider keys
+narrative section #runtime\-and\-keys (source: docs/user\-guide/index.html:141)
+.TP
+.B Task plan and local tools
+narrative section #task\-plan (source: docs/user\-guide/index.html:135)
+.TP
+.B Theme, typography and the progress dock
+narrative section #progress\-dock (source: docs/user\-guide/index.html:146)
+.TP
+.B What the run understood before it searched
+narrative section #route (source: docs/user\-guide/index.html:135)
+.TP
+.B Where your data lives — shipped defaults vs private data
+narrative section #data\-locations (source: docs/user\-guide/index.html:147)
+.SH FILES
+peerforge\-adverge\-research/docs/user-guide/REFERENCE.md
+peerforge\-adverge\-research/docs/user-guide/user-guide.pdf
+.SH SEE ALSO
+The application's Guide menu, and the installed docs/user-guide tree.

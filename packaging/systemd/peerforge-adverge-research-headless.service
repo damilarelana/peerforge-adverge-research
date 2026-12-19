@@ -1,0 +1,49 @@
+# /peerforge-adverge-research/packaging/systemd/peerforge-adverge-research-headless.service
+# Headless-only service unit. The GUI bundle is never started here; the
+# desktop app is launched by the user session. This unit serves the headless
+# API and background loops only.
+#
+# The name is namespaced to this codebase so it cannot be confused with another
+# PeerForge-derived engine's unit on the same host.
+[Unit]
+Description=PeerForge Adverge Research headless serve
+Documentation=https://peerforge.local/docs/installation.md
+After=network-online.target peerforge-rocq4all.service
+Wants=network-online.target peerforge-rocq4all.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/peerforge serve --headless
+# PART 425 §7 — for a hand-installed tree, uncomment and point at the
+# checkout's probe; ProtectSystem=strict makes the tree read-only, and the
+# preflight refuses to start if a declared trust file is writable.
+# ExecStartPre=/usr/local/lib/peerforge/scripts/verify_trust_plane.py --require-read-only
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+# Narrow hardening. A hand-installed tree has no packaged wrapper to seed a
+# writable configuration, so the unit provisions the same state directory the
+# packaged unit uses instead of relying on the working directory. This is what
+# makes ProtectSystem=strict safe here: relative state lands in a path the
+# service may write.
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+UMask=0077
+StateDirectory=peerforge
+LogsDirectory=peerforge
+Environment=ADVERGE_STATE_DIR=/var/lib/peerforge
+WorkingDirectory=/var/lib/peerforge
+
+[Install]
+WantedBy=multi-user.target

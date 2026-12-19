@@ -1,0 +1,16 @@
+%% Task understanding -> plan -> tracking (2026-12-10)
+%% Palette: #4DD0E1 cyan, #FFB74D amber, #BD93F9 violet, #1A1A2E ink, #F8F8F2 paper
+flowchart LR
+    P["operator prompt"]:::paper --> U["query / task understanding<br/>domain · subject · intent"]:::cyan
+    U --> R["applicability route<br/>sources · work stages"]:::cyan
+    R --> TB["task_plan.build<br/>deterministic"]:::violet
+    CAT[("task_catalog.json<br/>skills · tools · services")]:::paper --> TB
+    ART["ArtCraft suite<br/>17 local apps · CLI + MCP"]:::amber -. declared tools .-> CAT
+    TB --> S["ordered steps<br/>understand · route · stages · verify · deliver"]:::violet
+    S --> REQ["required set<br/>per skill/tool/service"]:::violet
+    S --> COV["coverage<br/>declared vs measured"]:::amber
+    S --> RUN["mode dispatch"]:::cyan
+    RUN --> TR["tracking<br/>status · evidence · used · not observed"]:::amber
+    TR --> OUT["task_plan.json + result.task_plan"]:::paper
+    OUT --> UI["Plan tab<br/>or research route details"]:::cyan
+    TR --> PDF["pdfcraft info/check<br/>PDF artifacts"]:::amber

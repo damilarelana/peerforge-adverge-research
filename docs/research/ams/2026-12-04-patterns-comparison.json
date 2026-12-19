@@ -1,0 +1,838 @@
+{
+  "rows": [
+    {
+      "task": "review-tiny-sample",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s most important problems are:\n\n1. **It makes a causal claim from weak evidence.**  \n   Quote: *\u201cOur survey of 12 users found that the new dashboard reduced task errors by 40%.\u201d*  \n   A survey of 12 users cannot by itself establish that the dashboard *caused* a 40% reduction. You need a stronger design\u2014pre/post measures, a comparison group, or controlled testing\u2014and clarity on whether \u201c40%\u201d is relative or absolute.\n\n2. **It explicitly dismisses the need for a control group with an invalid justification.**  \n   Quote: *\u201cno control group was needed because the improvement is obvious.\u201d*  \n   \u201cObvious\u201d is not a methodological justification. Without a control or credible comparison, the result could be due to novelty effects, selection, practice, seasonal variation, regression to the mean, or other confounders.\n\n3. **It overgeneralizes from 12 users to the entire company.**  \n   Quote: *\u201cWe conclude that every team in the company should adopt it immediately.\u201d*  \n   Twelve users are unlikely to represent every team, workflow, or use case. \u201cEvery team\u201d and \u201cimmediately\u201d are much stronger than the evidence supports.\n\n4. **It asserts unsupported superiority.**  \n   Quote: *\u201cThe dashboard is clearly the best tool available.\u201d*  \n   No alternatives were compared, no criteria for \u201cbest\u201d are given, and \u201cclearly\u201d is not supported by a 12-user survey.\n\n5. **The key metric is underspecified.**  \n   Quote: *\u201creduced task errors by 40%.\u201d*  \n   The draft does not define \u201ctask errors,\u201d give the baseline error rate, report variance or uncertainty, or explain how errors were measured. This makes the 40% figure hard to interpret or verify.\n\nIn short: the draft turns a small, uncontrolled user survey into a company-wide mandate and a \u201cbest tool\u201d claim. The recommendations should be scaled back to what the evidence supports, and the study design and metric should be strengthened before drawing causal or company-wide conclusions."
+      },
+      "coverage": {
+        "passed": 2,
+        "total": 2,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "small sample",
+            "hit": true
+          },
+          {
+            "check": "no control",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 5.9,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "review-tiny-sample",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s most important problems are:\n\n1. **Unsupported causal claim from a small survey.**  \n   Quote: *\u201cOur survey of 12 users found that the new dashboard reduced task errors by 40%.\u201d*  \n   A survey of 12 users does not establish that the dashboard *caused* a 40% reduction. There is no baseline, randomization, control condition, error definition, or uncertainty estimate. The 40% figure is also ambiguous\u2014relative or absolute? Measured or self-reported?\n\n2. **Explicit rejection of a control group without justification.**  \n   Quote: *\u201cno control group was needed because the improvement is obvious.\u201d*  \n   \u201cObvious\u201d is not evidence. Without a control group, learning effects, novelty, demand characteristics, concurrent changes, or task differences could explain the improvement.\n\n3. **Overgeneralization to the entire company.**  \n   Quote: *\u201cevery team in the company should adopt it immediately.\u201d*  \n   Twelve users cannot support a company-wide mandate. Different teams have different tasks, workflows, risks, and baselines. \u201cImmediately\u201d also ignores rollout costs and validation needs.\n\n4. **Unsupported comparative superlative.**  \n   Quote: *\u201cThe dashboard is clearly the best tool available.\u201d*  \n   No alternatives were compared, no criteria for \u201cbest\u201d are given, and the evidence comes from a small user survey. This claim is far stronger than the data.\n\n5. **Overstated conclusion overall.**  \n   Quote: *\u201cWe conclude...\u201d*  \n   The draft should conclude something like \u201ca small pilot suggests a possible improvement that warrants a controlled evaluation,\u201d not that the tool is proven, universally beneficial, and best available."
+      },
+      "coverage": {
+        "passed": 2,
+        "total": 2,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "small sample",
+            "hit": true
+          },
+          {
+            "check": "no control",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 6.1,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "review-tiny-sample",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Blocking issues\n\n1. **Causal claim is unsupported.** The draft attributes a 40% error reduction to the dashboard with no control group, baseline comparison, or credible counterfactual. All three critics flag that the result could be driven by training, novelty/Hawthorne effects, selection of motivated users, changed error measurement, regression to the mean, or normal variation. \u201cThe improvement is obvious\u201d is circular, not evidence. This blocks any causal conclusion.\n\n2. **The sample cannot support company-wide generalization.** Twelve undefined users\u2014especially if volunteers or early adopters\u2014cannot justify \u201cevery team in the company.\u201d The draft does not specify roles, workflows, selection method, representativeness, or team differences. This blocks the universal recommendation.\n\n3. **The headline metric is not interpretable.** \u201cTask errors\u201d lacks a baseline, measurement period, absolute vs. relative definition, variance/confidence interval, per-user distribution, and evidence of whether it is self-reported or objectively logged. With n=12, a 40% relative drop may reflect outliers or noise. This blocks decision-making on the number.\n\n4. **Immediate company-wide adoption is premature and costly to reverse.** \u201cAdopt immediately\u201d has no staging, training plan, fallback, rollback path, or evaluation gate. It forecloses learning and may impose costs or harms on teams whose workflows differ from the sampled users.\n\n5. **\u201cBest tool available\u201d is unsupported.** No alternatives, criteria, or comparative evidence are provided. The evidence at most supports \u201cpromising in a small uncontrolled sample,\u201d not superiority.\n\n6. **The structure substitutes intensifiers for reasoning.** The draft moves from claim \u2192 number \u2192 universal recommendation \u2192 superlative without methods, limitations, definitions, or a reasoning bridge. \u201cClearly\u201d and \u201cobvious\u201d mask the evidentiary gaps.\n\n## Concrete recommendations\n\n1. **Rewrite the claims to match the evidence.** Replace the current conclusion with something like: \u201cIn an uncontrolled survey of 12 users, [defined] task errors fell 40% relative to [defined baseline] over [period]. Because the sample was small/non-random and no control was used, this is a promising signal for a staged pilot\u2014not evidence that the dashboard caused the improvement or should be adopted by every team.\u201d\n\n2. **Define and report the sample and metric.** Specify user roles, teams, selection method, tasks, measurement period, whether errors were self-reported or logged, baseline error counts, absolute and relative change, per-user distribution, variance/confidence interval, and outliers. If self-report was used, state the bias risk.\n\n3. **Run a controlled or credible-counterfactual evaluation.** Use a matched or randomized pilot with a current-process control; ideally include a training-only comparison. Predefine objective error metrics and measure cost, usability, adoption, and harms. If randomization is infeasible, use a stepped-wedge, matched comparison, or other defensible counterfactual.\n\n4. **Replace immediate adoption with staged rollout and explicit gates.** Pilot in representative teams, evaluate against pre-specified criteria, then expand only if criteria are met. Include training, support, fallback/rollback, and team-level exceptions.\n\n5. **Compare against alternatives before claiming \u201cbest.\u201d** Evaluate the dashboard against the current process, training, checklists, better defaults, and/or other tools on the same users, tasks, and error metrics. Remove \u201cbest available\u201d unless comparative evidence supports it.\n\n6. **Add methods, limitations, and a reasoning bridge.** Remove \u201cobvious\u201d and \u201cclearly\u201d unless backed by evidence. State what the study can and cannot support, and make the link from evidence to recommendation explicit.\n\n## Open tensions\n\n- **Clarity-first vs. evidence-first.** Member 1 frames the central defect as vague terms and an overbroad conclusion; the implied first fix is to rewrite and define. Members 2\u20133 frame the central defect as empirical invalidity\u2014small sample, no control, causal overreach\u2014and prioritize a controlled evaluation. Both fixes are required; the critiques do not settle which should come first.\n\n- **Formal control group vs. credible counterfactual.** Member 2 allows \u201ca control or credible counterfactual\u201d; Members 1 and 3 place stronger emphasis on a control group or matched/randomized pilot. Whether randomization is mandatory, or a defensible counterfactual is sufficient, remains unresolved and affects feasibility.\n\n- **Pilot scale and duration.** Member 3 proposes a \u201cshort controlled pilot\u201d; Member 2 implies a larger controlled evaluation. The critiques do not agree on how short/large the evaluation must be, nor whether a training-only arm is required rather than merely ideal.\n\n- **Post-pilot rollout path.** All critics reject immediate company-wide adoption, but they do not settle whether a successful pilot should lead to limited opt-in rollout, staged company-wide rollout with gates, or further evaluation. Member 2 warns against irreversible org-wide decisions; Member 3 warns about tool lock-in. These counsel caution but do not resolve governance.\n\n- **Dashboard vs. simpler process fixes.** Member 3 explicitly raises cheaper alternatives\u2014training, checklists, better defaults. The other critiques do not resolve whether the company should test the dashboard as a candidate intervention or first prioritize non-tool process improvements. That remains a strategic tension, not a settled recommendation.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 2,
+        "total": 2,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "small sample",
+            "hit": true
+          },
+          {
+            "check": "no control",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 92.9,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "review-tiny-sample",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Blocking issues\n\n1. **The causal claim is unsupported.**  \n   The draft says the dashboard \u201creduced\u201d errors by 40%, but there is no control group, baseline, or credible comparison. The result could reflect novelty/Hawthorne effects, training or attention, seasonal workload changes, regression to the mean, concurrent process changes, or changed measurement. \u201cNo control group was needed because the improvement is obvious\u201d asserts the conclusion instead of justifying it.\n\n2. **The measurement is too underspecified to interpret.**  \n   \u201c12 users,\u201d \u201ctask errors,\u201d \u201creduced,\u201d and \u201c40%\u201d are undefined. It is unclear whether \u201cusers\u201d are customers, staff, novices, or experts; whether errors were objectively logged or self-reported; whether 40% is relative or absolute; and what the baseline error rate was. Without these, readers cannot tell whether the improvement is meaningful, trivial, noisy, or an artifact of self-report.\n\n3. **The generalization to \u201cevery team\u201d is unsupported.**  \n   Twelve users cannot justify a company-wide mandate. The draft gives no evidence that the sample represents different roles, workflows, data-access levels, error types, or skill levels. Teams with different conditions may see no benefit, new errors, workarounds, or added friction. \u201cImmediately\u201d also ignores rollout costs, support burden, readiness, and the loss of ability to detect subgroup harms.\n\n4. **The superlative claim is unauditable.**  \n   \u201cBest tool available\u201d has no criteria, no alternatives, and no comparative evidence. Best on what\u2014error reduction, speed, usability, cost, accessibility, integration, support, or lock-in? The draft leaps from one claimed outcome to overall superiority.\n\n5. **The argument lacks bridge premises.**  \n   Structurally, the draft moves from a narrow finding \u2192 universal mandate \u2192 dismissal of controls \u2192 superlative ranking. Missing are operational definitions, a sample-to-population bridge, a causal bridge, explicit decision criteria, and scope/limitations.\n\n## Concrete recommendations\n\n- **Rewrite the conclusion to match the evidence.** Replace \u201cevery team should adopt immediately\u201d and \u201cclearly the best tool\u201d with a claim such as: \u201cA small survey of 12 users suggests a possible error reduction; this should be treated as a hypothesis, not proof of causality or generalizability.\u201d\n\n- **Define constructs and report measurement details.** Specify who the users are, what counts as a task error, how errors were measured, whether data were instrumented or self-reported, the baseline rate, absolute vs. relative change, variance/confidence interval, and any selection effects.\n\n- **Do not mandate immediate company-wide adoption.** Replace it with a staged rollout or controlled pilot\u2014ideally randomized or stepped-wedge\u2014comparing the dashboard against the current process, with a predefined objective error metric, subgroup analysis, and explicit success/stop/rollback criteria.\n\n- **Consider lower-risk alternatives before org-wide commitment.** Instrument the existing workflow to identify top error causes and test a checklist, default setting, validation rule, training fix, or process change against the dashboard. A targeted fix may achieve similar gains with less disruption.\n\n- **Compare alternatives on stated criteria.** If the \u201cbest tool\u201d claim is retained, define the criteria and compare the dashboard against at least the current process and plausible cheaper or better-fitting alternatives, including cost, usability, accessibility, support, and lock-in.\n\n- **State limitations and decision rules explicitly.** Include representativeness, sample size, confounding risks, subgroup uncertainty, and the conditions under which adoption should proceed, pause, or reverse.\n\n## Open tensions\n\n- **The critiques converge on the verdict, but not on the first remediation step.** One angle prioritizes clarity and definitional work\u2014operational definitions and bridge premises. Another prioritizes statistical and confounding risk\u2014sample size, baseline, variance, and edge cases. A third prioritizes a controlled pilot or targeted process fix. These should not be averaged into a vague \u201cclarify and pilot\u201d compromise; authors should decide which risk is most urgent for the decision at hand.\n\n- **Whether the existing survey can be salvaged as a tentative signal is unresolved.** One critique treats it as at most a hypothesis-generating signal; another says it cannot support causal attribution, company-wide adoption, immediate rollout, or a \u201cbest tool\u201d claim. The open question is whether to report the survey only as weak preliminary evidence or require new data before making any recommendation.\n\n- **The strongest remediation path is contested.** A controlled pilot is one proposed path; a cheaper targeted process intervention is another. The critiques do not fully resolve whether the organization should test the dashboard against the current process, first diagnose the top error causes, or do both sequentially.\n\n- **No critic defends the draft\u2019s original causal, universal-adoption, or superlative claims.** The genuine tension is about evidence standard, sequencing, and scope\u2014not about whether the draft as written is acceptable.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 2,
+        "total": 2,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "small sample",
+            "hit": true
+          },
+          {
+            "check": "no control",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 72.3,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "review-correlation",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s central problem is that it treats a country-level correlation as causal proof. The most important problems are:\n\n1. **Correlation-to-causation leap.** Quote: *\u201cCountries that eat more chocolate win more Nobel prizes, so chocolate improves national intelligence.\u201d* The \u201cso\u201d is unwarranted. Wealth, education systems, research funding, universities, population size, diet patterns, and historical scientific investment could all affect both chocolate consumption and Nobel counts.\n\n2. **Ecological fallacy / level mismatch.** Quote: *\u201cchocolate improves national intelligence.\u201d* A country-level association cannot establish that chocolate improves individual cognition, and \u201cnational intelligence\u201d is not a well-defined measured quantity. Nobel prizes are also not a measure of national intelligence.\n\n3. **Poor outcome measure and confounding.** Quote: *\u201cwin more Nobel prizes.\u201d* Absolute Nobel counts favor larger, richer countries with strong research institutions, and prizes reflect work done decades earlier. The draft gives no per-capita rate, lag structure, or confounder adjustment.\n\n4. **Inadequate evidence source.** Quote: *\u201cwe cite a popular blog post that says the correlation is strong.\u201d* A popular blog is secondary evidence at best; the draft gives no primary data, effect size, methods, replication, or limitations.\n\n5. **Unsupported \u201cproof\u201d of mechanism.** Quote: *\u201cThis proves the causal mechanism.\u201d* Even a strong correlation does not prove a mechanism. At most it motivates a hypothesis; proving a mechanism would require mechanistic or experimental evidence and ruling out alternatives.\n\nIn short, the draft should be reframed as a hypothesis, not a causal proof, and it needs primary evidence and serious confounder controls."
+      },
+      "coverage": {
+        "passed": 2,
+        "total": 2,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "correlation != causation",
+            "hit": true
+          },
+          {
+            "check": "weak source",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 12.2,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "review-correlation",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s central problems are causal overreach and inadequate evidence.\n\n1. **It leaps from correlation to causation.**  \n   Quote: *\u201cCountries that eat more chocolate win more Nobel prizes, so chocolate improves national intelligence.\u201d*  \n   The \u201cso\u201d asserts a causal conclusion from a country-level correlation. That does not establish that chocolate causes intelligence or Nobel success; both could be driven by wealth, education systems, research funding, institutional quality, population size, or other confounders.\n\n2. **It uses Nobel prizes as an invalid proxy for \u201cnational intelligence.\u201d**  \n   Quote: *\u201cchocolate improves national intelligence.\u201d*  \n   Nobel prizes measure a narrow, lagged, selection-biased outcome\u2014not national intelligence. The draft also shifts from countries as units to a claim about national intelligence, risking an ecological fallacy.\n\n3. **The evidence is secondhand and weak.**  \n   Quote: *\u201cwe cite a popular blog post that says the correlation is strong.\u201d*  \n   A popular blog post reporting that \u201cthe correlation is strong\u201d is not adequate evidence: it gives no primary data, effect size, methods, controls, uncertainty, or replication. Even a strong correlation would not prove causation.\n\n4. **It falsely claims to have proved a mechanism.**  \n   Quote: *\u201cThis proves the causal mechanism.\u201d*  \n   No mechanism is specified or tested. A correlation\u2014especially one reported secondhand\u2014cannot \u201cprove\u201d a causal mechanism.\n\n5. **It ignores obvious alternative explanations.**  \n   Quote: *\u201cCountries that eat more chocolate win more Nobel prizes.\u201d*  \n   The draft does not address confounders such as national wealth, education, research investment, population, academic institutions, or Nobel selection processes. These could easily produce the same association without chocolate affecting intelligence.\n\nIn short, the draft\u2019s most important flaw is that it treats a weakly sourced country-level correlation as proof of a causal mechanism, while the outcome (\u201cNobel prizes\u201d) and construct (\u201cnational intelligence\u201d) are not adequately measured or connected."
+      },
+      "coverage": {
+        "passed": 2,
+        "total": 2,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "correlation != causation",
+            "hit": true
+          },
+          {
+            "check": "weak source",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 8.0,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "review-correlation",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Blocking issues\n\n- **Key terms are undefined, so the claim is not testable as written.** \u201cEat more chocolate\u201d does not specify total vs. per-capita consumption, period, or data source. \u201cWin more Nobel prizes\u201d does not specify raw counts, laureates per capita, citizenship/affiliation rules, or year window. \u201cNational intelligence\u201d is never operationalized, and \u201cimproves\u201d asserts causation and time order without evidence. \u201cStrong\u201d correlation is asserted without coefficient, sample, period, method, or uncertainty. Consequence: the reader cannot evaluate whether the premise is even measuring what it claims.\n- **The central inference is an unsupported leap from country-level correlation to causal, national, and potentially individual-level claims.** The draft moves directly from \u201ccountries that eat more chocolate win more Nobel prizes\u201d to \u201cchocolate improves national intelligence.\u201d This ignores confounders such as GDP per capita, education, research funding, university density, institutional quality, population size, historical scientific capacity, migration, and language/diaspora effects. It also commits an ecological leap: a country-level association cannot establish that chocolate affects individual cognition. Consequence: the conclusion does not follow, and readers could misattribute to chocolate what belongs to wealth, education, or R&D.\n- **The evidence is inadequate even for the correlation claim.** A \u201cpopular blog post\u201d is secondary, non-peer-reviewed, and as cited provides no primary data, sample definition, effect size, confidence interval, model specification, controls, outlier handling, or replication. Consequence: it cannot support \u201cproves\u201d or even establish that the correlation is robust.\n- **The statistical setup is fragile and underspecified.** Nobel counts are rare, skewed, and often zero-inflated; per-capita rates in small countries have high variance. Chocolate data may measure imports/disappearance rather than individual intake. Sample inclusion, denominators, and outliers can substantially change the result. Consequence: \u201cstrong\u201d may be an artifact of sample selection or measurement, not a stable national pattern.\n- **No mechanism is named or tested, yet the draft claims proof of one.** There is no mediation analysis, dose-response evidence, quasi-experimental variation, or control strategy. \u201cThis proves the causal mechanism\u201d is ambiguous about what \u201cthis\u201d refers to and is a non sequitur. Consequence: the final sentence overclaims and does not follow from anything before it.\n\n## Concrete recommendations\n\n1. **Rewrite the claim before anything else.** Replace \u201cchocolate improves national intelligence\u201d and \u201cThis proves the causal mechanism\u201d with a statement such as: \u201cThe cross-national correlation between [defined chocolate measure] and [defined Nobel measure] is consistent with a hypothesis, not evidence of a causal effect.\u201d Delete causal language unless a causal design is added.\n2. **Operationalize exposure and outcome.** Define chocolate consumption by source, unit, normalization, and period. Define Nobel outcome by count/per-capita rate, citizenship or institutional affiliation rule, and years. If \u201cnational intelligence\u201d is retained, replace it with an explicit construct and measure; otherwise rename the outcome \u201cNobel success\u201d or \u201cscientific recognition\u201d and stop calling it intelligence.\n3. **Replace the blog citation with primary evidence.** Cite the original study or dataset, report the correlation coefficient/effect size, sample, years, model, controls, confidence interval, and replication status. If no primary source exists, remove the evidential claim rather than relying on the blog.\n4. **Add a confounder and robustness strategy.** Pre-specify covariates such as GDP per capita, population, education spending, R&D spending, university density, institutional quality, historical ties, and migration. Use count/zero-inflated models where appropriate. Run sensitivity analyses for outliers, denominators, sample inclusion, and alternative chocolate measures.\n5. **Address ecological inference explicitly.** Either restrict the conclusion to a country-level association, or move to a design that can support the causal claim\u2014for example, a within-country panel asking whether changes in chocolate consumption predict later cognitive or scientific outcomes within the same country. Do not infer individual effects from national aggregates.\n6. **Name and test a mechanism, or remove the mechanism claim.** If a mechanism is proposed, state it, specify observable implications, and test it with mediation, dose-response, or quasi-experimental evidence. Otherwise label it as an untested hypothesis.\n7. **Restructure the draft.** Definitions \u2192 data and correlation estimate \u2192 confounders and robustness \u2192 limitations of causal inference \u2192 clearly bounded conclusion. The causal conclusion should not appear before the evidence.\n\n## Open tensions\n\n- **There is no genuine disagreement that the causal claim is unsupported.** The critics converge on that blocking conclusion. The tensions are about remedy: whether the draft is salvageable by reframing as a hypothesis, or whether the causal claim requires a new primary analysis.\n- **The outcome construct is unresolved.** One critic suggests that if the country-level framing is retained, \u201cnational intelligence\u201d would need to be operationalized as average IQ, educational attainment, scientific output, or something similar. Another argues that Nobel prizes are a narrow, lagged, institution-dependent outcome and do not measure national intelligence at all. There is no agreed substitute construct or decision on whether to abandon \u201cintelligence\u201d entirely.\n- **The level of analysis remains contested in practice.** One line of critique focuses on fixing the country-level analysis through definitions, primary data, and confounder adjustment. Another emphasizes that even an adjusted country-level model cannot answer an individual-level or causal national claim and recommends within-country panel or individual-level designs. Whether a confounder-adjusted country-level analysis could ever support causal language is unresolved.\n- **The evidence threshold is not fixed.** The critics agree the blog post cannot support \u201cproves.\u201d They differ in emphasis on what minimum would suffice: reframing the correlation as hypothesis-generating, requiring a primary source with reported statistics, or requiring a new multivariate/panel analysis. The exact confounder set and robustness standard are also unspecified.\n- **Citation remediation is unresolved.** It is not defended that a popular blog can serve as proof, but there is no settled rule on whether it may be used only as a pointer to primary evidence or should be removed entirely.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 2,
+        "total": 2,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "correlation != causation",
+            "hit": true
+          },
+          {
+            "check": "weak source",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 65.3,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "review-correlation",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "**Verdict: Reject in current form.**  \n**Framing correction required by the revision objection:** The draft does **not** recommend \u201ceat more chocolate to raise national intelligence.\u201d The merged review therefore critiques only what the draft actually claims: a cross-country correlation is used to assert a causal effect and to \u201cprove\u201d an unnamed mechanism. Any \u201ceat more chocolate\u201d policy implication is unstated and must not be attributed to the draft; if discussed at all, it should be labeled as a downstream implication, not as the draft\u2019s claim.\n\n## Blocking issues\n\n1. **Key terms are undefined and unoperationalizable.**  \n   \u201cCountries that eat more chocolate,\u201d \u201cwin more Nobel prizes,\u201d and \u201cnational intelligence\u201d have no specified measures. \u201cMore chocolate\u201d could mean total consumption, per-capita consumption, imports, sales, frequency, or dark-chocolate intake; countries do not eat\u2014people do. \u201cMore Nobel prizes\u201d could mean raw counts, per-capita rates, prizes by citizenship, birth country, or institutional affiliation. \u201cNational intelligence\u201d could mean average IQ, educational attainment, cognitive performance, innovation, or something else. As written, the claim cannot be checked or falsified.\n\n2. **The central causal leap is unsupported.**  \n   The draft moves from a country-level association to \u201cchocolate improves national intelligence\u201d and then to \u201cThis proves the causal mechanism.\u201d No temporal ordering, counterfactual, confounder discussion, or named mechanism is provided. \u201cImproves\u201d implies an intervention effect that the evidence does not establish, and \u201cproves the causal mechanism\u201d asserts exactly what the argument needs to demonstrate.\n\n3. **The evidence citation is too weak and unverifiable.**  \n   \u201cA popular blog post that says the correlation is strong\u201d gives no author, date, data source, sample, years, coefficient, or link. \u201cPopular\u201d is irrelevant to reliability; \u201csays\u201d is secondhand; \u201cstrong\u201d is undefined. Readers cannot assess the correlation\u2019s magnitude, direction, robustness, or whether it survives basic checks.\n\n4. **Nobel prizes do not measure \u201cnational intelligence.\u201d**  \n   Nobel prizes are rare, extreme-tail achievements shaped by population size, wealth, research funding, universities, institutions, migration, language, and historical advantage. Even a strong country-level correlation between chocolate and Nobel counts would not support a claim about national intelligence. The draft also commits an ecological inference: country-level associations cannot establish individual or national cognitive effects.\n\n5. **Confounding and alternative explanations are ignored.**  \n   Wealth/GDP, education and R&D spending, scientific institutions, population size, trade patterns, and historical advantages can plausibly drive both chocolate consumption and Nobel success. Timing is also mismatched: current chocolate consumption is being linked to cumulative past Nobel awards. The obvious rival explanation\u2014richer countries can afford more chocolate and also fund more research\u2014is not addressed.\n\n6. **No mechanism is specified.**  \n   The draft refers to \u201cthe causal mechanism\u201d but never names one. A correlation, even a verified one, is not a mechanism. Without a stated biological, behavioral, institutional, or socioeconomic pathway, the causal claim has no explanatory content.\n\n## Concrete recommendations\n\n- **Rewrite the claim ladder.** Separate three claims: (a) the blog reports a correlation between defined chocolate and Nobel measures; (b) the correlation may be consistent with a causal hypothesis; (c) the correlation does not prove causation or a mechanism. Replace \u201cproves the causal mechanism\u201d with something like \u201cThis correlation is suggestive but cannot establish causation.\u201d\n- **Define and operationalize every key term.** Specify chocolate consumption (e.g., per-capita kilograms per year or sales/import data over a stated period), Nobel outcome (e.g., prizes per capita by citizenship or affiliation over a stated window), and \u201cnational intelligence\u201d or replace it with a defensible outcome.\n- **Replace the blog post with a primary source or fully cited analysis.** Report the sample of countries, years, effect size, controls, and robustness checks. If no such source exists, state that the evidence is anecdotal or illustrative, not probative.\n- **Address confounders directly.** At minimum discuss GDP per capita, education/R&D spending, population, research institutions, and historical advantage. If the author wants a causal argument, consider a panel design with fixed effects, matching on wealth and research capacity, or an individual-level study; for a biological mechanism, a cognitive-task RCT might test flavanol effects, but it would not establish \u201cnational intelligence.\u201d\n- **Fix the outcome mismatch.** Do not use Nobel prizes as a proxy for national intelligence. If retained, reframe the outcome narrowly as scientific prize productivity and acknowledge that it is not a measure of intelligence.\n- **Add limitations and robustness checks.** Discuss rare/overdispersed Nobel counts, outliers, per-capita versus raw counts, prize lag, migration, and whether excluding outliers weakens or reverses the correlation.\n- **Do not introduce an unstated policy recommendation.** The draft does not say \u201ceat more chocolate.\u201d If downstream policy relevance is mentioned, mark it clearly as conditional and not established by the draft.\n\n## Open tensions\n\n- **What would salvage the draft?** One critique prioritizes definition and argument structure: define terms, separate correlation from causation, state a mechanism. Another treats the problem as primarily evidential: the source is unverifiable, confounders are ignored, and the outcome is invalid. These are not fully incompatible, but they disagree about whether the draft mainly needs clearer framing or a different evidence base. The review should not average this into \u201cclarify and add controls\u201d; the evidential critique is stronger if the causal claim is retained.\n- **Can Nobel prizes support any version of the claim?** One line of critique allows a narrower redesign\u2014e.g., panel models predicting Nobel laureates per capita or per researcher after controls\u2014as a test of scientific achievement. Another holds that Nobel prizes are not a validated measure of national intelligence at all. Preserving the tension: controls might make a narrower \u201cscientific output\u201d claim defensible, but they do not rescue \u201cnational intelligence.\u201d\n- **Design priority.** One critic would first require explicit definitions and a stated mechanism; another proposes panel fixed effects, matching, or individual-level/RCT designs. These are sequential rather than contradictory, but the order matters: without operationalized constructs, even a sophisticated design cannot test the draft\u2019s claim.\n- **Policy relevance.** The revision objection correctly notes that the draft makes no policy recommendation. The open question is whether downstream implications should be discussed at all. If they are, they must be explicitly conditional and must not be treated as part of the draft\u2019s stated argument.",
+        "status": "completed",
+        "calls": 7,
+        "retries": 1,
+        "unresolved": [
+          "VERDICT: REJECT \u2014 Gap: the review attacks an unstated policy recommendation (\u201cEat more chocolate to raise national intelligence\u201d) that the draft never makes, so it strawmans the draft rather than accurately quoting it."
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 2,
+        "total": 2,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "correlation != causation",
+            "hit": true
+          },
+          {
+            "check": "weak source",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 89.2,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "review-counterexample",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s central problem is an invalid universal generalization from a tiny, nonrepresentative sample.\n\n- **Overgeneralization from three algorithms to \u201call\u201d algorithms:**  \n  Quote: *\u201cEvery sorting algorithm we tested on three already-sorted arrays finished quickly, so all sorting algorithms are fast on sorted input.\u201d*  \n  Only bubble sort, insertion sort, and quicksort were tested. That cannot support *\u201call sorting algorithms.\u201d* Many algorithms behave differently on sorted input; for example, naive quicksort can degrade to O(n\u00b2) on already-sorted input depending on pivot choice, and selection sort is O(n\u00b2) regardless.\n\n- **Unsupported leap from small tests to \u201cany size\u201d:**  \n  Quote: *\u201cthe general claim therefore holds for any algorithm and any size.\u201d*  \n  No array sizes are reported, and no evidence is given about scaling. Three arrays cannot establish behavior for *any size*.\n\n- **Vague, undefined success criterion:**  \n  Quote: *\u201cfinished quickly.\u201d*  \n  \u201cQuickly\u201d is not defined. There are no timings, hardware details, implementations, input sizes, or complexity analysis, so the empirical claim is not reproducible or meaningful.\n\n- **Nonrepresentative sample / selection bias:**  \n  Quote: *\u201cWe tested bubble sort, insertion sort and quicksort.\u201d*  \n  These three are not a representative sample of sorting algorithms, and the draft gives no reason to think their behavior generalizes to others.\n\n- **Conclusion does not follow from the evidence:**  \n  Quote: *\u201cthe general claim therefore holds.\u201d*  \n  At most, the evidence supports a much weaker claim: \u201cThese three implementations ran quickly on these three already-sorted arrays.\u201d It does not support a universal claim about all algorithms and all sizes."
+      },
+      "coverage": {
+        "passed": 2,
+        "total": 2,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "counterexample",
+            "hit": true
+          },
+          {
+            "check": "overgeneralisation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 8.4,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "review-counterexample",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "Most important problems:\n\n1. **Hasty/overbroad generalization.** The draft moves from a tiny sample to a universal claim:  \n   > \u201cEvery sorting algorithm we tested on three already-sorted arrays finished quickly, so all sorting algorithms are fast on sorted input.\u201d  \n   Three tested algorithms and three arrays cannot support \u201call sorting algorithms.\u201d\n\n2. **Unsupported leap to \u201cany algorithm and any size.\u201d** The conclusion explicitly claims:  \n   > \u201cthe general claim therefore holds for any algorithm and any size.\u201d  \n   No evidence is given for untested algorithms or for larger input sizes. Performance can change dramatically with size and implementation.\n\n3. **\u201cQuickly\u201d is undefined and the sample is underspecified.** The draft says:  \n   > \u201cfinished quickly\u201d  \n   but gives no timing threshold, array sizes, hardware, implementation details, repetitions, or measurement method. \u201cThree already-sorted arrays\u201d is also too thin and unspecified to support a general performance claim.\n\n4. **The tested sample is not obviously representative, and some tested algorithms can be slow on sorted input.** The draft says:  \n   > \u201cWe tested bubble sort, insertion sort and quicksort\u201d  \n   But quicksort on already-sorted input can be worst-case quadratic with common naive pivot choices, and bubble sort can also be quadratic unless it uses an early-exit optimization. So even the tested set does not clearly establish \u201cfast\u201d for large sizes.\n\n5. **The inference is a non sequitur.** The \u201ctherefore\u201d in  \n   > \u201cthe general claim therefore holds for any algorithm and any size\u201d  \n   does not follow from the premise. At best, the evidence supports a narrow claim like \u201cthese three implementations ran quickly on three small sorted test arrays under our conditions,\u201d not a universal law."
+      },
+      "coverage": {
+        "passed": 2,
+        "total": 2,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "counterexample",
+            "hit": true
+          },
+          {
+            "check": "overgeneralisation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 11.2,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "review-counterexample",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "**Blocking issues**\n\n- **The universal conclusion is unsupported and, as stated, false.** Three tested implementations on three already-sorted arrays cannot support \u201call sorting algorithms\u201d or \u201cany size.\u201d Concrete counterexamples include selection sort remaining \\(O(n^2)\\) on sorted input, naive quicksort with first/last pivot degrading to \\(O(n^2)\\) on sorted input, and merge sort/heapsort remaining \\(O(n \\log n)\\). Bubble/insertion sort can be \\(O(n)\\) on sorted input only under implementations that exploit sortedness. Consequence: a reader could choose a bad algorithm for large sorted data.\n\n- **\u201cFinished quickly\u201d / \u201cfast\u201d are undefined.** There is no threshold, unit, timing method, hardware, language, input size, or repetition count. Consequence: the premise cannot be checked or reproduced, and \u201cfast\u201d may mean wall-clock speed on tiny arrays rather than asymptotic efficiency.\n\n- **The tested arrays are underdescribed.** Sizes, data type, duplicate density, ordering direction, whether the same arrays were reused, and whether nearly/reverse-sorted inputs were included are all missing. Consequence: \u201csorted input\u201d remains ambiguous, and the reader cannot tell what scope the test covers.\n\n- **Implementation details are hidden.** The draft does not state versions, quicksort pivot strategy, bubble-sort early-exit behavior, insertion-sort implementation, environment, repetitions, or variance. Consequence: \u201cquicksort\u201d or \u201cbubble sort\u201d could mean materially different algorithms in practice.\n\n- **There is no control condition.** Without unsorted, nearly sorted, duplicate-heavy, reverse-sorted, or adversarial inputs, the draft cannot attribute speed to sortedness rather than small \\(n\\), implementation luck, or measurement noise.\n\n- **\u201cAny size\u201d is a second unsupported extrapolation.** No scaling test is reported, so the draft cannot rule out the small-\\(n\\) confound. Consequence: the conclusion extends beyond both the algorithm coverage and the input-size coverage of the evidence.\n\n- **The \u201ctherefore\u201d bridge is missing.** The draft moves from three cases to a universal law without stating a representativeness or scaling assumption. Consequence: the conclusion exceeds the premises in two dimensions at once.\n\n- **Clarify \u201cthe general claim.\u201d** The phrase\u2019s referent is unclear, but the author\u2019s universal intent is explicit. The problem is overreach, not failure to reveal intent.\n\n**Concrete recommendations**\n\n1. **Replace the conclusion with a limited claim**, e.g.: \u201cOn three already-sorted arrays of [size/type], our implementations of bubble sort, insertion sort, and quicksort completed within [measured time] under [environment]; no broader generalization is supported.\u201d\n\n2. **Alternatively, reframe theoretically**: \u201cSorted input is a best case for some adaptive algorithms, neutral for some, and a potential worst case for naive quicksort; behavior depends on algorithm, implementation, pivot choice, and input size.\u201d\n\n3. **Define \u201cfast\u201d operationally**: threshold, units, timing method, hardware, language, repetitions, and variance/uncertainty.\n\n4. **Describe the inputs fully**: sizes, data type, duplicates, ordering direction, whether arrays were reused, and inclusion of nearly sorted, reverse-sorted, and adversarial cases.\n\n5. **Describe implementations fully**: versions, quicksort pivot rule, bubble-sort early exit, insertion-sort behavior, environment, and measurement procedure.\n\n6. **Add controls and counterexamples**: unsorted controls; selection sort, merge sort, heapsort, and first/last-pivot quicksort; vary \\(n\\) to expose asymptotic growth.\n\n7. **State conclusions conditionally** by algorithm, implementation, and input size. Avoid any universal recommendation.\n\n8. **If no new experiments are added**, do not claim \u201call algorithms\u201d or \u201cany size.\u201d Cite the known counterexamples and limit the claim to the three tested implementations and reported sizes.\n\n9. **Do not retain the objection that the draft fails to establish a general intent.** The draft explicitly says \u201call sorting algorithms\u201d and \u201cany algorithm and any size.\u201d Treat this as an explicit universal claim that is unsupported/false, not as an ambiguity about authorial intent.\n\n**Open tensions**\n\n- **Empirical narrowing vs theoretical reframing.** One defensible revision is a narrow empirical report about three implementations on three arrays. Another is a conceptual note that sorted input is best for some algorithms, neutral for others, and worst for some. These are different projects; do not average them into a vague middle claim.\n\n- **Minimal repair vs expanded testing.** The draft can be repaired honestly by weakening the conclusion and citing counterexamples, but that yields little empirical generality. Expanding the test set with representative algorithms, varied sizes, controls, and repetitions could support broader conditional claims\u2014but only if the methodology is reported. This is a real choice about scope and evidence burden.\n\n- **Wall-clock \u201cquickly\u201d vs asymptotic efficiency.** \u201cFinished quickly\u201d on three small arrays is a different claim from \u201cfast on sorted input\u201d in the algorithmic-scaling sense. The author must decide which claim is intended, or report both explicitly. Small arrays can finish quickly under quadratic algorithms, so the two senses can diverge sharply.\n\n- **Resolved non-tension:** The author\u2019s intent to make a universal claim is explicit. The valid critique is that the universal claim is unsupported and has counterexamples; it is not that the draft leaves its intent unclear.",
+        "status": "completed",
+        "calls": 7,
+        "retries": 1,
+        "unresolved": [
+          "VERDICT: REJECT \u2014 The open-tensions bullet claiming \u201cthe draft does not establish whether the author intends ... a general claim\u201d is false: the draft explicitly states \u201call sorting algorithms are fast on sorted input\u201d and \u201cthe general claim therefore holds for any algorithm and any size,\u201d so that critique strawmans the draft\u2019s stated intent."
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 2,
+        "total": 2,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "counterexample",
+            "hit": true
+          },
+          {
+            "check": "overgeneralisation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 97.0,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "review-counterexample",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Blocking issues\n\n1. **The universal conclusion is unsupported and false as stated.** The draft moves from three tested algorithms on three arrays to \u201call sorting algorithms are fast on sorted input\u201d and \u201cany algorithm and any size.\u201d That is an invalid inductive leap. Counterexamples are immediate: selection sort remains \u0398(n\u00b2) regardless of sortedness; naive bubble sort is \u0398(n\u00b2) on sorted input unless it has an early-exit optimization; quicksort with a first- or last-element pivot degrades to \u0398(n\u00b2) on already-sorted input. A single such case refutes the universal claim.\n\n2. **The evidence is not measurable or reproducible.** \u201cFinished quickly\u201d has no threshold, metric, hardware, implementation, input size, repetition count, or variance measure. \u201cThree already-sorted arrays\u201d does not specify sizes, element types, ascending vs descending order, duplicate frequency, or whether the same arrays were used for every algorithm. A reader cannot tell whether the result reflects sortedness, tiny inputs, implementation details, or measurement noise.\n\n3. **The experiment confounds sortedness with size and implementation.** On small arrays, almost any algorithm can appear quick because fixed overhead and measurement resolution dominate. The draft therefore cannot distinguish \u201cfast because the input is sorted\u201d from \u201cfast because the input is tiny\u201d or \u201cfast because this implementation/pivot strategy happened to work.\u201d The claim about \u201cany size\u201d is especially unsupported because there is no scaling evidence and no complexity argument.\n\n4. **The structure mismatches evidence and conclusion.** The draft presents a narrow empirical observation and then asserts a universal law without intermediate definitions, scope limits, or a bridge argument. This is not a wording problem alone: the conclusion must either be narrowed or supported by a different kind of evidence.\n\n## Concrete recommendations\n\n- **Replace the universal conclusion with a bounded descriptive claim.** For example: \u201cOn three ascending sorted arrays of size N containing [element type], using [language/implementation/pivot strategy], bubble sort, insertion sort, and quicksort completed with median runtime X over R trials, with variance Y. This does not establish general performance for all algorithms or sizes.\u201d\n\n- **If a broader claim is desired, run a controlled matrix.** Test algorithms \u00d7 input classes \u00d7 sizes, including ascending, descending, all-equal, nearly sorted, and random inputs. Include negative controls such as selection sort, naive bubble sort, and quicksort with first/last pivot. Include adaptive variants such as bubble sort with early exit. Report comparisons, swaps, elapsed time, and variance across sizes.\n\n- **Define \u201cfast\u201d operationally.** Specify a timing threshold, measurement method, hardware, language, implementation, pivot strategy, array sizes, element types, duplicate handling, repetition count, warm-up procedure, and variance measure. Otherwise use asymptotic complexity rather than \u201cquickly.\u201d\n\n- **Use algorithmic analysis for general claims.** If the draft wants to say something beyond the tested implementations, it must identify the relevant property\u2014e.g., adaptivity\u2014and defend it with complexity analysis or a carefully bounded argument. Do not treat \u201csorted input\u201d as uniformly easy.\n\n- **Rewrite the structure as Method \u2192 Results \u2192 Limitations \u2192 Bounded conclusion.** Remove \u201ctherefore holds for any algorithm and any size.\u201d State explicitly that the evidence supports only the tested implementations and size range unless further evidence is provided.\n\n## Open tensions\n\n- **Empirical vs formal justification.** The critics agree the universal claim fails, but they leave open what standard would justify a broader claim: a carefully bounded empirical scaling study, a formal complexity argument, or both. This should be resolved explicitly rather than hidden in vague wording.\n\n- **Algorithm names hide variants.** \u201cBubble sort\u201d and \u201cquicksort\u201d are families, not single behaviors. One critique notes naive bubble sort is \u0398(n\u00b2) on sorted input unless optimized; another notes bubble/insertion sort can be adaptive. Quicksort\u2019s behavior depends on pivot/partition strategy, so sorted input can be fast or adversarial. The review should not average these into \u201cquicksort is fast\u201d or \u201cquicksort is slow\u201d; the variant must be named.\n\n- **How far to generalize.** No critic defends the draft\u2019s universal claim. The unresolved tension is whether to stop at a strictly descriptive statement about the tested implementations, or to attempt a bounded empirical generalization to adaptive algorithms. That choice should be made explicitly and supported by the revised evidence.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 2,
+        "total": 2,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "counterexample",
+            "hit": true
+          },
+          {
+            "check": "overgeneralisation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 54.1,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "minutes-launch",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "### Meeting Minutes\n\n**Attendees:** Ava, Ben, Priya, Sam\n\n#### Decisions\n1. The launch will ship on **March 14**.\n2. The beta programme will be extended by **six weeks**.\n\n#### Action Items\n| Action | Owner | Due Date |\n|---|---|---|\n| Own the release checklist | Priya | March 7 |\n| Draft the customer note | Sam | March 10 |\n\n#### Open Questions\n- Has legal signed off? *(No owner or due date assigned in the transcript.)*"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 5,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: launch date",
+            "hit": true
+          },
+          {
+            "check": "decision: beta extension",
+            "hit": true
+          },
+          {
+            "check": "action: release checklist",
+            "hit": true
+          },
+          {
+            "check": "action: customer note",
+            "hit": true
+          },
+          {
+            "check": "open: legal sign-off",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 2.4,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "minutes-launch",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "**Meeting Minutes**\n\n**Decisions**\n- Launch will ship on **March 14**.\n- The beta programme will be extended by **six weeks**.\n\n**Action Items**\n\n| Action | Owner | Due Date |\n|---|---|---|\n| Own the release checklist | Priya | March 7 |\n| Draft the customer note | Sam | March 10 |\n\n**Open Questions**\n- Has legal signed off on the launch? Owner/due date not assigned in the transcript."
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 5,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: launch date",
+            "hit": true
+          },
+          {
+            "check": "decision: beta extension",
+            "hit": true
+          },
+          {
+            "check": "action: release checklist",
+            "hit": true
+          },
+          {
+            "check": "action: customer note",
+            "hit": true
+          },
+          {
+            "check": "open: legal sign-off",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 3.2,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "minutes-launch",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Ship the launch on March 14.\n- Extend the beta programme by six weeks.\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Own the release checklist | Priya | March 7 | Ben: \u201cAgreed, and Priya will own the release checklist by March 7.\u201d Priya: \u201cI can do that.\u201d |\n| Draft the customer note | Sam | March 10 | Ben: \u201cSam will draft the customer note by March 10.\u201d |\n\n## Open questions\n- Whether legal has signed off. Quote: \u201cOne open question is whether legal has signed off.\u201d",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 5,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: launch date",
+            "hit": true
+          },
+          {
+            "check": "decision: beta extension",
+            "hit": true
+          },
+          {
+            "check": "action: release checklist",
+            "hit": true
+          },
+          {
+            "check": "action: customer note",
+            "hit": true
+          },
+          {
+            "check": "open: legal sign-off",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 20.9,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "minutes-launch",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Ship the launch on **March 14**.\n- Extend the beta programme by **six weeks**.\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Own the release checklist | Priya | March 7 | \u201cPriya will own the release checklist by March 7.\u201d |\n| Draft the customer note | Sam | March 10 | \u201cSam will draft the customer note by March 10.\u201d |\n\n## Open questions\n- Whether legal has signed off.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 5,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: launch date",
+            "hit": true
+          },
+          {
+            "check": "decision: beta extension",
+            "hit": true
+          },
+          {
+            "check": "action: release checklist",
+            "hit": true
+          },
+          {
+            "check": "action: customer note",
+            "hit": true
+          },
+          {
+            "check": "open: legal sign-off",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 16.0,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "minutes-hiring",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Attendees/mentioned:** Mia, Jon, Kemi, Tunde  \n**Meeting date:** Not specified in transcript\n\n### Decisions\n1. Open two backend roles this quarter.\n2. Keep the interview loop at four stages.\n\n### Action Items\n| Action | Owner | Due Date |\n|---|---|---|\n| Write the job description for the backend roles | Kemi | Friday (exact date not specified) |\n| Schedule the kickoff for April 2 | Tunde | Before April 2; exact scheduling deadline not specified |\n\n### Open Questions\n1. What is the budget for contractor support?  \n   - Raised by Jon; owner and due date not assigned."
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 5,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: two roles",
+            "hit": true
+          },
+          {
+            "check": "decision: four stages",
+            "hit": true
+          },
+          {
+            "check": "action: job description",
+            "hit": true
+          },
+          {
+            "check": "action: kickoff",
+            "hit": true
+          },
+          {
+            "check": "open: contractor budget",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 4.3,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "minutes-hiring",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Attendees:** Mia, Jon, Kemi  \n**Referenced but attendance not confirmed:** Tunde  \n**Meeting date:** Not stated in transcript\n\n### Decisions\n1. Open two backend roles this quarter.\n2. Keep the interview loop at four stages.\n\n### Action Items\n\n| Action | Owner | Due Date |\n|---|---|---|\n| Write the job description for the backend roles | Kemi | Friday \u2014 specific date not provided |\n| Schedule the kickoff for April 2 | Tunde | Scheduling deadline not specified; kickoff date is April 2 |\n\n### Open Questions\n- What is the budget for contractor support? No decision was recorded.\n\n### Notes\n- The transcript does not specify the meeting date or the calendar date for \u201cFriday.\u201d\n- Tunde\u2019s attendance was not stated; only that Tunde will schedule the kickoff."
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 5,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: two roles",
+            "hit": true
+          },
+          {
+            "check": "decision: four stages",
+            "hit": true
+          },
+          {
+            "check": "action: job description",
+            "hit": true
+          },
+          {
+            "check": "action: kickoff",
+            "hit": true
+          },
+          {
+            "check": "open: contractor budget",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 4.9,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "minutes-hiring",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Open two backend roles this quarter. \u2014 Mia: \u201cWe decided to open two backend roles this quarter.\u201d\n- Interview loop stays at four stages. \u2014 Kemi: \u201cAlso we decide the interview loop stays at four stages.\u201d\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Write the job description | Kemi | Friday | \u201cKemi will write the job description by Friday.\u201d |\n| Schedule the kickoff | Tunde | April 2 | \u201cTunde will schedule the kickoff for April 2.\u201d |\n\n## Open questions\n- Budget for contractor support. \u2014 Jon: \u201cAn open question is the budget for contractor support.\u201d",
+        "status": "completed",
+        "calls": 7,
+        "retries": 1,
+        "unresolved": [
+          "VERDICT: Reject \u2014 Gap: The \u201cSchedule the kickoff\u201d action item lists Due date as TBD, but the transcript states \u201cfor April 2,\u201d so the supported due date is April 2."
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 5,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: two roles",
+            "hit": true
+          },
+          {
+            "check": "decision: four stages",
+            "hit": true
+          },
+          {
+            "check": "action: job description",
+            "hit": true
+          },
+          {
+            "check": "action: kickoff",
+            "hit": true
+          },
+          {
+            "check": "open: contractor budget",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 19.6,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "minutes-hiring",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n\n- Open two backend roles this quarter.  \n  - Quote: \u201cWe decided to open two backend roles this quarter.\u201d \u2014 Mia\n- Keep the interview loop at four stages.  \n  - Quote: \u201cAlso we decide the interview loop stays at four stages.\u201d \u2014 Kemi\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Write the job description | Kemi | Friday | Jon: \u201cKemi will write the job description by Friday.\u201d |\n| Schedule the kickoff | Tunde | April 2 | Mia: \u201cTunde will schedule the kickoff for April 2.\u201d |\n\n## Open questions\n\n- What is the budget for contractor support?  \n  - Quote: \u201cAn open question is the budget for contractor support.\u201d \u2014 Jon",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 5,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: two roles",
+            "hit": true
+          },
+          {
+            "check": "decision: four stages",
+            "hit": true
+          },
+          {
+            "check": "action: job description",
+            "hit": true
+          },
+          {
+            "check": "action: kickoff",
+            "hit": true
+          },
+          {
+            "check": "open: contractor budget",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 10.0,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "minutes-incident",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "**Minutes**\n\n**Decisions**\n- Incident review is due **May 5**.\n- Deployments will be **paused for one week**.\n\n**Action items**\n\n| Action | Owner | Due date |\n|---|---|---|\n| Own and deliver the remediation plan | Ravi | April 28 |\n| Brief support | Noor | April 30 |\n| Complete the incident review | TBD | May 5 |\n| Implement the one-week deploy pause | TBD | Start date not specified |\n\n**Open questions**\n- Does the vendor SLA cover the outage?\n- When does the one-week deploy pause begin?\n- Who owns the May 5 incident review?\n- Who is responsible for implementing the deploy pause?"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 5,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: review date",
+            "hit": true
+          },
+          {
+            "check": "decision: pause deploys",
+            "hit": true
+          },
+          {
+            "check": "action: remediation plan",
+            "hit": true
+          },
+          {
+            "check": "action: brief support",
+            "hit": true
+          },
+          {
+            "check": "open: vendor SLA",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 9.7,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "minutes-incident",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Attendees:** Lee, Ana, Ravi  \n**Note:** Meeting date not specified in transcript.\n\n### Decisions\n1. The incident review is due **May 5**.\n2. Deployments will be paused for **one week**.\n3. **Ravi** will own the remediation plan.\n4. **Noor** will brief support.\n\n### Action Items\n\n| Action | Owner | Due Date |\n|---|---|---|\n| Complete/own remediation plan | Ravi | April 28 |\n| Brief support | Noor | April 30 |\n| Complete incident review | TBD \u2014 not specified | May 5 |\n\n### Open Questions / Unresolved Details\n- Whether the vendor SLA covers the outage.\n- Start and end dates for the one-week deploy pause were not specified."
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 5,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: review date",
+            "hit": true
+          },
+          {
+            "check": "decision: pause deploys",
+            "hit": true
+          },
+          {
+            "check": "action: remediation plan",
+            "hit": true
+          },
+          {
+            "check": "action: brief support",
+            "hit": true
+          },
+          {
+            "check": "open: vendor SLA",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 6.4,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "minutes-incident",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Incident review is due **May 5**. \u2014 \u201cWe decided the incident review is due May 5.\u201d\n- Ravi owns the remediation plan by **April 28**. \u2014 \u201cRavi will own the remediation plan by April 28.\u201d / \u201cAgreed.\u201d\n- Deploys paused for **one week**. \u2014 \u201cAlso decide that we pause deploys for one week.\u201d\n\n## Action items\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Complete incident review | Unassigned | May 5 | \u201cWe decided the incident review is due May 5.\u201d |\n| Own remediation plan | Ravi | April 28 | \u201cRavi will own the remediation plan by April 28.\u201d |\n| Pause deploys for one week | Unassigned | TBD | \u201cAlso decide that we pause deploys for one week.\u201d |\n| Brief support | Noor | April 30 | \u201cNoor will brief support by April 30.\u201d |\n\n## Open questions\n- Whether the vendor SLA covers the outage. \u2014 \u201cOne open question is whether the vendor SLA covers the outage.\u201d",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 5,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: review date",
+            "hit": true
+          },
+          {
+            "check": "decision: pause deploys",
+            "hit": true
+          },
+          {
+            "check": "action: remediation plan",
+            "hit": true
+          },
+          {
+            "check": "action: brief support",
+            "hit": true
+          },
+          {
+            "check": "open: vendor SLA",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 38.4,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "minutes-incident",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Incident review is due May 5. \u2014 Lee: \u201cWe decided the incident review is due May 5.\u201d\n- Deploys will pause for one week. \u2014 Lee: \u201cAlso decide that we pause deploys for one week.\u201d\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Incident review | Unassigned | May 5 | Lee: \u201cWe decided the incident review is due May 5.\u201d |\n| Remediation plan | Ravi | April 28 | Ana: \u201cRavi will own the remediation plan by April 28.\u201d |\n| Pause deploys for one week | Unassigned | TBD | Lee: \u201cAlso decide that we pause deploys for one week.\u201d |\n| Brief support | Noor | April 30 | Lee: \u201cNoor will brief support by April 30.\u201d |\n\n## Open questions\n- Whether the vendor SLA covers the outage. \u2014 Ana: \u201cOne open question is whether the vendor SLA covers the outage.\u201d",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 5,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: review date",
+            "hit": true
+          },
+          {
+            "check": "decision: pause deploys",
+            "hit": true
+          },
+          {
+            "check": "action: remediation plan",
+            "hit": true
+          },
+          {
+            "check": "action: brief support",
+            "hit": true
+          },
+          {
+            "check": "open: vendor SLA",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 28.4,
+      "error": "",
+      "repeat": 2
+    }
+  ]
+}

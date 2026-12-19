@@ -1,0 +1,35 @@
+#!/bin/sh
+# /DEBIAN/prerm — PART 336 §336.4, PART 337 §337.6
+#
+# Stop the console before its files disappear. On upgrade the old unit is also
+# disabled, so the old and new names cannot both be enabled after the unpack.
+# `prerm` runs before the new package replaces the old one, so this is the one
+# place where touching the legacy name is unambiguous: it belongs to the
+# package being upgraded.
+set -u
+
+OLD="peerforge-adverge.service"
+NEW="peerforge-adverge-research.service"
+BROKER="peerforge-autosim.service"
+
+case "${1:-}" in
+    remove|upgrade|deconfigure)
+        if command -v systemctl >/dev/null 2>&1; then
+            systemctl stop "$NEW" >/dev/null 2>&1 || true
+            systemctl stop "$OLD" >/dev/null 2>&1 || true
+            # The AutoSim broker is optional and operator-enabled; stop it so a
+            # removal does not leave a broker without its console. Its state is
+            # /var/lib/peerforge-autosim, which the package never owns.
+            systemctl stop "$BROKER" >/dev/null 2>&1 || true
+            if [ "${1:-}" = "remove" ] || [ "${1:-}" = "upgrade" ]; then
+                systemctl disable "$OLD" >/dev/null 2>&1 || true
+            fi
+            if [ "${1:-}" = "remove" ]; then
+                systemctl disable "$NEW" >/dev/null 2>&1 || true
+                systemctl disable "$BROKER" >/dev/null 2>&1 || true
+            fi
+        fi
+        ;;
+esac
+
+exit 0

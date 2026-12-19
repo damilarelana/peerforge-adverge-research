@@ -1,0 +1,224 @@
+{
+  "band": "0.10 <= overlap < 0.25",
+  "cross_encoder": {
+    "fn": 5,
+    "fp": 3,
+    "kept": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tn": 21,
+    "tp": 0
+  },
+  "decisions": [
+    {
+      "id": "mx017",
+      "kept": true,
+      "label": false,
+      "overlap": 0.1111,
+      "score": 0.823495
+    },
+    {
+      "id": "mx026",
+      "kept": false,
+      "label": false,
+      "overlap": 0.1429,
+      "score": 9e-05
+    },
+    {
+      "id": "mx030",
+      "kept": false,
+      "label": true,
+      "overlap": 0.2,
+      "score": 8.7e-05
+    },
+    {
+      "id": "mx045",
+      "kept": false,
+      "label": false,
+      "overlap": 0.1429,
+      "score": 9.4e-05
+    },
+    {
+      "id": "mx049",
+      "kept": false,
+      "label": true,
+      "overlap": 0.2,
+      "score": 5.1e-05
+    },
+    {
+      "id": "mx064",
+      "kept": false,
+      "label": false,
+      "overlap": 0.2,
+      "score": 0.000183
+    },
+    {
+      "id": "mx068",
+      "kept": false,
+      "label": false,
+      "overlap": 0.1667,
+      "score": 0.000621
+    },
+    {
+      "id": "mx079",
+      "kept": false,
+      "label": false,
+      "overlap": 0.125,
+      "score": 9.2e-05
+    },
+    {
+      "id": "mx081",
+      "kept": false,
+      "label": false,
+      "overlap": 0.1818,
+      "score": 0.003858
+    },
+    {
+      "id": "mx083",
+      "kept": false,
+      "label": true,
+      "overlap": 0.2,
+      "score": 0.000776
+    },
+    {
+      "id": "mx097",
+      "kept": false,
+      "label": true,
+      "overlap": 0.1667,
+      "score": 6.2e-05
+    },
+    {
+      "id": "mx099",
+      "kept": false,
+      "label": false,
+      "overlap": 0.1667,
+      "score": 9e-05
+    },
+    {
+      "id": "mx126",
+      "kept": false,
+      "label": false,
+      "overlap": 0.125,
+      "score": 0.000525
+    },
+    {
+      "id": "mx136",
+      "kept": false,
+      "label": false,
+      "overlap": 0.125,
+      "score": 0.000429
+    },
+    {
+      "id": "mx138",
+      "kept": false,
+      "label": false,
+      "overlap": 0.2,
+      "score": 0.004202
+    },
+    {
+      "id": "mx140",
+      "kept": false,
+      "label": false,
+      "overlap": 0.2,
+      "score": 4.7e-05
+    },
+    {
+      "id": "mx143",
+      "kept": false,
+      "label": true,
+      "overlap": 0.2,
+      "score": 0.064258
+    },
+    {
+      "id": "mx182",
+      "kept": false,
+      "label": false,
+      "overlap": 0.1667,
+      "score": 0.000933
+    },
+    {
+      "id": "mx194",
+      "kept": false,
+      "label": false,
+      "overlap": 0.1429,
+      "score": 4.4e-05
+    },
+    {
+      "id": "mx202",
+      "kept": true,
+      "label": false,
+      "overlap": 0.1667,
+      "score": 0.654992
+    },
+    {
+      "id": "mx207",
+      "kept": false,
+      "label": false,
+      "overlap": 0.1667,
+      "score": 0.000117
+    },
+    {
+      "id": "mx228",
+      "kept": false,
+      "label": false,
+      "overlap": 0.1429,
+      "score": 0.002096
+    },
+    {
+      "id": "mx229",
+      "kept": false,
+      "label": false,
+      "overlap": 0.2,
+      "score": 0.000257
+    },
+    {
+      "id": "mx259",
+      "kept": false,
+      "label": false,
+      "overlap": 0.2,
+      "score": 0.005619
+    },
+    {
+      "id": "mx264",
+      "kept": false,
+      "label": false,
+      "overlap": 0.1667,
+      "score": 0.000513
+    },
+    {
+      "id": "mx272",
+      "kept": true,
+      "label": false,
+      "overlap": 0.1667,
+      "score": 0.99565
+    },
+    {
+      "id": "mx286",
+      "kept": false,
+      "label": false,
+      "overlap": 0.2143,
+      "score": 6.2e-05
+    },
+    {
+      "id": "mx289",
+      "kept": false,
+      "label": false,
+      "overlap": 0.1667,
+      "score": 0.000667
+    },
+    {
+      "id": "mx291",
+      "kept": false,
+      "label": false,
+      "overlap": 0.1667,
+      "score": 0.000105
+    }
+  ],
+  "fixture": "/opt/peerforge",
+  "lexical_kept": 0,
+  "negatives": 24,
+  "note": "The band contains only rows the lexical rule refuses. The cross-encoder is scored on a verbatim claim as support; a small model can miss domain abbreviations, so this is a measured band result, not a domain guarantee.",
+  "positives": 5,
+  "rows": 29,
+  "threshold": 0.5
+}
