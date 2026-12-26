@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph Citation audit
+    A[Manuscript PDF or Markdown] --> B[Parse references and citation contexts]
+    B --> C[Crossref and OpenAlex metadata checks]
+    C --> D{Verified paper and checkable claim?}
+    D -- no --> E[SKIPPED or UNVERIFIED or NO_FULLTEXT]
+    D -- yes --> F[Resolve local or open-access cited full text]
+    F --> G[Hierarchical section, paragraph, sentence index]
+    G --> H[Deterministic baseline or configured model judge]
+    H --> I[Resolve coordinates to exact verbatim quote]
+    I --> J[Validate extraction, verification and fact_check JSON]
+  end
+  subgraph Dataset curation
+    K[Schema plus CSV, TSV, XLSX, PDF, DOCX, text or JSON] --> L[Extract normalized values and provenance]
+    L --> M[Verify quote and cell or page location against source]
+    M --> N[records.json, warnings, per_source JSON and CSV export]
+  end

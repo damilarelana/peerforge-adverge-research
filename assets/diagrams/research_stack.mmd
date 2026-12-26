@@ -1,0 +1,38 @@
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#4DD0E1','primaryTextColor':'#F8F8F2','primaryBorderColor':'#4DD0E1','lineColor':'#8B949E','background':'#1A1A2E','mainBkg':'#1A1A2E','secondBkg':'#2D2D44','border1':'#30363D'}}}%%
+flowchart TB
+    classDef question fill:#1A1A2E,stroke:#64B5F6,stroke-width:2px,color:#F8F8F2
+    classDef planner fill:#1A1A2E,stroke:#4DD0E1,stroke-width:2px,color:#F8F8F2
+    classDef breadth fill:#1A1A2E,stroke:#FFB74D,stroke-width:2px,color:#F8F8F2
+    classDef precision fill:#1A1A2E,stroke:#81C784,stroke-width:2px,color:#F8F8F2
+    classDef merge fill:#1A1A2E,stroke:#CE93D8,stroke-width:2px,color:#F8F8F2
+    classDef acquire fill:#1A1A2E,stroke:#FFB74D,stroke-width:2px,color:#F8F8F2
+    classDef ground fill:#1A1A2E,stroke:#F1FA8C,stroke-width:2px,color:#F8F8F2
+    classDef compounding fill:#1A1A2E,stroke:#81C784,stroke-width:3px,color:#F8F8F2
+    classDef driver fill:#1A1A2E,stroke:#64B5F6,stroke-width:2px,color:#F8F8F2
+    classDef store fill:#1A1A2E,stroke:#B0BEC5,stroke-width:2px,color:#F8F8F2
+
+    Q["question<br/>§339.0"]:::question
+    P["§339.16.2 multi-hop driver<br/>round 1 · round 2 · round 3 (mandatory)"]:::planner
+    R["§339.3 retrieval registry<br/>one contract, eight adapters"]:::planner
+    B["§339.5 breadth<br/>DeepSeek Search · DeepSeek Fetch<br/>excluded domains → policy_blocked<br/>rate: 10 QPS search / 25 QPS fetch"]:::breadth
+    PR["§339.5 precision<br/>Europe PMC · PubMed · OpenAlex<br/>Crossref · ClinicalTrials.gov · openFDA<br/>per-adapter rps + token bucket"]:::precision
+    M["§339.12 identity merge<br/>doi/pmid/pmcid/arxiv · title-conflict refused"]:::merge
+    E["§339.2 evidence model<br/>0 unknown · 1..5 defined<br/>retracted: true/false/null<br/>preprint: bool"]:::merge
+    A["§339.11 acquisition<br/>HTML→text · PMC XML · PDF-text<br/>section split by &lt;sec&gt;"]:::acquire
+    S[("§315 curated shelf<br/>content-addressed · provenance<br/>retained_until · license · source_url")]:::store
+    G["§339.13 grounding<br/>grounded · unverified · hypothetical · malformed<br/>claim→source span binding<br/>fabricated DOI → unverified, blocks"]:::ground
+    C["§339.6–§339.8 compounding intelligence<br/>Observatory · Blind-Spot Atlas · Magero"]:::compounding
+    D["§339.23 driver interface<br/>run · status · stop · list · gui · doctor · version"]:::driver
+
+    Q --> P --> R
+    R --> B
+    R --> PR
+    B --> M
+    PR --> M
+    M --> E
+    E --> A
+    A --> S
+    S --> G
+    G --> C
+    C --> D
+    C -.->|"patterns + blind spots feed next run"| P

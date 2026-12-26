@@ -1,0 +1,9 @@
+flowchart LR
+  S[retrieved SourceRecord] --> T[source text / section]
+  T --> SP[exact span start,end]
+  SP --> C[claim c0001]
+  C --> M[claim_source_map]
+  M --> P[claim pill n]
+  P --> D[evidence drawer]
+  D --> V[verification_result.json]
+  D --> X[source url + retraction]

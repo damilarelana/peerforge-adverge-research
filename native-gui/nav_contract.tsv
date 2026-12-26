@@ -1,0 +1,258 @@
+# peerforge nav contract — generated from gui/frontend/nav.js by scripts/gui/export_nav_contract.py; do not edit by hand
+dest	research	Research	/research	R
+dest	runs	Runs	/runs	▶
+dest	library	Library	/library	L
+dest	observatory	Observatory	/observatory	O
+dest	settings	Settings	/settings	S
+rail	research	research
+rail	research	sources
+rail	research	idea-rl
+rail	research	hybrid
+rail	research	magero
+rail	research	autoresearcher
+rail	research	ingest
+rail	runs	collab
+rail	runs	admission
+rail	runs	agents-view
+rail	runs	subagent-tree
+rail	runs	trace-view
+rail	runs	pipeline-status
+rail	runs	speedrun-view
+rail	runs	a2a-view
+rail	runs	continuity-view
+rail	runs	activity
+rail	runs	approvals
+rail	runs	workflow
+rail	library	docs
+rail	library	compounding
+rail	library	env-synth
+rail	library	formalization
+rail	library	scheduled-compaction
+rail	library	importance
+rail	library	c4
+rail	library	sessions
+rail	library	reports
+rail	library	skill-distill
+rail	library	search
+rail	observatory	observability
+rail	observatory	pattern-observatory
+rail	observatory	blind-spot
+rail	observatory	blindspot-atlas
+rail	observatory	integrity
+rail	observatory	afee
+rail	observatory	fidelity
+rail	observatory	quality
+rail	observatory	roofline
+rail	observatory	odx
+rail	observatory	architecture
+rail	observatory	distributed
+rail	observatory	chaos
+rail	observatory	testing
+rail	observatory	security-supply-chain
+rail	observatory	security
+rail	observatory	mi
+rail	observatory	optimization
+rail	observatory	metrics-rail
+rail	observatory	status-strip
+rail	observatory	bottom-cards
+rail	observatory	budget-view
+rail	observatory	jev
+rail	observatory	governance
+rail	observatory	bus
+rail	observatory	phc
+rail	settings	settings
+rail	settings	dx
+rail	settings	deployment
+rail	settings	matrix-config
+panel	a2a-view	runs
+panel	activity	runs
+panel	admission	runs
+panel	afee	observatory
+panel	agents-view	runs
+panel	approvals	runs
+panel	architecture	observatory
+panel	autoresearcher	research
+panel	blind-spot	observatory
+panel	blindspot-atlas	observatory
+panel	bottom-cards	observatory
+panel	budget-view	observatory
+panel	bus	observatory
+panel	c4	library
+panel	chaos	observatory
+panel	collab	runs
+panel	compounding	library
+panel	continuity-view	runs
+panel	deployment	settings
+panel	distributed	observatory
+panel	docs	library
+panel	dx	settings
+panel	env-synth	library
+panel	fidelity	observatory
+panel	formalization	library
+panel	governance	observatory
+panel	hybrid	research
+panel	idea-rl	research
+panel	importance	library
+panel	ingest	research
+panel	integrity	observatory
+panel	jev	observatory
+panel	magero	research
+panel	matrix-config	settings
+panel	metrics-rail	observatory
+panel	mi	observatory
+panel	observability	observatory
+panel	odx	observatory
+panel	optimization	observatory
+panel	pattern-observatory	observatory
+panel	phc	observatory
+panel	pipeline-status	runs
+panel	quality	observatory
+panel	reports	library
+panel	research	research
+panel	roofline	observatory
+panel	scheduled-compaction	library
+panel	search	library
+panel	security	observatory
+panel	security-supply-chain	observatory
+panel	sessions	library
+panel	settings	settings
+panel	skill-distill	library
+panel	sources	research
+panel	speedrun-view	runs
+panel	status-strip	observatory
+panel	subagent-tree	runs
+panel	testing	observatory
+panel	trace-view	runs
+panel	workflow	runs
+feed	admission	pipeline-status	in
+feed	admission	sessions	out
+feed	agents-view	pipeline-status	in
+feed	agents-view	matrix-config	in
+feed	agents-view	trace-view	out
+feed	agents-view	observability	out
+feed	budget-view	observability	in
+feed	budget-view	matrix-config	in
+feed	budget-view	reports	out
+feed	compounding	docs	in
+feed	compounding	sessions	in
+feed	compounding	skill-distill	out
+feed	compounding	importance	out
+feed	deployment	settings	in
+feed	deployment	integrity	in
+feed	docs	sources	in
+feed	docs	research	in
+feed	docs	compounding	out
+feed	docs	search	out
+feed	docs	reports	out
+feed	dx	settings	in
+feed	governance	integrity	in
+feed	importance	compounding	in
+feed	importance	reports	out
+feed	integrity	trace-view	in
+feed	integrity	observability	in
+feed	integrity	quality	out
+feed	integrity	governance	out
+feed	matrix-config	settings	in
+feed	matrix-config	research	out
+feed	matrix-config	agents-view	out
+feed	matrix-config	budget-view	out
+feed	observability	trace-view	in
+feed	observability	agents-view	in
+feed	observability	integrity	out
+feed	observability	budget-view	out
+feed	observability	quality	out
+feed	pipeline-status	research	in
+feed	pipeline-status	agents-view	out
+feed	pipeline-status	admission	out
+feed	quality	observability	in
+feed	quality	integrity	in
+feed	quality	reports	out
+feed	reports	docs	in
+feed	reports	compounding	in
+feed	reports	skill-distill	in
+feed	reports	importance	in
+feed	reports	sessions	in
+feed	reports	quality	in
+feed	reports	budget-view	in
+feed	research	sources	in
+feed	research	matrix-config	in
+feed	research	pipeline-status	out
+feed	research	trace-view	out
+feed	search	docs	in
+feed	sessions	admission	in
+feed	sessions	research	in
+feed	sessions	compounding	out
+feed	sessions	reports	out
+feed	settings	matrix-config	out
+feed	settings	dx	out
+feed	settings	deployment	out
+feed	skill-distill	compounding	in
+feed	skill-distill	reports	out
+feed	sources	research	out
+feed	sources	trace-view	out
+feed	sources	docs	out
+feed	trace-view	research	in
+feed	trace-view	sources	in
+feed	trace-view	agents-view	in
+feed	trace-view	observability	out
+feed	trace-view	integrity	out
+place	a2a-view	grouped	
+place	activity	grouped	
+place	admission	standalone	
+place	afee	grouped	
+place	agents-view	standalone	
+place	approvals	grouped	
+place	architecture	standalone	
+place	autoresearcher	grouped	
+place	blind-spot	grouped	
+place	blindspot-atlas	grouped	
+place	bottom-cards	grouped	
+place	budget-view	nested	observability
+place	bus	grouped	
+place	c4	grouped	
+place	chaos	grouped	
+place	collab	grouped	
+place	compounding	nested	docs
+place	continuity-view	grouped	
+place	deployment	standalone	
+place	distributed	grouped	
+place	docs	standalone	
+place	dx	standalone	
+place	env-synth	grouped	
+place	fidelity	grouped	
+place	formalization	grouped	
+place	governance	grouped	
+place	hybrid	grouped	
+place	idea-rl	grouped	
+place	importance	grouped	
+place	ingest	grouped	
+place	integrity	standalone	
+place	jev	grouped	
+place	magero	grouped	
+place	matrix-config	standalone	
+place	metrics-rail	grouped	
+place	mi	grouped	
+place	observability	standalone	
+place	odx	grouped	
+place	optimization	grouped	
+place	pattern-observatory	grouped	
+place	phc	grouped	
+place	pipeline-status	standalone	
+place	quality	nested	observability
+place	reports	grouped	
+place	research	standalone	
+place	roofline	grouped	
+place	scheduled-compaction	standalone	
+place	search	grouped	
+place	security	grouped	
+place	security-supply-chain	grouped	
+place	sessions	nested	docs
+place	settings	standalone	
+place	skill-distill	grouped	
+place	sources	standalone	
+place	speedrun-view	grouped	
+place	status-strip	grouped	
+place	subagent-tree	grouped	
+place	testing	grouped	
+place	trace-view	standalone	
+place	workflow	grouped	

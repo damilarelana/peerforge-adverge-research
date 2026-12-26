@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "repo": "peerforge-adverge-research",
+  "title": "PeerForge Adverge \u2014 Research",
+  "guide": "docs/user-guide/index.html",
+  "cli": [
+    {
+      "label": "peerforge",
+      "module": "peerforge.cli",
+      "factory": "build_parser",
+      "files": [
+        "peerforge/cli.py",
+        "peerforge/agent_cli.py"
+      ]
+    },
+    {
+      "label": "peerforge research",
+      "module": "adverge.retrieval.cli",
+      "factory": "build_parser"
+    },
+    {
+      "label": "peerforge literature",
+      "module": "adverge.literature.cli",
+      "factory": "build_parser"
+    }
+  ],
+  "cli_ast": [
+    {
+      "label": "peerforge agent",
+      "file": "peerforge/agent_cli.py"
+    },
+    {
+      "label": "research",
+      "file": "peerforge/launcher.py"
+    }
+  ],
+  "api": [
+    {
+      "type": "routes_dict",
+      "module": "gui.backend.main",
+      "attr": "ROUTES"
+    }
+  ],
+  "ui": [
+    {
+      "file": "gui/frontend/nav.js",
+      "pattern": "\\{\\s*id:\\s*\"[^\"]+\",\\s*label:\\s*\"([^\"]+)\",\\s*path:\\s*\"([^\"]+)\"",
+      "detail": "header destination"
+    }
+  ],
+  "modes": {
+    "module": "adverge.modes.registry",
+    "attr": "SELECTABLE_MODES"
+  },
+  "capabilities": {
+    "module": "adverge.orchestration.capabilities"
+  },
+  "access": {
+    "server": [
+      "gui/backend/main.py"
+    ],
+    "navigation": [
+      "gui/frontend/index.html"
+    ]
+  },
+  "man": {
+    "name": "peerforge",
+    "section": "1"
+  }
+}

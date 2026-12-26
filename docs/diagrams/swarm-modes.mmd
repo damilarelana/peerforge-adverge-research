@@ -1,0 +1,16 @@
+%% Swarm mode family — peerforge-adverge-research. Solid = dispatchable here,
+%% dashed = refused with MODE_NOT_PORTED. explore_ac is a phase plan, not a mode.
+flowchart LR
+  REQ["run request"] --> MODE{"canonical mode"}
+  MODE --> M0["swarm_solo"]
+  MODE --> M1["swarm_relay"]
+  MODE --> M2["swarm_convergence"]
+  MODE --> M3["swarm_sidekick"]
+  MODE --> M4["swarm_verifier"]
+  MODE --> M9["swarm_sequential"]
+  MODE --> M10["swarm_phased"]
+  MODE -.->|"MODE_NOT_PORTED"| M5["swarm_reviewer"]
+  MODE -.->|"MODE_NOT_PORTED"| M6["swarm_batch"]
+  MODE -.->|"MODE_NOT_PORTED"| M7["swarm_rsi"]
+  MODE -.->|"MODE_NOT_PORTED"| M8["swarm_system"]
+  PHASE["explore_ac phase plan"] --> M2

@@ -1,0 +1,31 @@
+%% swarm_sequential — where the context composition intervenes (PART 484)
+%% One chain, from records to the next prompt, with the six named trigger points.
+flowchart LR
+    subgraph evidence["Evidence (never carried whole)"]
+        R1["step records<br/>commit, artifact_ref, path, sha256"]
+        R2["accepted reports<br/>message.txt"]
+    end
+    subgraph composition["Composed context plan (PART 484)"]
+        T1["pre_render<br/>any payload to pointer; redact every family"]
+        T2["ladder<br/>verbatim to drop"]
+        T3["guard<br/>Provenance footer for dropped pointers"]
+        T3F["context_field (optional)<br/>anchors/recent exact · gist wells<br/>orbital_memory.jsonl · rare-term recall"]
+        T4["fit<br/>to the model window with a reserve"]
+        T5["budget<br/>continue / refresh / compact / stop"]
+        T6["post_spawn<br/>InvocationScope ledger"]
+    end
+    subgraph artefacts["Recorded after the step"]
+        A1["step record: context facts<br/>window, util, action, triggers, field"]
+        A2["seq/invocations/step-N-harness/<br/>context.jsonl"]
+        A4["context/orbital_memory.jsonl<br/>exact retired records"]
+        A3["final answer<br/>winning commit files"]
+    end
+    R1 --> T1
+    R2 --> T1
+    T1 --> T2 --> T3 --> T3F --> T4 --> T5 --> T6
+    T3 -. "field disabled: unchanged" .-> T4
+    T3F --> A4
+    T3 -. "cap never exceeded" .-> A1
+    T5 --> A1
+    T6 --> A2
+    T5 --> A3

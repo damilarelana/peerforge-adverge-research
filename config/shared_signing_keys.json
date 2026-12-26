@@ -1,0 +1,12 @@
+{
+  "keys": [
+    {
+      "created": "2026-11-23",
+      "key_id": "pf-2026-11-23",
+      "public_key": "JpjchIsDdDCanaPyuXQ1VQNbcdmrD/xik0chRrD0ljk=",
+      "revoked_at": null,
+      "status": "active"
+    }
+  ],
+  "schema_version": 1
+}

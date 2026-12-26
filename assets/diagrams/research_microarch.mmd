@@ -1,0 +1,22 @@
+%% assets/diagrams/research_microarch.mmd — PART 349 §349.9 (microarchitectural probe)
+flowchart LR
+    classDef p fill:#1A1A2E,stroke:#4DD0E1,stroke-width:2px,color:#F8F8F2
+    classDef g fill:#1A1A2E,stroke:#F1FA8C,stroke-width:2px,color:#F8F8F2
+    classDef s fill:#1A1A2E,stroke:#FFB74D,stroke-width:2px,color:#F8F8F2
+    classDef o fill:#1A1A2E,stroke:#81C784,stroke-width:2px,color:#F8F8F2
+    A["module path"]:::p --> B{"resolves under<br/>adverge/retrieval/?"}:::g
+    B -->|No| I1["skipped: outside_scope"]:::s
+    B -->|Yes| C{"n_calls >= 100,000?"}:::g
+    C -->|No| I2["skipped: too_few_calls"]:::s
+    C -->|Yes| D{"perf --version?"}:::g
+    D -->|No| I3["skipped: perf_not_available"]:::s
+    D -->|Yes| E{"event for this arch?"}:::g
+    E -->|No| I4["skipped: no_platform_event"]:::s
+    E -->|Yes| F["perf stat -e ld_blocks.*<br/>--bench --calls N"]:::p
+    F --> G{"counter printed?"}:::g
+    G -->|No| I5["skipped: no_counter"]:::s
+    G -->|Yes| H["failures_per_million_calls<br/>platform_relative: true"]:::o
+    H --> J{"within budget?"}:::g
+    J -->|Yes| K["met: true"]:::o
+    J -->|No| L["met: false"]:::s
+    I1 --> M["met: null — not checked"]:::s

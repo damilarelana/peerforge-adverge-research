@@ -1,0 +1,19 @@
+┌──────────────────────────────────────────────────────────────────────────┐
+│ D5 · AUGMENTATION — HOW THE COMPOUNDING LAYER ACTS (§339.10)             │
+├──────────────────────────────────────────────────────────────────────────┤
+│ ROUND 1 — WEIGHTS                                                        │
+│   BASE_ROUND1_WEIGHTS                                                    │
+│     europe_pmc 1.0 · pubmed 1.0 · deepseek_search 1.0                    │
+│     openalex 0.6 · clinical_trials 0.5 · openfda 0.3 · crossref 0.2      │
+│   × (1 + high_quality / count)   per adapter, from Observatory           │
+│   → normalise to [0,1]           → top-3 adapters prioritised            │
+│      │                                                                   │
+│      ▼                                                                   │
+│ ROUND 3 — QUERIES                                                        │
+│   base_queries (per sub-question)                                        │
+│   append " OR " + " OR ".join(ROUND3_AUGMENT[failure_type])              │
+│     refutation_empty    → "no effect" OR "failed to replicate" ...       │
+│     grounding_blocked   → "retraction" OR "erratum" OR "correction"      │
+│     blind_spot          → "no effect" OR "failed to replicate"           │
+│     budget · timeout · locked · corrupt_session → no change              │
+└──────────────────────────────────────────────────────────────────────────┘

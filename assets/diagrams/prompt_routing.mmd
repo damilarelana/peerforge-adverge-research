@@ -1,0 +1,32 @@
+%% Prompt understanding — domain, intent, and the medical-evidence gate (2026-12-08)
+%% Palette: #4DD0E1 cyan, #FFB74D amber, #BD93F9 violet, #1A1A2E ink, #F8F8F2 paper
+flowchart TD
+    Q["Operator question"]:::paper
+    DET["Deterministic floor<br/>keywords → domain + source types"]:::cyan
+    LOC{"Local classifier<br/>available?"}:::violet
+    ANS["Bounded JSON answer<br/>domain · senses · confidence"]:::cyan
+    SEN{"Senses are distinct<br/>labels in 2+ domains?"}:::violet
+    MED{"Positive medical<br/>evidence in the question?"}:::amber
+    FLOOR["Medical family withheld<br/>biomedical · trials · regulatory"]:::amber
+    KEEP["Medical family kept<br/>only with evidence"]:::cyan
+    AMB["coverage: all<br/>discovery pair widened"]:::violet
+    FOC["coverage: focused<br/>one domain's source set"]:::cyan
+    BRIEF["Search brief<br/>intent · entities · query"]:::cyan
+    TOOLS["Tool portfolio + probes<br/>only available adapters"]:::cyan
+    LOOP["First retrieval round<br/>brief query leads"]:::cyan
+
+    Q --> DET
+    DET --> LOC
+    LOC -- yes --> ANS
+    ANS --> SEN
+    LOC -- no --> SEN
+    SEN -- yes --> AMB
+    SEN -- no --> FOC
+    AMB --> MED
+    FOC --> MED
+    MED -- no --> FLOOR
+    MED -- yes --> KEEP
+    FLOOR --> BRIEF
+    KEEP --> BRIEF
+    BRIEF --> TOOLS
+    TOOLS --> LOOP

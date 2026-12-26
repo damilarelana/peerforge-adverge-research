@@ -1,0 +1,2443 @@
+@import url("./pf-tokens.css");
+
+/* PeerForge Adverge — density contract (PART 315 §315.4).
+ *
+ * Additive to `theme.css` (PART 313 §313.4.4): that file owns colour, layout
+ * geometry and responsiveness. This file owns the type ramp, the row grammar
+ * and the two disclosure shapes, so a dense surface can be dense without
+ * becoming a wall.
+ *
+ * The scale is deliberately small and fixed. Eight sizes on a page is how a
+ * dense screen starts to look like a document; five is how it reads as an
+ * instrument. Nothing here overrides a token, and every value is a token, so a
+ * theme change moves the whole surface at once.
+ */
+
+:root {
+  /* type ramp — five readable roles plus a control step, mapped onto the
+   * canonical shared ramp. The 2026-12-15 palette pass lifts the console from
+   * the 9/10/13/14/21 instrument density to 10/12/13/14/16/21 so labels and
+   * body text sit at the Magnitude reading size without altering pf-tokens.css. */
+  --pf-fs-micro: var(--pf-c-label);
+  --pf-fs-small: var(--pf-c-small);
+  --pf-fs-control: var(--pf-c-body);
+  --pf-fs-body: var(--pf-c-title);
+  --pf-fs-title: var(--pf-c-subhead);
+  --pf-fs-h1: var(--pf-c-hero);
+  --pf-lh-tight: 1.3;
+  --pf-lh-body: 1.55;
+  --pf-track: 0.08em;
+
+  /* row grammar */
+  --pf-row-h: 30px;
+  --pf-row-pad: 6px 8px;
+  --pf-rule: 1px solid var(--pf-border);
+
+  /* the rail carries grouped navigation, so it is wider than a link list */
+  --pf-rail-width: 248px;
+}
+
+body {
+  font-size: var(--pf-fs-body);
+  line-height: var(--pf-lh-body);
+}
+
+/* The `hidden` attribute is how the shell shows exactly one surface. A class
+ * rule that sets `display` outranks the attribute's UA style, so without this
+ * line `panel.hidden = true` hides nothing and every panel of a destination
+ * stays on screen — the stacked page the hub exists to replace. */
+[hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- micro-header
+ * A group name is a label, not a heading: 9.5px, uppercase, tracked, muted,
+ * with its count on the same row so the eye gets the size before the label. */
+.pf-micro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: var(--pf-fs-micro);
+  line-height: var(--pf-lh-tight);
+  letter-spacing: var(--pf-track);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+
+.pf-micro-count,
+.pf-rail-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0;
+}
+
+/* ---------------------------------------------------------------------- rows
+ * One grammar for every list: hairline separators, no zebra, no card per row.
+ * A bordered card per row is what makes 26 rows read as 26 boxes. */
+.pf-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--pf-row-h);
+  padding: var(--pf-row-pad);
+  border-bottom: var(--pf-rule);
+  background: none;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  cursor: pointer;
+}
+
+.pf-row:last-child { border-bottom: 0; }
+.pf-row:hover { background: var(--pf-surface-2); }
+.pf-row[aria-selected="true"],
+.pf-row.pf-row-active {
+  box-shadow: inset 2px 0 0 var(--pf-accent);
+  background: var(--pf-surface-2);
+}
+
+/* A row with more than three facts is a two-line cell, never five columns. */
+.pf-row-name {
+  font-size: var(--pf-fs-body);
+  font-weight: 600;
+  line-height: var(--pf-lh-tight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-row-meta {
+  display: block;
+  font-size: var(--pf-fs-small);
+  color: var(--pf-muted);
+  line-height: var(--pf-lh-tight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-row-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0.55;
+  transition: opacity 120ms ease;
+}
+
+.pf-row:hover .pf-row-actions,
+.pf-row:focus-within .pf-row-actions { opacity: 1; }
+
+/* ------------------------------------------------------------------- badges
+ * One pill shape, colour carried by a token, text always present: a status the
+ * user must decode from colour alone is not a status. */
+.pf-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.pf-badge-ok { color: var(--pf-ok); border-color: var(--pf-ok); }
+.pf-badge-warn { color: var(--pf-warn); border-color: var(--pf-warn); }
+.pf-badge-alert { color: var(--pf-alert); border-color: var(--pf-alert); }
+.pf-badge-muted { color: var(--pf-muted); }
+
+/* ------------------------------------------------------------- rail tiers
+ * Tier 1 is a plain link list. Tier 2 is a `<details>` whose summary is a
+ * micro-header with a count. Tier 3 is one disclosure at the foot. Three
+ * shapes, so the rail is scanned in three passes instead of one long one. */
+.pf-rail {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: calc(var(--pf-header-height) + var(--pf-vitals-height) + var(--pf-gap));
+  align-self: start;
+  height: calc(100vh - var(--pf-header-height) - var(--pf-vitals-height) - var(--pf-status-height) - (var(--pf-gap) * 2));
+  max-height: calc(100vh - var(--pf-header-height) - var(--pf-vitals-height) - var(--pf-status-height) - (var(--pf-gap) * 2));
+  overflow-y: auto;
+}
+.pf-rail-nav { display: flex; flex-direction: column; gap: 2px; }
+
+.pf-rail-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: var(--pf-radius);
+  color: var(--pf-text);
+  font-size: var(--pf-fs-body);
+  text-decoration: none;
+}
+
+.pf-rail-link:hover { background: var(--pf-surface-2); color: var(--pf-text); }
+.pf-rail-link[aria-current="page"] {
+  background: var(--pf-surface-2);
+  color: var(--pf-text);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--pf-accent);
+}
+
+/* ----------------------------------------------------------- progress dock
+ * Lower-left rail progress pill following Magnitude's sidebar update pill:
+ * compact title + detail, thin bottom-edge progress track, spinner only while
+ * live, and prefers-reduced-motion honoured. Filled by progress-dock.js. */
+.pf-progress-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  margin-top: auto;
+  padding: 8px 10px 12px;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-surface-2);
+  overflow: hidden;
+  box-shadow: var(--pf-shadow-card);
+}
+.pf-progress-dock[hidden] { display: none; }
+.pf-progress-dock[data-state="live"] { border-color: var(--pf-accent); }
+.pf-progress-dock[data-state="warn"] { border-color: var(--pf-warn); }
+.pf-progress-dock[data-state="bad"] { border-color: var(--pf-alert); }
+.pf-dock-head { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.pf-dock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  color: var(--pf-muted);
+}
+.pf-progress-dock[data-state="live"] .pf-dock-icon { color: var(--pf-accent); }
+.pf-progress-dock[data-state="ok"] .pf-dock-icon { color: var(--pf-ok); }
+.pf-progress-dock[data-state="warn"] .pf-dock-icon { color: var(--pf-warn); }
+.pf-progress-dock[data-state="bad"] .pf-dock-icon { color: var(--pf-alert); }
+.pf-dock-spinner {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: pf-spin 0.8s linear infinite;
+}
+.pf-dock-dot { display: block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pf-dock-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--pf-fs-small);
+  font-weight: 600;
+  color: var(--pf-text);
+}
+.pf-dock-value {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-micro);
+  font-variant-numeric: tabular-nums;
+  color: var(--pf-text-soft);
+}
+.pf-dock-detail {
+  margin: 3px 0 0;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-dock-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--pf-border-soft);
+}
+.pf-dock-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--pf-accent-strong);
+  transition: width 280ms ease;
+}
+.pf-dock-segments { display: flex; gap: 2px; height: 100%; padding: 0 2px; }
+.pf-dock-segment {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  background: var(--pf-border);
+  transition: background-color 240ms ease;
+}
+.pf-dock-segment[data-status="complete"] { background: var(--pf-accent-strong); }
+.pf-dock-segment[data-status="running"] {
+  background: var(--pf-accent);
+  animation: pf-dock-pulse 1.2s ease-in-out infinite;
+}
+.pf-dock-segment[data-status="failed"] { background: var(--pf-alert); }
+.pf-dock-segment[data-status="stopped"] { background: var(--pf-warn); }
+.pf-dock-segment[data-status="unrecorded"] { background: var(--pf-muted); opacity: 0.55; }
+@keyframes pf-dock-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@media (max-width: 760px) {
+  .pf-rail { position: static; height: auto; max-height: 34vh; }
+  .pf-progress-dock { position: static; margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-dock-spinner,
+  .pf-dock-segment[data-status="running"] { animation: none; }
+}
+
+.pf-rail-group,
+.pf-rail-advanced-315,
+.pf-rail-unbuilt {
+  margin-top: 10px;
+  border-top: var(--pf-rule);
+  padding-top: 8px;
+}
+
+.pf-rail-group > summary,
+.pf-rail-advanced-315 > summary,
+.pf-rail-unbuilt > summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-track);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  border-radius: var(--pf-radius);
+}
+
+.pf-rail-group > summary::-webkit-details-marker,
+.pf-rail-advanced-315 > summary::-webkit-details-marker,
+.pf-rail-unbuilt > summary::-webkit-details-marker { display: none; }
+
+.pf-rail-group > summary:hover,
+.pf-rail-advanced-315 > summary:hover,
+.pf-rail-unbuilt > summary:hover { background: var(--pf-surface-2); }
+
+.pf-rail-group[open] > summary,
+.pf-rail-advanced-315[open] > summary,
+.pf-rail-unbuilt[open] > summary { color: var(--pf-text); }
+
+.pf-rail-advanced-315 > summary { border-top: var(--pf-rule); margin-top: 10px; }
+
+/* A declared panel stays legible as a destination but reads as unavailable:
+ * it is linkable, titled "Declared, not built", and visibly quieter than a
+ * surface that can open. */
+.pf-rail-unbuilt { margin-top: 14px; }
+.pf-rail-unbuilt-link { opacity: 0.55; }
+.pf-rail-unbuilt-link:hover { opacity: 0.8; }
+
+/* ------------------------------------------------------------------- hub
+ * One heading, one sentence, one next-action block, one step list, then at
+ * most six cards. The next-action block is the only element on the page with
+ * the accent background, because it is the only thing asking for a decision. */
+.pf-hub-title {
+  margin: 0 0 4px;
+  font-family: var(--pf-font-display);
+  font-size: var(--pf-fs-h1);
+  font-weight: 600;
+  line-height: var(--pf-lh-tight);
+  letter-spacing: -0.02em;
+}
+
+.pf-hub-lede {
+  margin: 0 0 14px;
+  max-width: 62ch;
+  font-size: var(--pf-fs-body);
+  color: var(--pf-muted);
+}
+
+.pf-next {
+  border: 1px solid var(--pf-border);
+  border-left: 2px solid var(--pf-accent);
+  border-radius: var(--pf-radius);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  background: var(--pf-surface-2);
+}
+
+.pf-next-headline {
+  margin: 0 0 2px;
+  font-size: var(--pf-fs-title);
+  line-height: var(--pf-lh-tight);
+  font-weight: 600;
+}
+
+.pf-next-detail {
+  margin: 0 0 8px;
+  font-size: var(--pf-fs-small);
+  color: var(--pf-muted);
+}
+
+.pf-next-cta {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: var(--pf-radius);
+  background: var(--pf-accent);
+  color: var(--pf-accent-ink);
+  font-size: var(--pf-fs-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Five steps maximum; the current step is the only one with a filled marker. */
+.pf-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--pf-border);
+  border-radius: 999px;
+  font-size: var(--pf-fs-small);
+  color: var(--pf-muted);
+  position: relative;   /* the current step's pulsing dot anchors here */
+}
+.pf-step::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pf-border);
+}
+
+.pf-step-done { color: var(--pf-text); }
+.pf-step-done::before { background: var(--pf-ok); }
+.pf-step-current {
+  color: var(--pf-text);
+  border-color: var(--pf-accent);
+}
+/* The current step pulses with the same keyframes the activity dots use, so
+ * "where you are" is a living dot, not a static fill. The old "NEXT" kicker
+ * named the step in words; the dot carries the same pointer without the
+ * uppercase shout, and prefers-reduced-motion switches the pulse off. */
+.pf-step-current::before {
+  background: var(--pf-accent);
+  animation: pf-activity-pulse 1.2s ease-in-out infinite;
+}
+.pf-step-failed { color: var(--pf-alert); border-color: var(--pf-alert); }
+.pf-step-failed::before { background: var(--pf-alert); }
+@media (prefers-reduced-motion: reduce) {
+  .pf-step-current::before { animation: none; }
+}
+
+/* At most six cards, and a card exists only when its number changes a decision. */
+.pf-hub-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.pf-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  color: inherit;
+  text-decoration: none;
+  background: var(--pf-surface);
+}
+
+.pf-hub-card:hover { border-color: var(--pf-accent); }
+
+/* PART 356: a card whose surface has no mount keeps its number — the number is
+ * read from the route — and loses the hover promise that says it opens. */
+.pf-hub-card-unbuilt { border-style: dashed; }
+.pf-hub-card-unbuilt:hover { border-color: var(--pf-border); }
+
+/* The card leads with its number: the label is the caption that says what the
+ * number counts, not the other way round. A count that is a phrase ("draft
+ * ready", "unknown") keeps phrase sizing — a phrase set at 21 px claims to be a
+ * quantity it is not, and hub.js marks the difference on the card. */
+.pf-hub-card-title {
+  font-size: var(--pf-fs-small);
+  font-weight: 500;
+  color: var(--pf-muted);
+  line-height: var(--pf-lh-tight);
+}
+
+.pf-hub-card-count {
+  font-size: var(--pf-fs-body);
+  color: var(--pf-text);
+  line-height: var(--pf-lh-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-hub-card-num {
+  font-size: var(--pf-fs-h1);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.pf-hub-card-unit {
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-muted);
+}
+
+/* ------------------------------------------------- curated sources workspace
+ * Two panes: the list owns selection, the inspector owns the verbs that need a
+ * selection. The step strip sits above both and is not interactive beyond its
+ * own three links. */
+.pf-src-workspace { display: block; padding-bottom: calc(var(--pf-status-height) + 16px); }
+
+.pf-src-title {
+  margin: 0 0 4px;
+  font-size: var(--pf-fs-h1);
+  line-height: var(--pf-lh-tight);
+}
+
+.pf-src-lede {
+  margin: 0 0 12px;
+  max-width: 68ch;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-body);
+}
+
+.pf-src-steps {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-src-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--pf-border);
+  border-radius: 999px;
+  font-size: var(--pf-fs-small);
+  color: var(--pf-muted);
+}
+
+.pf-src-step-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-micro);
+}
+
+.pf-src-step-active {
+  color: var(--pf-text);
+  border-color: var(--pf-accent);
+}
+.pf-src-step-active .pf-src-step-n {
+  background: var(--pf-accent);
+  color: var(--pf-accent-ink);
+  border-color: var(--pf-accent);
+}
+
+.pf-src-notice {
+  margin: 0 0 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--pf-warn);
+  border-radius: var(--pf-radius);
+  color: var(--pf-warn);
+  font-size: var(--pf-fs-small);
+}
+
+.pf-src-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .pf-src-body { grid-template-columns: minmax(0, 1fr); }
+}
+
+.pf-src-list,
+.pf-src-inspector {
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-surface);
+  padding: 10px;
+  min-width: 0;
+}
+
+.pf-src-tools {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.pf-src-primary,
+.pf-src-secondary,
+.pf-src-ghost,
+.pf-src-danger {
+  padding: 5px 10px;
+  border-radius: var(--pf-radius);
+  border: 1px solid var(--pf-border);
+  background: var(--pf-surface-2);
+  color: var(--pf-text);
+  font-size: var(--pf-fs-small);
+  cursor: pointer;
+}
+
+/* Exactly one primary control per view. */
+.pf-src-primary {
+  background: var(--pf-accent);
+  color: var(--pf-accent-ink);
+  border-color: var(--pf-accent);
+  font-weight: 600;
+}
+
+.pf-src-ghost { background: transparent; color: var(--pf-muted); }
+.pf-src-danger { color: var(--pf-alert); border-color: var(--pf-alert); background: transparent; }
+
+.pf-src-search {
+  width: 100%;
+  padding: 5px 8px;
+  margin-bottom: 6px;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-bg);
+  color: var(--pf-text);
+  font-size: var(--pf-fs-small);
+}
+
+.pf-src-count {
+  margin: 0 0 4px;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-track);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-src-rows { display: flex; flex-direction: column; max-height: 58vh;
+  overflow-y: auto; overscroll-behavior: contain; }
+
+.pf-src-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 8px;
+  align-items: center;
+  width: 100%;
+  min-height: var(--pf-row-h);
+  padding: var(--pf-row-pad);
+  border: 0;
+  border-bottom: var(--pf-rule);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pf-src-row:last-child { border-bottom: 0; }
+.pf-src-row:hover { background: var(--pf-surface-2); }
+.pf-src-row-active {
+  background: var(--pf-surface-2);
+  box-shadow: inset 2px 0 0 var(--pf-accent);
+}
+
+/* Name over meta in the first column, badge in the second (PART 358 §358.25).
+ * The row declares two columns and carries three children, so left to itself the
+ * grid put the meta in column 2 and wrapped the badge onto a second row, where it
+ * stretched to the full column width — a "button-looking pill" under every source
+ * and a two-line row where one line was intended. Placing each child explicitly
+ * is what the intended layout always needed. */
+.pf-src-row-name {
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  font-size: var(--pf-fs-body);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-src-row-meta {
+  grid-column: 1;
+  grid-row: 2;
+  display: block;
+  font-size: var(--pf-fs-small);
+  color: var(--pf-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-src-badge {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-self: end;
+  align-self: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-micro);
+  white-space: nowrap;
+}
+
+.pf-src-ready { color: var(--pf-ok); border-color: var(--pf-ok); }
+.pf-src-attachment_only { color: var(--pf-warn); border-color: var(--pf-warn); }
+.pf-src-unusable { color: var(--pf-alert); border-color: var(--pf-alert); }
+.pf-src-removed { color: var(--pf-muted); }
+
+.pf-src-empty,
+.pf-src-insp-empty {
+  padding: 14px 6px;
+  border: 1px dashed var(--pf-border);
+  border-radius: var(--pf-radius);
+  color: var(--pf-muted);
+}
+
+.pf-src-empty-title,
+.pf-src-insp-title {
+  margin: 0 0 4px;
+  font-size: var(--pf-fs-body);
+  font-weight: 600;
+  color: var(--pf-text);
+}
+
+.pf-src-empty-copy,
+.pf-src-insp-copy,
+.pf-src-reason,
+.pf-src-use {
+  margin: 0;
+  font-size: var(--pf-fs-small);
+  color: var(--pf-muted);
+}
+
+.pf-src-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 10px;
+  margin: 8px 0;
+  font-size: var(--pf-fs-small);
+}
+
+.pf-src-facts dt { color: var(--pf-muted); }
+.pf-src-facts dd { margin: 0; overflow-wrap: anywhere; }
+
+.pf-src-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.pf-src-preview {
+  margin: 10px 0 0;
+  padding: 8px;
+  max-height: 40vh;
+  overflow: auto;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-bg);
+  font-size: var(--pf-fs-small);
+  line-height: var(--pf-lh-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------- motion
+ * A density change must never animate a layout: the reader is scanning, and a
+ * row that grows on hover moves the row under the cursor. */
+@media (prefers-reduced-motion: reduce) {
+  .pf-row-actions,
+  .pf-rail-link,
+  .pf-hub-card { transition: none !important; }
+}
+
+/* --------------------------------------------------------------- route container
+ * A route container receives focus so a screen reader announces the new view.
+ * It is not an interactive control, so it must not paint a ring around the whole
+ * page — which is exactly what a programmatic focus does with :focus-visible. */
+/* `!important` is deliberate: theme.css styles `[tabindex]:focus-visible` and
+ * style.css styles it again, so a plain rule loses by source order. A route
+ * container is never an interactive control; the ring must not appear on it at
+ * any specificity. */
+body .pf-main:focus,
+body .pf-main:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+
+/* ── PART 319 §319.4 — the agent regions ─────────────────────────────────────
+   New classes only: no existing rule changes, and every value is a theme token
+   (no new colour literal). The AGENTS and MATRIX regions are the only users. */
+.pf-region {
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-surface);
+  padding: .75rem 1rem;
+  margin-bottom: 1rem;
+}
+.pf-region-head { display: flex; align-items: baseline; gap: .35rem; flex-wrap: wrap; }
+.pf-region-noun { font-weight: 600; letter-spacing: .08em; font-size: var(--pf-fs-body); color: var(--pf-muted); }
+.pf-region-dot { color: var(--pf-muted); opacity: .85; margin: 0 .15rem; }
+.pf-region-count { font-size: var(--pf-fs-body); color: var(--pf-text); }
+.pf-region-purpose { margin: .35rem 0 .5rem; color: var(--pf-text); font-size: var(--pf-fs-body); }
+.pf-region-foot { margin-top: .5rem; color: var(--pf-muted); font-size: var(--pf-fs-body); }
+.pf-agents-table, .pf-matrix-table { width: 100%; border-collapse: collapse; font-size: var(--pf-fs-body); }
+.pf-agents-table th, .pf-matrix-table th {
+  text-align: left; font-weight: 600; color: var(--pf-muted);
+  font-size: var(--pf-fs-small); letter-spacing: .06em;
+  padding: .25rem .5rem .25rem 0; border-bottom: 1px solid var(--pf-border);
+}
+.pf-agents-table td, .pf-matrix-table td {
+  padding: .28rem .5rem .28rem 0;
+  border-bottom: 1px solid var(--pf-surface-2);
+  color: var(--pf-text); white-space: nowrap;
+}
+.pf-region .pf-action { margin-left: .35rem; }
+/* `.pf-select` (the matrix's LLM selector; the class INV-5543 names for a
+ * region select) inherits the one control grammar from theme.css: same type size,
+ * 4px/8px padding and 26px height as every button and field. It used to restate
+ * a 0.78rem type size and a 0.1rem / 0.25rem padding (1.6px / 4px), which put its
+ * label against the border while every neighbouring control used the grammar. The
+ * research depth selector is a different class (`.pf-depth-select`) and never had
+ * a local rule, so it always inherited the grammar. Surface/border remain local
+ * to this class. */
+.pf-select {
+  background: var(--pf-surface-2); color: var(--pf-text);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+}
+
+/* ------------------------------------------------- PART 323 §323.2: intake
+ * The drop zone is a target, so it is a large quiet rectangle with a dashed
+ * border and no shadow. It brightens on drag rather than growing: a target that
+ * changes size under the cursor moves away from the drop.
+ */
+.pf-src-drop {
+  border: 1px dashed var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: .7rem .85rem;
+  margin: 0 0 .6rem;
+  background: transparent;
+}
+.pf-src-drop-active {
+  border-color: var(--pf-accent);
+  background: var(--pf-surface-2);
+}
+.pf-src-drop-title { margin: 0; font-size: var(--pf-fs-body); font-weight: 600; color: var(--pf-text); }
+.pf-src-drop-hint { margin: .15rem 0 0; font-size: var(--pf-fs-small); color: var(--pf-muted); }
+.pf-src-drop-aside { margin: .2rem 0 0; font-size: var(--pf-fs-micro); color: var(--pf-muted); }
+
+/* the link composer replaces a browser modal: inline, multi-line, cancellable */
+.pf-src-composer { margin: .5rem 0 .6rem; display: grid; gap: .3rem; }
+.pf-src-composer-label { font-size: var(--pf-fs-micro); text-transform: uppercase; letter-spacing: var(--pf-track); color: var(--pf-muted); }
+.pf-src-composer-input {
+  width: 100%; box-sizing: border-box;
+  font-family: var(--pf-mono, monospace); font-size: var(--pf-fs-small);
+  color: var(--pf-text); background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  padding: .4rem .5rem; resize: vertical;
+}
+.pf-src-composer-actions { display: flex; gap: .4rem; }
+
+/* per-file progress: one row per file, state on the right */
+.pf-src-queue {
+  border-top: 1px solid var(--pf-border);
+  border-bottom: 1px solid var(--pf-border);
+  margin: .4rem 0 .6rem;
+  max-height: 9rem;
+  overflow-y: auto;
+}
+.pf-src-queue-row {
+  display: flex; justify-content: space-between; gap: .5rem;
+  padding: var(--pf-row-pad); border-bottom: 1px solid var(--pf-surface-2);
+  font-size: var(--pf-fs-small);
+}
+.pf-src-queue-row:last-child { border-bottom: 0; }
+.pf-src-queue-name { color: var(--pf-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-src-queue-state { color: var(--pf-muted); white-space: nowrap; }
+.pf-src-queue-ok .pf-src-queue-state { color: var(--pf-success, var(--pf-accent)); }
+.pf-src-queue-bad .pf-src-queue-state { color: var(--pf-error, var(--pf-accent)); }
+
+/* the More menu is a sibling of the toolbar, so the toolbar stays three verbs */
+.pf-src-menu {
+  display: grid; gap: .15rem; margin: .2rem 0 .5rem;
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  padding: .25rem; background: var(--pf-surface-2); width: max-content;
+}
+.pf-src-menu-item {
+  text-align: left; background: transparent; border: 0;
+  color: var(--pf-text); font-size: var(--pf-fs-small);
+  padding: .25rem .5rem; border-radius: var(--pf-radius); cursor: pointer;
+}
+.pf-src-menu-item:hover { background: var(--pf-surface); }
+
+/* step 3 states a fact instead of leaving the step decorative */
+.pf-src-use-summary {
+  margin: .45rem 0 0; font-size: var(--pf-fs-small); color: var(--pf-muted);
+}
+
+/* PART 424: shelf health — duplicates and trash, under the shelf they describe.
+ * The section is a register, not a dialog: the policy row previews and never
+ * deletes, and the only destructive verbs are per-row and ask twice. */
+.pf-src-identity {
+  margin-top: .9rem; padding-top: .65rem;
+  border-top: 1px solid var(--pf-border);
+}
+.pf-src-identity-title {
+  margin: 0; font-size: var(--pf-fs-body); font-weight: 600;
+  color: var(--pf-text);
+}
+.pf-src-identity-lede {
+  margin: .2rem 0 .45rem; font-size: var(--pf-fs-small);
+  color: var(--pf-muted); max-width: 72ch;
+}
+.pf-src-identity-tools { display: flex; gap: .4rem; flex-wrap: wrap; }
+.pf-src-identity-body { margin-top: .5rem; }
+.pf-src-identity-count {
+  margin: 0 0 .35rem; font-size: var(--pf-fs-small); color: var(--pf-text);
+}
+.pf-src-identity-policy-row {
+  display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+  margin: .3rem 0 .45rem;
+}
+.pf-src-identity-label { font-size: var(--pf-fs-small); color: var(--pf-muted); }
+.pf-src-identity-policy {
+  background: var(--pf-surface); color: var(--pf-text);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  font-size: var(--pf-fs-small); padding: .2rem .35rem;
+}
+.pf-src-identity-note {
+  margin: .2rem 0; font-size: var(--pf-fs-small); color: var(--pf-muted);
+}
+.pf-src-identity-empty {
+  margin: .2rem 0; font-size: var(--pf-fs-small); color: var(--pf-muted);
+}
+.pf-src-identity-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: .15rem .6rem; padding: .3rem 0;
+  border-bottom: 1px solid var(--pf-border);
+}
+.pf-src-identity-row-title {
+  margin: 0; font-size: var(--pf-fs-small); color: var(--pf-text);
+  overflow-wrap: anywhere;
+}
+.pf-src-identity-row-detail {
+  margin: 0; grid-column: 1; font-size: var(--pf-fs-small);
+  color: var(--pf-muted);
+}
+.pf-src-identity-row .pf-src-actions { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.pf-src-identity-relations {
+  margin: .4rem 0 0; font-size: var(--pf-fs-small); color: var(--pf-muted);
+  overflow-wrap: anywhere;
+}
+
+/* removal asks twice: the armed state is the same button, visibly different */
+.pf-src-danger-armed { border-color: var(--pf-error, var(--pf-accent)); font-weight: 600; }
+
+/* list semantics: a button inside a listitem, never a button as a listitem */
+.pf-src-row-holder { display: block; }
+
+/* ------------------------------------------------- PART 323 §323.4: tooltips
+ * One bubble, fixed position, never interactive. It exists because `title`
+ * does not fire on keyboard focus or on touch, and this surface is dense
+ * enough that an unlabelled glyph is a guess.
+ */
+.pf-tip {
+  position: fixed; z-index: 60; max-width: 320px;
+  background: var(--pf-surface);
+  color: var(--pf-text);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  padding: .35rem .5rem;
+  font-size: var(--pf-fs-small);
+  line-height: var(--pf-lh-tight);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------- PART 323 §323.8: settings
+ * Sections are pages, not tabs: four headings on one scroll beat four tabs
+ * that hide each other. Rows use the same grammar as every other list, and the
+ * value is monospace because a path is easier to compare in a fixed pitch.
+ */
+.pf-set-page {
+  display: grid; gap: .9rem; min-width: 0; max-width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pf-set-title { margin: 0; font-size: var(--pf-fs-h1); font-weight: 600; color: var(--pf-text); }
+.pf-set-lede { margin: .2rem 0 0; color: var(--pf-muted); font-size: var(--pf-fs-small); }
+.pf-set-banner {
+  margin: .5rem 0 0; padding: .45rem .6rem;
+  border-left: 2px solid var(--pf-accent);
+  background: var(--pf-surface-2);
+  font-size: var(--pf-fs-small); color: var(--pf-text);
+}
+/* PART 328: the section index becomes tabs. One visible panel per tab; the
+ * panels stay in the DOM, so the composition can still be counted and the
+ * Advanced disclosures inside each keep their places. */
+.pf-set-tabs {
+  display: flex; gap: 0; overflow-x: auto; min-width: 0; max-width: 100%;
+  border-bottom: 1px solid var(--pf-border);
+}
+.pf-set-tab {
+  display: flex; align-items: baseline; gap: .35rem;
+  background: transparent; color: var(--pf-muted);
+  border: 0; border-bottom: 2px solid transparent;
+  padding: 4px 8px; cursor: pointer;
+  font-size: var(--pf-fs-small); white-space: nowrap;
+}
+.pf-set-tab:hover { color: var(--pf-text); }
+.pf-set-tab[aria-selected="true"], .pf-set-tab-active {
+  color: var(--pf-text); border-bottom-color: var(--pf-accent);
+}
+.pf-set-tab-count {
+  color: var(--pf-muted); font-size: var(--pf-fs-micro);
+  font-family: var(--pf-mono, monospace);
+}
+.pf-set-search {
+  width: 100%; box-sizing: border-box;
+  background: var(--pf-surface-2); color: var(--pf-text);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  font-size: var(--pf-fs-small); padding: 4px 8px;
+}
+.pf-set-section {
+  display: grid; gap: .1rem; min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pf-set-section-title { margin: .4rem 0 0; font-size: var(--pf-fs-title); font-weight: 600; color: var(--pf-text); }
+.pf-set-section-lede { margin: 0 0 .3rem; color: var(--pf-muted); font-size: var(--pf-fs-small); }
+/* One line per setting: label, value, hint as three columns. The hint truncates
+ * rather than wrapping, and its title carries the full sentence — a wrapped
+ * hint doubles the height of every row it appears on. */
+.pf-set-row {
+  display: grid;
+  grid-template-columns: minmax(11ch, 1.2fr) minmax(8ch, .9fr) minmax(18ch, 1.6fr);
+  gap: .75rem; align-items: baseline; min-width: 0;
+  padding: .2rem .15rem; border-bottom: 1px solid var(--pf-surface-2);
+}
+.pf-set-label { color: var(--pf-text); font-size: var(--pf-fs-small); min-width: 0; overflow-wrap: anywhere; }
+.pf-set-value {
+  color: var(--pf-text); font-size: var(--pf-fs-small); min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--pf-mono, monospace); justify-self: start;
+}
+.pf-set-hint {
+  margin: 0; color: var(--pf-muted); font-size: var(--pf-fs-micro);
+  text-align: right; min-width: 0; overflow-wrap: anywhere;
+  white-space: normal;
+}
+@media (max-width: 900px) {
+  .pf-set-row { grid-template-columns: 1fr auto; }
+  .pf-set-hint { grid-column: 1 / -1; text-align: left; white-space: normal; }
+}
+@media (max-width: 760px) {
+  .pf-set-row { grid-template-columns: 1fr auto; }
+  .pf-set-hint { grid-column: 1 / -1; text-align: left; white-space: normal; }
+}
+/* A state is a word, not a badge. The page used to frame it with an uppercase
+ * border, so a verdict the panel needed to *say* (an exception text, a run
+ * phase) was shouted and boxed. The word now sits as a quiet indicator: muted
+ * text, tinted only by what it means (green measured, amber unread, red
+ * failing), and never resized or capitalized — a state is prose, not a label. */
+.pf-state {
+  display: inline-block;
+  font-size: var(--pf-fs-small);
+  color: var(--pf-muted);
+}
+.pf-state[data-state="ok"],
+.pf-state[data-state="ready"],
+.pf-state[data-state="connected"] { color: var(--pf-ok, #74c69d); }
+.pf-state[data-state="degraded"],
+.pf-state[data-state="warning"] { color: var(--pf-warn, #d9a441); }
+.pf-state[data-state="error"],
+.pf-state[data-state="failed"],
+.pf-state[data-state="halted"],
+.pf-state[data-state="unavailable"],
+.pf-state[data-state="unreadable"] { color: var(--pf-alert, #e76f51); }
+.pf-state[data-state="loading"] { color: var(--pf-warn, #d9a441); }
+.pf-state[data-state="idle"] { color: var(--pf-muted); }
+.pf-set-advanced { margin: .5rem 0 .2rem; }
+.pf-set-advanced-summary {
+  cursor: pointer; color: var(--pf-muted);
+  font-size: var(--pf-fs-micro); text-transform: uppercase; letter-spacing: var(--pf-track);
+  padding: .25rem 0; border-top: 1px solid var(--pf-border);
+}
+.pf-set-empty, .pf-set-state { color: var(--pf-muted); font-size: var(--pf-fs-small); }
+.pf-set-error { color: var(--pf-error, var(--pf-accent)); font-size: var(--pf-fs-small); }
+
+
+.pf-set-workspace {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--pf-border, var(--pf-muted));
+  border-radius: 4px;
+  background: var(--pf-surface-2);
+}
+.pf-set-workspace-title { margin: 0 0 2px; font-size: var(--pf-fs-title); font-weight: 600; color: var(--pf-text); }
+.pf-set-workspace-lede, .pf-set-workspace-config { margin: 0 0 4px; color: var(--pf-muted); font-size: var(--pf-fs-small); }
+.pf-set-workspace-status { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0; }
+.pf-set-workspace-badge {
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: var(--pf-fs-micro);
+  border: 1px solid var(--pf-border, var(--pf-muted));
+  color: var(--pf-text);
+}
+.pf-set-workspace-badge-design { border-color: var(--pf-ok); color: var(--pf-ok); }
+.pf-set-workspace-badge-error { border-color: var(--pf-alert); color: var(--pf-alert); }
+.pf-set-workspace-path { font-size: var(--pf-fs-small); overflow-wrap: anywhere; }
+.pf-set-workspace-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.pf-set-workspace-input { flex: 1 1 320px; min-width: 220px; }
+.pf-set-workspace-notice { margin: 4px 0 0; font-size: var(--pf-fs-small); color: var(--pf-muted); }
+.pf-set-workspace-notice.error { color: var(--pf-error, var(--pf-accent)); }
+.pf-set-workspace-notice.ok { color: var(--pf-ok); }
+
+/* --------------------------------------------- PART 324 §324.2: provider table
+ * Ten rows of one fact each. The table exists because "providers: unknown" was
+ * the alternative: a strip fact nothing computed and a settings page that named
+ * a surface with no body.
+ */
+.pf-prov { display: grid; gap: .35rem; margin: .3rem 0 .7rem; }
+.pf-prov-summary { margin: 0; font-size: var(--pf-fs-small); color: var(--pf-text); }
+.pf-prov-empty { margin: 0; font-size: var(--pf-fs-small); color: var(--pf-muted); }
+.pf-prov-table { width: 100%; border-collapse: collapse; font-size: var(--pf-fs-small); }
+.pf-prov-th {
+  text-align: left; font-weight: 600; color: var(--pf-muted);
+  font-size: var(--pf-fs-micro); text-transform: uppercase; letter-spacing: var(--pf-track);
+  padding: .2rem .5rem .2rem 0; border-bottom: 1px solid var(--pf-border);
+}
+.pf-prov-row td { padding: .22rem .5rem .22rem 0; border-bottom: 1px solid var(--pf-surface-2); }
+.pf-prov-harness { color: var(--pf-text); }
+.pf-prov-env { font-family: var(--pf-mono, monospace); color: var(--pf-muted); }
+.pf-prov-on { color: var(--pf-success, var(--pf-accent)); }
+.pf-prov-off { color: var(--pf-muted); }
+
+/* PART 325: the form is the treatment for the table's diagnosis. It stays a
+ * disclosure so the ten roster rows keep the top of the section, and its fields
+ * sit in one column with the hint under each label rather than beside it: a form
+ * that reads left to right across two columns is a form people fill in wrong. */
+.pf-prov-table-host { display: block; }
+.pf-prov-write {
+  margin: .5rem 0 .2rem; padding-top: .4rem;
+  border-top: 1px solid var(--pf-border);
+}
+.pf-prov-write-summary {
+  cursor: pointer; color: var(--pf-accent); font-size: var(--pf-fs-small);
+}
+.pf-prov-write-note {
+  margin: .25rem 0 .5rem; max-width: 70ch;
+  color: var(--pf-muted); font-size: var(--pf-fs-small);
+}
+.pf-prov-field { display: grid; gap: .1rem; margin: 0 0 .45rem; max-width: 46ch; }
+.pf-prov-label { display: grid; gap: .18rem; font-size: var(--pf-fs-small); color: var(--pf-text); }
+.pf-prov-input {
+  width: 100%; box-sizing: border-box;
+  background: var(--pf-surface-2); color: var(--pf-text);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  font-size: var(--pf-fs-small); padding: 4px 8px;
+}
+.pf-prov-hint { margin: 0; color: var(--pf-muted); font-size: var(--pf-fs-micro); }
+.pf-prov-err { margin: 0; min-height: 0; color: var(--pf-danger, var(--pf-accent)); font-size: var(--pf-fs-micro); }
+.pf-prov-err:empty { display: none; }
+.pf-prov-actions { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; margin: .2rem 0 .6rem; }
+.pf-prov-save,
+.pf-prov-fetch,
+.pf-prov-key {
+  background: var(--pf-surface-2); color: var(--pf-text);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  font-size: var(--pf-fs-small); padding: 4px 8px; cursor: pointer;
+}
+.pf-prov-save:hover, .pf-prov-fetch:hover, .pf-prov-key:hover { border-color: var(--pf-accent); }
+.pf-prov-undo {
+  background: transparent; color: var(--pf-accent);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  font-size: var(--pf-fs-small); padding: 4px 8px; cursor: pointer;
+}
+.pf-prov-undo[hidden] { display: none; }
+.pf-prov-candidates { display: flex; flex-wrap: wrap; gap: .3rem; }
+.pf-prov-candidate {
+  background: var(--pf-surface-2); color: var(--pf-text);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  font-size: var(--pf-fs-micro); padding: .18rem .4rem; cursor: pointer;
+}
+.pf-prov-candidate:hover { border-color: var(--pf-accent); }
+.pf-prov-notice { margin: 0; color: var(--pf-muted); font-size: var(--pf-fs-small); }
+.pf-prov-notice:empty { display: none; }
+.pf-prov-refused { color: var(--pf-danger, var(--pf-accent)); }
+
+/* PART 327: the records table, the declared-agent table, and the ledger line.
+ * Three additions with one rule between them: a row a reader cannot act on says
+ * why it cannot be acted on, and the control that acts on it sits in the row
+ * rather than on another page. */
+.pf-prov-ledger {
+  margin: .3rem 0 0; color: var(--pf-muted); font-size: var(--pf-fs-micro);
+  font-family: var(--pf-mono, monospace); overflow-wrap: anywhere;
+}
+.pf-rec { display: grid; gap: .3rem; margin: .2rem 0 .6rem; }
+.pf-rec-summary { margin: 0; font-size: var(--pf-fs-small); color: var(--pf-text); }
+.pf-rec-empty { margin: 0; font-size: var(--pf-fs-small); color: var(--pf-muted); }
+.pf-rec-scroll { max-width: 100%; overflow-x: auto; }
+.pf-rec-table { width: 100%; border-collapse: collapse; font-size: var(--pf-fs-small); }
+.pf-rec-th {
+  text-align: left; font-weight: 600; color: var(--pf-muted);
+  font-size: var(--pf-fs-micro); text-transform: uppercase; letter-spacing: var(--pf-track);
+  padding: .2rem .5rem .2rem 0; border-bottom: 1px solid var(--pf-border);
+}
+.pf-rec-row td { padding: .22rem .5rem .22rem 0; border-bottom: 1px solid var(--pf-surface-2); vertical-align: top; }
+.pf-rec-id { font-family: var(--pf-mono, monospace); color: var(--pf-text); }
+.pf-rec-bound { color: var(--pf-success, var(--pf-accent)); }
+.pf-rec-unbound { color: var(--pf-muted); }
+.pf-rec-action { display: flex; align-items: baseline; gap: .35rem; flex-wrap: wrap; }
+.pf-rec-harness {
+  background: var(--pf-surface-2); color: var(--pf-text);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  font-size: var(--pf-fs-small); padding: 4px 24px 4px 8px;
+}
+.pf-rec-bind, .pf-agents-create {
+  background: var(--pf-surface-2); color: var(--pf-text);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  font-size: var(--pf-fs-micro); padding: 4px 8px; cursor: pointer;
+}
+.pf-rec-bind:hover, .pf-agents-create:hover { border-color: var(--pf-accent); }
+.pf-agents-create { font-size: var(--pf-fs-small); }
+.pf-rec-notice { margin: 0; flex-basis: 100%; color: var(--pf-muted); font-size: var(--pf-fs-micro); }
+.pf-rec-notice:empty { display: none; }
+
+/* PART 363: one saved model list, two subsets marked inside it. A cell holds a
+ * few chips and one select, so the row stays a row. The select restates the
+ * table's own size — a control that inherits a browser default is the one thing
+ * in a dense table that grows — and the chips and buttons stay a step below it. */
+.pf-rec-subset { display: grid; gap: .15rem; }
+.pf-rec-subset-chips { display: flex; flex-wrap: wrap; gap: .2rem; }
+.pf-rec-chip {
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  color: var(--pf-muted); font-size: var(--pf-fs-micro);
+  padding: .02rem .3rem; cursor: pointer;
+}
+.pf-rec-chip-on { color: var(--pf-text); border-color: var(--pf-accent); }
+.pf-rec-chip:hover { border-color: var(--pf-accent); }
+.pf-rec-subset-select {
+  background: var(--pf-surface-2); color: var(--pf-text);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  font-size: var(--pf-fs-small); padding: 4px 24px 4px 8px; max-width: 22ch;
+}
+.pf-rec-table select { font-size: var(--pf-fs-small); }
+.pf-picked { outline: 1px solid var(--pf-accent); outline-offset: 1px; }
+
+/* The model editor under Fetch models: a filter that states shown/total, a line
+ * per model with a tick box, and four actions over the ticked set. */
+.pf-model-editor { display: grid; gap: .25rem; margin: .25rem 0 0; max-width: 70ch; }
+.pf-model-bar { display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; }
+.pf-model-filter {
+  background: var(--pf-surface-2); color: var(--pf-text);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  font-size: var(--pf-fs-micro); padding: .18rem .4rem; min-width: 14ch;
+}
+.pf-model-count { color: var(--pf-muted); font-size: var(--pf-fs-micro); }
+.pf-model-actions { display: flex; gap: .3rem; flex-wrap: wrap; }
+.pf-model-action {
+  background: var(--pf-surface-2); color: var(--pf-text);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  font-size: var(--pf-fs-micro); padding: .18rem .45rem; cursor: pointer;
+}
+.pf-model-action:hover { border-color: var(--pf-accent); }
+.pf-model-list { display: grid; gap: .08rem; max-height: 15rem; overflow: auto; }
+.pf-model-line { display: flex; align-items: baseline; gap: .35rem; font-size: var(--pf-fs-small); }
+.pf-model-chip {
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  color: var(--pf-muted); font-size: var(--pf-fs-micro); padding: .02rem .28rem;
+}
+.pf-model-chip-on { color: var(--pf-text); border-color: var(--pf-accent); }
+.pf-agents { display: grid; gap: .3rem; margin: .5rem 0 .2rem; }
+.pf-agents-summary { margin: 0; font-size: var(--pf-fs-small); color: var(--pf-text); }
+.pf-agents-empty, .pf-agents-source, .pf-agents-notice {
+  margin: 0; color: var(--pf-muted); font-size: var(--pf-fs-small); max-width: 70ch;
+}
+.pf-agents-notice:empty { display: none; }
+.pf-agents-error { margin: 0; color: var(--pf-danger, var(--pf-accent)); font-size: var(--pf-fs-small); }
+.pf-agents-table { width: 100%; border-collapse: collapse; font-size: var(--pf-fs-small); }
+.pf-agents-th {
+  text-align: left; font-weight: 600; color: var(--pf-muted);
+  font-size: var(--pf-fs-micro); text-transform: uppercase; letter-spacing: var(--pf-track);
+  padding: .2rem .5rem .2rem 0; border-bottom: 1px solid var(--pf-border);
+}
+.pf-agents-row td { padding: .22rem .5rem .22rem 0; border-bottom: 1px solid var(--pf-surface-2); }
+.pf-agents-id { font-family: var(--pf-mono, monospace); color: var(--pf-text); }
+.pf-agents-env { font-family: var(--pf-mono, monospace); color: var(--pf-muted); }
+
+/* Toasts (PART 315 §315.6 KUDU-9..14, implemented in PART 334 §334.3).
+ * The container is a direct child of <body> so a panel re-render can never
+ * remove it, and it ignores the pointer except over a toast itself. z-index is
+ * 30: below the modal overlay (40) and far below the global 1000. */
+#pf-toast-container {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  max-width: min(360px, calc(100vw - 32px));
+}
+.pf-toast {
+  pointer-events: auto;
+  background: var(--pf-surface, #1b1d21);
+  color: var(--pf-fg, #e8e8e8);
+  border: 1px solid var(--pf-border, #33363c);
+  border-left-width: 3px;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: var(--pf-fs-body);
+  line-height: 1.35;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+  opacity: 1;
+  transition: opacity 150ms ease;
+}
+.pf-toast--out { opacity: 0; }
+.pf-toast--ok { border-left-color: var(--pf-ok, #3fb950); }
+.pf-toast--warn { border-left-color: var(--pf-warn, #d29922); }
+.pf-toast--alert { border-left-color: var(--pf-alert, #f85149); }
+.pf-toast--info { border-left-color: var(--pf-muted, #8b949e); }
+
+/* --------------------------------------------------------------- inspector
+ * The third column carries groups of facts, not a paragraph. A group heading is
+ * the same micro label the rest of the console uses; a row is a name and a
+ * value on one line, so twelve of them fit where three sentences did. Tones are
+ * the only colour an inspector row may take: green measured, amber unread, red
+ * failing. Nothing here is decorative.
+ */
+.pf-inspector-title {
+  margin: 0 0 2px;
+  padding-right: 24px;   /* room for the close control */
+  font-size: var(--pf-fs-title);
+  font-weight: 600;
+  line-height: var(--pf-lh-tight);
+}
+
+.pf-inspector .pf-micro { margin-top: 10px; }
+
+.pf-inspector-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  line-height: 1;
+  padding: 0;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-surface-2);
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-small);
+  cursor: pointer;
+}
+.pf-inspector-close:hover,
+.pf-inspector-close:focus-visible {
+  color: var(--pf-text);
+  border-color: var(--pf-accent);
+}
+
+.pf-inspector-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-small);
+  line-height: var(--pf-lh-tight);
+  color: var(--pf-text);
+  text-decoration: none;
+}
+
+.pf-inspector-row:last-child { border-bottom: 0; }
+
+.pf-inspector-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--pf-muted);
+}
+
+.pf-inspector-value {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--pf-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  /* A value is never smaller than its label. This was micro (9 px) while the
+   * label inherited small (10 px), so every inspector read backwards. */
+  font-size: var(--pf-fs-small);
+  text-align: right;
+  justify-self: end;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* No max-width here: a percentage resolves against the auto track, so 60%
+   * shrank the value to 60% of the space it had already been given — "obser…"
+   * where the column had room for the whole word. The track sizes to the value;
+   * the name column takes what is left and truncates first. */
+}
+
+.pf-inspector-link .pf-inspector-value { color: var(--pf-accent, inherit); }
+
+.pf-tone-ok .pf-inspector-value { color: var(--pf-ok, #74c69d); }
+.pf-tone-degraded .pf-inspector-value { color: var(--pf-alert); }
+/* `--pf-alert` is the theme's red (#ff5555 dark, #b3261e light). A literal
+ * fallback here would have been readable on the dark surface and about 3:1 on
+ * the light one, which is below the floor for a 9.5px value. */
+.pf-tone-unknown .pf-inspector-value { color: var(--pf-warn, #d9a441); }
+
+/* ------------------------------------------------------------------- KPI row
+ * Six measurements on one line. The value takes the title size because it is
+ * the reason the panel exists; the label is micro and tracked so it never
+ * competes with its own number, and the unit sits under it in muted text.
+ * Tiles share hairline separators rather than each carrying a border, which is
+ * what turns six measurements into a strip instead of six cards.
+ */
+/* Six fixed columns, not auto-fit: the strip is the window, and a window that
+ * reflows to four and two is two windows. The `.pf-list` rule that sizes every
+ * other panel list wins on source order in some builds, so this selector names
+ * both classes and states the count. */
+.pf-list.pf-kpi-row {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.pf-kpi-row .pf-kpi {
+  display: grid;
+  gap: 1px;
+  padding: 8px 10px;
+  background: var(--pf-surface);
+}
+
+@media (max-width: 1180px) {
+  .pf-list.pf-kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .pf-list.pf-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.pf-kpi-value {
+  font-size: var(--pf-fs-h1);
+  line-height: 1.05;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.pf-kpi-label {
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-track);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+
+.pf-kpi-unit {
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------- narrow header
+ * At 780px the five destination links, the run chip and the two controls came to
+ * 360px inside a 353px row: seven pixels of overflow, which is a scrollbar drawn
+ * under the header rather than a row that fits. The links lose two pixels of
+ * horizontal padding each and the header loses its outer padding a little
+ * earlier — measured at 780, 1024, 1280 and 1600, overflow 0 at each.
+ */
+@media (max-width: 820px) {
+  .pf-header { padding: 0 10px; gap: 8px; }
+  .pf-header-nav { gap: 2px; }
+  .pf-header-nav a { padding: 6px 8px; }
+}
+
+/* ===================================================================== PART 348
+ * One subject in the middle. Measured before this: on /observatory the hub took
+ * 340px of an 888px pane and the selected panel started at y=340 with 164px of
+ * its own; on /runs, 313px of hub above 954px of panel. The strip is what the
+ * hub becomes once a subject is open — the landing page is the empty state.
+ */
+.pf-hub-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  padding: 0 0 7px;
+  margin: 0 0 10px;
+  border-bottom: 1px solid var(--pf-border);
+}
+
+.pf-hub-strip .pf-hub-title {
+  margin: 0;
+  font-size: var(--pf-fs-h1);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+.pf-hub-strip-next {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--pf-fs-body);
+  color: var(--pf-muted);
+}
+
+.pf-hub-strip-cta {
+  color: var(--pf-accent);
+  text-decoration: none;
+  max-width: 34ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-hub-strip-cta:hover { text-decoration: underline; }
+
+/* PART 356: the "Next" line names a surface the shell does not mount. The fact
+ * stays, set as text; the reason follows in the muted voice, and neither is a
+ * link that would open a "declared but not mounted" page. */
+.pf-hub-unbuilt { color: var(--pf-text); }
+.pf-hub-unbuilt-note { color: var(--pf-muted); font-size: var(--pf-fs-body); }
+
+.pf-hub-strip-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-hub-strip-steps .pf-step {
+  padding: 1px 6px;
+  border: 1px solid var(--pf-border);
+  border-radius: 999px;
+  font-size: var(--pf-fs-small);
+  line-height: 1.45;
+}
+
+.pf-hub-strip-counts {
+  margin: 0;
+  font-size: var(--pf-fs-small);
+  color: var(--pf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  /* The two counts are the least urgent thing in the strip, and at this width the
+   * title, the next action and the steps already fill the line. */
+  .pf-hub-strip-counts { display: none; }
+}
+
+/* The rail's filter. It is a control over this destination's own list, so it sits
+ * at the top of the rail and looks like part of it, not like a second toolbar. */
+.pf-rail-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+
+.pf-rail-filter {
+  flex: 1 1 auto;
+  min-width: 0;
+  /* The one control grammar (theme.css) owns family, size, padding and height.
+   * `font: inherit` plus a `--pf-fs-body` override made this the only 12.5 px
+   * text field in the console, beside 10.5 px fields that filter the same
+   * lists; only the family is inherited here. */
+  font-family: inherit;
+  color: var(--pf-text);
+  background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border);
+  border-radius: 6px;
+}
+
+.pf-rail-filter::placeholder { color: var(--pf-muted); }
+
+.pf-rail-filter-count {
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-rail-filter-empty {
+  flex: 1 1 100%;
+  margin: 4px 2px 0;
+  font-size: var(--pf-fs-small);
+  color: var(--pf-muted);
+  font-style: italic;
+}
+
+/* A pending context reads as work in progress, never as a failure. */
+.pf-hub-pending {
+  color: var(--pf-muted);
+  font-style: italic;
+}
+
+/* PART 352: the authority chips. Five levels, five tones; the palette is the theme's
+ * own (--pf-ok, --pf-warn, --pf-alert) with literal fallbacks so a missing token can
+ * never render an invisible chip. 10px labels, the same size as the inspector values,
+ * and the level is printed as text as well as colour: colour alone is not a label. */
+.pf-authority { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 6px 0 2px; }
+.pf-authority-label { font-size: var(--pf-fs-small); color: var(--pf-text-muted, #9aa0a6); letter-spacing: .04em; text-transform: uppercase; }
+.pf-authority-chip { display: inline-flex; align-items: baseline; gap: 3px; padding: 1px 5px; border-radius: 3px; border: 1px solid var(--pf-border, #3a3a44); font-variant-numeric: tabular-nums; }
+.pf-authority-level { font-size: var(--pf-fs-micro); opacity: .75; }
+.pf-authority-count { font-size: var(--pf-fs-small); font-weight: 600; }
+.pf-authority-4 { color: var(--pf-ok, #81c784); border-color: var(--pf-ok, #81c784); }
+.pf-authority-3 { color: var(--pf-text, #e6e6ea); }
+.pf-authority-2 { color: var(--pf-text-muted, #9aa0a6); }
+.pf-authority-1 { color: var(--pf-warn, #ffb74d); border-color: var(--pf-warn, #ffb74d); }
+.pf-authority-0 { color: var(--pf-alert, #ff5555); border-color: var(--pf-alert, #ff5555); }
+.pf-authority-none { font-size: var(--pf-fs-small); color: var(--pf-text-muted, #9aa0a6); font-style: italic; }
+
+/* PART 355: the per-adapter meter. A thin track, a bar scaled to the busiest adapter
+ * (so the shape is comparable inside one run), the request count and the measured
+ * dollars. Numbers are tabular so rows line up without a monospace font. */
+.pf-sources { margin: 8px 0 2px; }
+.pf-sources-title { font-size: var(--pf-fs-small); letter-spacing: .04em; text-transform: uppercase; color: var(--pf-text-muted, #9aa0a6); margin: 0 0 4px; font-weight: 600; }
+.pf-source-row { display: grid; grid-template-columns: 96px 1fr 44px 64px; gap: 8px; align-items: center; font-size: var(--pf-fs-small); font-variant-numeric: tabular-nums; }
+.pf-source-name { color: var(--pf-text, #e6e6ea); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-source-track { height: 4px; background: var(--pf-border, #3a3a44); border-radius: 2px; overflow: hidden; }
+.pf-source-bar { display: block; height: 100%; background: var(--pf-accent, #4dd0e1); }
+.pf-source-count { text-align: right; color: var(--pf-text, #e6e6ea); }
+.pf-source-usd { text-align: right; color: var(--pf-text-muted, #9aa0a6); }
+.pf-sources-none { font-size: var(--pf-fs-small); color: var(--pf-text-muted, #9aa0a6); font-style: italic; }
+
+/* ═══════════════════════════════════════════════════════════════════════ PART 358
+ * The three dense surfaces the reference console has and this build did not:
+ * a bucketed event timeline, one table grammar for jobs/adapters, and the
+ * integration groups the inspector prints (feeds in / feeds out) plus the
+ * data-flow chain. All of them are built from the row grammar above — no new
+ * card-per-item, no second font size, no second palette.
+ */
+
+/* ------------------------------------------------------------- event timeline
+ * Bars are block characters in a row, the way the reference draws it: one bar
+ * per time bucket, height by count, the busiest bucket named in the caption.
+ * A bucket is a fixed 8px column so 120 buckets fit a 1fr pane; the whole row
+ * is one aria-label, because a screen reader reading 120 bars is not a summary.
+ */
+.pf-spark { margin: 6px 0 2px; }
+.pf-spark-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 26px;
+  padding: 2px 0;
+  border-bottom: var(--pf-rule);
+}
+.pf-spark-bar {
+  flex: 0 0 auto;
+  width: 6px;
+  min-height: 1px;
+  background: var(--pf-accent);
+  opacity: 0.75;
+}
+.pf-spark-bar:hover { opacity: 1; }
+.pf-spark-peak { background: var(--pf-focus); opacity: 1; }
+.pf-spark-empty {
+  font-size: var(--pf-fs-small);
+  color: var(--pf-muted);
+  font-style: italic;
+}
+.pf-spark-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 3px;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-track);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+
+/* ------------------------------------------------------------------- table
+ * One table grammar: no borders between cells, one hairline under the head and
+ * one per row, tabular numerals right-aligned where the cell is a measurement.
+ * A dense table is how nine adapters fit where nine cards would not.
+ */
+.pf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--pf-fs-small);
+}
+.pf-table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-track);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  padding: 0 0 4px;
+}
+.pf-table thead th {
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-track);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--pf-border);
+  white-space: nowrap;
+}
+.pf-table tbody td {
+  padding: 3px 6px;
+  border-bottom: var(--pf-rule);
+  color: var(--pf-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pf-table tbody tr:last-child td { border-bottom: 0; }
+.pf-table tbody tr:hover td { background: var(--pf-surface-2); }
+.pf-table .pf-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--pf-mono);
+}
+.pf-table .pf-table-subject { width: 30%; }
+/* A row whose tone is not healthy carries it on the subject cell's left edge —
+ * the same ring the fields use, at table scale: the colour is on the thing the
+ * row is about, not floating in a status column nobody scans. */
+.pf-table tbody tr[data-tone] td:first-child { box-shadow: inset 2px 0 0 var(--pf-border); }
+.pf-table tbody tr[data-tone="ok"] td:first-child { box-shadow: inset 2px 0 0 var(--pf-ok); }
+.pf-table tbody tr[data-tone="warn"] td:first-child { box-shadow: inset 2px 0 0 var(--pf-warn); }
+.pf-table tbody tr[data-tone="fail"] td:first-child { box-shadow: inset 2px 0 0 var(--pf-alert); }
+.pf-table tbody tr[data-tone="info"] td:first-child { box-shadow: inset 2px 0 0 var(--pf-info); }
+
+/* ------------------------------------------------------------------- chain
+ * The data-flow chain: nodes with a name, a count and a size, joined by an
+ * arrow. The caption under it is part of the contract, not decoration — the
+ * arrow is a data dependency, not a claim that a run is live.
+ */
+.pf-chain {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  margin: 6px 0 2px;
+  flex-wrap: wrap;
+}
+.pf-chain-node {
+  flex: 1 1 0;
+  min-width: 96px;
+  padding: 6px 8px;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-surface-2);
+}
+.pf-chain-node[data-tone="ok"] { border-color: var(--pf-ok); }
+.pf-chain-node[data-tone="warn"] { border-color: var(--pf-warn); }
+.pf-chain-node[data-tone="fail"] { border-color: var(--pf-alert); }
+.pf-chain-name {
+  display: block;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-track);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+.pf-chain-count {
+  display: block;
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-title);
+  font-variant-numeric: tabular-nums;
+  color: var(--pf-text);
+}
+.pf-chain-note {
+  display: block;
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pf-chain-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-body);
+}
+.pf-chain-caption {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-muted);
+  font-style: italic;
+}
+
+/* ------------------------------------------------------------------- feeds
+ * The integration groups. "Feeds in" is what this surface consumes; "feeds out"
+ * is what consumes it. Both are links, because a dependency you cannot walk is
+ * a sentence, not a structure.
+ */
+.pf-feeds { margin: 8px 0 0; }
+.pf-feed-row {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 20px;
+  padding: 1px 0;
+  border-bottom: var(--pf-rule);
+  color: var(--pf-text);
+  text-decoration: none;
+  font-size: var(--pf-fs-small);
+}
+.pf-feed-row:last-child { border-bottom: 0; }
+.pf-feed-arrow { color: var(--pf-muted); font-family: var(--pf-mono); }
+.pf-feed-row[data-direction="out"] .pf-feed-arrow { color: var(--pf-accent); }
+.pf-feed-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-feed-href { color: var(--pf-muted); font-family: var(--pf-mono); font-size: var(--pf-fs-micro); }
+.pf-feed-empty {
+  font-size: var(--pf-fs-small);
+  color: var(--pf-muted);
+  font-style: italic;
+}
+
+/* --------------------------------------------------------- repair verb rows
+ * A health check with a verb: the state, the check, the measured value, and
+ * what to do about it. The verb is on the right where the reference puts it, so
+ * the column of actions is scannable without reading the sentences.
+ */
+.pf-check {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 8px;
+  min-height: var(--pf-row-h);
+  padding: var(--pf-row-pad);
+  border-bottom: var(--pf-rule);
+  font-size: var(--pf-fs-small);
+}
+.pf-check:last-child { border-bottom: 0; }
+.pf-check-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pf-muted);
+  align-self: center;
+}
+.pf-check[data-tone="ok"] .pf-check-dot { background: var(--pf-ok); }
+.pf-check[data-tone="warn"] .pf-check-dot { background: var(--pf-warn); }
+.pf-check[data-tone="fail"] .pf-check-dot { background: var(--pf-alert); }
+.pf-check[data-tone="info"] .pf-check-dot { background: var(--pf-info); }
+.pf-check-name { color: var(--pf-text); }
+.pf-check-value {
+  font-family: var(--pf-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--pf-muted);
+}
+.pf-check-action {
+  color: var(--pf-accent);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-track);
+  text-transform: uppercase;
+}
+.pf-check-action:hover { text-decoration: underline; }
+
+/* A named block inside a panel: a micro-header and its content, with the
+ * hairline the rest of the console uses. The trace host stacks four of them
+ * (run flow, timeline, jobs, ladder) without a card around each. */
+.pf-block { margin: 0 0 10px; }
+.pf-block:last-child { margin-bottom: 0; }
+.pf-trace-host {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--pf-border);
+}
+
+/* The health list gets its own host under the trace blocks, and the inspector's
+ * health row takes the verb on the right of the value. */
+.pf-checks-host {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--pf-border);
+}
+.pf-inspector-row.pf-inspector-action {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+/* A table wider than its pane scrolls inside the pane instead of painting over
+ * the panel's border (measured at 1280px: eight columns ran 95px past the edge). */
+.pf-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.pf-table { min-width: 520px; }
+
+/* A surface declared `nested` in nav.js's PLACEMENT table is drawn one level in
+ * under the page that owns it. The tick is the same hairline the rows use, so a
+ * nested link reads as a child without a new colour or a new icon. */
+.pf-rail-link.pf-rail-nested {
+  padding-left: 22px;
+  font-size: var(--pf-fs-small);
+  position: relative;
+}
+.pf-rail-link.pf-rail-nested::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 6px;
+  height: 1px;
+  background: var(--pf-border);
+}
+
+/* The footer's build stamp: muted, monospace, and the last thing in the strip.
+ * It exists so a tab served by an older process is identifiable at a glance. */
+.pf-build-stamp {
+  margin-left: auto;
+  padding-right: 4px;
+  color: var(--pf-muted);
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-micro);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* It is the least important fact in the row, so it is the one that shrinks:
+   * `flex: 0 1 auto` with a cap lets the other facts keep their width and the
+   * stamp truncate, instead of the stamp squeezing the last badge off the edge. */
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 46ch;
+}
+
+/* On a narrow viewport the build stamp yields entirely. It is a diagnostic
+ * (which process am I talking to); the facts beside it are operational. Hiding it
+ * is better than making every fact scroll past it. */
+@media (max-width: 1100px) {
+  .pf-build-stamp { display: none; }
+}
+
+/* The settings page's own header block. It had no rules, so its h1 rendered at
+ * the browser's 1.5em (18.75 px) under a 15 px panel title. */
+.pf-set-head { margin: 0 0 10px; }
+.pf-set-head .pf-set-title {
+  margin: 0 0 2px;
+  font-size: var(--pf-fs-h1);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.pf-set-lede {
+  margin: 0 0 8px;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-small);
+  max-width: 92ch;
+}
+.pf-set-banner {
+  margin: 6px 0 10px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--pf-warn);
+  background: var(--pf-surface-2);
+  color: var(--pf-text);
+  font-size: var(--pf-fs-small);
+}
+
+/* The research panel's slice table had no rule at all, so six columns of numbers
+ * rendered as one bold run of text under a heading (measured: "slice n hits
+ * skipped recall interval" on a single line). It takes the same table grammar as
+ * the retrieval jobs table: a micro header, hairline rows, tabular numerals. */
+.pf-research-facts { margin-top: 10px; }
+.pf-research-facts-title {
+  margin: 0 0 4px;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-track);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  font-weight: 600;
+}
+.pf-research-slices {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--pf-fs-small);
+  margin: 2px 0 6px;
+}
+.pf-research-slices th {
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-track);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  padding: 2px 6px;
+  border-bottom: 1px solid var(--pf-border);
+  white-space: nowrap;
+}
+/* The subject column takes the slack, the numbers stay right-aligned beside it —
+ * the same shape as the retrieval jobs table. Without this, six columns spread
+ * evenly across 900 px and the digits float in the middle of the row. */
+.pf-research-slices th:first-child { width: 100%; }
+.pf-research-slices th:not(:first-child),
+.pf-research-slice td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--pf-mono);
+}
+.pf-research-slice td {
+  padding: 2px 6px;
+  border-bottom: var(--pf-rule);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pf-research-slice:last-child td { border-bottom: 0; }
+.pf-research-slices-empty {
+  margin: 2px 0 6px;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-small);
+  font-style: italic;
+}
+.pf-depth-note {
+  margin-left: 6px;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+}
+
+/* Collapse state is an attribute, not a transient `hidden` flag: the
+ * workbench repaints its body on every poll, and a repaint reintroduced a
+ * visible body under a panel still marked data-collapsed="true". Hiding by
+ * attribute makes the label, aria state and pixels agree after any repaint. */
+.pf-panel[data-collapsed="true"] [data-role="body"] { display: none !important; }
+
+/* Final-output actions: save as Markdown/HTML and print/PDF. */
+.pf-final-actions { display: flex; align-items: center; flex-wrap: wrap;
+  justify-content: flex-end; gap: 6px; margin-left: auto; }
+.pf-final-action {
+  min-height: 24px; padding: 2px 8px;
+  background: var(--pf-surface-2); color: var(--pf-text);
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  font-size: var(--pf-fs-micro); cursor: pointer;
+}
+.pf-final-action:hover { border-color: var(--pf-accent); color: var(--pf-accent); }
+
+@media print {
+  body.pf-final-print > *:not(.pf-final-overlay) { display: none !important; }
+  body.pf-final-print .pf-final-overlay {
+    position: static !important; background: #fff !important; padding: 0 !important;
+  }
+  body.pf-final-print .pf-final-dialog {
+    width: auto !important; max-width: none !important; height: auto !important;
+    max-height: none !important; box-shadow: none !important; border: 0 !important;
+    background: #fff !important; color: #111 !important;
+  }
+  body.pf-final-print .pf-final-actions,
+  body.pf-final-print .pf-final-close,
+  body.pf-final-print .pf-final-hint { display: none !important; }
+  body.pf-final-print .pf-final-body { overflow: visible !important; }
+  body.pf-final-print .pf-final-paragraph,
+  body.pf-final-print .pf-final-heading,
+  body.pf-final-print .pf-final-meta { color: #111 !important; }
+}
+
+/* Total elapsed time in the pipeline header: live while the run is running,
+ * frozen at the recorded duration once it ends. */
+.pf-pipeline-elapsed {
+  margin-left: 8px;
+  color: var(--pf-muted);
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Research Workbench collapsed state: keep the three live readings the
+ * operator asked for (pipeline, total elapsed in its header, and the typed
+ * question) and hide the configuration surfaces. The generic body rule above
+ * already hides the findings body; these two cover the form controls and the
+ * workbench renderer that sit beside it. */
+.pf-research-panel[data-collapsed="true"] [data-role="ask"] > *:not(.pf-ask-label):not(#pf-ask-task),
+.pf-research-panel[data-collapsed="true"] [data-role="workbench"] {
+  display: none !important;
+}
+.pf-research-panel[data-collapsed="true"] [data-role="ask"] { margin-bottom: 0; }
+
+/* Final-output markdown: the extractive report when no synthesis was accepted.
+ * It is the same document Download .md writes, rendered as text. */
+.pf-final-markdown {
+  margin: 0;
+  padding: 4px 2px;
+  color: var(--pf-text);
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-small);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The file behind the structured answer. Closed by default: the citation chips
+ * are the presentation, and the raw document is reference material. */
+.pf-final-source {
+  margin: 14px 0 0;
+  border-top: 1px solid var(--pf-border);
+  padding-top: 8px;
+}
+.pf-final-source-summary {
+  cursor: pointer;
+  color: var(--pf-text-soft);
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pf-final-source[open] .pf-final-source-summary { margin-bottom: 6px; }
+
+/* Download result in the final-output dialog: a path or a named failure. */
+.pf-final-save-status {
+  margin: 6px 10px 8px;
+  color: var(--pf-ok);
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-micro);
+  overflow-wrap: anywhere;
+}
+.pf-final-save-status.is-error { color: var(--pf-alert); }
+
+/* Final-output figures: the SVG carries its own labels; the caption and the
+ * per-figure save controls sit outside it so the saved image stays clean. */
+.pf-final-diagrams { margin-top: 10px; }
+.pf-diagram {
+  margin: 10px 0 14px; padding: 8px;
+  border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  background: var(--pf-surface-2);
+}
+.pf-diagram-art { overflow-x: auto; }
+.pf-diagram-art svg { display: block; max-width: 100%; height: auto; }
+.pf-diagram-caption {
+  display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline;
+  margin-top: 6px; color: var(--pf-text); font-size: var(--pf-fs-small);
+}
+.pf-diagram-sub { color: var(--pf-muted); font-size: var(--pf-fs-micro); }
+.pf-diagram-actions {
+  display: flex; align-items: center; gap: 6px; margin-top: 6px;
+}
+.pf-diagram-status { color: var(--pf-ok); font-family: var(--pf-mono); font-size: var(--pf-fs-micro); }
+.pf-diagram-status.is-error { color: var(--pf-alert); }
+
+/* Suggested final-output artifacts: a workbook/animation/figure bundle that is
+ * built only when the answer's data justifies it. */
+.pf-final-artifacts { margin-top: 10px; }
+.pf-artifact-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 6px 0; border-top: 1px solid var(--pf-border-soft);
+}
+.pf-artifact-copy { display: flex; flex-direction: column; gap: 2px; min-width: 220px; }
+.pf-artifact-reason { color: var(--pf-muted); font-size: var(--pf-fs-micro); }
+.pf-artifact-status { color: var(--pf-ok); font-family: var(--pf-mono); font-size: var(--pf-fs-micro); }
+.pf-artifact-status.is-error { color: var(--pf-alert); }
+
+/* One reusable media viewer. Cards stay inline; this overlay owns playback and
+ * is the only focus trap, so multiple artifacts do not create multiple popups. */
+.pf-media-overlay {
+  position: fixed; inset: 0; z-index: 80;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(4, 7, 10, 0.82); padding: 24px;
+}
+.pf-media-panel {
+  width: min(1100px, 96vw); max-height: 92vh; overflow: auto;
+  background: var(--pf-surface); border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius); box-shadow: 0 18px 60px rgba(0,0,0,0.55);
+}
+.pf-media-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--pf-border);
+}
+.pf-media-body { padding: 12px 14px 16px; }
+.pf-media-art { display: flex; justify-content: center; background: #0b0f14; border-radius: var(--pf-radius); }
+.pf-media-art video, .pf-media-art img { max-width: 100%; max-height: 68vh; display: block; }
+.pf-media-html { width: 100%; height: 68vh; border: 0; background: #101419; }
+.pf-media-caption { color: var(--pf-muted); font-size: var(--pf-fs-small); margin: 8px 0; }
+.pf-media-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pf-media-count { margin-left: auto; color: var(--pf-muted); font-family: var(--pf-mono); font-size: var(--pf-fs-micro); }
+.pf-advisory { margin-top: 10px; border-top: 1px solid var(--pf-border); padding-top: 10px; }
+.pf-advisory-badge { margin: 0 0 6px; color: var(--pf-warn); font-size: var(--pf-fs-small); }
+.pf-advisory-row { margin: 4px 0; color: var(--pf-text); font-size: var(--pf-fs-small); }
+@media (max-width: 700px) {
+  .pf-media-overlay { padding: 0; }
+  .pf-media-panel { width: 100vw; max-height: 100vh; border-radius: 0; }
+  .pf-media-html { height: 60vh; }
+}
+
+/* A missing/undecodable preview is an explicit line, not a broken player. */
+.pf-media-error {
+  padding: 28px 16px; color: var(--pf-warn);
+  font-family: var(--pf-mono); font-size: var(--pf-fs-small); text-align: center;
+}
+
+.pf-media-loading { padding: 28px 16px; color: var(--pf-muted); font-family: var(--pf-mono); font-size: var(--pf-fs-small); text-align: center; }
+
+.pf-media-source { max-height: 60vh; overflow: auto; background: #0b0f14; color: #eef1f3; padding: 10px; font: 10px var(--pf-mono); white-space: pre-wrap; }
+
+/* Final-output source route: the recorded why, not a new source picker. */
+.pf-route { margin-top: 10px; border-top: 1px solid var(--pf-border-soft); padding-top: 8px; }
+.pf-route-summary { cursor: pointer; color: var(--pf-text); font-size: var(--pf-fs-small); }
+.pf-route-body { color: var(--pf-muted); font-size: var(--pf-fs-micro); }
+.pf-route-body p { margin: 4px 0; }
+
+/* Structured final-output content (media infused in the reading flow).
+   A report can put an image, video or animation between sentences; the same
+   wrapper opens the coupled artifact viewer, so the answer stays open behind
+   it. Sizes are bounded so one tall still cannot push the answer off screen. */
+.pf-final-inline-wrap {
+  display: inline-block;
+  max-width: 100%;
+  margin: 4px 6px 4px 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.pf-final-inline-media {
+  display: block;
+  max-width: 100%;
+  max-height: 300px;
+  border: 1px solid var(--pf-border, var(--border));
+  border-radius: 6px;
+  background: #000;
+}
+.pf-final-media-figure { margin: 8px 0; }
+.pf-final-tablewrap { max-width: 100%; overflow-x: auto; margin: 8px 0; }
+.pf-final-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--pf-fs-small);
+}
+.pf-final-table th,
+.pf-final-table td {
+  padding: 4px 7px;
+  border: 1px solid var(--pf-border, var(--border));
+  text-align: left;
+  vertical-align: top;
+}
+.pf-final-table th { background: var(--pf-surface-2, rgba(255, 255, 255, .04)); }
+.pf-final-code {
+  margin: 8px 0;
+  padding: 8px 10px;
+  overflow: auto;
+  border: 1px solid var(--pf-border, var(--border));
+  border-radius: 6px;
+  font-family: var(--pf-mono, ui-monospace, Menlo, monospace);
+  font-size: var(--pf-fs-micro);
+  line-height: 1.5;
+}
+.pf-final-dialog[data-reading-style="serif"] .pf-final-body {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  line-height: 1.62;
+}
+.pf-final-dialog[data-reading-style="sans"] .pf-final-body {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.58;
+}
+.pf-final-dialog[data-reading-style="compact"] .pf-final-body {
+  font-family: "Noto Sans", "Source Han Sans", system-ui, sans-serif;
+  line-height: 1.66;
+}
+.pf-final-dialog[data-reading-style] .pf-final-code,
+.pf-final-dialog[data-reading-style] .pf-final-table {
+  font-family: var(--pf-mono, ui-monospace, Menlo, monospace);
+}
+.pf-final-card {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--pf-border, var(--border));
+  border-radius: 8px;
+  background: var(--pf-surface-2, rgba(255, 255, 255, .04));
+}
+.pf-final-card-title {
+  margin: 0 0 8px;
+  font-size: var(--pf-fs-control);
+}
+.pf-final-math {
+  margin: 10px 0;
+  overflow-x: auto;
+  text-align: center;
+}
+.pf-final-math[data-math="source-only"] {
+  text-align: left;
+  border-left: 3px solid var(--pf-alert, var(--warning));
+}
+.pf-final-gloss {
+  margin: 8px 0 6px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--pf-accent, var(--accent));
+  background: var(--pf-surface-2, rgba(255, 255, 255, .04));
+  line-height: 1.5;
+}
+.pf-final-gloss b {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--pf-muted, var(--muted));
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pf-final-source {
+  margin: 4px 0 10px;
+}
+.pf-final-source > summary {
+  cursor: pointer;
+  color: var(--pf-muted, var(--muted));
+  font-size: var(--pf-fs-micro);
+}
+.pf-final-formal {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--pf-border, var(--border));
+}
+.pf-final-formal-title {
+  margin: 0 0 6px;
+  font-size: var(--pf-fs-control);
+  color: var(--pf-fg, var(--fg));
+}
+.pf-final-formal-path {
+  margin: 8px 0 4px;
+  color: var(--pf-muted, var(--muted));
+  font-size: var(--pf-fs-micro);
+}
+.pf-final-note {
+  margin: 6px 0;
+  color: var(--pf-muted, var(--muted));
+  font-size: var(--pf-fs-micro);
+}
+.pf-final-code[data-lang-label]::before {
+  content: attr(data-lang-label);
+  display: block;
+  margin-bottom: 7px;
+  color: var(--pf-muted, var(--muted));
+  font: 600 0.72em/1.2 var(--pf-mono, ui-monospace, Menlo, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pf-final-callout {
+  margin: 8px 0;
+  padding: 7px 10px;
+  border-left: 3px solid var(--pf-accent, var(--cyan));
+  border-radius: 0 6px 6px 0;
+  background: var(--pf-surface-2, rgba(255, 255, 255, .04));
+}
+.pf-final-callout.is-warn { border-left-color: var(--pf-alert, var(--red)); }
+.pf-final-list { margin: 6px 0; padding-left: 20px; }
+
+/* The direct-model floor banner. A paragraph, not a modal: the reader must be
+   able to see both the ungrounded answer and the grounded report beneath it. */
+.pf-final-callout.is-warn {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border-left: 3px solid var(--pf-warn);
+  border-radius: 0 6px 6px 0;
+  background: var(--pf-surface-2, rgba(255, 255, 255, .04));
+  color: var(--pf-text);
+  font-size: var(--pf-fs-small);
+}
+.pf-final-floor-meta {
+  margin: 4px 0 12px;
+  color: var(--pf-muted);
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-micro);
+}
+
+/* Rich final-output content: charts, stat cards, timelines, diagrams. */
+.pf-final-chart { margin: 10px 0 16px; }
+.pf-final-chart-art svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.pf-final-chart-caption, .pf-final-chart-note {
+  font-size: var(--pf-fs-micro); color: var(--pf-muted); margin-top: 4px;
+}
+.doc-chart-grid { stroke: var(--pf-border, #2b2b32); stroke-dasharray: 2 3; }
+.doc-chart-axis { fill: var(--pf-muted); font-family: var(--pf-font-mono, monospace); font-size: var(--pf-fs-micro); }
+.doc-chart-title { fill: var(--pf-fg); font-size: var(--pf-fs-small); font-weight: 650; }
+.doc-chart-legend { font-family: var(--pf-font-mono, monospace); font-size: var(--pf-fs-micro); }
+.doc-chart-fill.s1{fill:var(--pf-accent)}
+.doc-chart-fill.s2{fill:var(--pf-accent);opacity:.7}
+.doc-chart-fill.s3{fill:var(--pf-accent);opacity:.55}
+.doc-chart-fill.s4{fill:var(--pf-accent);opacity:.42}
+.doc-chart-fill.s5{fill:var(--pf-accent);opacity:.32}
+.doc-chart-fill.s6{fill:var(--pf-accent);opacity:.24}
+.doc-chart-line.s1{stroke:var(--pf-accent)}
+.doc-chart-line.s2{stroke:var(--pf-accent);opacity:.7}
+.doc-chart-line.s3{stroke:var(--pf-accent);opacity:.55}
+.doc-chart-line.s4{stroke:var(--pf-accent);opacity:.42}
+.doc-chart-line.s5{stroke:var(--pf-accent);opacity:.32}
+.doc-chart-line.s6{stroke:var(--pf-accent);opacity:.24}
+.doc-chart-dot.s1{fill:var(--pf-accent)}
+.doc-chart-dot.s2{fill:var(--pf-accent)}
+.doc-chart-dot.s3{fill:var(--pf-accent)}
+.doc-chart-dot.s4{fill:var(--pf-accent)}
+.doc-chart-dot.s5{fill:var(--pf-accent)}
+.doc-chart-dot.s6{fill:var(--pf-accent)}
+.doc-chart-line { fill: none; stroke-width: 2; }
+.doc-chart-legend{fill:var(--pf-muted)}
+.doc-chart-area { stroke: none; fill: var(--pf-accent); opacity: .14; }
+.doc-chart-dot { stroke: none; }
+.doc-chart-hole { fill: var(--pf-surface, #101013); }
+.doc-chart-heat { stroke: none; fill: var(--pf-accent); }
+.doc-chart-heat.h0 { opacity: .08; } .doc-chart-heat.h1 { opacity: .26; }
+.doc-chart-heat.h2 { opacity: .44; } .doc-chart-heat.h3 { opacity: .64; }
+.doc-chart-heat.h4 { opacity: .86; }
+.pf-final-mermaid { margin: 10px 0 16px; overflow-x: auto; }
+.pf-final-mermaid pre.mermaid {
+  margin: 0; padding: 10px 12px; background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border, #2b2b32); border-radius: 6px;
+  font-family: var(--pf-font-mono, monospace); font-size: var(--pf-fs-small); overflow-x: auto;
+}
+.pf-final-mermaid pre.mermaid[data-mermaid-state="error"] { color: var(--pf-muted); }
+.pf-final-mermaid svg { display: block; max-width: 100%; height: auto; }
+.pf-final-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px; margin: 10px 0 16px;
+}
+.pf-final-stat {
+  display: flex; flex-direction: column; gap: 2px; padding: 10px 12px;
+  border: 1px solid var(--pf-border, #2b2b32); border-radius: 8px;
+  background: var(--pf-surface-2);
+}
+.pf-final-stat-value {
+  font-size: var(--pf-fs-title); font-weight: 650; line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.pf-final-stat-label {
+  font-family: var(--pf-font-mono, monospace); font-size: var(--pf-fs-micro);
+  letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted);
+}
+.pf-final-stat-note { font-size: var(--pf-fs-small); color: var(--pf-muted); }
+.pf-final-timeline {
+  list-style: none; margin: 10px 0 16px; padding: 0 0 0 14px;
+  border-left: 2px solid var(--pf-border, #2b2b32);
+}
+.pf-final-timeline li { position: relative; padding: 0 0 12px 10px; }
+.pf-final-timeline li:before {
+  content: ""; position: absolute; left: -21px; top: 4px; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--pf-accent);
+}
+.pf-final-timeline-when {
+  display: block; font-family: var(--pf-font-mono, monospace);
+  font-size: var(--pf-fs-micro); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--pf-muted);
+}
+.pf-final-timeline strong { display: block; }
+.pf-final-timeline p { margin: 2px 0 0; font-size: var(--pf-fs-small); color: var(--pf-muted); }

@@ -1,0 +1,39 @@
+{
+  "_file": "/peerforge-adverge-research/native-gui/src-tauri/tauri.conf.json",
+  "package": {
+    "productName": "PeerForge Adverge",
+    "version": "9.10.118"
+  },
+  "tauri": {
+    "bundle": {
+      "identifier": "ai.peerforge.adverge",
+      "targets": [
+        "deb",
+        "app",
+        "dmg"
+      ],
+      "icon": [
+        "icons/32x32.png",
+        "icons/128x128.png",
+        "icons/icon.icns",
+        "icons/icon.ico"
+      ]
+    },
+    "windows": [
+      {
+        "label": "main",
+        "title": "PeerForge Adverge",
+        "url": "index.html",
+        "width": 1440,
+        "height": 900
+      }
+    ]
+  },
+  "build": {
+    "frontendDist": "../../gui/frontend/dist",
+    "devPath": "../../gui/frontend/index.html",
+    "beforeDevCommand": "",
+    "beforeBuildCommand": ""
+  },
+  "version": "9.10.118"
+}

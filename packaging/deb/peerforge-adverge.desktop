@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Research (GUI)
+GenericName=Adversarial Research Console
+Comment=Adversarial multi-agent research console (native window or browser)
+Exec=research --gui
+Icon=peerforge-adverge
+Terminal=false
+Categories=Science;Education;
+Keywords=research;agents;adversarial;peerforge;
+StartupNotify=true

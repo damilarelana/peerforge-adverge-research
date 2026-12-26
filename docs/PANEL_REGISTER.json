@@ -1,0 +1,246 @@
+{
+  "generated": "2026-11-18",
+  "source": "gui/frontend/nav.js RAIL_ORDER",
+  "rows": [
+    {
+      "id": "a2a-view",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "activity",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "admission",
+      "state": "mounted"
+    },
+    {
+      "id": "afee",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "agents-view",
+      "state": "mounted"
+    },
+    {
+      "id": "approvals",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "architecture",
+      "state": "mounted"
+    },
+    {
+      "id": "autoresearcher",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "blind-spot",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "blindspot-atlas",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "bottom-cards",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "budget-view",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "bus",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "c4",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "chaos",
+      "state": "mounted"
+    },
+    {
+      "id": "collab",
+      "state": "mounted"
+    },
+    {
+      "id": "compounding",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "continuity-view",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "deployment",
+      "state": "mounted"
+    },
+    {
+      "id": "distributed",
+      "state": "mounted"
+    },
+    {
+      "id": "docs",
+      "state": "mounted"
+    },
+    {
+      "id": "dx",
+      "state": "mounted"
+    },
+    {
+      "id": "env-synth",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "fidelity",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "formalization",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "governance",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "hybrid",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "idea-rl",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "importance",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "ingest",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "integrity",
+      "state": "mounted"
+    },
+    {
+      "id": "jev",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "magero",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "matrix-config",
+      "state": "mounted"
+    },
+    {
+      "id": "metrics-rail",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "mi",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "observability",
+      "state": "mounted"
+    },
+    {
+      "id": "odx",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "optimization",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "pattern-observatory",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "phc",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "pipeline-status",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "quality",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "reports",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "research",
+      "state": "mounted"
+    },
+    {
+      "id": "roofline",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "scheduled-compaction",
+      "state": "mounted"
+    },
+    {
+      "id": "search",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "security",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "security-supply-chain",
+      "state": "mounted"
+    },
+    {
+      "id": "sessions",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "settings",
+      "state": "mounted"
+    },
+    {
+      "id": "skill-distill",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "sources",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "speedrun-view",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "status-strip",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "subagent-tree",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "testing",
+      "state": "mounted"
+    },
+    {
+      "id": "trace-view",
+      "state": "declared-not-built"
+    },
+    {
+      "id": "workflow",
+      "state": "declared-not-built"
+    }
+  ]
+}

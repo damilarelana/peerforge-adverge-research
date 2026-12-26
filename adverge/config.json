@@ -1,0 +1,604 @@
+{
+  "agent_matrix": {
+    "cells": {
+      "ante": {
+        "enabled": true,
+        "harness": "ante",
+        "llm": "",
+        "notes": "",
+        "updated_at": 1795380688.1359494
+      },
+      "dsh": {
+        "enabled": true,
+        "harness": "dsh",
+        "llm": "",
+        "notes": "",
+        "updated_at": 1795380688.1359494
+      },
+      "hermes": {
+        "enabled": true,
+        "harness": "hermes",
+        "llm": "",
+        "notes": "",
+        "updated_at": 1795380688.1359494
+      },
+      "omp": {
+        "enabled": true,
+        "harness": "omp",
+        "llm": "",
+        "notes": "",
+        "updated_at": 1795380688.1359494
+      },
+      "opencode": {
+        "enabled": true,
+        "harness": "opencode",
+        "llm": "",
+        "notes": "",
+        "updated_at": 1795380688.1359494
+      },
+      "pi": {
+        "enabled": true,
+        "harness": "pi",
+        "llm": "",
+        "notes": "",
+        "updated_at": 1795380688.1359494
+      },
+      "prime-agent": {
+        "enabled": true,
+        "harness": "prime-agent",
+        "llm": "",
+        "notes": "",
+        "updated_at": 1795380688.1359494
+      }
+    },
+    "enabled": false,
+    "revision": 2,
+    "workflows": {}
+  },
+  "agent_membership": {
+    "enabled": true,
+    "freeze_pool_at_dispatch": true,
+    "llm_circuit": {
+      "cooldown_seconds": 60,
+      "failure_threshold": 3,
+      "half_open_probes": 1
+    },
+    "loss_policy": {
+      "allow_last_agent_standing": true,
+      "auto_continue_when": "last_agent_standing",
+      "decision_timeout_seconds": 0,
+      "degrade_floor": 1,
+      "max_failovers_per_agent": 1,
+      "max_substitutions_per_phase": 1,
+      "on_degrade": "ask",
+      "quorum_floor_source": "mode_minimum"
+    },
+    "max_rounds": 3,
+    "telemetry": {
+      "emit_every_round": true,
+      "stale_after_seconds": 15
+    },
+    "verify_command": ""
+  },
+  "architecture": {
+    "cycle_detection_on_startup": false,
+    "layer_declaration_path": "adverge/architecture/layers.yaml",
+    "layer_enforcement_on_startup": false,
+    "runtime_callgraph": {
+      "enabled": false
+    }
+  },
+  "architecture_gate": {
+    "enabled": true,
+    "manifest": "adverge/architecture/invariants.yaml"
+  },
+  "benchmark_calibration": {
+    "band_high": 0.75,
+    "band_low": 0.25,
+    "enabled": true,
+    "min_runs": 5,
+    "noise_threshold": 0.05,
+    "read_window": 100,
+    "stale_threshold": 0.95
+  },
+  "config_receipts": {
+    "enabled": true
+  },
+  "context_offload": {
+    "dir": "adverge/blobs/offload",
+    "enabled": true,
+    "threshold_chars": 6000
+  },
+  "coverage_injection": {
+    "enabled": true
+  },
+  "cross_round_hygiene": {
+    "enabled": true,
+    "enforce": false
+  },
+  "epistemic": {
+    "changesets": {
+      "enabled": true
+    },
+    "grounding_filter": {
+      "advisory_still_recorded": true,
+      "enabled": true,
+      "max_defensive_lines": 15
+    }
+  },
+  "frontier": {
+    "dir": "adverge/benchmarks/frontier",
+    "enabled": true,
+    "interval_s": 86400,
+    "max_task_bytes": 8192
+  },
+  "grader_gate": {
+    "enabled": true,
+    "timeout_s": 30,
+    "truncate": 2000
+  },
+  "harness_opt": {
+    "codeact_timeout_s": 30,
+    "codeact_truncate": 2000,
+    "enabled": true,
+    "micro_escalate_after": 2,
+    "micro_max_entries": 20,
+    "state_max_bytes": 16384
+  },
+  "heterogeneous_reviewer": {
+    "alternate_agents": [],
+    "enabled": false,
+    "stages": [
+      "security",
+      "crypto",
+      "formal_proof"
+    ]
+  },
+  "learning_capture": {
+    "enabled": true,
+    "max_injected": 3,
+    "min_confidence": 0.7
+  },
+  "protocol_conformance": {
+    "enabled": true
+  },
+  "references": {
+    "allow_private_links": false,
+    "context_reference_chars": 12000,
+    "dir": "references",
+    "max_bytes": 2147483648,
+    "max_item_bytes": 67108864,
+    "max_items": 5000,
+    "min_chars": 200
+  },
+  "research_targeting": {
+    "enabled": true,
+    "max_topics": 3
+  },
+  "paper_guidance": {
+    "enabled": true,
+    "max_candidates": 3,
+    "max_node_chars": 900,
+    "max_nodes_per_paper": 12,
+    "max_papers": 6,
+    "max_tasks": 6,
+    "note": "PESTO-inspired additive exploration over retrieved papers; inference-time graph/task/rubric path, no local model training."
+  },
+  "context_field": {
+    "enabled": true,
+    "max_wells": 12,
+    "recall_k": 4,
+    "memory_file": "context/orbital_memory.jsonl",
+    "note": "SGF-inspired fixed prompt field + exact orbital memory + query recall; additive on top of the existing context plan."
+  },
+  "retrieval": {
+    "acquisition": {
+      "timeout_seconds": 30
+    },
+    "blind_spots": {
+      "data_dir": "adverge/retrieval/blind_spots",
+      "distance_threshold": 0.3,
+      "enabled": true,
+      "refuse_count": 5,
+      "refuse_on_high_confidence": false,
+      "warn_count": 3
+    },
+    "breadth": {
+      "deepseek_fetch": {
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "enabled": false,
+        "endpoint": null,
+        "example_path": "/v1/tools/fetch"
+      },
+      "deepseek_search": {
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "enabled": true,
+        "endpoint": "https://api.deepseek.com/v1/tools/search",
+        "example_path": "/v1/tools/search",
+        "max_results": 10
+      }
+    },
+    "budget": {
+      "lock_stale_seconds": 3600,
+      "max_cost_usd": 0.5,
+      "max_fetches_per_run": 80,
+      "max_requests_per_run": 120,
+      "round_wall_clock_seconds": 120,
+      "session_cap_seconds": 900
+    },
+    "context_research_blocks": 8,
+    "depth": {
+      "allowed": [
+        "standard",
+        "deep"
+      ],
+      "mode": "standard"
+    },
+    "enabled": true,
+    "eval": {
+      "ci_method": "binomial_standard_error",
+      "enabled": true,
+      "eval_set_path": "assets/eval/research_eval_set.jsonl",
+      "min_n_for_ci": 10,
+      "per_slice_report": true
+    },
+    "fanout": 4,
+    "fetch_concurrency": 2,
+    "identity": {
+      "merge_on": [
+        "doi",
+        "pmid",
+        "pmcid",
+        "arxiv"
+      ],
+      "prefer": "pmcid"
+    },
+    "literature": {
+      "citation_graph": true,
+      "citation_graph_max_papers": 2,
+      "note": "PART 385: read citation contexts for the two strongest sources after assessment. Off by default in the module; this repository opts in. A provider failure is recorded as unavailable and never fails the run."
+    },
+    "magero": {
+      "cycle_length": 10,
+      "enabled": true,
+      "state_path": "adverge/retrieval/magero_state.json"
+    },
+    "max_bytes": 2000000,
+    "max_redirects": 5,
+    "observatory": {
+      "data_dir": "adverge/retrieval/pattern_data",
+      "enabled": true,
+      "min_samples": 5
+    },
+    "performance": {
+      "cpu_microarch": {
+        "budget_failures_per_million_calls": 50,
+        "enabled": true,
+        "events_arm": [
+          "ld_blocks_partial"
+        ],
+        "events_x86": [
+          "ld_blocks.store_forward"
+        ],
+        "platform_relative": true
+      }
+    },
+    "precision": {
+      "clinical_trials": {
+        "enabled": true,
+        "filters": {},
+        "max_results": 10
+      },
+      "crossref": {
+        "enabled": true,
+        "mailto": "adverge@localhost",
+        "max_results": 10
+      },
+      "europe_pmc": {
+        "enabled": true,
+        "max_pages": 3,
+        "max_results": 25
+      },
+      "openalex": {
+        "enabled": true,
+        "exact_search": true,
+        "mailto": "adverge@localhost",
+        "max_pages": 3,
+        "max_results": 25
+      },
+      "openfda": {
+        "enabled": true,
+        "kind": "label",
+        "max_results": 10,
+        "window_years": 5
+      },
+      "pubmed": {
+        "email": "adverge@localhost",
+        "enabled": true,
+        "max_results": 25,
+        "retmax": 25,
+        "tool": "peerforge-adverge"
+      },
+      "semantic_scholar": {
+        "enabled": false,
+        "max_pages": 2,
+        "max_results": 10,
+        "note": "GAP-CITE-03 optional academic adapter; set enabled true to add it to the academic source type. SEMANTIC_SCHOLAR_API_KEY is optional."
+      },
+      "wikipedia": {
+        "enabled": true,
+        "max_results": 5
+      },
+      "arxiv": {
+        "enabled": true,
+        "max_results": 10
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "max_results": 10
+      }
+    },
+    "price_usd_per_request": {
+      "deepseek_fetch": null,
+      "deepseek_search": null
+    },
+    "profile": "general",
+    "profiles": {
+      "medical": {
+        "authoritative_domains": [
+          "nice.org.uk",
+          "who.int",
+          "fda.gov",
+          "ema.europa.eu",
+          "cdc.gov",
+          "nih.gov",
+          "cochrane.org"
+        ],
+        "excluded_domains": [
+          "sci-hub.se",
+          "libgen.is",
+          "annas-archive.org",
+          "researchgate.net",
+          "reddit.com",
+          "sci-hub.africa",
+          "sci-hub.st",
+          "sci-hub.ru"
+        ],
+        "weights": {
+          "authority": 0.15,
+          "citations": 0.1,
+          "evidence_level": 0.25,
+          "recency": 0.15,
+          "relevance": 0.35
+        }
+      },
+      "private": {
+        "authoritative_domains": [],
+        "excluded_domains": [],
+        "sources": [
+          "europe_pmc",
+          "pubmed",
+          "crossref",
+          "clinical_trials",
+          "openfda"
+        ],
+        "weights": {
+          "evidence_level": 0.3,
+          "recency": 0.2,
+          "relevance": 0.5
+        }
+      },
+      "general": {
+        "authoritative_domains": [
+          "wikipedia.org",
+          "arxiv.org",
+          "semanticscholar.org"
+        ],
+        "excluded_domains": [
+          "sci-hub.se",
+          "libgen.is",
+          "annas-archive.org",
+          "researchgate.net",
+          "reddit.com",
+          "sci-hub.africa",
+          "sci-hub.st",
+          "sci-hub.ru"
+        ],
+        "weights": {
+          "authority": 0.25,
+          "citations": 0.1,
+          "evidence_level": 0.1,
+          "recency": 0.2,
+          "relevance": 0.35
+        }
+      }
+    },
+    "synthesis": {
+      "enabled": true,
+      "max_tokens": 3000,
+      "temperature": 0.1,
+      "timeout_seconds": 180,
+      "entailment": {
+        "enabled": true,
+        "max_paragraphs": 12,
+        "max_tokens": 1600,
+        "timeout_seconds": 90,
+        "abstain_below": 0.9,
+        "require_support": true,
+        "min_support_chars": 12,
+        "second_opinion": true,
+        "span_overlap_min": 0.25,
+        "span_relevance": {
+          "mode": "lexical",
+          "lexical_floor": 0.1,
+          "max_rows": 8,
+          "note": "Lexical is the default because the 300-row measurement contained no ambiguous span. hybrid is the opt-in experiment: it judges the band with one model call and keeps the lexical refusal when the call fails."
+        },
+        "operating_point": {
+          "target_precision": 1.0,
+          "min_coverage": 0.7,
+          "measured_on": "multinli_validation_matched_300",
+          "chosen_threshold": 0.9,
+          "precision_at_chosen": 0.9825,
+          "recall_at_chosen": 0.8889,
+          "f1_at_chosen": 0.9333,
+          "verdict_rate_at_chosen": 0.77,
+          "published_answers_at_chosen": 57,
+          "published_fraction_at_chosen": 0.19,
+          "positive_rows": 63,
+          "withheld_at_chosen": 69,
+          "precision_across_runs": [
+            0.9825,
+            1.0
+          ],
+          "measured_runs": 2,
+          "note": "Two runs of the same 300-row fixture at threshold 0.9 measured precision 1.000 and 0.9825. The lower figure is the published operating point. A withheld paragraph is kept in the evidence list, not the answer. Verdict rate 0.77 means 231 of 300 rows received a verdict; 57 rows were published as entailed (19% of 300, 0.889 recall over the 63 entailment rows)."
+        }
+      },
+      "pricing": {
+        "cost_per_mtok_in": null,
+        "cost_per_mtok_out": null,
+        "max_cost_usd_per_call": null
+      },
+      "partial_on_halt": {
+        "enabled": true,
+        "budget": false
+      },
+      "max_input_tokens": 6000,
+      "require_answer_budget": true
+    },
+    "target_metric": {
+      "enabled": false,
+      "name": null,
+      "tolerance": 0.0,
+      "value": null
+    },
+    "query_understanding": {
+      "enabled": true,
+      "endpoint": "http://127.0.0.1:11434",
+      "model": "minicpm5-2b:q4",
+      "timeout_seconds": 20,
+      "models": [
+        {
+          "id": "d1-2B",
+          "provider": "ollama",
+          "kind": "ask",
+          "rank": 1,
+          "timeout_seconds": 8
+        },
+        {
+          "id": "decider-2B",
+          "provider": "ollama",
+          "endpoint": "chat",
+          "rank": 2,
+          "timeout_seconds": 20
+        },
+        {
+          "id": "minicpm5-2b:q4",
+          "provider": "ollama",
+          "endpoint": "generate",
+          "rank": 3,
+          "timeout_seconds": 20
+        }
+      ],
+      "use_workflow_model": true,
+      "workflow_timeout_seconds": 30
+    }
+  },
+  "session_branch": {
+    "enabled": true,
+    "exploration_only_default": true,
+    "max_branches": 32
+  },
+  "skill_harvest": {
+    "enabled": true,
+    "min_validations": 3,
+    "quota": 50
+  },
+  "skill_loading": {
+    "enabled": true,
+    "skills_dir": "adverge/skills"
+  },
+  "ui": {
+    "list_render_cap": 200,
+    "rail_groups_open": [],
+    "rail_tier_cap": 6,
+    "tooltip_gate": true
+  },
+  "v96_union": {
+    "badges": [
+      "calibration",
+      "lessons",
+      "grader",
+      "offload"
+    ],
+    "branch_explorer": true,
+    "sse": [
+      "calibration_update",
+      "lesson_injected",
+      "coverage_noted",
+      "grader_validated",
+      "skill_harvested",
+      "frontier_admitted",
+      "harness_opt_update"
+    ],
+    "statusbar": true
+  },
+  "verification": {
+    "pipeline_probe": {
+      "enabled": false
+    }
+  },
+  "task_kind": {
+    "domain": "research",
+    "description": "What this product makes: a cited answer built from the operator's library and the declared public sources.",
+    "preflight": "advisory",
+    "in_domain_keywords": [
+      "research",
+      "literature",
+      "paper",
+      "papers",
+      "study",
+      "studies",
+      "evidence",
+      "review",
+      "cite",
+      "citation",
+      "source",
+      "sources",
+      "analysis",
+      "analyse",
+      "analyze",
+      "compare",
+      "explain",
+      "what is",
+      "how does",
+      "why",
+      "hypothesis",
+      "experiment",
+      "method",
+      "methods",
+      "result",
+      "results",
+      "data",
+      "dataset",
+      "finding",
+      "findings"
+    ],
+    "out_of_domain_keywords": [
+      "say hello",
+      "hello",
+      "hi there",
+      "weather",
+      "recipe",
+      "poem",
+      "haiku",
+      "joke",
+      "song",
+      "lyrics",
+      "horoscope",
+      "write a story",
+      "tell me a story"
+    ]
+  }
+}

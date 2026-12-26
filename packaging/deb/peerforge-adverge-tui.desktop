@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Research (TUI)
+GenericName=Adversarial Research Terminal
+Comment=Terminal dashboard for the local PeerForge Adverge Research service
+Exec=research --tui
+TryExec=research
+Icon=utilities-terminal
+Terminal=true
+Categories=Science;Education;
+Keywords=research;terminal;tui;peerforge;

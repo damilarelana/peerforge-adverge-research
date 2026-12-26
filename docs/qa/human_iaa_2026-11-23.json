@@ -1,0 +1,26 @@
+{
+  "fixture": "/opt/peerforge",
+  "fixture_rows": 300,
+  "fleiss": {
+    "expected_agreement": 0.5547,
+    "fleiss_kappa": 0.6811,
+    "items": 300,
+    "observed_agreement": 0.858,
+    "raters": 5
+  },
+  "human_majority_vs_fixture": {
+    "agreement": 1.0,
+    "rows": 300
+  },
+  "incomplete_annotations": 0,
+  "joined_rows": 300,
+  "missing_from_release": 0,
+  "note": "Human annotator labels from the MultiNLI release. The binary question is entailment vs neutral/contradiction. This is human IAA on the joined rows, not the model judges' kappa and not a benchmark-wide guarantee.",
+  "pairwise_cohen": {
+    "max": 0.7244,
+    "mean": 0.6815,
+    "min": 0.6165,
+    "pairs": 10
+  },
+  "release": "/home/user/.hermes/cache/scratch/multinli_dev.jsonl"
+}

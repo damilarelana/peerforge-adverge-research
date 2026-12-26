@@ -1,0 +1,31 @@
+{
+  "files": {
+    "adverge/agent_pool/validator.py": "47383bce3b4c0e730fd0063b79b1c97efc915e39df58ee29b9c964986e0c1160",
+    "adverge/agents/registry.py": "290af4740a40ddfb54414230fff6556a8aaf335a58e1466938aac7b6e42689ea",
+    "adverge/architecture/invariant_gate.py": "6f9e132a4cdd04b6088b13945693dd0142b9f837b659274a279dedc260714cb9",
+    "adverge/architecture/invariants.yaml": "9ca6a690c5ac29c2a65868623088bdca3cb613fb949f83a2c0fc464e9e9d95c7",
+    "adverge/config/validator.py": "ddc8c63ec1a6cd0d4575bb6c77ecda521db96c342d141c389dc263eac6176d60",
+    "adverge/integrity/canary.py": "87b1ac0cb9c53d3cc52ebe499881dc6ca721cc56f0b10e67949b4857570a83f2",
+    "adverge/integrity/fidelity.py": "83cc35339762e649fca829fbfe6e5a5eb3500043a9c6a1a0d44562182f0a270c",
+    "adverge/integrity/harness_trust.py": "e56c6c0832668f57df99ddcbb89cae824248b8016c24261ca3829139855876be",
+    "adverge/integrity/verify_receipt.py": "940af724f7e9ebbf73c5e6d26ed4d0ecd7ac314e0a62d9adc328da740868080b",
+    "adverge/learning/lesson_capture.py": "d2bfb4b760f34da31ac4340f3c75c96bcb862770731fcf22c16117bf670ce239",
+    "adverge/routing/provider_store.py": "1f9613cdb0ffa0c6f7cbdede44f32c8131e49fede7539836c4eb89322c510cc5",
+    "adverge/runner/chain.py": "b8864d2987d1ac0b4aaf9567e60ac2764a2f784c30f53a0f1164feddf832d256",
+    "adverge/runner/engine.py": "ec420fd5d7e0e4f003b4fd3a7010ba2fbe000b70eb1dec0b73823eb0084586d3",
+    "adverge/runner/prompts.py": "32c5c1a16761fef265939b5f54cc7bbb16b737c5f0dcbdd27379942e9e977e3a",
+    "adverge/subsystems/process_guard.py": "cfe1e28135b1afc708f3392ae37c3ee77f4cb21024add6281117e35ac744fb3a",
+    "adverge/subsystems/sandbox.py": "1eef303bd7b92778e4cfda9bf4da1d28b396c5072bbed81017addbc7ad60e535",
+    "scripts/harness_purge_audit.py": "724b42d017baee3f039c5ed1ba70e55dea68d0d186b796f95943346fa408dc62",
+    "tests/test_part413_harness_trust.py": "80e106f42edb9a373320fb2195495fb00dbad90992465cba1a053b9b4f625562",
+    "tests/test_part414_harness_trust.py": "d68114e3a53888e962bf490df87b3c082a3c4b1f799caf398599437e9a4c9d35",
+    "tests/test_part416_harness_trust.py": "5cbc128ad6ec686b2c188d18e8fd13878c5838eedd3af7501cfba2ec360551eb",
+    "tests/test_part417_revision_fidelity.py": "48031a6f7a87b520c9aa231cd5bd6ac97549037a8d4e8dcd56fc910f97e3c779",
+    "tests/test_part418_verify_receipt.py": "8a90bb1d9e1f629c0da4edd3264e56c6de38688c52fe15659dd59575a6615839",
+    "tests/test_part419_open_gaps.py": "eae71540354cabcf66f4c91985d96778c9d8a685367de86e5d02abdce4106b83",
+    "tests/test_part420_open_gaps.py": "7d07b7352741dd451fdbef206b08cf235dcb2b93929449b93293519c1b0a80e8",
+    "tests/test_part421_containment.py": "37762d4591eb022cdcc507a0e9e0d1a25342230b0fd29b5d7a4be6b411231550"
+  },
+  "generated_by": "scripts/control_plane_manifest.py",
+  "part": "416"
+}

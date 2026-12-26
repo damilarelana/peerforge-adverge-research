@@ -1,0 +1,40 @@
+┌──────────────────────────────────────────────────────────────────────────┐
+│ D1 · RETRIEVAL STACK — QUESTION TO GROUNDED ANSWER                       │
+├──────────────────────────────────────────────────────────────────────────┤
+│ question                                                                 │
+│      │                                                                   │
+│      ▼                                                                   │
+│ §339.16.2 multi-hop driver                                               │
+│ round 1 breadth · round 2 depth · round 3 refutation (mandatory)         │
+│      │                                                                   │
+│      ▼                                                                   │
+│ §339.3 retrieval registry — one contract, eight adapters                 │
+│      ├──▶ §339.5 breadth : DeepSeek Search · DeepSeek Fetch              │
+│      │                    excluded domains → policy_blocked pre-request  │
+│      │                    10 QPS search / 25 QPS fetch                   │
+│      └──▶ §339.5 precision : Europe PMC · PubMed · OpenAlex · Crossref   │
+│                           ClinicalTrials.gov · openFDA                   │
+│                           per-adapter rps · token bucket · typed verdict │
+│      │                                                                   │
+│      ▼                                                                   │
+│ §339.12 identity merge : doi/pmid/pmcid/arxiv · title-conflict refused   │
+│ §339.2  evidence model : 0 unknown · 1..5 defined · retracted · preprint │
+│      │                                                                   │
+│      ▼                                                                   │
+│ §339.11 acquisition : HTML→text · PMC XML · PDF-text · section split     │
+│      │                                                                   │
+│      ▼                                                                   │
+│ [PART 315 shelf] : content-addressed · provenance · retained_until       │
+│                            license (SPDX or unknown) · source_url        │
+│      │                                                                   │
+│      ▼                                                                   │
+│ §339.13 grounding : grounded | unverified | hypothetical | malformed     │
+│                     claim → source span (exact quote / number match)     │
+│                     fabricated DOI → unverified · blocks convergence     │
+│      │                                                                   │
+│      ▼                                                                   │
+│ §339.6–§339.8 compounding : Observatory · Atlas · Magero                 │
+│      │   patterns + blind spots feed the next run                        │
+│      ▼                                                                   │
+│ §339.23 driver : run · status · stop · list · gui · doctor · version     │
+└──────────────────────────────────────────────────────────────────────────┘

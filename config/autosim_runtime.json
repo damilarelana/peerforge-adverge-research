@@ -1,0 +1,21 @@
+{
+  "schema": "peerforge-autosim-pins/1",
+  "note": "Pinned runtime for the system AutoSim broker (option A). scripts/autosim_provision.py --install --auto downloads the pinned Node, AutoSim npm package and Pi agent, verifies their hashes, installs the data-plane Python closure and seals MANIFEST.json. --install --source preserves the offline operator path.",
+  "autosim": "0.1.1",
+  "pi": "1.8.0",
+  "node": ">=22",
+  "node_version": "22.23.4",
+  "node_url": "https://nodejs.org/dist/v22.23.4/node-v22.23.4-linux-x64.tar.gz",
+  "node_sha256": "b8492284c76a54baf58d61668dd0e41ee0fc98adabf9503d30f05d08f55b4406",
+  "autosim_tarball_url": "https://registry.npmjs.org/@sakana-ai/autosim/-/autosim-0.1.1.tgz",
+  "autosim_tarball_sha256": "c200fe354c26f632b25de4c90497c6efae2b5a0f1704ad8cea4eb586e0bd44bb",
+  "pi_tarball_url": "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.8.0.tgz",
+  "pi_tarball_sha256": "32b0ba6dc151a4ca3ef46384e7a62835df5a785f74f81ba0cf11d7be2a5db6bc",
+  "agent": "",
+  "dest": "/opt/peerforge-autosim",
+  "state": "/var/lib/peerforge-autosim",
+  "unit": "peerforge-autosim.service",
+  "port": 8795,
+  "service_user": "peerforge",
+  "sandbox": "bubblewrap (refuse rather than fall back)"
+}

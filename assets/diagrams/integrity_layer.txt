@@ -1,0 +1,22 @@
+┌──────────────────────────────────────────────────────────────────┐
+│           PART 280 INTEGRITY LAYER (ADDITIVE, FREEZE-1)         │
+├──────────────────────────────────────────────────────────────────┤
+│  AC ENGINE (FROZEN): GENERATE→CRITIQUE→REVISE→VERIFY            │
+│                                                                  │
+│  Read-only hooks:                                                │
+│    • Protocol Conformance (before VERIFY)                        │
+│    • Config Receipts (at each phase entry)                       │
+│    • Cross-Round Hygiene (end of round cleanup)                  │
+│    • Pipeline Wiring Probe (opt-in, inside verification)         │
+│    • Heterogeneous Reviewer (opt-in, CRITIQUE of flagged stages) │
+│    • CDR Classification (post-verification)                      │
+│    • Eval Discipline (canonical metric / seed / hypothesis)      │
+│    • Phase-Instruction Isolation (doctor probe, advisory)        │
+│    • Enforcement Contract (doctor drift check)                   │
+│    • Do-Not-Repropose (proposer consultation)                    │
+│    • Harness-Pair Telemetry (log-only)                           │
+│                                                                  │
+│  All default states:                                             │
+│    ON  — Protocol, Receipts, Hygiene (advisory), CDR, Eval, DNR  │
+│    OFF — Pipeline Probe, Heterogeneous Reviewer                  │
+└──────────────────────────────────────────────────────────────────┘

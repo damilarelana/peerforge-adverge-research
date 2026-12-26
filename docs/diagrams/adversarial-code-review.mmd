@@ -1,0 +1,12 @@
+flowchart LR
+  C["Packaged contract + task/spec + artifact/diff"] --> G["Automatic workflow completion gate"]
+  G --> D["Deterministic negation/path/test gate"]
+  G --> L1["Provider-backed read-only critic: spec compliance"]
+  G --> L2["Provider-backed read-only critic: architecture/security"]
+  G --> L3["Provider-backed read-only critic: correctness/edges"]
+  D --> M["Moderator synthesis + dedupe"]
+  L1 --> M
+  L2 --> M
+  L3 --> M
+  M --> V["PASS / PASS_WITH_NOTES / FAIL / NEEDS_REVIEW"]
+  D -->|violation veto| V

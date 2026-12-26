@@ -1,0 +1,24 @@
+# /usr/lib/systemd/system/peerforge-rocq4all-provision.service
+#
+# Root oneshot that downloads/builds the pinned Rocq4All checker before the
+# warm checker starts. The .deb carries this provisioner and its patch, not the
+# multi-hundred-MB opam switch. A failed/offline build leaves no manifest; the
+# checker unit is skipped and provisioning retries on the next boot/start.
+[Unit]
+Description=PeerForge Rocq4All checker auto-provisioner
+Documentation=file:/usr/lib/peerforge/docs/ROCQ4ALL_SERVICE.md
+After=network-online.target
+Wants=network-online.target
+Before=peerforge-rocq4all.service
+ConditionPathExists=/usr/lib/peerforge/scripts/rocq4all_provision.py
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /usr/lib/peerforge/scripts/rocq4all_provision.py --install --auto
+TimeoutStartSec=7200
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

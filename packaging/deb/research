@@ -1,0 +1,35 @@
+#!/bin/sh
+# /usr/bin/research — canonical TUI-first PeerForge Adverge Research launcher.
+#
+# The prefixed alias /usr/bin/pf-research is a symlink to this wrapper, so both
+# names have identical behaviour. Legacy /usr/bin/peerforge and
+# /usr/bin/peerforge-adverge remain available unchanged.
+#
+# The install tree is read-only. Configuration and runtime state are pointed at
+# the operator's writable state directory, seeded once from the packaged default.
+set -eu
+
+PYTHONPATH="/usr/lib/peerforge${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+
+STATE="${ADVERGE_STATE_DIR:-}"
+if [ -z "$STATE" ]; then
+    if [ -d /var/lib/peerforge ] && [ -w /var/lib/peerforge ]; then
+        STATE="/var/lib/peerforge"
+    else
+        STATE="${XDG_STATE_HOME:-${HOME:-/tmp}/.local/state}/peerforge"
+    fi
+fi
+if mkdir -p "$STATE" 2>/dev/null; then
+    if [ ! -f "$STATE/config.json" ] && [ -f /usr/lib/peerforge/adverge/config.json ]; then
+        cp /usr/lib/peerforge/adverge/config.json "$STATE/config.json" 2>/dev/null || true
+    fi
+fi
+export ADVERGE_CONFIG="${ADVERGE_CONFIG:-$STATE/config.json}"
+export ADVERGE_CONFIG_LEDGER="${ADVERGE_CONFIG_LEDGER:-$STATE/config_writes.jsonl}"
+
+case "$(basename "$0")" in
+    research-adversarial|pf-research-adversarial) set -- adversarial "$@" ;;
+esac
+
+exec python3 -m peerforge.launcher "$@"

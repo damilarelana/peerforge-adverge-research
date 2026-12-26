@@ -1,0 +1,10 @@
+# GitHub Linguist configuration for the public code tree.
+# Documentation and bundled third-party libraries are not product languages.
+docs/** linguist-documentation
+*.mmd linguist-documentation
+**/vendor/** linguist-vendored
+**/*.min.js linguist-vendored
+client/public/pyodide/** linguist-vendored
+# First-party Rust/Go source is detectable code when present.
+*.rs linguist-detectable=true
+*.go linguist-detectable=true

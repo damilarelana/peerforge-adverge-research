@@ -1,0 +1,11 @@
+gates:
+  - id: RCH-G1
+    route: /tirx/summary/latest-task
+    probe: store.latest_task is not None
+  - id: RCH-G2
+    route: /tirx/history
+    probe: store.history is list
+  - id: RCH-G3
+    check: contract_direction_immutable
+  - id: RCH-G4
+    check: filter_determinism

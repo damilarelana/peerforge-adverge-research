@@ -1,0 +1,24 @@
+# /usr/lib/systemd/system/peerforge-autosim-provision.service
+#
+# Root oneshot that downloads and seals the pinned AutoSim runtime before the
+# warm broker starts. The .deb carries this provisioner, not the ~900 MB runtime.
+# Downloads are SHA-256 verified; an offline/failed run leaves the broker's
+# ConditionPathExists unmet and is retried on the next boot or explicit start.
+[Unit]
+Description=PeerForge AutoSim runtime auto-provisioner
+Documentation=file:/usr/lib/peerforge/docs/AUTOSIM_SERVICE.md
+After=network-online.target
+Wants=network-online.target
+Before=peerforge-autosim.service
+ConditionPathExists=/usr/lib/peerforge/scripts/autosim_provision.py
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /usr/lib/peerforge/scripts/autosim_provision.py --install --auto
+TimeoutStartSec=3600
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

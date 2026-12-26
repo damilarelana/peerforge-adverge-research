@@ -1,0 +1,25 @@
+%% The five products' context mitigations, aggregated into one trigger map
+flowchart TD
+    subgraph sources["Where each mitigation came from"]
+        S1["carry ladder<br/>handoff.py (all five)"]
+        S2["per-model window fit<br/>context_budget.py (research, ported)"]
+        S3["identifier / constraint guard<br/>compaction_guard.py (coding)"]
+        S4["bounded capture and tail caps<br/>process_guard.py / cli_harness.py"]
+        S5["invocation ledger thresholds<br/>invocation.py (all five)"]
+        S6["media strip and secret redaction<br/>handoff.py (all five)"]
+    end
+    subgraph triggers["One composed plan: six trigger points"]
+        C1["pre_render"]
+        C2["ladder"]
+        C3["guard"]
+        C4["fit"]
+        C5["budget"]
+        C6["post_spawn"]
+    end
+    S6 --> C1
+    S1 --> C2
+    S3 --> C3
+    S2 --> C4
+    S5 --> C5
+    S4 --> C6
+    S5 --> C6

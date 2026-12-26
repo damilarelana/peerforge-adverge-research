@@ -1,0 +1,29 @@
+# adverge/architecture/invariants.yaml — v9.6 PART 288 seed (INV-5021..5030)
+# Workspace-safe subset: every entry passes on an empty task dir.
+# Strict repo-anchored examples from the spec (ARCH-FREEZE-1 etc.) are enforced
+# by doctor probes and CI, not by this pre-dispatch seed, because the gate runs
+# with workspace=<task_dir> where repo files are out of scope.
+invariants:
+  - id: V96-NOPATTERN
+    text: "No excluded-vendor identifiers in task workspaces"
+    check:
+      type: no_pattern
+      paths: ["*.json", "*.py", "*.md"]
+      # PART 413: the retired names plus the excluded vendor family. The
+      # workspace gate runs inside a task directory, so it is what catches a
+      # harness that writes an excluded name into an artifact rather than into
+      # the source tree.
+      forbidden_patterns: ["deepseek-pro-claude", "\\bcodex\\b", "\\bagy\\b", "claude", "anthropic"]
+  - id: V96-NOWRITE
+    text: "AC engine wrote-state marker must read 1 when present"
+    check:
+      type: no_write
+  - id: V96-APPEND
+    text: "Ledger files must never be zero-length (truncation audit)"
+    check:
+      type: append_only
+      paths: ["ledger/*.jsonl"]
+  - id: V96-SQLITE
+    text: "SQLite pragma audit deferred until a DB is opened"
+    check:
+      type: sqlite_pragma

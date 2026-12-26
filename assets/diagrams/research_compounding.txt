@@ -1,0 +1,26 @@
+┌──────────────────────────────────────────────────────────────────────────┐
+│ D4 · COMPOUNDING — THREE MODULES, ONE CYCLE (§339.6–§339.8)              │
+├──────────────────────────────────────────────────────────────────────────┤
+│ blind phase                                                              │
+│   base round-1 weights · default round-3 queries · no augmentation       │
+│      │                                                                   │
+│      ▼                                                                   │
+│ observe phase                                                            │
+│   Observatory.collect(session)   → pattern_data/*.json                   │
+│   Observatory.patterns_for(...)  → read back on the next run             │
+│   Atlas.log_failure(question, category, failure_type, details)           │
+│                                  → blind_spots/*.json                    │
+│      │                                                                   │
+│      ▼                                                                   │
+│ informed phase                                                           │
+│   round1_weights(category, phase, observatory)                           │
+│     × (1 + high_quality / count) per adapter, then normalise to [0,1]    │
+│   round3_queries(base, blind_spot_warning)                               │
+│     append OR-terms from ROUND3_AUGMENT[failure_type]                    │
+│      │                                                                   │
+│      ▼                                                                   │
+│ magero_state.json : phase ∈ {blind, observe, informed}                   │
+│                     rotates every cycle_length sessions                  │
+│      │                                                                   │
+│      └──▶ the next session starts in the phase this one ended in         │
+└──────────────────────────────────────────────────────────────────────────┘

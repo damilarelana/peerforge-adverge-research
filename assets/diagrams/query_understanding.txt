@@ -1,0 +1,27 @@
+query_understanding — every product reads the prompt locally (ASCII twin, 2026-12-08)
+
+  task prompt
+        |
+        +--> deterministic subject keywords (product vocabulary) --> subject floor
+        |                                                              |
+        +--> ranked local chain (decider-2B -> minicpm5-2b) --> subject + intent
+        |                                                              |
+        +--> d1-2B --ask: "is this medicine?" -> subject_medical        |
+        |                                                              |
+        +--------------------------------------------------------------+
+                                      |
+                                      v
+                 route_plan: declared sources + work-pattern stages
+                                      |
+                                      v
+             search brief: intent · entities · optimised query
+                                      |
+                                      v
+             run_pipeline: every AC mode, before dispatch
+                                      |
+                                      v
+             tasks/<id>/query_understanding.json + run result
+
+  Rules: the keyword subject wins on positive evidence; the model fills only an
+  otherwise-general subject; an invalid/unavailable model falls to the floor;
+  no cloud decision model; a classifier outage never refuses the run.

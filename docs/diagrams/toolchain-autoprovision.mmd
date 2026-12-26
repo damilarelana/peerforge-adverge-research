@@ -1,0 +1,10 @@
+flowchart LR
+  A["apt install .deb"] --> B["postinst enables oneshot"]
+  B --> C["peerforge-research-tools-provision.service"]
+  C --> D{"pinned tool valid in /opt/peerforge-tools?"}
+  D -->|no| E["download / verify pinned release"]
+  E --> F["seal runtime + /usr/local/bin wrappers"]
+  D -->|yes| G["reuse verified runtime"]
+  F --> H["research service / CLI / user command"]
+  G --> H
+  H --> I["typed unavailable when offline; retry next boot or unit start"]

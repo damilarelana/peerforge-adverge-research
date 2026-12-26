@@ -1,0 +1,20 @@
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#4DD0E1','lineColor':'#8B949E','background':'#1A1A2E','mainBkg':'#1A1A2E'}}}%%
+flowchart LR
+    classDef base fill:#1A1A2E,stroke:#64B5F6,stroke-width:2px,color:#F8F8F2
+    classDef step fill:#1A1A2E,stroke:#F1FA8C,stroke-width:2px,color:#F8F8F2
+    classDef out fill:#1A1A2E,stroke:#81C784,stroke-width:2px,color:#F8F8F2
+
+    subgraph R1["round 1 — weights"]
+        A1["BASE_ROUND1_WEIGHTS<br/>(europe_pmc 1.0, pubmed 1.0, openalex 0.6, …)"]:::base
+        A2["× (1 + high_quality/count)<br/>per adapter from Observatory"]:::step
+        A3["normalise to [0,1]"]:::step
+        A4["top-3 adapters prioritised"]:::out
+    end
+    subgraph R3["round 3 — queries"]
+        B1["base_queries (per sub-question)"]:::base
+        B2["append OR-terms from ROUND3_AUGMENT[failure_type]"]:::step
+        B3["round3_queries"]:::out
+    end
+
+    A1 --> A2 --> A3 --> A4
+    B1 --> B2 --> B3

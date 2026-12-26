@@ -1,0 +1,31 @@
+flowchart LR
+    PKG["Research .deb<br/>provisioner + pin + units only"]
+    PROV["peerforge-specdeck-provision.service<br/>root oneshot · async after postinst"]
+    PINS["config/specdeck_runtime.json<br/>commit + archive sha256"]
+    DL["Pinned downloads<br/>SpecDeck archive · Node 22 · uv/PyPI lock"]
+    SYS["Read-only /opt/specdeck<br/>plugin · Node · Python science runtime"]
+    SVC["peerforge-specdeck.service<br/>warm loopback MCP broker :8797"]
+    STATE["Service state<br/>/var/lib/peerforge-specdeck"]
+    CLIENT["Research workflow client<br/>adverge/specdeck.py"]
+    CMD["/usr/bin/specdeck-mcp<br/>generic stdio"]
+    H["Any MCP harness<br/>ante · pi · omp · hermes · opencode · dsh · prime-agent"]
+    CONSOLE["Console discovery<br/>GET /api/v3/specdeck/status"]
+    CARD["Connections card<br/>Experimental evidence (SpecDeck)"]
+    USER["User-run report library<br/>$XDG_DATA_HOME/SpecDeck2"]
+    VIEW["Loopback browser viewer<br/>or MCP Apps panel"]
+    INPUT["Original experimental files<br/>never modified"]
+
+    PKG --> PINS --> PROV --> DL --> SYS
+    PROV -->|"seals manifest"| SYS
+    SYS --> SVC
+    SVC -->|"one warm MCP child"| SYS
+    SVC --> STATE
+    CLIENT -->|"token-protected /tools /call"| SVC
+    CLIENT -->|"stdio fallback"| CMD
+    H -->|"stdio MCP"| CMD --> SYS
+    CONSOLE -->|"install + service readiness"| CLIENT
+    CARD --> CONSOLE
+    SYS -->|"explicit workflow analysis"| VIEW
+    USER --> SYS
+    INPUT -->|"explicit input path"| CLIENT
+    SVC -->|"no model call; explicit request only"| VIEW

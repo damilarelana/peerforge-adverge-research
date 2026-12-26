@@ -1,0 +1,145 @@
+# Research repository memory — curated notes for the workflow, not the literature.
+# Read by adverge.memory.prior_work and appended to a harness prompt only when a
+# note overlaps the task. Accepted and rejected states are both useful: the
+# rejected note prevents a second attempt at a dead end. Do not store secrets.
+version: 1
+entries:
+  - id: mem-research-017
+    title: SpecDeck is an auto-provisioned optional runtime with a warm loopback service
+    category: architecture
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-26T12:00:00Z"
+    tags: specdeck provision systemd service mcp experimental evidence nmr curation verification
+    text: "The research .deb carries only config/specdeck_runtime.json, scripts/specdeck_provision.py and two units, not the ~700 MB SpecDeck/Node/Python payload. peerforge-specdeck-provision.service (root oneshot, enabled asynchronously by postinst) verifies the pinned oxpig/SpecDeck archive sha256, the official Node 22.23.4 archive sha256, and runs upstream scripts/science.mjs runtime setup with pinned uv/uv.lock into read-only /opt/specdeck; offline/failed install does not fail the package and retries on boot or systemctl start. peerforge-specdeck.service runs a warm loopback broker as peerforge on 127.0.0.1:8797 with state /var/lib/peerforge-specdeck and token /run/peerforge-specdeck/token; adverge/specdeck.py talks to /health, /tools, /call, /refresh and falls back to /usr/bin/specdeck-mcp stdio. GET /api/v3/specdeck/status and the Connections card are read-only and show service readiness; no model call or spectra read happens on a read. User reports remain ~/.local/share/SpecDeck2 unless a system workflow uses service state. Other optional tools were reviewed: AutoSim/Rocq4All already have warm services, vLLM auto-provisions private venv on demand, Ollama is vendor-managed, Playwright/Manim/Lean remain detected optional toolchains, Glance stays uninstalled."
+
+  - id: mem-research-016
+    title: SpecDeck is an optional system MCP service, not a package dependency
+    category: architecture
+    confidence: 0.99
+    state: superseded
+    ts: "2026-12-26T00:00:00Z"
+    tags: specdeck mcp experimental evidence nmr curation verification
+    text: "SpecDeck 0.1.0 is installed system-wide at /opt/specdeck with a generic stdio command /usr/local/bin/specdeck-mcp and user state under ~/.local/share/SpecDeck2; no Codex/Claude plugin manager, daemon or .deb dependency is used. Research discovers it read-only (adverge/specdeck.py, GET /api/v3/specdeck/status, Connections card, peerforge/research specdeck) and never spawns MCP or reads spectra on a read. The NMR/SpecDeck papers supply verification/evidence-linking/curation principles, not a bundled chemistry stack: deterministic local verifiers precede adversarial critics, evidence stays tied to exact measurements with explicit ambiguity, and reported benchmark numbers are not claimed locally. Superseded by mem-research-017 after adding the auto-provisioner and warm service."
+
+  - id: mem-research-015
+    title: literature audit keeps quotes deterministic and verdicts explicit
+    category: verification
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-26T00:00:00Z"
+    tags: citations dataset curation provenance entailment verification
+    text: Citation audit and dataset curation run locally under adverge/literature with strict schemas, deterministic quote/location verification, explicit UNVERIFIED/NO_FULLTEXT/INCONCLUSIVE/SKIPPED states, and an optional provider judge that returns only a verdict and coordinates. Evidence quotes come from the indexed source or cell, never from model output; offline/network failure is never reported as a missing reference, and unverifiable dataset rows stay present with named warnings.
+
+  - id: mem-research-001
+    title: run activity starts where the click happened
+    category: ui-ux
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-11T00:00:00Z"
+    tags: run-feedback pipeline composer approve
+    text: Approve and run paints a run-activity strip under the composer from the same 202/status answers, repaints the pipeline in the same tick, and ticks the clock; a 409 run_active names the holding run and offers Follow this run.
+  - id: mem-research-002
+    title: final reader leads with the answer
+    category: ui-ux
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-11T00:00:00Z"
+    tags: final-output report library markdown html
+    text: A text answer wins over an HTML deliverable; the deliverable is a closed disclosure; a synthesis-less Markdown report renders through PFDocStyle.renderBlocks with provenance as small print. The Library reader uses the same renderer.
+  - id: mem-research-003
+    title: a raw pre is not a report reader
+    category: ui-ux
+    confidence: 0.98
+    state: rejected
+    ts: "2026-12-11T00:00:00Z"
+    tags: report markdown pre library final-output
+    text: Rendering a saved report as a monospace pre dump was rejected; it loses headings, lists, tables, and provenance, and it is the state that made the final output look unpolished unless converted to PDF.
+  - id: mem-research-004
+    title: thinking traces never reach the report
+    category: synthesis
+    confidence: 0.98
+    state: accepted
+    ts: "2026-12-11T00:00:00Z"
+    tags: synthesis thinking analysis trace validation report
+    text: Synthesize strips thinking and analysis blocks, fenced thinking blocks, and labelled trace lines before JSON parsing and validation; a reasoning trace is not answer text.
+  - id: mem-research-005
+    title: default bands are run facts, not telemetry
+    category: ui-ux
+    confidence: 0.97
+    state: accepted
+    ts: "2026-12-11T00:00:00Z"
+    tags: metrics vitals pipeline telemetry diagnostics
+    text: Header vitals keep phase, round, records, and refutation; request, cache, and latency detail lives in the closed Run telemetry disclosure; the metrics dashboard is the place for the rest.
+  - id: mem-research-006
+    title: replay reads appended bytes, not the whole log
+    category: performance
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-12T00:00:00Z"
+    tags: runtime events replay polling gui
+    text: snapshot_from_events replays an events.jsonl once per process, then reads only bytes appended since. A replaced or truncated file resets, and a half-written line waits for its newline. Payload semantics are unchanged; a 1.9 MB log costs 0.053 s once, then 0.00005 s per poll.
+  - id: mem-research-007
+    title: one install package beats a smaller split
+    category: packaging
+    confidence: 0.99
+    state: rejected
+    ts: "2026-12-12T00:00:00Z"
+    tags: packaging size dependencies install
+    text: Splitting optional ingestion dependencies into a second package to shrink the supervisor install was rejected. One install package per app is required; size work must keep the single package.
+  - id: mem-research-008
+    title: gzip only the exact Anthropic Messages protocol endpoint
+    category: transport
+    confidence: 0.98
+    state: accepted
+    ts: "2026-12-12T00:00:00Z"
+    tags: chat http compression wire
+    text: A completion body above 16 KB is gzipped only for the https://api.anthropic.com/v1/messages protocol endpoint. A gateway on another host may reject the encoding, so the allowlist is exact host and path, not host alone.
+  - id: mem-research-009
+    title: the installed trust precondition is the deployment act
+    category: security
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-12T00:00:00Z"
+    tags: trust-plane systemd packaging deployment read-only
+    text: A development checkout reports the control plane WRITABLE, which is correct; the read-only property belongs to deployment. Research, coding and job-search installed system units and supervisor's user unit run verify_trust_plane.py --require-read-only under ProtectSystem=strict. Each installed tree prints READ_ONLY, 0 writable, rc=0. Study installs no app unit; its guarded unit is the deploy/ example.
+  - id: mem-research-010
+    title: measure the observed prompts, do not invent a math domain
+    category: evaluation
+    confidence: 0.97
+    state: accepted
+    ts: "2026-12-12T00:00:00Z"
+    tags: routing classifier gold-set vocabulary maths
+    text: The routing gold set grew from 11 to 15 cases by adding the prompts observed in live runs (algebraic proof, Lean theorem, spaced repetition, Python-vs-Lean); the deterministic floor is 15/15 and a test keeps those ids measured. Adding a math domain was rejected as a spec-free routing change; the local model's off-vocabulary answer is demoted to general by the existing closed-vocabulary rule.
+  - id: mem-research-011
+    title: one clause per helper; brand once per surface
+    category: ui-copy
+    confidence: 0.97
+    state: accepted
+    ts: "2026-12-12T00:00:00Z"
+    tags: ui ux copy verbosity labels settings native
+    text: Primary surfaces keep one clause per helper and never repeat the product name or the local-first claim already stated by the header. The full contract stays in the Guide. Applied to research (mode note, sequence hint, four settings tooltips), coding's eight surface notes, job-search's hero, supervisor's trace note and study's native/web landing. Rebuilds kept the version; installed payloads were grepped for the new string and the absence of the old one.
+  - id: mem-research-014
+    title: Rocq4All four-guarantee verification contract
+    category: verification
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-17T00:00:00Z"
+    tags: verification rocq4all specification consistency soundness completeness
+    text: Specification (contract first), consistency (assumptions satisfiable and no False or illegal path), soundness (accepted implies correct), and completeness (correct implies accepted; regression canaries preserve accepted-set) frame deterministic gates around untrusted LLM output; validation owns spec-vs-intent.
+  - id: mem-research-013
+    title: bounded live swarm map and fail-closed declared-not-built routes
+    category: ui-ux
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-17T00:00:00Z"
+    tags: swarm map runs honesty state adoption
+    text: The existing Runs Agents panel hosts a bounded 2D projection of the newest task graph plus runtime events with text fallback and no animation; recent runs are capped and preserve unreadable entries. Stubbed tests/admission/compaction routes must report declared-not-built rather than fabricated success, and branch/calibration ledgers resolve through the state-dir override.
+  - id: mem-research-012
+    title: binding-neutral retrieval routing and explicit matrix seeding
+    category: routing
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-17T00:00:00Z"
+    tags: ac utility harness binding provider config defaults matrix autosim
+    text: Retrieval synthesis, panel, judge, formalise and AutoSim routes resolve through selected mode -> harness mapping -> provider/model with named failures; shipped AutoSim config carries no vendor agent pin and utility controls send utility_modes. Matrix cells are seeded only by explicit operator action, never by importing private provider state into config.

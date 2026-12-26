@@ -1,0 +1,24 @@
+{
+  "schema": "peerforge-specdeck-pins/1",
+  "note": "Pinned optional SpecDeck runtime. The .deb carries only this pin and scripts/specdeck_provision.py; the provision service downloads the pinned archive, Node and scientific runtime into /opt/specdeck. No runtime payload is bundled.",
+  "source": "https://github.com/oxpig/SpecDeck",
+  "commit": "76a63f3b79c0f32a08b5cafc51bd7a3965582c32",
+  "plugin_version": "0.1.0",
+  "license": "BSD-3-Clause",
+  "archive_url": "https://codeload.github.com/oxpig/SpecDeck/tar.gz/76a63f3b79c0f32a08b5cafc51bd7a3965582c32",
+  "archive_sha256": "682e2a09b3e19a108da6304a1b685a707abc01fe2ef0d9371c01573086e9a6be",
+  "plugin_subdir": "plugins/specdeck",
+  "dest": "/opt/specdeck",
+  "skills_dir": "/usr/local/share/agents/skills",
+  "port": 8797,
+  "service": "peerforge-specdeck.service",
+  "provision_service": "peerforge-specdeck-provision.service",
+  "service_user": "peerforge",
+  "state": "/var/lib/peerforge-specdeck",
+  "node_platforms": {
+    "linux-x64": "linux-x64",
+    "linux-arm64": "linux-arm64",
+    "darwin-x64": "darwin-x64",
+    "darwin-arm64": "darwin-arm64"
+  }
+}

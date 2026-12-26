@@ -1,0 +1,18 @@
+[Unit]
+Description=PeerForge research pinned workflow toolchain auto-provisioner
+After=network-online.target
+Wants=network-online.target
+Before=peerforge-adverge-research.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/lib/peerforge/scripts/toolchain_provision.py --install --tools playwright,manim,lean,z3,cvc5
+RemainAfterExit=yes
+TimeoutStartSec=0
+Nice=10
+IOSchedulingClass=idle
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

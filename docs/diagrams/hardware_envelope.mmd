@@ -1,0 +1,7 @@
+flowchart LR
+    A[hardware_recipe_table.json] --> B[hardware_envelope.validate_row]
+    B --> C[present]
+    C --> D[GET /api/v3/connections]
+    D --> E[Connections page]
+    B --> F[tests/test_hardware_envelope.py]
+    E --> G[connection payload test]

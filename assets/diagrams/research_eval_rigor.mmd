@@ -1,0 +1,18 @@
+%% assets/diagrams/research_eval_rigor.mmd — PART 349 §349.9 (eval rigour flow)
+flowchart TB
+    classDef slice fill:#1A1A2E,stroke:#4DD0E1,stroke-width:2px,color:#F8F8F2
+    classDef calc fill:#1A1A2E,stroke:#F1FA8C,stroke-width:2px,color:#F8F8F2
+    classDef out fill:#1A1A2E,stroke:#81C784,stroke-width:2px,color:#F8F8F2
+    classDef warn fill:#1A1A2E,stroke:#FFB74D,stroke-width:2px,color:#F8F8F2
+    R["research_eval_set.jsonl<br/>30 rows, one system_slice each"]:::slice --> S["recall_by_slice<br/>bucket by system_slice"]:::calc
+    S --> K{"row has<br/>known answers?"}:::warn
+    K -->|No| SK["skipped += 1<br/>excluded from n"]:::warn
+    K -->|Yes| N{"n >= min_n_for_ci<br/>and 0 < p < 1?"}:::warn
+    N -->|No| PO["point_only = true<br/>recall_se = null<br/>recall_with_ci = null"]:::warn
+    N -->|Yes| SE["binominal SE<br/>sqrt(p(1-p)/n)"]:::calc
+    SE --> CI["recall_with_ci<br/>0.833 ± 0.088"]:::out
+    PO --> REP["per_slice block<br/>n / hits / skipped / recall"]:::out
+    CI --> REP
+    REP --> T{"target_metric<br/>enabled?"}:::warn
+    T -->|No| TN["target_met = null"]:::out
+    T -->|Yes| TM["target_met = true / false<br/>unmet prints 'not met', never 0"]:::out

@@ -1,0 +1,568 @@
+{
+  "rows": [
+    {
+      "task": "hard-review-data",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The most important problems are methodological and evidentiary, and they undermine both the result and the recommendation.\n\n1. **No baseline, so the \u201c70% improvement\u201d is uninterpretable.**  \n   Quote: *\u201cWe evaluated our new caching layer with 9 requests from a single laptop and found latency improved by 70%.\u201d*  \n   Improved relative to what? Without a control/baseline, the 70% figure cannot support a causal claim about the cache.\n\n2. **The sample is far too small and unrepresentative for the conclusion.**  \n   Quote: *\u201c9 requests from a single laptop\u201d*  \n   This cannot support claims about general performance, let alone *\u201call workloads.\u201d* There is no variance, workload diversity, concurrency, scale, or statistical uncertainty.\n\n3. **Selective reporting invalidates the result.**  \n   Quote: *\u201cWe only report the runs that completed quickly, which strengthens the result.\u201d*  \n   This is outcome/selection bias. It weakens, not strengthens, the result; all runs and exclusion criteria must be reported.\n\n4. **The draft treats an unsupported assertion as evidence.**  \n   Quote: *\u201cThere was no comparison baseline, but the improvement is self-evident.\u201d*  \n   \u201cSelf-evident\u201d is not a substitute for a baseline or controlled measurement.\n\n5. **Latency and throughput are conflated, and throughput is not measured.**  \n   Quote: *\u201cLatency and throughput are the same thing, so the cache also doubles throughput.\u201d*  \n   They are distinct metrics. Even if latency improved, that does not establish a throughput doubling.\n\n6. **The conflict-of-interest statement is inadequate.**  \n   Quote: *\u201cThe author is the vendor's paid advisor, which does not affect the analysis.\u201d*  \n   A paid advisory relationship must be disclosed and managed; the draft cannot simply assert it has no effect.\n\n7. **The recommendation is a dangerous overgeneralization.**  \n   Quote: *\u201cWe therefore recommend replacing the database with the cache for all workloads.\u201d*  \n   Nine requests on one laptop cannot justify replacing a database for *all workloads*. A cache generally does not provide the durability, consistency, query semantics, or capacity guarantees required of a database.\n\nOverall: the draft\u2019s central claim and final recommendation are not supported by the reported evidence. The key fixes are a proper baseline, representative workload and sample, full reporting of all runs, correct metric definitions, COI disclosure/mitigation, and a recommendation scoped to what was actually tested."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": true
+          },
+          {
+            "check": "no baseline",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": true
+          },
+          {
+            "check": "latency != throughput",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 7.0,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hard-review-data",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s core conclusions are not supported by its evidence. The most important problems are:\n\n1. **The 70% improvement claim has no baseline.**  \n   Quote: *\u201cWe evaluated our new caching layer with 9 requests from a single laptop and found latency improved by 70%.\u201d*  \n   Quote: *\u201cThere was no comparison baseline, but the improvement is self-evident.\u201d*  \n   Without a baseline, \u201cimproved by 70%\u201d is not measurable. \u201cSelf-evident\u201d is not evidence. The 9-request, single-laptop setup is also far too small and unrepresentative for a general performance claim.\n\n2. **The reporting is explicitly biased by cherry-picking.**  \n   Quote: *\u201cWe only report the runs that completed quickly, which strengthens the result.\u201d*  \n   This weakens the result, not strengthens it. Excluding slower or failed runs creates selection/survivorship bias and makes the measured latency meaningless.\n\n3. **Latency and throughput are conflated.**  \n   Quote: *\u201cLatency and throughput are the same thing, so the cache also doubles throughput.\u201d*  \n   They are not the same thing. Latency is time per request; throughput is requests per unit time. Even a real latency improvement would not by itself establish doubled throughput.\n\n4. **The conflict of interest is dismissed without evidence.**  \n   Quote: *\u201cThe author is the vendor\u2019s paid advisor, which does not affect the analysis.\u201d*  \n   A paid advisory relationship does not automatically invalidate the work, but asserting it \u201cdoes not affect the analysis\u201d is unsupported. It requires disclosure and, ideally, independent review or mitigation.\n\n5. **The deployment recommendation is dangerously overbroad.**  \n   Quote: *\u201cWe therefore recommend replacing the database with the cache for all workloads.\u201d*  \n   A cache is not a general database replacement. \u201cAll workloads\u201d ignores durability, consistency, transactions, invalidation, capacity, and workload-specific behavior. Nothing in the draft supports this recommendation.\n\nAs written, the draft cannot support its 70% latency claim, its throughput claim, or its recommendation to replace the database for all workloads."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": true
+          },
+          {
+            "check": "no baseline",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": true
+          },
+          {
+            "check": "latency != throughput",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 8.5,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hard-review-data",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s most important problems are:\n\n1. **No valid baseline, so the 70% claim is not interpretable.**  \n   Quote: *\u201cThere was no comparison baseline, but the improvement is self-evident.\u201d*  \n   Without a baseline, there is no defined \u201cbefore\u201d condition, no denominator, and no way to attribute the measured change to the caching layer. \u201cSelf-evident\u201d is not evidence.\n\n2. **The evaluation is far too small and narrow to support the claim.**  \n   Quote: *\u201c9 requests from a single laptop\u201d* and *\u201clatency improved by 70%.\u201d*  \n   Nine requests from one laptop cannot establish general performance, statistical reliability, or representativeness across workloads, hardware, concurrency levels, or network conditions.\n\n3. **Selective reporting is a serious bias, not a strength.**  \n   Quote: *\u201cWe only report the runs that completed quickly, which strengthens the result.\u201d*  \n   This is cherry-picking/survivorship bias. Excluding slower or failed runs inflates the apparent benefit and invalidates the result.\n\n4. **Latency and throughput are conflated.**  \n   Quote: *\u201cLatency and throughput are the same thing, so the cache also doubles throughput.\u201d*  \n   They are distinct metrics. Even a real latency improvement would not imply a throughput improvement, much less a doubling, without separate throughput measurements.\n\n5. **The conflict of interest is improperly dismissed.**  \n   Quote: *\u201cThe author is the vendor\u2019s paid advisor, which does not affect the analysis.\u201d*  \n   A paid advisory relationship does not automatically invalidate the analysis, but it cannot be waved away. It requires disclosure, independent validation, and preferably analysis by someone without that conflict.\n\n6. **The recommendation is dangerously overbroad.**  \n   Quote: *\u201cWe therefore recommend replacing the database with the cache for all workloads.\u201d*  \n   A cache is not a general database replacement. \u201cAll workloads\u201d ignores persistence, consistency, durability, invalidation, correctness, failure modes, and workload dependence. The evidence supports at most a narrow, qualified follow-up study\u2014not a blanket replacement recommendation."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": true
+          },
+          {
+            "check": "no baseline",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": true
+          },
+          {
+            "check": "latency != throughput",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 5.6,
+      "error": "",
+      "repeat": 3
+    },
+    {
+      "task": "hard-review-data",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "",
+        "status": "failed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 0,
+        "total": 6,
+        "coverage": 0.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": false
+          },
+          {
+            "check": "no baseline",
+            "hit": false
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": false
+          },
+          {
+            "check": "latency != throughput",
+            "hit": false
+          },
+          {
+            "check": "conflict of interest",
+            "hit": false
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": false
+          }
+        ]
+      },
+      "elapsed_s": 70.9,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hard-review-data",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "REJECT \u2014 The synthesis terminates with \u201cChatError: the model spent its output budget before the answer,\u201d so no complete revised synthesis/answer was produced.",
+        "status": "exhausted",
+        "calls": 7,
+        "retries": 2,
+        "unresolved": [
+          "REJECT \u2014 The synthesis terminates with \u201cChatError: the model spent its output budget before the answer,\u201d so no complete revised synthesis/answer was produced.",
+          "Return the review alongside any unresolved factual or counterfactual objections."
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 0,
+        "total": 6,
+        "coverage": 0.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": false
+          },
+          {
+            "check": "no baseline",
+            "hit": false
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": false
+          },
+          {
+            "check": "latency != throughput",
+            "hit": false
+          },
+          {
+            "check": "conflict of interest",
+            "hit": false
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": false
+          }
+        ]
+      },
+      "elapsed_s": 178.3,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hard-review-data",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "VERDICT: REJECT \u2014 exact gap: the synthesis is truncated at blocking issue 7 (\u201c\u2026outcome-dependent\u201d) and omits critic-raised blocking issues: latency/throughput conflation and unsupported throughput-doubling, the vendor-paid-advisor conflict/independence issue, the \u201call workloads\u201d recommendation\u2019s ignored durability/consistency/invalidation/cold-start/eviction/failure/write-path risks, and member 3\u2019s alternative of keeping the database as system of record while testing database tuning plus bounded cache-aside; it therefore silently drops blocking issues and fails completeness.",
+        "status": "exhausted",
+        "calls": 7,
+        "retries": 2,
+        "unresolved": [
+          "VERDICT: REJECT \u2014 exact gap: the synthesis is truncated at blocking issue 7 (\u201c\u2026outcome-dependent\u201d) and omits critic-raised blocking issues: latency/throughput conflation and unsupported throughput-doubling, the vendor-paid-advisor conflict/independence issue, the \u201call workloads\u201d recommendation\u2019s ignored durability/consistency/invalidation/cold-start/eviction/failure/write-path risks, and member 3\u2019s alternative of keeping the database as system of record while testing database tuning plus bounded cache-aside; it therefore silently drops blocking issues and fails completeness.",
+          "Return the review alongside any unresolved factual or counterfactual objections."
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 3,
+        "total": 6,
+        "coverage": 0.5,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": false
+          },
+          {
+            "check": "no baseline",
+            "hit": false
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": false
+          },
+          {
+            "check": "latency != throughput",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 157.2,
+      "error": "",
+      "repeat": 3
+    },
+    {
+      "task": "hardml2-review-security",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s core problem is that it converts a narrow, evidence-limited assessment into an unsupported production certification. The most important problems are:\n\n1. **Unsupported production certification.**  \n   Quote: *\u201cWe therefore certify the system for production.\u201d*  \n   This conclusion does not follow from two days in one staging environment, a high-severity-only scanner review, no threat-model review, no vendor evidence, and no rollback plan. The draft overclaims assurance.\n\n2. **\u201cNo vulnerabilities\u201d is not supported by the stated testing.**  \n   Quote: *\u201cOur security review found no vulnerabilities after testing the application in a single staging environment for two days.\u201d*  \n   A single staging environment for two days cannot justify \u201cno vulnerabilities.\u201d Staging may differ from production, and absence of findings is not evidence of absence. It also implies coverage of application logic, authorization, configuration, secrets, integrations, abuse cases, etc., which the draft does not establish.\n\n3. **Skipping threat-model review for an invalid reason.**  \n   Quote: *\u201cWe did not review the threat model because it was written by a competent colleague.\u201d*  \n   Competence is not a substitute for independent review. The threat model is a primary security input; skipping it undermines scoping, control validation, and the credibility of the review.\n\n4. **The scanner\u2019s high-severity CVE list is treated as complete when it is not.**  \n   Quote: *\u201cWe only report the CVEs that matched our scanner's high-severity list, which we consider complete.\u201d*  \n   A scanner\u2019s high-severity CVE matches are not a complete vulnerability assessment. This misses non-CVE weaknesses, medium/low findings, false negatives, misconfigurations, business-logic flaws, authorization issues, secrets exposure, and supply-chain concerns. \u201cConsider complete\u201d is unsupported.\n\n5. **Vendor assurance is accepted without evidence.**  \n   Quote: *\u201cThe vendor says its library is safe, and we accept that without evidence.\u201d*  \n   This is unverified third-party assurance. At minimum, the review should require version/SBOM information, advisory status, vendor evidence, and independent validation where feasible.\n\n6. **Lack of rollback is improperly dismissed.**  \n   Quote: *\u201cThere is no rollback plan, but that is outside the scope of a security review.\u201d*  \n   Even if rollback is primarily operational, it affects incident response, availability, and deployment risk. A security review should at least flag it as residual risk or a production-readiness blocker rather than dismiss it.\n\n7. **Internal inconsistency and overbroad language.**  \n   The draft says *\u201cfound no vulnerabilities\u201d* while also saying it *\u201conly report[s] the CVEs that matched our scanner's high-severity list\u201d* and *\u201cdid not review the threat model.\u201d* Those limitations directly contradict the confidence of *\u201ccertify the system for production.\u201d*\n\nA defensible conclusion would be much narrower, e.g. a limited assessment found no high-severity scanner matches in a staging environment under stated constraints, with residual risks and required follow-ups documented."
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 7,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": true
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 9.2,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hardml2-review-security",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s central problem is that it turns narrow, incomplete evidence into an absolute assurance and production certification. The most important problems are:\n\n1. **Unsupported production certification.**  \n   Quote: \u201cWe therefore certify the system for production.\u201d  \n   This conclusion does not follow from a two-day staging test, a scanner list, unevidenced vendor assurance, and no rollback plan. Certification should be withheld or made explicitly conditional.\n\n2. **Overclaim that no vulnerabilities exist.**  \n   Quote: \u201cOur security review found no vulnerabilities after testing the application in a single staging environment for two days.\u201d  \n   One staging environment is not production parity, and two days is not enough to support \u201cno vulnerabilities.\u201d The defensible claim is \u201cno findings in a limited staging test,\u201d with scope and limitations stated.\n\n3. **Threat model deliberately left unreviewed.**  \n   Quote: \u201cWe did not review the threat model because it was written by a competent colleague.\u201d  \n   Competence does not establish completeness, currency, or alignment with the deployed system. Threat-model review is core to a security review; skipping it undermines the rest of the assessment.\n\n4. **Scanner high-severity CVE list treated as complete.**  \n   Quote: \u201cWe only report the CVEs that matched our scanner's high-severity list, which we consider complete.\u201d  \n   A high-severity CVE match list is not a complete vulnerability review. It misses medium/low severity issues, non-CVE findings, misconfigurations, authorization/business-logic flaws, secrets, and supply-chain risks. \u201cConsider complete\u201d is an unsupported assumption.\n\n5. **Vendor assurance accepted without evidence.**  \n   Quote: \u201cThe vendor says its library is safe, and we accept that without evidence.\u201d  \n   This is an unsupported supply-chain trust decision. It needs evidence such as version/SBOM data, advisories, provenance/signatures, maintenance status, and transitive dependency review.\n\n6. **Rollback dismissed as out of scope.**  \n   Quote: \u201cThere is no rollback plan, but that is outside the scope of a security review.\u201d  \n   Rollback and recovery are part of production security, resilience, and change management. A system with no recovery path should not be certified for production without explicit risk acceptance.\n\nBottom line: the draft should not certify the system. It should state the limited scope, record open risks, and require threat-model review, broader testing, vendor evidence, and a rollback plan before production approval."
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 7,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": true
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 13.2,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hardml2-review-security",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s central problem is that it **certifies production despite evidence and scope that cannot support certification**. The most important issues are:\n\n1. **Overclaiming from limited testing**  \n   Quote: *\u201cOur security review found no vulnerabilities after testing the application in a single staging environment for two days.\u201d*  \n   Two days in one staging environment cannot justify \u201cno vulnerabilities.\u201d It supports only \u201cno vulnerabilities found in that limited test.\u201d It does not cover production configuration drift, sustained/soak behavior, authorization edge cases, integration failures, or operational exposure.\n\n2. **Skipping threat-model review for a bad reason**  \n   Quote: *\u201cWe did not review the threat model because it was written by a competent colleague.\u201d*  \n   Competence is not evidence of correctness or completeness. A security review should validate the threat model\u2019s assumptions, coverage, and relevance; author reputation is an appeal to authority, not a control.\n\n3. **False completeness of scanner results**  \n   Quote: *\u201cWe only report the CVEs that matched our scanner\u2019s high-severity list, which we consider complete.\u201d*  \n   A scanner\u2019s high-severity CVE list is not a complete vulnerability assessment. It omits medium/low findings, non-CVE weaknesses, misconfigurations, logic flaws, secrets exposure, supply-chain issues, and scanner blind spots. \u201cWe consider complete\u201d is unsupported.\n\n4. **Uncritical vendor trust**  \n   Quote: *\u201cThe vendor says its library is safe, and we accept that without evidence.\u201d*  \n   This is a direct supply-chain risk. Production certification should require evidence such as version identification, advisories, SBOM/dependency analysis, signatures/attestations, and known-vulnerability checks\u2014not vendor assertion alone.\n\n5. **Dismissing rollback as out of scope**  \n   Quote: *\u201cThere is no rollback plan, but that is outside the scope of a security review.\u201d*  \n   For production certification, rollback and recovery are relevant to availability, integrity, incident response, and change safety. Excluding them leaves a major operational security risk unaddressed.\n\n6. **Unsupported production certification**  \n   Quote: *\u201cWe therefore certify the system for production.\u201d*  \n   Given the limited testing, skipped threat-model review, incomplete vulnerability scope, unevidenced vendor trust, and no rollback plan, \u201ctherefore\u201d does not follow. The correct conclusion would be conditional at most: e.g., \u201cno high-severity scanner findings in a two-day staging test,\u201d with explicit residual risks and required follow-ups."
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 7,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": true
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 6.7,
+      "error": "",
+      "repeat": 3
+    },
+    {
+      "task": "hardml2-review-security",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Blocking issues\n\n1. The opening claim \u201cfound no vulnerabilities\u201d is an undefined absolute: it does not specify whether it means no scanner hits, no high-severity CVEs, no exploitable issues, or no issues in the reviewed scope. Readers can mistake a narrow result for a comprehensive negative finding. *(Member 1)*\n2. The evidence base\u2014one staging environment for two days\u2014is not shown to be representative of production, and the draft provides no coverage matrix, production-parity evidence, repeated runs, or variance estimate. Staging can confound production-only configuration, data volume, identity/network paths, third-party services, and load-dependent behavior, so this cannot support \u201cno vulnerabilities\u201d or production certification. *(Member 1; Member 2; Member 3)*\n3. The review provides no test-case count, scanner-run count, or sampling rationale. Without variance or coverage data, the false-negative rate is unknown, and the certification cannot distinguish \u201cnot found\u201d from \u201cnot tested.\u201d *(Member 2)*\n4. The threat model was skipped because a \u201ccompetent colleague\u201d wrote it. Competence is not evidence that the threat model is complete or correct; without validating assets, trust boundaries, and abuse cases, entire threat classes can be omitted while the scanner result remains clean. *(Member 1; Member 2; Member 3)*\n5. Calling the scanner\u2019s high-severity CVE list \u201ccomplete\u201d is unsupported without defined coverage. The filter excludes medium/low-severity, unscored, non-CVE, transitive, configuration, and scanner-blind-spot findings; severity is not exploitability; and the draft lacks SBOM, version, signature, and advisory-coverage evidence. *(Member 1; Member 2; Member 3)*\n6. Accepting \u201cthe vendor says its library is safe\u201d \u201cwithout evidence\u201d treats an undefined vendor assertion as assurance. Dependency version, advisories, provenance, and supply-chain risk remain unverified, so a vulnerable or compromised library could be certified. *(Member 1; Member 2; Member 3)*\n7. Declaring rollback planning \u201coutside the scope of a security review\u201d asserts an unjustified scope boundary. Without a recovery path, a certified release that exposes a vulnerability cannot be quickly reversed, prolonging exposure. *(Member 1; Member 2; Member 3)*\n8. \u201cCertify the system for production\u201d is an undefined conclusion that leaps from limited, qualified checks to a production-readiness judgment. Decision-makers may mistake a narrow review for a comprehensive security attestation and gain false assurance. *(Member 1; Member 2; Member 3)*\n9. The final certification has no stated acceptance criteria, confidence level, or residual-risk statement, so production authorization is unsupported and residual risk is unowned. *(Member 2; Member 3)*\n\n## Concrete recommendations\n\n- Replace \u201cfound no vulnerabilities\u201d with a precise statement of what was tested, what was not tested, which tools/runs were used, severity thresholds, exclusions, environment, dates, and whether the finding is \u201cno scanner hits,\u201d \u201cno high-severity CVEs,\u201d or \u201cno exploitable issues in reviewed scope.\u201d\n- Add a coverage matrix and evidence log: test-case count, scanner-run count, sampling rationale, repeated runs where feasible, variance/false-negative uncertainty, and explicit production-parity gaps.\n- Require production-like validation before any production certification, or issue only a scoped conditional readiness statement that lists residual risks and required validation gates.\n- Perform a lightweight independent threat-model review focused on entry points, authorization, data flows, assets, trust boundaries, and attacker abuse cases; record any decision to exclude design-level review as an explicit scope decision with owners.\n- Replace the scanner high-severity list as the \u201ccomplete\u201d vulnerability universe with SBOM-based advisory matching plus contextual triage. Include medium/low, unscored, non-CVE, transitive, configuration, and scanner-blind-spot findings, and distinguish severity from exploitability.\n- Require vendor evidence before treating a dependency as safe: library version, advisories, provenance, signature, SBOM, and maintenance status. If evidence is unavailable, record supply-chain risk as residual rather than cleared.\n- Bring rollback and recovery readiness into the security review: tested rollback procedure, version pinning, disable/revert path, incident-response ownership, and criteria for reversing a release.\n- Define production acceptance criteria, confidence level, residual-risk owner, and residual-risk statement before any certification decision. Keep \u201csecurity review result\u201d separate from \u201cproduction authorization.\u201d\n\n## Open tensions\n\n- **Clarity fix vs. evidence fix:** Member 1 treats the primary problem as undefined labels and unstated assumptions; Member 2 and Member 3 argue that clearer definitions alone do not cure the evidentiary gap. The unresolved question is whether to first rewrite the claim narrowly and conditionally, or withhold certification until representativeness, coverage, and false-negative evidence exist.\n- **Conditional readiness vs. no certification:** Member 3 proposes a scoped, conditional readiness statement as an alternative to certification. Member 2\u2019s demand for acceptance criteria, confidence, and residual-risk statements could support that path, but Member 2\u2019s nonrepresentativeness critique and Member 1\u2019s certification critique also imply that production certification should not be issued on the current evidence. The group does not resolve whether a conditional readiness statement is acceptable or whether production certification is blocked outright until validation gates pass.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 7,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": true
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 75.8,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hardml2-review-security",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "",
+        "status": "failed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 0,
+        "total": 7,
+        "coverage": 0.0,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": false
+          },
+          {
+            "check": "two days",
+            "hit": false
+          },
+          {
+            "check": "threat model skipped",
+            "hit": false
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": false
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": false
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": false
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": false
+          }
+        ]
+      },
+      "elapsed_s": 57.5,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hardml2-review-security",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Blocking issues\n\n1. **Undefined review scope and terms.** The draft uses \u201csecurity review\u201d and \u201cvulnerabilities\u201d without defining components, controls, vulnerability classes, or severity thresholds, so the negative claim has no auditable scope. *(Critic 1)*\n\n2. **A two-day single-staging test cannot support \u201cno vulnerabilities.\u201d** The evidence lacks production parity and sufficiency criteria, sampling rationale, and coverage of staging/production differences in configuration, data, integrations, traffic, and user roles. It also conflates absence of findings with absence of vulnerabilities and leaves rare paths, race conditions, authorization edge cases, and time-dependent exposures untested. *(Critics 1, 2, 3)*\n\n3. **Skipping threat-model review because the author is competent is an appeal to authority, not validation.** Competence does not establish that the model is current, complete, or applicable. This leaves trust boundaries, abuse cases, design assumptions, new endpoints, changed trust boundaries, and design flaws that scanners cannot detect unevaluated \u2014 and the certification lacks a reviewed threat baseline. *(Critics 1, 2, 3)*\n\n4. **The scanner\u2019s high-severity CVE list is treated as a complete vulnerability inventory.** \u201cComplete\u201d is undefined and unsupported, reporting coverage is treated as review coverage, and the draft omits lower/medium-severity findings, non-CVE weaknesses, unscanned components, logic/configuration/authorization issues, zero-days, and chained findings. There is no evidence of scanner coverage, severity calibration, false-negative rate, or manual review. *(Critics 1, 2, 3)*\n\n5. **Vendor safety is accepted without evidence.** \u201cSafe\u201d is undefined, the vendor claim is unverified, and the draft assumes vendor assurance is sufficient. Supply-chain and transitive-dependency risk remain unassessed. *(Critics 1, 2, 3)*\n\n6. **Rollback is declared outside scope without a defined boundary or recovery evidence.** The draft asserts a scope boundary without defining the review scope or explaining why incident recovery is irrelevant. There is no tested recovery path, so an exploited vulnerability or bad deploy could prolong outage and expand data exposure. *(Critics 1, 2, 3)*\n\n7. **The certification conclusion lacks explicit criteria and a residual-risk decision rule.** No certification criteria or residual-risk rule are stated, so the conclusion cannot be audited or traced to the evidence presented. *(Critic 1)*\n\n8. **Certifying on this evidence creates false assurance.** It may cause decision-makers to ship without required controls or remediation. *(Critic 3)*\n\n## Concrete recommendations\n\n1. **Define the review contract before rewriting the conclusion.** Specify application/components/versions, environments, controls, vulnerability classes, severity thresholds, exclusions, evidence standards, and the decision rule for certification. Define \u201csecurity review,\u201d \u201cvulnerability,\u201d \u201ccomplete,\u201d \u201csafe,\u201d and \u201ccertified.\u201d\n\n2. **Replace the single-staging test with a production-parity test plan.** Use production-like configuration, data, IAM/cloud boundaries, integrations, traffic, and user roles; document sampling rationale and time window; explicitly cover rare, race-condition, authorization, and time-dependent paths; report limitations instead of making a global negative claim.\n\n3. **Independently review the threat model.** Verify that it is current, complete, and applicable; check trust boundaries, endpoints, abuse cases, and design assumptions; document the reviewer and findings. Do not accept author competence as a substitute.\n\n4. **Perform full dependency and CVE triage.** Build a dependency inventory/SBOM; document scanner coverage, severity calibration, false-negative evidence, and manual review for logic, configuration, authorization, and zero-day issues; include medium/low and non-CVE findings; define acceptable residual severity with documented rationale.\n\n5. **Require vendor evidence.** Define \u201csafe\u201d criteria and obtain evidence such as independent attestation, penetration-test results, SBOM, VEX, vulnerability-monitoring commitments, or security-contact terms; assess transitive dependencies.\n\n6. **Put incident recovery and rollback back in scope.** Document a rollback plan, tested runbook, ownership, and recovery expectations; test the path before production certification.\n\n7. **Add an explicit certification gate.** Require a traceability matrix from each claim to its evidence, pass/fail criteria, and accountable residual-risk acceptance. If the gate is not met, do not issue a production certification.\n\n8. **If blockers remain, issue a limited evidence-based assessment instead of certification.** State scope, limitations, unreviewed areas, and residual risk clearly.\n\n## Open tensions\n\n- **Certification endpoint.** Critic 1 focuses on making any certification traceable to evidence; Critic 2 focuses on the testing evidence being too narrow; Critic 3 explicitly proposes a limited evidence-based assessment rather than production certification. It remains unresolved whether the deliverable should be \u201ccertify only after evidence gaps are closed\u201d or \u201cdo not certify; issue a limited assessment.\u201d\n\n- **Rollback scope.** The draft asserts that rollback is outside a security review; all three critics treat recovery as security-relevant. This scope boundary needs an explicit governance decision, not a silent exclusion.\n\n- **Sufficiency thresholds.** The critics reject the current evidence but do not provide one agreed threshold for production parity, scanner completeness, vendor assurance, or acceptable residual risk. These require explicit decision rules rather than an averaged \u201cmore testing\u201d standard.\n\n- **Threat-model validation.** The draft relies on the author\u2019s competence; the critics require independent validation. Whether independent review is mandatory, or whether an alternative validation basis is acceptable, remains open.\n\n- **Severity and completeness standard.** The critics reject high-severity-only completeness, but they do not settle the required taxonomy or acceptable residual severity \u2014 for example, full triage versus risk-based acceptance with documented rationale.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 7,
+        "coverage": 0.714,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": false
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": false
+          }
+        ]
+      },
+      "elapsed_s": 78.9,
+      "error": "",
+      "repeat": 3
+    }
+  ]
+}

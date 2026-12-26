@@ -1,0 +1,35 @@
+assets/diagrams/research_microarch.txt — PART 349 §349.9 (ASCII twin)
+
+  module path
+      |
+      v
+  resolves under adverge/retrieval/ ? -- no --> skipped: outside_scope
+      | yes
+      v
+  n_calls >= 100,000 ? -- no --> skipped: too_few_calls
+      | yes
+      v
+  perf --version ? -- no --> skipped: perf_not_available
+      | yes
+      v
+  event for this architecture ? -- no --> skipped: no_platform_event
+      | yes
+      v
+  perf stat -e ld_blocks.store_forward   (x86)
+            -e ld_blocks_partial         (ARM)
+            <module> --bench --calls N
+      |
+      v
+  counter printed ? -- no --> skipped: no_counter
+      | yes
+      v
+  failures_per_million_calls   platform_relative: true
+      |
+      v
+  within budget_failures_per_million_calls ?
+      | yes                     | no
+      v                         v
+  met: true                  met: false
+
+  any skipped reason  ->  met: null  (the budget was not checked, which is
+                                      neither passing nor failing)

@@ -1,0 +1,44 @@
+prompt_routing — domain, intent, and the medical-evidence gate (ASCII twin, 2026-12-08)
+
+  operator question
+        |
+        v
+  deterministic floor: keywords -> domain + source types
+        |
+        v
+  local classifier available? -- yes --> bounded JSON answer
+        |                                 (domain, senses, confidence)
+        +---------------- no ----------------+
+                                             |
+                                             v
+                    two DISTINCT sense labels in 2+ domains?
+                          |                       |
+                         yes                      no
+                          |                       |
+                    coverage: all           coverage: focused
+                    (discovery widened)     (one domain's sources)
+                          |                       |
+                          +-----------+-----------+
+                                      |
+                                      v
+                 positive medical evidence in the QUESTION?
+                     |                              |
+                    no                             yes
+                     |                              |
+          medical family WITHHELD          medical family kept
+     (biomedical/trials/regulatory)        only when the wording
+                                           supports it
+                     |                              |
+                     +--------------+---------------+
+                                    |
+                                    v
+              search brief: intent · entities · optimised query
+                                    |
+                                    v
+              tool portfolio + probe controller (available only)
+                                    |
+                                    v
+              first retrieval round — the brief's query leads
+
+  The rule this diagram exists for: ambiguity widens discovery, never medicine.
+  "summary of the Garou versus Saitama fight" must not search PubMed.

@@ -1,0 +1,2588 @@
+{
+  "features": [
+    {
+      "detail": "h_admission_status",
+      "feature_id": "api.get.api.v3.admission.status",
+      "kind": "api",
+      "name": "GET /api/v3/admission/status",
+      "source": "gui/backend/main.py:429",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_agent_plan_get",
+      "feature_id": "api.get.api.v3.agent.plan",
+      "kind": "api",
+      "name": "GET /api/v3/agent-plan",
+      "source": "gui/backend/agent_plan_routes.py:224",
+      "surface": "api",
+      "tests": [
+        "tests/test_agent_plan.py"
+      ]
+    },
+    {
+      "detail": "h_agents_status",
+      "feature_id": "api.get.api.v3.agents.status",
+      "kind": "api",
+      "name": "GET /api/v3/agents/status",
+      "source": "gui/backend/agents_routes.py:42",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_architecture_status",
+      "feature_id": "api.get.api.v3.architecture.status",
+      "kind": "api",
+      "name": "GET /api/v3/architecture/status",
+      "source": "gui/backend/main.py:551",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_agent",
+      "feature_id": "api.get.api.v3.autosim.agent",
+      "kind": "api",
+      "name": "GET /api/v3/autosim/agent",
+      "source": "gui/backend/autosim_routes.py:214",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_status",
+      "feature_id": "api.get.api.v3.autosim.status",
+      "kind": "api",
+      "name": "GET /api/v3/autosim/status",
+      "source": "gui/backend/autosim_routes.py:94",
+      "surface": "api",
+      "tests": [
+        "tests/test_autosim_routes.py"
+      ]
+    },
+    {
+      "detail": "h_calibration_report",
+      "feature_id": "api.get.api.v3.calibration.report",
+      "kind": "api",
+      "name": "GET /api/v3/calibration/report",
+      "source": "gui/backend/main.py:575",
+      "surface": "api",
+      "tests": [
+        "tests/test_part294_295_sync_cleanup.py"
+      ]
+    },
+    {
+      "detail": "h_chaos",
+      "feature_id": "api.get.api.v3.chaos.status",
+      "kind": "api",
+      "name": "GET /api/v3/chaos/status",
+      "source": "gui/backend/main.py:291",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_collab",
+      "feature_id": "api.get.api.v3.collab.status",
+      "kind": "api",
+      "name": "GET /api/v3/collab/status",
+      "source": "gui/backend/main.py:129",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_compaction_status",
+      "feature_id": "api.get.api.v3.compaction.status",
+      "kind": "api",
+      "name": "GET /api/v3/compaction/status",
+      "source": "gui/backend/main.py:435",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_connections",
+      "feature_id": "api.get.api.v3.connections",
+      "kind": "api",
+      "name": "GET /api/v3/connections",
+      "source": "gui/backend/connections_routes.py:303",
+      "surface": "api",
+      "tests": [
+        "tests/test_connections_routes.py"
+      ]
+    },
+    {
+      "detail": "h_deployment",
+      "feature_id": "api.get.api.v3.deployment.status",
+      "kind": "api",
+      "name": "GET /api/v3/deployment/status",
+      "source": "gui/backend/main.py:378",
+      "surface": "api",
+      "tests": [
+        "tests/test_deploy_recipe.py",
+        "tests/test_part495_launcher_spec.py"
+      ]
+    },
+    {
+      "detail": "h_distributed",
+      "feature_id": "api.get.api.v3.distributed.status",
+      "kind": "api",
+      "name": "GET /api/v3/distributed/status",
+      "source": "gui/backend/main.py:256",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_docs",
+      "feature_id": "api.get.api.v3.docs.status",
+      "kind": "api",
+      "name": "GET /api/v3/docs/status",
+      "source": "gui/backend/main.py:314",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_dx",
+      "feature_id": "api.get.api.v3.dx.status",
+      "kind": "api",
+      "name": "GET /api/v3/dx/status",
+      "source": "gui/backend/main.py:280",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_identity",
+      "feature_id": "api.get.api.v3.identity",
+      "kind": "api",
+      "name": "GET /api/v3/identity",
+      "source": "gui/backend/main.py:878",
+      "surface": "api",
+      "tests": [
+        "tests/test_part358_vitals.py"
+      ]
+    },
+    {
+      "detail": "h_integrity_status",
+      "feature_id": "api.get.api.v3.integrity.status",
+      "kind": "api",
+      "name": "GET /api/v3/integrity/status",
+      "source": "gui/backend/main.py:442",
+      "surface": "api",
+      "tests": [
+        "tests/test_part413_harness_trust.py"
+      ]
+    },
+    {
+      "detail": "h_lessons_stats",
+      "feature_id": "api.get.api.v3.lessons.stats",
+      "kind": "api",
+      "name": "GET /api/v3/lessons/stats",
+      "source": "gui/backend/main.py:583",
+      "surface": "api",
+      "tests": [
+        "tests/test_part294_295_sync_cleanup.py"
+      ]
+    },
+    {
+      "detail": "h_citations_list",
+      "feature_id": "api.get.api.v3.literature.citations.list",
+      "kind": "api",
+      "name": "GET /api/v3/literature/citations/list",
+      "source": "gui/backend/literature_routes.py:118",
+      "surface": "api",
+      "tests": [
+        "tests/test_literature_routes.py"
+      ]
+    },
+    {
+      "detail": "h_datasets_list",
+      "feature_id": "api.get.api.v3.literature.datasets.list",
+      "kind": "api",
+      "name": "GET /api/v3/literature/datasets/list",
+      "source": "gui/backend/literature_routes.py:167",
+      "surface": "api",
+      "tests": [
+        "tests/test_literature_routes.py"
+      ]
+    },
+    {
+      "detail": "h_literature_status",
+      "feature_id": "api.get.api.v3.literature.status",
+      "kind": "api",
+      "name": "GET /api/v3/literature/status",
+      "source": "gui/backend/literature_routes.py:76",
+      "surface": "api",
+      "tests": [
+        "tests/test_literature_routes.py"
+      ]
+    },
+    {
+      "detail": "h_models",
+      "feature_id": "api.get.api.v3.models",
+      "kind": "api",
+      "name": "GET /api/v3/models",
+      "source": "gui/backend/connections_routes.py:166",
+      "surface": "api",
+      "tests": [
+        "tests/test_connections_routes.py"
+      ]
+    },
+    {
+      "detail": "h_observability",
+      "feature_id": "api.get.api.v3.observability.status",
+      "kind": "api",
+      "name": "GET /api/v3/observability/status",
+      "source": "gui/backend/main.py:75",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_part336_packaging.py"
+      ]
+    },
+    {
+      "detail": "h_part311_budget",
+      "feature_id": "api.get.api.v3.part311.budget",
+      "kind": "api",
+      "name": "GET /api/v3/part311/budget",
+      "source": "gui/backend/main.py:633",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_part311_integration.py"
+      ]
+    },
+    {
+      "detail": "h_part311_status",
+      "feature_id": "api.get.api.v3.part311.status",
+      "kind": "api",
+      "name": "GET /api/v3/part311/status",
+      "source": "gui/backend/main.py:628",
+      "surface": "api",
+      "tests": [
+        "tests/test_part311_integration.py"
+      ]
+    },
+    {
+      "detail": "h_providers_discover_local",
+      "feature_id": "api.get.api.v3.providers.discover",
+      "kind": "api",
+      "name": "GET /api/v3/providers/discover",
+      "source": "gui/backend/providers_routes.py:364",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_local_provider_discovery.py",
+        "tests/test_part382_spec.py"
+      ]
+    },
+    {
+      "detail": "h_provider_routes",
+      "feature_id": "api.get.api.v3.providers.routes",
+      "kind": "api",
+      "name": "GET /api/v3/providers/routes",
+      "source": "gui/backend/providers_routes.py:564",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_providers_status",
+      "feature_id": "api.get.api.v3.providers.status",
+      "kind": "api",
+      "name": "GET /api/v3/providers/status",
+      "source": "gui/backend/providers_routes.py:205",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_references_citation_graph",
+      "feature_id": "api.get.api.v3.references.citation.graph",
+      "kind": "api",
+      "name": "GET /api/v3/references/citation-graph",
+      "source": "gui/backend/references_routes.py:332",
+      "surface": "api",
+      "tests": [
+        "tests/research/test_s2_client.py",
+        "tests/test_part380_spec.py"
+      ]
+    },
+    {
+      "detail": "h_references_duplicates",
+      "feature_id": "api.get.api.v3.references.duplicates",
+      "kind": "api",
+      "name": "GET /api/v3/references/duplicates",
+      "source": "gui/backend/references_routes.py:400",
+      "surface": "api",
+      "tests": [
+        "tests/test_part424_shelf_health.py"
+      ]
+    },
+    {
+      "detail": "h_references_list",
+      "feature_id": "api.get.api.v3.references.list",
+      "kind": "api",
+      "name": "GET /api/v3/references/list",
+      "source": "gui/backend/references_routes.py:64",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_references_patterns",
+      "feature_id": "api.get.api.v3.references.patterns",
+      "kind": "api",
+      "name": "GET /api/v3/references/patterns",
+      "source": "gui/backend/references_routes.py:199",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_references_search_list",
+      "feature_id": "api.get.api.v3.references.search.list",
+      "kind": "api",
+      "name": "GET /api/v3/references/search/list",
+      "source": "gui/backend/references_routes.py:239",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_references_stats",
+      "feature_id": "api.get.api.v3.references.stats",
+      "kind": "api",
+      "name": "GET /api/v3/references/stats",
+      "source": "gui/backend/references_routes.py:76",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_research_facts",
+      "feature_id": "api.get.api.v3.research.facts",
+      "kind": "api",
+      "name": "GET /api/v3/research/facts",
+      "source": "gui/backend/main.py:715",
+      "surface": "api",
+      "tests": [
+        "tests/test_part349_surface.py",
+        "tests/test_part350_panel_honesty.py"
+      ]
+    },
+    {
+      "detail": "h_research_modes",
+      "feature_id": "api.get.api.v3.research.modes",
+      "kind": "api",
+      "name": "GET /api/v3/research/modes",
+      "source": "gui/backend/ask_routes.py:407",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_part365_composer.py"
+      ]
+    },
+    {
+      "detail": "h_research_queue",
+      "feature_id": "api.get.api.v3.research.queue",
+      "kind": "api",
+      "name": "GET /api/v3/research/queue",
+      "source": "gui/backend/research_routes.py:1056",
+      "surface": "api",
+      "tests": [
+        "tests/test_research_queue_route.py"
+      ]
+    },
+    {
+      "detail": "h_research",
+      "feature_id": "api.get.api.v3.research.status",
+      "kind": "api",
+      "name": "GET /api/v3/research/status",
+      "source": "gui/backend/main.py:93",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_adverge_tui_primitives.py"
+      ]
+    },
+    {
+      "detail": "h_run_contract",
+      "feature_id": "api.get.api.v3.run.contract",
+      "kind": "api",
+      "name": "GET /api/v3/run-contract",
+      "source": "gui/backend/main.py:882",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_run_contract.py"
+      ]
+    },
+    {
+      "detail": "h_runs_status",
+      "feature_id": "api.get.api.v3.runs.status",
+      "kind": "api",
+      "name": "GET /api/v3/runs/status",
+      "source": "gui/backend/runs_routes.py:87",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_hub_runs_card.py",
+        "tests/test_part333_cost_surface.py"
+      ]
+    },
+    {
+      "detail": "h_swarm_activity",
+      "feature_id": "api.get.api.v3.runs.swarm.activity",
+      "kind": "api",
+      "name": "GET /api/v3/runs/swarm-activity",
+      "source": "gui/backend/runs_routes.py:101",
+      "surface": "api",
+      "tests": [
+        "tests/test_swarm_activity.py"
+      ]
+    },
+    {
+      "detail": "h_swarm_map",
+      "feature_id": "api.get.api.v3.runs.swarm.map",
+      "kind": "api",
+      "name": "GET /api/v3/runs/swarm-map",
+      "source": "gui/backend/runs_routes.py:96",
+      "surface": "api",
+      "tests": [
+        "tests/test_swarm_map_runs.py"
+      ]
+    },
+    {
+      "detail": "h_runtime_status",
+      "feature_id": "api.get.api.v3.runtime.status",
+      "kind": "api",
+      "name": "GET /api/v3/runtime/status",
+      "source": "gui/backend/main.py:855",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_runtime_status_route.py",
+        "tests/test_runtime_surface_ui.py"
+      ]
+    },
+    {
+      "detail": "h_security_integrity",
+      "feature_id": "api.get.api.v3.security.integrity.status",
+      "kind": "api",
+      "name": "GET /api/v3/security/integrity/status",
+      "source": "gui/backend/main.py:226",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_security_sbom",
+      "feature_id": "api.get.api.v3.security.sbom.status",
+      "kind": "api",
+      "name": "GET /api/v3/security/sbom/status",
+      "source": "gui/backend/main.py:175",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_settings_config",
+      "feature_id": "api.get.api.v3.settings.config",
+      "kind": "api",
+      "name": "GET /api/v3/settings/config",
+      "source": "gui/backend/settings_routes.py:35",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py"
+      ]
+    },
+    {
+      "detail": "h_settings_workspace",
+      "feature_id": "api.get.api.v3.settings.workspace",
+      "kind": "api",
+      "name": "GET /api/v3/settings/workspace",
+      "source": "gui/backend/settings_routes.py:126",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_adverge_tui_primitives.py",
+        "tests/test_workspace_binding.py"
+      ]
+    },
+    {
+      "detail": "h_status",
+      "feature_id": "api.get.api.v3.specdeck.status",
+      "kind": "api",
+      "name": "GET /api/v3/specdeck/status",
+      "source": "gui/backend/specdeck_routes.py:20",
+      "surface": "api",
+      "tests": [
+        "tests/test_specdeck_service.py"
+      ]
+    },
+    {
+      "detail": "h_tests",
+      "feature_id": "api.get.api.v3.tests.status",
+      "kind": "api",
+      "name": "GET /api/v3/tests/status",
+      "source": "gui/backend/main.py:331",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_timeline",
+      "feature_id": "api.get.api.v3.trace.timeline",
+      "kind": "api",
+      "name": "GET /api/v3/trace/timeline",
+      "source": "gui/backend/vitals.py:660",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_vitals",
+      "feature_id": "api.get.api.v3.vitals",
+      "kind": "api",
+      "name": "GET /api/v3/vitals",
+      "source": "gui/backend/vitals.py:635",
+      "surface": "api",
+      "tests": [
+        "tests/test_part358_vitals.py"
+      ]
+    },
+    {
+      "detail": "h_admission",
+      "feature_id": "api.post.api.v3.admission.decide",
+      "kind": "api",
+      "name": "POST /api/v3/admission/decide",
+      "source": "gui/backend/main.py:400",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_agent_plan_post",
+      "feature_id": "api.post.api.v3.agent.plan",
+      "kind": "api",
+      "name": "POST /api/v3/agent-plan",
+      "source": "gui/backend/agent_plan_routes.py:239",
+      "surface": "api",
+      "tests": [
+        "tests/test_agent_plan.py"
+      ]
+    },
+    {
+      "detail": "h_activation",
+      "feature_id": "api.post.api.v3.agents.activation",
+      "kind": "api",
+      "name": "POST /api/v3/agents/activation",
+      "source": "gui/backend/membership_routes.py:392",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_health_axes",
+      "feature_id": "api.post.api.v3.agents.health.axes",
+      "kind": "api",
+      "name": "POST /api/v3/agents/health/axes",
+      "source": "gui/backend/membership_routes.py:264",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_agents_init",
+      "feature_id": "api.post.api.v3.agents.init",
+      "kind": "api",
+      "name": "POST /api/v3/agents/init",
+      "source": "gui/backend/agents_routes.py:46",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_matrix",
+      "feature_id": "api.post.api.v3.agents.matrix",
+      "kind": "api",
+      "name": "POST /api/v3/agents/matrix",
+      "source": "gui/backend/membership_routes.py:81",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_add",
+      "feature_id": "api.post.api.v3.agents.matrix.add",
+      "kind": "api",
+      "name": "POST /api/v3/agents/matrix/add",
+      "source": "gui/backend/membership_routes.py:173",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_assign",
+      "feature_id": "api.post.api.v3.agents.matrix.assign",
+      "kind": "api",
+      "name": "POST /api/v3/agents/matrix/assign",
+      "source": "gui/backend/membership_routes.py:141",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_enable",
+      "feature_id": "api.post.api.v3.agents.matrix.enable",
+      "kind": "api",
+      "name": "POST /api/v3/agents/matrix/enable",
+      "source": "gui/backend/membership_routes.py:149",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_remove",
+      "feature_id": "api.post.api.v3.agents.matrix.remove",
+      "kind": "api",
+      "name": "POST /api/v3/agents/matrix/remove",
+      "source": "gui/backend/membership_routes.py:177",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_matrix_seed",
+      "feature_id": "api.post.api.v3.agents.matrix.seed",
+      "kind": "api",
+      "name": "POST /api/v3/agents/matrix/seed",
+      "source": "gui/backend/membership_routes.py:188",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_unassign",
+      "feature_id": "api.post.api.v3.agents.matrix.unassign",
+      "kind": "api",
+      "name": "POST /api/v3/agents/matrix/unassign",
+      "source": "gui/backend/membership_routes.py:145",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_agent_save",
+      "feature_id": "api.post.api.v3.autosim.agent",
+      "kind": "api",
+      "name": "POST /api/v3/autosim/agent",
+      "source": "gui/backend/autosim_routes.py:229",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_discover",
+      "feature_id": "api.post.api.v3.autosim.discover",
+      "kind": "api",
+      "name": "POST /api/v3/autosim/discover",
+      "source": "gui/backend/autosim_routes.py:124",
+      "surface": "api",
+      "tests": [
+        "tests/test_autosim_routes.py"
+      ]
+    },
+    {
+      "detail": "h_handoff",
+      "feature_id": "api.post.api.v3.autosim.handoff",
+      "kind": "api",
+      "name": "POST /api/v3/autosim/handoff",
+      "source": "gui/backend/autosim_routes.py:191",
+      "surface": "api",
+      "tests": [
+        "tests/test_autosim_routes.py"
+      ]
+    },
+    {
+      "detail": "h_viewer",
+      "feature_id": "api.post.api.v3.autosim.viewer",
+      "kind": "api",
+      "name": "POST /api/v3/autosim/viewer",
+      "source": "gui/backend/autosim_routes.py:171",
+      "surface": "api",
+      "tests": [
+        "tests/test_autosim_routes.py"
+      ]
+    },
+    {
+      "detail": "h_branches",
+      "feature_id": "api.post.api.v3.branches",
+      "kind": "api",
+      "name": "POST /api/v3/branches",
+      "source": "gui/backend/main.py:613",
+      "surface": "api",
+      "tests": [
+        "tests/test_part294_295_sync_cleanup.py"
+      ]
+    },
+    {
+      "detail": "h_chat_completions",
+      "feature_id": "api.post.api.v3.chat.completions",
+      "kind": "api",
+      "name": "POST /api/v3/chat/completions",
+      "source": "gui/backend/connections_routes.py:196",
+      "surface": "api",
+      "tests": [
+        "tests/test_connections_routes.py"
+      ]
+    },
+    {
+      "detail": "h_compaction_schedule",
+      "feature_id": "api.post.api.v3.compaction.schedule",
+      "kind": "api",
+      "name": "POST /api/v3/compaction/schedule",
+      "source": "gui/backend/main.py:414",
+      "surface": "api",
+      "tests": [
+        "tests/test_part337_navigation.py"
+      ]
+    },
+    {
+      "detail": "h_grader_validate",
+      "feature_id": "api.post.api.v3.grader.validate",
+      "kind": "api",
+      "name": "POST /api/v3/grader/validate",
+      "source": "gui/backend/main.py:597",
+      "surface": "api",
+      "tests": [
+        "tests/test_part294_295_sync_cleanup.py"
+      ]
+    },
+    {
+      "detail": "h_citations_check",
+      "feature_id": "api.post.api.v3.literature.citations.check",
+      "kind": "api",
+      "name": "POST /api/v3/literature/citations/check",
+      "source": "gui/backend/literature_routes.py:80",
+      "surface": "api",
+      "tests": [
+        "tests/test_literature_routes.py"
+      ]
+    },
+    {
+      "detail": "h_citations_get",
+      "feature_id": "api.post.api.v3.literature.citations.get",
+      "kind": "api",
+      "name": "POST /api/v3/literature/citations/get",
+      "source": "gui/backend/literature_routes.py:122",
+      "surface": "api",
+      "tests": [
+        "tests/test_literature_routes.py"
+      ]
+    },
+    {
+      "detail": "h_datasets_curate",
+      "feature_id": "api.post.api.v3.literature.datasets.curate",
+      "kind": "api",
+      "name": "POST /api/v3/literature/datasets/curate",
+      "source": "gui/backend/literature_routes.py:132",
+      "surface": "api",
+      "tests": [
+        "tests/test_literature_routes.py"
+      ]
+    },
+    {
+      "detail": "h_datasets_get",
+      "feature_id": "api.post.api.v3.literature.datasets.get",
+      "kind": "api",
+      "name": "POST /api/v3/literature/datasets/get",
+      "source": "gui/backend/literature_routes.py:171",
+      "surface": "api",
+      "tests": [
+        "tests/test_literature_routes.py"
+      ]
+    },
+    {
+      "detail": "h_decision",
+      "feature_id": "api.post.api.v3.membership.decision",
+      "kind": "api",
+      "name": "POST /api/v3/membership/decision",
+      "source": "gui/backend/membership_routes.py:360",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_hold",
+      "feature_id": "api.post.api.v3.membership.hold",
+      "kind": "api",
+      "name": "POST /api/v3/membership/hold",
+      "source": "gui/backend/membership_routes.py:381",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_restore",
+      "feature_id": "api.post.api.v3.membership.restore",
+      "kind": "api",
+      "name": "POST /api/v3/membership/restore",
+      "source": "gui/backend/membership_routes.py:323",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_state",
+      "feature_id": "api.post.api.v3.membership.state",
+      "kind": "api",
+      "name": "POST /api/v3/membership/state",
+      "source": "gui/backend/membership_routes.py:289",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_withdraw",
+      "feature_id": "api.post.api.v3.membership.withdraw",
+      "kind": "api",
+      "name": "POST /api/v3/membership/withdraw",
+      "source": "gui/backend/membership_routes.py:301",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_withdrawals",
+      "feature_id": "api.post.api.v3.membership.withdrawals",
+      "kind": "api",
+      "name": "POST /api/v3/membership/withdrawals",
+      "source": "gui/backend/membership_routes.py:337",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_withdraw_durable",
+      "feature_id": "api.post.api.v3.membership.withdrawals.add",
+      "kind": "api",
+      "name": "POST /api/v3/membership/withdrawals/add",
+      "source": "gui/backend/membership_routes.py:341",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_clear_durable",
+      "feature_id": "api.post.api.v3.membership.withdrawals.clear",
+      "kind": "api",
+      "name": "POST /api/v3/membership/withdrawals/clear",
+      "source": "gui/backend/membership_routes.py:351",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_providers_discover",
+      "feature_id": "api.post.api.v3.providers.discover",
+      "kind": "api",
+      "name": "POST /api/v3/providers/discover",
+      "source": "gui/backend/providers_routes.py:295",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_local_provider_discovery.py",
+        "tests/test_part382_spec.py"
+      ]
+    },
+    {
+      "detail": "h_providers_discover_use",
+      "feature_id": "api.post.api.v3.providers.discover.use",
+      "kind": "api",
+      "name": "POST /api/v3/providers/discover/use",
+      "source": "gui/backend/providers_routes.py:374",
+      "surface": "api",
+      "tests": [
+        "tests/test_provider_discovery_ui.py"
+      ]
+    },
+    {
+      "detail": "h_providers_record_add",
+      "feature_id": "api.post.api.v3.providers.records",
+      "kind": "api",
+      "name": "POST /api/v3/providers/records",
+      "source": "gui/backend/providers_routes.py:253",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_providers_record_key",
+      "feature_id": "api.post.api.v3.providers.records.key",
+      "kind": "api",
+      "name": "POST /api/v3/providers/records/key",
+      "source": "gui/backend/providers_routes.py:274",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_provider_record_models",
+      "feature_id": "api.post.api.v3.providers.records.models",
+      "kind": "api",
+      "name": "POST /api/v3/providers/records/models",
+      "source": "gui/backend/providers_routes.py:669",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_provider_record_promote",
+      "feature_id": "api.post.api.v3.providers.records.promote",
+      "kind": "api",
+      "name": "POST /api/v3/providers/records/promote",
+      "source": "gui/backend/providers_routes.py:646",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_providers_record_remove",
+      "feature_id": "api.post.api.v3.providers.records.remove",
+      "kind": "api",
+      "name": "POST /api/v3/providers/records/remove",
+      "source": "gui/backend/providers_routes.py:257",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_providers_record_revert",
+      "feature_id": "api.post.api.v3.providers.records.revert",
+      "kind": "api",
+      "name": "POST /api/v3/providers/records/revert",
+      "source": "gui/backend/providers_routes.py:261",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_provider_record_selection",
+      "feature_id": "api.post.api.v3.providers.records.selection",
+      "kind": "api",
+      "name": "POST /api/v3/providers/records/selection",
+      "source": "gui/backend/providers_routes.py:698",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_provider_route_remove",
+      "feature_id": "api.post.api.v3.providers.routes.remove",
+      "kind": "api",
+      "name": "POST /api/v3/providers/routes/remove",
+      "source": "gui/backend/providers_routes.py:601",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_provider_route_save",
+      "feature_id": "api.post.api.v3.providers.routes.save",
+      "kind": "api",
+      "name": "POST /api/v3/providers/routes/save",
+      "source": "gui/backend/providers_routes.py:568",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_references_citation_graph",
+      "feature_id": "api.post.api.v3.references.citation.graph",
+      "kind": "api",
+      "name": "POST /api/v3/references/citation-graph",
+      "source": "gui/backend/references_routes.py:332",
+      "surface": "api",
+      "tests": [
+        "tests/research/test_s2_client.py",
+        "tests/test_part380_spec.py"
+      ]
+    },
+    {
+      "detail": "h_references_distill",
+      "feature_id": "api.post.api.v3.references.distill",
+      "kind": "api",
+      "name": "POST /api/v3/references/distill",
+      "source": "gui/backend/references_routes.py:211",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_references_doi",
+      "feature_id": "api.post.api.v3.references.doi",
+      "kind": "api",
+      "name": "POST /api/v3/references/doi",
+      "source": "gui/backend/references_routes.py:265",
+      "surface": "api",
+      "tests": [
+        "tests/research/test_doi_resolver.py"
+      ]
+    },
+    {
+      "detail": "h_references_duplicates",
+      "feature_id": "api.post.api.v3.references.duplicates",
+      "kind": "api",
+      "name": "POST /api/v3/references/duplicates",
+      "source": "gui/backend/references_routes.py:400",
+      "surface": "api",
+      "tests": [
+        "tests/test_part424_shelf_health.py"
+      ]
+    },
+    {
+      "detail": "h_references_link",
+      "feature_id": "api.post.api.v3.references.link",
+      "kind": "api",
+      "name": "POST /api/v3/references/link",
+      "source": "gui/backend/references_routes.py:119",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_references_links",
+      "feature_id": "api.post.api.v3.references.links",
+      "kind": "api",
+      "name": "POST /api/v3/references/links",
+      "source": "gui/backend/references_routes.py:178",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_references_list",
+      "feature_id": "api.post.api.v3.references.list",
+      "kind": "api",
+      "name": "POST /api/v3/references/list",
+      "source": "gui/backend/references_routes.py:64",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_references_notifications",
+      "feature_id": "api.post.api.v3.references.notifications",
+      "kind": "api",
+      "name": "POST /api/v3/references/notifications",
+      "source": "gui/backend/references_routes.py:425",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_references_remove",
+      "feature_id": "api.post.api.v3.references.remove",
+      "kind": "api",
+      "name": "POST /api/v3/references/remove",
+      "source": "gui/backend/references_routes.py:139",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_references_retry",
+      "feature_id": "api.post.api.v3.references.retry",
+      "kind": "api",
+      "name": "POST /api/v3/references/retry",
+      "source": "gui/backend/references_routes.py:130",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_references_search_list",
+      "feature_id": "api.post.api.v3.references.search.list",
+      "kind": "api",
+      "name": "POST /api/v3/references/search/list",
+      "source": "gui/backend/references_routes.py:239",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_references_search_remove",
+      "feature_id": "api.post.api.v3.references.search.remove",
+      "kind": "api",
+      "name": "POST /api/v3/references/search/remove",
+      "source": "gui/backend/references_routes.py:253",
+      "surface": "api",
+      "tests": [
+        "tests/research/test_research_closure.py"
+      ]
+    },
+    {
+      "detail": "h_references_search_run",
+      "feature_id": "api.post.api.v3.references.search.run",
+      "kind": "api",
+      "name": "POST /api/v3/references/search/run",
+      "source": "gui/backend/references_routes.py:243",
+      "surface": "api",
+      "tests": [
+        "tests/research/test_research_closure.py"
+      ]
+    },
+    {
+      "detail": "h_references_search_save",
+      "feature_id": "api.post.api.v3.references.search.save",
+      "kind": "api",
+      "name": "POST /api/v3/references/search/save",
+      "source": "gui/backend/references_routes.py:225",
+      "surface": "api",
+      "tests": [
+        "tests/research/test_research_closure.py"
+      ]
+    },
+    {
+      "detail": "h_references_tags",
+      "feature_id": "api.post.api.v3.references.tags",
+      "kind": "api",
+      "name": "POST /api/v3/references/tags",
+      "source": "gui/backend/references_routes.py:148",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_references_text",
+      "feature_id": "api.post.api.v3.references.text",
+      "kind": "api",
+      "name": "POST /api/v3/references/text",
+      "source": "gui/backend/references_routes.py:158",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_references_trash",
+      "feature_id": "api.post.api.v3.references.trash",
+      "kind": "api",
+      "name": "POST /api/v3/references/trash",
+      "source": "gui/backend/references_routes.py:450",
+      "surface": "api",
+      "tests": [
+        "tests/test_part424_shelf_health.py"
+      ]
+    },
+    {
+      "detail": "h_references_upload",
+      "feature_id": "api.post.api.v3.references.upload",
+      "kind": "api",
+      "name": "POST /api/v3/references/upload",
+      "source": "gui/backend/references_routes.py:80",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_research_apply",
+      "feature_id": "api.post.api.v3.research.apply",
+      "kind": "api",
+      "name": "POST /api/v3/research/apply",
+      "source": "gui/backend/ask_routes.py:704",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_sequential_apply.py"
+      ]
+    },
+    {
+      "detail": "h_research_ask",
+      "feature_id": "api.post.api.v3.research.ask",
+      "kind": "api",
+      "name": "POST /api/v3/research/ask",
+      "source": "gui/backend/ask_routes.py:458",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_part365_ask.py"
+      ]
+    },
+    {
+      "detail": "h_research_assets",
+      "feature_id": "api.post.api.v3.research.assets",
+      "kind": "api",
+      "name": "POST /api/v3/research/assets",
+      "source": "gui/backend/research_ux_routes.py:1011",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_research_asset_capture",
+      "feature_id": "api.post.api.v3.research.assets.capture",
+      "kind": "api",
+      "name": "POST /api/v3/research/assets/capture",
+      "source": "gui/backend/research_ux_routes.py:1114",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_research_asset_ingest",
+      "feature_id": "api.post.api.v3.research.assets.ingest",
+      "kind": "api",
+      "name": "POST /api/v3/research/assets/ingest",
+      "source": "gui/backend/research_ux_routes.py:1029",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_research_blind_spots_refuse",
+      "feature_id": "api.post.api.v3.research.blind.spots.refuse",
+      "kind": "api",
+      "name": "POST /api/v3/research/blind-spots/refuse",
+      "source": "gui/backend/research_routes.py:918",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_research_cards",
+      "feature_id": "api.post.api.v3.research.cards",
+      "kind": "api",
+      "name": "POST /api/v3/research/cards",
+      "source": "gui/backend/research_ux_routes.py:274",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_research_claim",
+      "feature_id": "api.post.api.v3.research.claim",
+      "kind": "api",
+      "name": "POST /api/v3/research/claim",
+      "source": "gui/backend/research_ux_routes.py:298",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_research_depth",
+      "feature_id": "api.post.api.v3.research.depth",
+      "kind": "api",
+      "name": "POST /api/v3/research/depth",
+      "source": "gui/backend/research_routes.py:950",
+      "surface": "api",
+      "tests": [
+        "tests/test_part353_depth.py"
+      ]
+    },
+    {
+      "detail": "h_research_evidence",
+      "feature_id": "api.post.api.v3.research.evidence",
+      "kind": "api",
+      "name": "POST /api/v3/research/evidence",
+      "source": "gui/backend/research_ux_routes.py:240",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_research_export",
+      "feature_id": "api.post.api.v3.research.export",
+      "kind": "api",
+      "name": "POST /api/v3/research/export",
+      "source": "gui/backend/research_ux_routes.py:747",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_adverge_tui_primitives.py"
+      ]
+    },
+    {
+      "detail": "h_research_final_output",
+      "feature_id": "api.post.api.v3.research.final.output",
+      "kind": "api",
+      "name": "POST /api/v3/research/final-output",
+      "source": "gui/backend/research_ux_routes.py:487",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_research_final_output_review",
+      "feature_id": "api.post.api.v3.research.final.output.review",
+      "kind": "api",
+      "name": "POST /api/v3/research/final-output-review",
+      "source": "gui/backend/research_ux_routes.py:657",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_research_final_output_review_decision",
+      "feature_id": "api.post.api.v3.research.final.output.review.decision",
+      "kind": "api",
+      "name": "POST /api/v3/research/final-output-review-decision",
+      "source": "gui/backend/research_ux_routes.py:706",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_research_final_save",
+      "feature_id": "api.post.api.v3.research.final.output.save",
+      "kind": "api",
+      "name": "POST /api/v3/research/final-output-save",
+      "source": "gui/backend/research_ux_routes.py:892",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_research_final_output_tex",
+      "feature_id": "api.post.api.v3.research.final.output.tex",
+      "kind": "api",
+      "name": "POST /api/v3/research/final-output-tex",
+      "source": "gui/backend/research_ux_routes.py:1167",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_research_logs",
+      "feature_id": "api.post.api.v3.research.logs",
+      "kind": "api",
+      "name": "POST /api/v3/research/logs",
+      "source": "gui/backend/research_ux_routes.py:727",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_research_magero_rotate",
+      "feature_id": "api.post.api.v3.research.magero.rotate",
+      "kind": "api",
+      "name": "POST /api/v3/research/magero/rotate",
+      "source": "gui/backend/research_routes.py:932",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "h_research_plan",
+      "feature_id": "api.post.api.v3.research.plan",
+      "kind": "api",
+      "name": "POST /api/v3/research/plan",
+      "source": "gui/backend/research_ux_routes.py:65",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_research_report",
+      "feature_id": "api.post.api.v3.research.report",
+      "kind": "api",
+      "name": "POST /api/v3/research/report",
+      "source": "gui/backend/research_ux_routes.py:251",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_research_reports",
+      "feature_id": "api.post.api.v3.research.reports",
+      "kind": "api",
+      "name": "POST /api/v3/research/reports",
+      "source": "gui/backend/research_routes.py:986",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_research_reports.py"
+      ]
+    },
+    {
+      "detail": "h_research_run_mode",
+      "feature_id": "api.post.api.v3.research.run.mode",
+      "kind": "api",
+      "name": "POST /api/v3/research/run-mode",
+      "source": "gui/backend/research_ux_routes.py:117",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_research_status",
+      "feature_id": "api.post.api.v3.research.status",
+      "kind": "api",
+      "name": "POST /api/v3/research/status",
+      "source": "gui/backend/research_routes.py:718",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_adverge_tui_primitives.py"
+      ]
+    },
+    {
+      "detail": "h_research_steer",
+      "feature_id": "api.post.api.v3.research.steer",
+      "kind": "api",
+      "name": "POST /api/v3/research/steer",
+      "source": "gui/backend/research_ux_routes.py:96",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_research_stop",
+      "feature_id": "api.post.api.v3.research.stop",
+      "kind": "api",
+      "name": "POST /api/v3/research/stop",
+      "source": "gui/backend/ask_routes.py:660",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_adverge_tui_primitives.py"
+      ]
+    },
+    {
+      "detail": "h_research_tree",
+      "feature_id": "api.post.api.v3.research.tree",
+      "kind": "api",
+      "name": "POST /api/v3/research/tree",
+      "source": "gui/backend/research_ux_routes.py:227",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "h_settings_workspace_open",
+      "feature_id": "api.post.api.v3.settings.workspace.open",
+      "kind": "api",
+      "name": "POST /api/v3/settings/workspace/open",
+      "source": "gui/backend/settings_routes.py:131",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_workspace_binding.py"
+      ]
+    },
+    {
+      "detail": "h_settings_workspace_use_user",
+      "feature_id": "api.post.api.v3.settings.workspace.use.user",
+      "kind": "api",
+      "name": "POST /api/v3/settings/workspace/use-user",
+      "source": "gui/backend/settings_routes.py:150",
+      "surface": "api",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_adverge_tui_primitives.py",
+        "tests/test_workspace_binding.py"
+      ]
+    },
+    {
+      "detail": "h_workflow",
+      "feature_id": "api.post.api.v3.workflows.members",
+      "kind": "api",
+      "name": "POST /api/v3/workflows/members",
+      "source": "gui/backend/membership_routes.py:236",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "available=True integral=True entry=adverge.modes.swarm_batch:run_swarm_batch",
+      "feature_id": "capability.batch",
+      "kind": "capability",
+      "name": "Batch \u2014 batch",
+      "source": "adverge/orchestration/capabilities.py",
+      "surface": "capability",
+      "tests": []
+    },
+    {
+      "detail": "available=True integral=True entry=adverge.modes.swarm_rsi:run",
+      "feature_id": "capability.rsi",
+      "kind": "capability",
+      "name": "RSI \u2014 rsi",
+      "source": "adverge/orchestration/capabilities.py",
+      "surface": "capability",
+      "tests": []
+    },
+    {
+      "detail": "available=True integral=True entry=adverge.modes.swarm_system:run",
+      "feature_id": "capability.system",
+      "kind": "capability",
+      "name": "System \u2014 system",
+      "source": "adverge/orchestration/capabilities.py",
+      "surface": "capability",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.peerforge.agent",
+      "kind": "cli",
+      "name": "peerforge agent",
+      "source": "peerforge/agent_cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --llm, -h",
+      "feature_id": "cli.peerforge.agent.add",
+      "kind": "cli",
+      "name": "peerforge agent add",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "subcommand",
+      "feature_id": "cli.peerforge.agent.agent",
+      "kind": "cli",
+      "name": "peerforge agent agent",
+      "source": "peerforge/agent_cli.py:158",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --llm, -h",
+      "feature_id": "cli.peerforge.agent.assign",
+      "kind": "cli",
+      "name": "peerforge agent assign",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "subcommand",
+      "feature_id": "cli.peerforge.agent.decision",
+      "kind": "cli",
+      "name": "peerforge agent decision",
+      "source": "peerforge/agent_cli.py:217",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.agent.disable",
+      "kind": "cli",
+      "name": "peerforge agent disable",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.agent.enable",
+      "kind": "cli",
+      "name": "peerforge agent enable",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "subcommand",
+      "feature_id": "cli.peerforge.agent.health",
+      "kind": "cli",
+      "name": "peerforge agent health",
+      "source": "peerforge/agent_cli.py:168",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "subcommand",
+      "feature_id": "cli.peerforge.agent.hold",
+      "kind": "cli",
+      "name": "peerforge agent hold",
+      "source": "peerforge/agent_cli.py:222",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "subcommand",
+      "feature_id": "cli.peerforge.agent.matrix",
+      "kind": "cli",
+      "name": "peerforge agent matrix",
+      "source": "peerforge/agent_cli.py:163",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.agent.remove",
+      "kind": "cli",
+      "name": "peerforge agent remove",
+      "source": "peerforge/agent_cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "subcommand",
+      "feature_id": "cli.peerforge.agent.restore",
+      "kind": "cli",
+      "name": "peerforge agent restore",
+      "source": "peerforge/agent_cli.py:209",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "subcommand",
+      "feature_id": "cli.peerforge.agent.status",
+      "kind": "cli",
+      "name": "peerforge agent status",
+      "source": "peerforge/agent_cli.py:192",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.agent.unassign",
+      "kind": "cli",
+      "name": "peerforge agent unassign",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "subcommand",
+      "feature_id": "cli.peerforge.agent.withdraw",
+      "kind": "cli",
+      "name": "peerforge agent withdraw",
+      "source": "peerforge/agent_cli.py:196",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "subcommand",
+      "feature_id": "cli.peerforge.agent.withdraw.global",
+      "kind": "cli",
+      "name": "peerforge agent withdraw-global",
+      "source": "peerforge/agent_cli.py:204",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "subcommand",
+      "feature_id": "cli.peerforge.agent.withdrawals",
+      "kind": "cli",
+      "name": "peerforge agent withdrawals",
+      "source": "peerforge/agent_cli.py:214",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "subcommand",
+      "feature_id": "cli.peerforge.agent.workflow",
+      "kind": "cli",
+      "name": "peerforge agent workflow",
+      "source": "peerforge/agent_cli.py:186",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.animation",
+      "kind": "cli",
+      "name": "peerforge animation",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, --mime, --rendered, --require, --scene, --source, -h",
+      "feature_id": "cli.peerforge.animation.check",
+      "kind": "cli",
+      "name": "peerforge animation check",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --branch-id, --help, --ledger, --session, --view, -h",
+      "feature_id": "cli.peerforge.branches",
+      "kind": "cli",
+      "name": "peerforge branches",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --summary, --text, -h",
+      "feature_id": "cli.peerforge.calibration",
+      "kind": "cli",
+      "name": "peerforge calibration",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --include-v96, -h",
+      "feature_id": "cli.peerforge.doctor",
+      "kind": "cli",
+      "name": "peerforge doctor",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.grader",
+      "kind": "cli",
+      "name": "peerforge grader",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.lessons",
+      "kind": "cli",
+      "name": "peerforge lessons",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.literature",
+      "kind": "cli",
+      "name": "peerforge literature",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --cited-pdf, --help, --json, --no-save, --offline, --out, --use-model, -h",
+      "feature_id": "cli.peerforge.literature.check",
+      "kind": "cli",
+      "name": "peerforge literature check",
+      "source": "adverge/literature/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, --no-forward-fill, --no-save, --out, --schema, -h",
+      "feature_id": "cli.peerforge.literature.curate",
+      "kind": "cli",
+      "name": "peerforge literature curate",
+      "source": "adverge/literature/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --kind, --limit, -h",
+      "feature_id": "cli.peerforge.literature.list",
+      "kind": "cli",
+      "name": "peerforge literature list",
+      "source": "adverge/literature/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.literature.show",
+      "kind": "cli",
+      "name": "peerforge literature show",
+      "source": "adverge/literature/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.literature.status",
+      "kind": "cli",
+      "name": "peerforge literature status",
+      "source": "adverge/literature/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --kind, -h",
+      "feature_id": "cli.peerforge.literature.validate",
+      "kind": "cli",
+      "name": "peerforge literature validate",
+      "source": "adverge/literature/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, --mode, --workflow, -h",
+      "feature_id": "cli.peerforge.matrix",
+      "kind": "cli",
+      "name": "peerforge matrix",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.part311",
+      "kind": "cli",
+      "name": "peerforge part311",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.provider",
+      "kind": "cli",
+      "name": "peerforge provider",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": [
+        "tests/test_part371_provider_promote.py",
+        "tests/test_part382_spec.py"
+      ]
+    },
+    {
+      "detail": "options: --api-key-stdin, --base-url, --display-name, --help, --model, -h",
+      "feature_id": "cli.peerforge.provider.add",
+      "kind": "cli",
+      "name": "peerforge provider add",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --model, -h",
+      "feature_id": "cli.peerforge.provider.bind",
+      "kind": "cli",
+      "name": "peerforge provider bind",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --force, --help, -h",
+      "feature_id": "cli.peerforge.provider.delete",
+      "kind": "cli",
+      "name": "peerforge provider delete",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --default-model, --help, --json, --save, -h",
+      "feature_id": "cli.peerforge.provider.discover",
+      "kind": "cli",
+      "name": "peerforge provider discover",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": [
+        "tests/test_part382_spec.py"
+      ]
+    },
+    {
+      "detail": "options: --base-url, --display-name, --help, --model, -h",
+      "feature_id": "cli.peerforge.provider.edit",
+      "kind": "cli",
+      "name": "peerforge provider edit",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --clear, --help, -h",
+      "feature_id": "cli.peerforge.provider.key",
+      "kind": "cli",
+      "name": "peerforge provider key",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.provider.list",
+      "kind": "cli",
+      "name": "peerforge provider list",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.provider.promote",
+      "kind": "cli",
+      "name": "peerforge provider promote",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": [
+        "tests/test_part371_provider_promote.py"
+      ]
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.provider.routes",
+      "kind": "cli",
+      "name": "peerforge provider routes",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --curated, --default, --free, --help, -h",
+      "feature_id": "cli.peerforge.provider.select",
+      "kind": "cli",
+      "name": "peerforge provider select",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.provider.unbind",
+      "kind": "cli",
+      "name": "peerforge provider unbind",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --dir, --help, -h",
+      "feature_id": "cli.peerforge.refs",
+      "kind": "cli",
+      "name": "peerforge refs",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": [
+        "tests/test_part342_cli_surfaces.py"
+      ]
+    },
+    {
+      "detail": "options: --allow-remote-bind, --help, --host, --port, --workspace, -h",
+      "feature_id": "cli.peerforge.research",
+      "kind": "cli",
+      "name": "peerforge research",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": [
+        "tests/test_assurance_gate_cli.py",
+        "tests/test_part342_cli_surfaces.py",
+        "tests/test_part365_ask.py"
+      ]
+    },
+    {
+      "detail": "options: --delete-branch, --help, --json, --keep-branch, --merge, -h",
+      "feature_id": "cli.peerforge.research.apply",
+      "kind": "cli",
+      "name": "peerforge research apply",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --add-figure, --caption, --device, --duration, --figure-id, --height, --help, --id, --json, --kind, --license, --mode, --name, --notes, --operator, --section, --source-ref, --target, --width, -h",
+      "feature_id": "cli.peerforge.research.capture.asset",
+      "kind": "cli",
+      "name": "peerforge research capture-asset",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --invariants, --probes, --thresholds, --verbose, -h",
+      "feature_id": "cli.peerforge.research.doctor",
+      "kind": "cli",
+      "name": "peerforge research doctor",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --claim, --help, --json, -h",
+      "feature_id": "cli.peerforge.research.evidence",
+      "kind": "cli",
+      "name": "peerforge research evidence",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --format, --help, --out, -h",
+      "feature_id": "cli.peerforge.research.export",
+      "kind": "cli",
+      "name": "peerforge research export",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.research.gui",
+      "kind": "cli",
+      "name": "peerforge research gui",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --add-figure, --caption, --captured-at, --device, --figure-id, --help, --id, --json, --kind, --license, --notes, --operator, --poster-source, --section, --source-ref, --source-uri, -h",
+      "feature_id": "cli.peerforge.research.ingest.asset",
+      "kind": "cli",
+      "name": "peerforge research ingest-asset",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, --limit, -h",
+      "feature_id": "cli.peerforge.research.list",
+      "kind": "cli",
+      "name": "peerforge research list",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, --tail, -h",
+      "feature_id": "cli.peerforge.research.logs",
+      "kind": "cli",
+      "name": "peerforge research logs",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --category, --file, --help, --json, -h",
+      "feature_id": "cli.peerforge.research.plan",
+      "kind": "cli",
+      "name": "peerforge research plan",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --ablate, --agents, --assurance, --category, --depth, --file, --help, --host, --json, --mode, --no-assurance, --output-format, --plan, --port, --run-mode, --sequence, --source-types, --stage-mode, --task, --task-id, --utility, --utility-mode, --workspace, -h",
+      "feature_id": "cli.peerforge.research.run",
+      "kind": "cli",
+      "name": "peerforge research run",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": [
+        "tests/test_assurance_gate_cli.py",
+        "tests/test_part342_cli_surfaces.py",
+        "tests/test_part365_ask.py"
+      ]
+    },
+    {
+      "detail": "options: --help, --host, --json, --port, -h",
+      "feature_id": "cli.peerforge.research.status",
+      "kind": "cli",
+      "name": "peerforge research status",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": [
+        "tests/test_sequential_entry.py"
+      ]
+    },
+    {
+      "detail": "options: --help, --instruction, --json, -h",
+      "feature_id": "cli.peerforge.research.steer",
+      "kind": "cli",
+      "name": "peerforge research steer",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.peerforge.research.stop",
+      "kind": "cli",
+      "name": "peerforge research stop",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.peerforge.research.tree",
+      "kind": "cli",
+      "name": "peerforge research tree",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.research.version",
+      "kind": "cli",
+      "name": "peerforge research version",
+      "source": "adverge/retrieval/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --allow-remote-bind, --headless, --help, --host, --port, --wait, --workspace, -h",
+      "feature_id": "cli.peerforge.serve",
+      "kind": "cli",
+      "name": "peerforge serve",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": [
+        "tests/test_deb_self_contained.py",
+        "tests/test_deploy_recipe.py",
+        "tests/test_part336_packaging.py"
+      ]
+    },
+    {
+      "detail": "options: --dir, --file, --help, --name, --validations, -h",
+      "feature_id": "cli.peerforge.skills",
+      "kind": "cli",
+      "name": "peerforge skills",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.peerforge.specdeck",
+      "kind": "cli",
+      "name": "peerforge specdeck",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --attach-run, --attention, --destination, --fixture, --fullscreen, --height, --help, --interval, --mock, --no-color, --once, --service, --session-dir, --width, -h",
+      "feature_id": "cli.peerforge.tui",
+      "kind": "cli",
+      "name": "peerforge tui",
+      "source": "peerforge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --attach-run, --attention, --destination, --doctor, --fixture, --fullscreen, --gui, --height, --interval, --mock, --no-color, --no-start, --once, --serve, --service, --session-dir, --tui, --version, --web, --width",
+      "feature_id": "cli.research",
+      "kind": "cli",
+      "name": "research",
+      "source": "peerforge/launcher.py:97",
+      "surface": "cli",
+      "tests": [
+        "tests/config/test_budgets.py",
+        "tests/observability/test_slo.py",
+        "tests/property/test_routing_properties.py"
+      ]
+    },
+    {
+      "detail": "narrative section #start",
+      "feature_id": "guide.start",
+      "kind": "guide",
+      "name": "1 \u00b7 Start a research run",
+      "source": "docs/user-guide/index.html:86",
+      "surface": "guide",
+      "tests": [
+        "tests/assurance/test_recheck.py",
+        "tests/security/test_security_closure.py",
+        "tests/spec/test_spec_integrity.py"
+      ]
+    },
+    {
+      "detail": "narrative section #troubleshooting",
+      "feature_id": "guide.troubleshooting",
+      "kind": "guide",
+      "name": "10 \u00b7 If something looks wrong",
+      "source": "docs/user-guide/index.html:138",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #sources",
+      "feature_id": "guide.sources",
+      "kind": "guide",
+      "name": "2 \u00b7 Curated sources",
+      "source": "docs/user-guide/index.html:92",
+      "surface": "guide",
+      "tests": [
+        "tests/assurance/test_assurance_util.py",
+        "tests/assurance/test_toolchain_manifest.py",
+        "tests/research/test_doi_resolver.py"
+      ]
+    },
+    {
+      "detail": "narrative section #runs",
+      "feature_id": "guide.runs",
+      "kind": "guide",
+      "name": "3 \u00b7 Runs, agents and the matrix",
+      "source": "docs/user-guide/index.html:97",
+      "surface": "guide",
+      "tests": [
+        "tests/assurance/test_recheck.py",
+        "tests/research/test_research_closure.py",
+        "tests/test_adverge_tui.py"
+      ]
+    },
+    {
+      "detail": "narrative section #library",
+      "feature_id": "guide.library",
+      "kind": "guide",
+      "name": "4 \u00b7 Library \u2014 read what survived",
+      "source": "docs/user-guide/index.html:102",
+      "surface": "guide",
+      "tests": [
+        "tests/assurance/test_dependency_audit.py",
+        "tests/research/test_s2_client.py",
+        "tests/test_adverge_tui.py"
+      ]
+    },
+    {
+      "detail": "narrative section #observatory",
+      "feature_id": "guide.observatory",
+      "kind": "guide",
+      "name": "5 \u00b7 Observatory \u2014 is it healthy?",
+      "source": "docs/user-guide/index.html:108",
+      "surface": "guide",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_deb_self_contained.py",
+        "tests/test_part337_navigation.py"
+      ]
+    },
+    {
+      "detail": "narrative section #settings",
+      "feature_id": "guide.settings",
+      "kind": "guide",
+      "name": "6 \u00b7 Settings \u2014 providers, keys and tabs",
+      "source": "docs/user-guide/index.html:113",
+      "surface": "guide",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_adverge_tui_primitives.py"
+      ]
+    },
+    {
+      "detail": "narrative section #agent-plan",
+      "feature_id": "guide.agent.plan",
+      "kind": "guide",
+      "name": "7 \u00b7 Agent plan and last run",
+      "source": "docs/user-guide/index.html:120",
+      "surface": "guide",
+      "tests": [
+        "tests/test_agent_plan.py",
+        "tests/test_tasktree_roles_routing_ui.py",
+        "tests/test_ui_minimal_default.py"
+      ]
+    },
+    {
+      "detail": "narrative section #api-reader",
+      "feature_id": "guide.api.reader",
+      "kind": "guide",
+      "name": "8 \u00b7 The API reader (why raw JSON no longer replaces the page)",
+      "source": "docs/user-guide/index.html:128",
+      "surface": "guide",
+      "tests": [
+        "tests/test_part398_console_closure.py"
+      ]
+    },
+    {
+      "detail": "narrative section #native",
+      "feature_id": "guide.native",
+      "kind": "guide",
+      "name": "9 \u00b7 The native window",
+      "source": "docs/user-guide/index.html:133",
+      "surface": "guide",
+      "tests": [
+        "tests/spec/test_absent_register.py",
+        "tests/test_final_output_save.py",
+        "tests/test_part336_packaging.py"
+      ]
+    },
+    {
+      "detail": "narrative section #ai-use-and-limitations",
+      "feature_id": "guide.ai.use.and.limitations",
+      "kind": "guide",
+      "name": "AI use, provenance and limitations",
+      "source": "docs/user-guide/index.html:153",
+      "surface": "guide",
+      "tests": [
+        "tests/test_ai_disclosure.py"
+      ]
+    },
+    {
+      "detail": "narrative section #adversarial-code-review",
+      "feature_id": "guide.adversarial.code.review",
+      "kind": "guide",
+      "name": "Adversarial code review \u2014 package workflow gate",
+      "source": "docs/user-guide/index.html:151",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #specdeck-evidence",
+      "feature_id": "guide.specdeck.evidence",
+      "kind": "guide",
+      "name": "Experimental evidence (SpecDeck, optional)",
+      "source": "docs/user-guide/index.html:148",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #hardware-reference",
+      "feature_id": "guide.hardware.reference",
+      "kind": "guide",
+      "name": "Hardware envelope (reference)",
+      "source": "docs/user-guide/index.html:144",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #decision-models",
+      "feature_id": "guide.decision.models",
+      "kind": "guide",
+      "name": "How the run reads your question",
+      "source": "docs/user-guide/index.html:143",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #literature",
+      "feature_id": "guide.literature",
+      "kind": "guide",
+      "name": "Literature provenance \u2014 citation audit and dataset curation",
+      "source": "docs/user-guide/index.html:107",
+      "surface": "guide",
+      "tests": [
+        "tests/research/test_literature_gaps.py",
+        "tests/research/test_s2_client.py",
+        "tests/test_design_kit.py"
+      ]
+    },
+    {
+      "detail": "narrative section #program-discovery",
+      "feature_id": "guide.program.discovery",
+      "kind": "guide",
+      "name": "Program discovery (AutoSim)",
+      "source": "docs/user-guide/index.html:146",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #final-output",
+      "feature_id": "guide.final.output",
+      "kind": "guide",
+      "name": "Reading the final output",
+      "source": "docs/user-guide/index.html:142",
+      "surface": "guide",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_advisory_review.py",
+        "tests/test_final_output_inline_content.py"
+      ]
+    },
+    {
+      "detail": "narrative section #runtime-and-keys",
+      "feature_id": "guide.runtime.and.keys",
+      "kind": "guide",
+      "name": "Runtime status and provider keys",
+      "source": "docs/user-guide/index.html:150",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #task-plan",
+      "feature_id": "guide.task.plan",
+      "kind": "guide",
+      "name": "Task plan and local tools",
+      "source": "docs/user-guide/index.html:142",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #progress-dock",
+      "feature_id": "guide.progress.dock",
+      "kind": "guide",
+      "name": "Theme, typography and the progress dock",
+      "source": "docs/user-guide/index.html:157",
+      "surface": "guide",
+      "tests": [
+        "tests/test_progress_dock.py"
+      ]
+    },
+    {
+      "detail": "narrative section #route",
+      "feature_id": "guide.route",
+      "kind": "guide",
+      "name": "What the run understood before it searched",
+      "source": "docs/user-guide/index.html:142",
+      "surface": "guide",
+      "tests": [
+        "tests/research/test_doi_resolver.py",
+        "tests/research/test_research_closure.py",
+        "tests/research/test_s2_client.py"
+      ]
+    },
+    {
+      "detail": "narrative section #data-locations",
+      "feature_id": "guide.data.locations",
+      "kind": "guide",
+      "name": "Where your data lives \u2014 shipped defaults vs private data",
+      "source": "docs/user-guide/index.html:158",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.convergence",
+      "kind": "mode",
+      "name": "swarm_convergence",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/assurance/test_generator_contract.py",
+        "tests/research/test_persona_instructions.py",
+        "tests/test_action_monitor.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.phased",
+      "kind": "mode",
+      "name": "swarm_phased",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_primitives.py",
+        "tests/test_ams_phased_mode.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.relay",
+      "kind": "mode",
+      "name": "swarm_relay",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_doctor_floor.py",
+        "tests/test_matrix_floor.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.sequential",
+      "kind": "mode",
+      "name": "swarm_sequential",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_agent_plan.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.sidekick",
+      "kind": "mode",
+      "name": "swarm_sidekick",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_agent_plan.py",
+        "tests/test_config_loader.py",
+        "tests/test_mode_aliases.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.solo",
+      "kind": "mode",
+      "name": "swarm_solo",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/assurance/test_pipeline_gate.py",
+        "tests/test_adverge_tui.py",
+        "tests/test_adverge_tui_matrix.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.tasktree",
+      "kind": "mode",
+      "name": "swarm_tasktree",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_part403_spec.py",
+        "tests/test_part404_spec.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.verifier",
+      "kind": "mode",
+      "name": "swarm_verifier",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_mode_aliases.py",
+        "tests/test_mode_handoff.py",
+        "tests/test_part398_spec.py"
+      ]
+    },
+    {
+      "detail": "header destination",
+      "feature_id": "ui.library",
+      "kind": "ui",
+      "name": "Library \u2014 /library",
+      "source": "gui/frontend/nav.js:19",
+      "surface": "web",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_part337_navigation.py",
+        "tests/test_part373_final_reader.py"
+      ]
+    },
+    {
+      "detail": "header destination",
+      "feature_id": "ui.observatory",
+      "kind": "ui",
+      "name": "Observatory \u2014 /observatory",
+      "source": "gui/frontend/nav.js:21",
+      "surface": "web",
+      "tests": [
+        "tests/test_part337_navigation.py",
+        "tests/test_part341_console_density.py",
+        "tests/test_part347_inspector.py"
+      ]
+    },
+    {
+      "detail": "header destination",
+      "feature_id": "ui.research",
+      "kind": "ui",
+      "name": "Research \u2014 /research",
+      "source": "gui/frontend/nav.js:15",
+      "surface": "web",
+      "tests": [
+        "tests/research/test_literature_gaps.py",
+        "tests/research/test_research_closure.py",
+        "tests/spec/test_registry_cursor.py"
+      ]
+    },
+    {
+      "detail": "header destination",
+      "feature_id": "ui.runs",
+      "kind": "ui",
+      "name": "Runs \u2014 /runs",
+      "source": "gui/frontend/nav.js:17",
+      "surface": "web",
+      "tests": [
+        "tests/test_adverge_tui.py",
+        "tests/test_hub_runs_card.py",
+        "tests/test_paper_variants.py"
+      ]
+    },
+    {
+      "detail": "header destination",
+      "feature_id": "ui.settings",
+      "kind": "ui",
+      "name": "Settings \u2014 /settings",
+      "source": "gui/frontend/nav.js:23",
+      "surface": "web",
+      "tests": [
+        "tests/test_adverge_tui_matrix.py",
+        "tests/test_agent_plan.py",
+        "tests/test_packaging_key_notice.py"
+      ]
+    }
+  ],
+  "generated_from": "product source; no model and no invented feature",
+  "repo": "peerforge-adverge-research",
+  "schema_version": 1,
+  "title": "PeerForge Adverge \u2014 Research"
+}

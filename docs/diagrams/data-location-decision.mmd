@@ -1,0 +1,16 @@
+stateDiagram-v2
+  [*] --> ResolveMode
+  ResolveMode --> WorkspaceMode: --workspace PATH (one-shot) or saved workspace setting
+  ResolveMode --> UserMode: no user workspace configured
+  WorkspaceMode --> ValidatePath: validate absolute · exists · writable
+  ValidatePath --> WriteWorkspace: valid
+  ValidatePath --> Error: invalid or unwritable → explicit error naming path
+  Error --> [*]
+  WriteWorkspace --> MergeDefaults: read-only defaults + workspace layer
+  WriteWorkspace --> StateRoot: runtime state remains in user state root
+  UserMode --> WriteUser: write to private user data root
+  WriteUser --> MergeDefaults: read-only defaults + user layer
+  WriteUser --> StateRoot: runtime state in user state root
+  MergeDefaults --> ShowPath: show exact saved path
+  StateRoot --> [*]
+  ShowPath --> [*]

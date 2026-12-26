@@ -1,0 +1,35 @@
+#!/bin/sh
+# /usr/bin/peerforge — PeerForge Adverge CLI (PART 336 §336.4, PART 337 §337.5).
+#
+# The application is stdlib-only and lives in one directory, so this wrapper is
+# the only pointer on PATH. PYTHONPATH names the install tree instead of relying
+# on the caller's working directory: `peerforge serve` started by systemd has no
+# cwd worth trusting.
+#
+# The install tree is read-only (ProtectSystem=strict, and /usr/lib for any
+# unprivileged user). Configuration is the one file the operator writes, so this
+# wrapper points ADVERGE_CONFIG at a writable state directory and seeds it from
+# the packaged default once. Without this, the Settings provider form and the
+# matrix switch returned "Read-only file system" on an otherwise healthy install.
+set -eu
+
+PYTHONPATH="/usr/lib/peerforge${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+
+STATE="${ADVERGE_STATE_DIR:-}"
+if [ -z "$STATE" ]; then
+    if [ -d /var/lib/peerforge ] && [ -w /var/lib/peerforge ]; then
+        STATE="/var/lib/peerforge"
+    else
+        STATE="${XDG_STATE_HOME:-${HOME:-/tmp}/.local/state}/peerforge"
+    fi
+fi
+if mkdir -p "$STATE" 2>/dev/null; then
+    if [ ! -f "$STATE/config.json" ] && [ -f /usr/lib/peerforge/adverge/config.json ]; then
+        cp /usr/lib/peerforge/adverge/config.json "$STATE/config.json" 2>/dev/null || true
+    fi
+fi
+export ADVERGE_CONFIG="${ADVERGE_CONFIG:-$STATE/config.json}"
+export ADVERGE_CONFIG_LEDGER="${ADVERGE_CONFIG_LEDGER:-$STATE/config_writes.jsonl}"
+
+exec python3 -m peerforge.cli "$@"

@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph Configure["Settings"]
+    A["Settings → Agents<br/>plan pool / min_agents = team size / roles"] --> R["roles: lead + helper-1..helper-N-1<br/>one selected harness per slot"]
+    P["Settings → Providers & routing<br/>harness route: provider record + model"] --> H["route_rows + task_tree_roles<br/>Task Tree role column"]
+    R --> H
+  end
+
+  subgraph Dispatch["Dispatch"]
+    C["CLI / console research run --mode swarm_tasktree"] --> D["run_pipeline → swarm_tasktree"]
+    D --> E["resolve_plan(mode, config, session)<br/>roster + matrix eligibility"]
+    E --> F{"selected ≥ 2?"}
+    F -- "no" --> X["refuse: tasktree_team_incomplete / agent_plan_invalid"]
+    F -- "yes" --> G["resolve each role harness route"]
+    G -- "missing" --> Y["refuse: tasktree_route_unavailable<br/>bind in Providers & routing"]
+    G -- "ok" --> W["lead/helper completions"]
+  end
+
+  subgraph Run["Run + records"]
+    W --> B["TaskBoard: announce / assign / notes / subtasks / landed<br/>claim lease → split → land → roll up"]
+    B --> O["final/verified_result.md or gap_report.md"]
+    B --> S["result.json + coordination/board.json"]
+    S --> T["Research status / Runs / Agents: roles, helpers, task_tree"]
+  end
+
+  H -. "route preview in role editor" .-> G

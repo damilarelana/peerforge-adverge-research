@@ -1,0 +1,1226 @@
+{
+  "generated_at": "2026-12-04T06:43:52Z",
+  "convergence_agents": [
+    "opencode",
+    "hermes"
+  ],
+  "phased_session": {
+    "phased_explorers": 2,
+    "phased_team": 2,
+    "phased_rounds": 2,
+    "phased_max_retries": 0,
+    "phased_workers": 2
+  },
+  "rows": [
+    {
+      "task": "divisors100",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-divisors100-swarm_convergence-1796365614",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 85.5,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# The smallest positive integer with exactly 100 divisors\n\n## Result\n\n$$n = 45{,}360 = 2^4 \\cdot 3^4 \\cdot 5 \\cdot 7$$\n\nIts divisor count is $\\tau(n) = (4+1)(4+1)(1+1)(1+1) = 5 \\cdot 5 \\cdot 2 \\cdot 2 = 100$.\n\n## Setup\n\nLet $n = p_1^{a_1} p_2^{a_2} \\cdots p_k^{a_k}$ with $a_i \\ge 1$, distinct primes. Then\n\n$$\\tau(n) = \\prod_{i=1}^{k} (a_i + 1).$$\n\nWe need $\\prod (a_i+1) = 100 = 2^2 \\cdot 5^2$.\n\n## Lemma 1 (canonical form of a minimal candidate)\n\nIf $n$ is the least integer with a prescribed divisor count, then:\n\n1. **The primes are the first $k$ primes**, $p_1 = 2, p_2 = 3, \\dots, p_k$. If some prime $q$ is used and a smaller prime $p$ is not, replacing $q$ by $p$ preserves $\\tau$ and strictly decreases $n$ \u2014 contradiction.\n2. **The exponents are non-increasing**, $a_1 \\ge a_2 \\ge \\dots \\ge a_k$. If $p < q$ but the exponent of $p$ is smaller than that of $q$ (say $a<b$), swapping the exponents multiplies $n$ by\n\n$$\\frac{p^b q^a}{p^a q^b} = \\left(\\frac{p}{q}\\right)^{\\,b-a} < 1,$$\n\nagain strictly decreasing $n$ while preserving $\\tau$ \u2014 contradiction.\n\nSo the minimizer must have the shape $2^{a_1}3^{a_2}5^{a_3}\\cdots$ with $a_1 \\ge a_2 \\ge \\dots \\ge a_k \\ge 1$, and we must minimize over all such exponent vectors satisfying $\\prod(a_i+1)=100$.\n\n## Lemma 2 (factorizations of 100 into factors $\\ge 2$)\n\nWriting $f_i = a_i + 1 \\ge 2$ with $f_1 \\ge f_2 \\ge \\dots \\ge f_k$ and $\\prod f_i = 100$, the complete list of multiplicative partitions of 100 is:\n\n$$(100),\\quad (50,2),\\quad (25,4),\\quad (20,5),\\quad (10,10),\\quad (25,2,2),\\quad (10,5,2),\\quad (5,5,4),\\quad (5,5,2,2).$$\n\n(This is exhaustive: the four factorizations of 100 into two factors $>1$ are $2\\cdot50, 4\\cdot25, 5\\cdot20, 10\\cdot10$; refining each into three or more factors gives exactly $2\\cdot2\\cdot25$, $2\\cdot5\\cdot10$, $4\\cdot5\\cdot5$, and $2\\cdot2\\cdot5\\cdot5$, and no further refinement is possible since $2\\cdot2\\cdot2\\cdot2\\cdot5\\cdot5$ would need six factors but every factor of 100 is a product of two prime ",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT; 45,360 has exactly 100 divisors and is the smallest such integer."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "divisors100",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-divisors100-swarm_convergence-1796365701",
+      "status": "parked",
+      "verdict": "none",
+      "elapsed_s": 136.4,
+      "answer_hit": false,
+      "phrase_hit": false,
+      "answer_text": "",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "parked",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "no_report"
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "blocked_reason",
+        "decision",
+        "degraded",
+        "members",
+        "mode_handoff",
+        "quorum",
+        "references",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "divisors100",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-divisors100-swarm_convergence-1796365838",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 99.2,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# The smallest positive integer with exactly 100 divisors\n\n## 1. Setup: the divisor-counting function\n\nFor $n=\\prod_{i=1}^{k}p_i^{a_i}$ with distinct primes $p_i$ and exponents $a_i\\ge 1$, every divisor of $n$ is uniquely $\\prod_i p_i^{b_i}$ with $0\\le b_i\\le a_i$, so\n\n$$\\tau(n)=\\prod_{i=1}^{k}(a_i+1).$$\n\nWe need $\\tau(n)=100=2^2\\cdot 5^2$, hence\n\n$$\\prod_{i=1}^{k}(a_i+1)=100,\\qquad a_i+1\\ge 2 .$$\n\nIn particular each $a_i+1$ is a divisor of $100$ that is at least $2$, and $k\\le 4$ (see \u00a73).\n\n## 2. Lemma: what a minimal $n$ must look like\n\n**Lemma.** Let $n=\\prod_{i=1}^{k}p_i^{a_i}$ with $p_1<p_2<\\dots<p_k$ and be minimal among integers with $\\tau(n)=100$. Then\n\n1. $p_1,p_2,\\dots,p_k$ are the first $k$ primes $2,3,5,7,\\dots$;\n2. $a_1\\ge a_2\\ge\\dots\\ge a_k$.\n\n*Proof.* (1) If some prime $q<p_i$ is missing from the factorization, replace $p_i$ by $q$: the exponent multiset, hence $\\tau$, is unchanged while the value is multiplied by $q/p_i<1$, contradicting minimality. Repeating fills the primes from $2$ upward, so the support is $\\{2,3,\\dots,p_k\\}$, the first $k$ primes.\n\n(2) Suppose $i<j$ with $p_i<p_j$ but $a_i<a_j$. Swapping the two exponents multiplies $n$ by\n$$\\frac{p_i^{a_j}p_j^{a_i}}{p_i^{a_i}p_j^{a_j}}=\\left(\\frac{p_i}{p_j}\\right)^{a_j-a_i}<1,$$\nagain preserving $\\tau$ and giving a strictly smaller integer, a contradiction. $\\blacksquare$\n\nSo it suffices to test, for each way of writing $100$ as a product of integers $\\ge 2$, the number obtained by sorting those factors in decreasing order, subtracting $1$ from each, and attaching the resulting exponents to $2,3,5,7$ in that order. (Because a smaller exponent on a smaller prime is always worse, no other assignment can beat the sorted one.)\n\n## 3. Enumerating the factorizations of 100 into factors $\\ge 2$\n\nWrite $100=2^2\\cdot 5^2$, so $\\Omega(100)=4$ (four prime factors counted with multiplicity). A factorization $100=b_1b_2\\cdots b_k$ with all $b_i\\ge2$ satisfies $\\sum_i \\Omega(b_i)=4$ with each $\\Omega(b_i)\\ge",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT - The smallest positive integer with exactly 100 divisors is indeed 45360."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "rooks",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-rooks-swarm_convergence-1796365939",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 50.2,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# Placing 8 Non-Attacking Rooks on an 8\u00d78 Board\n\n## The constraint\n\nTwo rooks threaten each other exactly when they share a row or a share a column. So \"no two threaten each other\" means:\n\n- no two rooks occupy the same row, and\n- no two rooks occupy the same column.\n\nSince every square lies in exactly one row and one column, a placement is a set of 8 squares with all rows distinct and all columns distinct.\n\n## Why 8 rooks force one per row and one per column\n\nThe board has only 8 rows. Eight rooks with all rows distinct therefore fill every row exactly once \u2014 one rook per row. Likewise the 8 distinct columns must be all 8 columns, one rook per column.\n\nSo a valid placement is precisely a choice, for each row i = 1,\u2026,8, of the unique column occupied in that row, subject to those 8 chosen columns being distinct. That is exactly a permutation of {1,\u2026,8}.\n\n## Counting\n\nThe number of permutations of 8 elements is 8!:\n\n8! = 8 \u00b7 7 \u00b7 6 \u00b7 5 \u00b7 4 \u00b7 3 \u00b7 2 \u00b7 1 = 40320.\n\nConcretely: row 1's rook has 8 columns available; row 2's has 7 (its own row is unused, but one column is taken); row 3's has 6; and so on down to row 8, which has 1 remaining column. The product 8\u00b77\u00b76\u00b75\u00b74\u00b73\u00b72\u00b71 = 40320.\n\n## Sanity check\n\nEnumerating all permutations of the column indices \u2014 the direct model of \"one rook per row, distinct columns\" \u2014 yields exactly 40320 valid configurations (verified computationally by generating every permutation and counting them; the count equals 8! exactly).\n\nNote the rooks being indistinguishable does not divide anything out: each placement is a set of squares, and distinct permutations of columns give distinct sets of squares. Indistinguishability only means we never label the rooks; it does not identify two placements that differ in where the rooks sit.\n\nANSWER: 40320\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 8 non-attacking rooks on an 8\u00d78 board correspond to permutations of columns, giving 8! = 40320."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "rooks",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-rooks-swarm_convergence-1796365990",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 47.1,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "## Non-attacking rooks on an 8\u00d78 board\n\n**Setup.** A rook attacks every square in its own row and its own column. So \"no two threaten each other\" means: at most one rook per row and at most one rook per column.\n\n**Why the rooks must fill the board.** With 8 rooks and 8 rows, the pigeonhole principle forces exactly one rook in every row (8 rooks in 8 rows, at most one per row \u21d2 exactly one each). The same argument on columns gives exactly one rook in every column. So every valid configuration is a *permutation placement*: one rook in each row and each column.\n\n**Bijection with permutations.** Label the rows 1\u20268. In row *i*, the rook sits in some column \u03c3(i). Because the columns are all distinct, \u03c3 is a permutation of {1,\u2026,8}, and conversely any permutation of {1,\u2026,8} gives a valid placement (one rook per row by construction, one per column because \u03c3 is injective). This is a bijection between valid placements and the symmetric group S\u2088.\n\n**Count.** \n#valid = |S\u2088| = 8! = 8\u00b77\u00b76\u00b75\u00b74\u00b73\u00b72\u00b71 = 40 320.\n\nEquivalently, place the rooks row by row: 8 choices for row 1, then 7 for row 2, then 6, and so on down to 1 \u2014 the product 8\u00b77\u22ef1.\n\n**Indistinguishability matters.** The rooks are identical, so a placement is just a *set* of 8 squares; we do **not** multiply by the 8! ways of assigning labelled rooks to those squares. (That labelling factor would arise only for distinguishable rooks, giving 8!\u00b78! = 1 625 702 400.) The question as posed counts unlabelled sets of squares, so 8! is the answer.\n\n**Sanity check.** For a 3\u00d73 board the same reasoning gives 3! = 6, and exhaustive enumeration of all non-attacking 3-rook placements confirms 6; for 4\u00d74 it gives 24, again matching enumeration. The pattern is n! for an n\u00d7n board.\n\nANSWER: 40320\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 The number of ways to place 8 non-attacking identical rooks on an 8\u00d78 board is 8! = 40320."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "rooks",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-rooks-swarm_convergence-1796366038",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 44.4,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "## Placing 8 non-attacking rooks on an 8\u00d78 board\n\n**Setup.** Two rooks threaten each other exactly when they share a row or a column. So a valid placement is a set of 8 squares with all rows distinct and all columns distinct.\n\n**Why the rows are forced to be a bijection.** There are 8 rooks and only 8 rows. Distinct rows means the 8 rooks occupy 8 distinct rows \u2014 that is, every row contains exactly one rook (pigeonhole: 8 rooks into 8 allowed rows, no two alike, forces one per row). Identically, every column contains exactly one rook.\n\n**Reduction to permutations.** Label rows 1\u20138 and columns 1\u20138. A placement is then precisely a choice, for each row *i*, of the unique column *c(i)* holding that row's rook. Since no two rooks share a column, the map *i \u21a6 c(i)* is a bijection on {1,\u2026,8} \u2014 a permutation. Conversely every permutation of the 8 columns gives a valid placement: one rook per row, one per column, hence no shared row or column.\n\n**Counting.** The placements are therefore in bijection with the permutations of 8 elements:\n\n8! = 8\u00b77\u00b76\u00b75\u00b74\u00b73\u00b72\u00b71 = 40320\n\n**Indistinguishability.** The rooks being identical matters for the *object* being counted but not for the count here, because the construction above assigns one rook per row intrinsically \u2014 there is no additional labelling of which physical rook sits where. Had the rooks been distinguishable, each of the 40320 boards would admit 8! assignments of the distinct rooks to its squares, giving 40320\u00b2 = 1,625,702,400. That factor does not arise for indistinguishable rooks.\n\n**Generalisation.** The same argument gives *n*! ways to place *n* non-attacking rooks on an *n*\u00d7*n* board \u2014 these are the *permutation matrices* of order *n*. For *k* rooks on an *n*\u00d7*n* board with *k* < *n*, the count is the number of ways to pick *k* rows, *k* columns, and a bijection between them:\n\nC(n,k)\u00b2 \u00b7 k!  =  (n!/(n\u2212k)!)\u00b2 / k!\n\nwhich at *k* = *n* collapses back to *n*!.\n\nANSWER: 40320\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT: The number of non-attacking placements is 8! = 40320."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "trailing500",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-trailing500-swarm_convergence-1796366084",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 45.7,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# Trailing Zeros of 500!\n\nA trailing zero in $n!$ is produced by each pair (factor of 2, factor of 5). Since factors of 2 are far more abundant, the count is governed by the exponent of 5 in the prime factorisation of $500!$, given by de Polignac's (Legendre's) formula:\n\n$$v_5(500!) = \\sum_{k \\ge 1} \\left\\lfloor \\frac{500}{5^k} \\right\\rfloor$$\n\n## Count of factors of 5\n\n| Power | $\\lfloor 500/5^k \\rfloor$ |\n|-------|---------------------------|\n| $5^1 = 5$     | 100 |\n| $5^2 = 25$    | 20  |\n| $5^3 = 125$   | 4   |\n| $5^4 = 625 > 500$ | 0 (stop) |\n\n$$v_5(500!) = 100 + 20 + 4 = 124$$\n\nEach of these 124 factors of 5 pairs with an available factor of 2 (of which there are $\\lfloor 500/2 \\rfloor + \\lfloor 500/4 \\rfloor + \\cdots = 250 + 125 + 62 + 31 + 15 + 7 + 3 + 1 = 494$), so no 5 is left unpaired.\n\nCross-check: $500!$ has 1135 decimal digits and ends in exactly 124 zeros (verified by direct computation).\n\nANSWER: 124\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 \\(v_5(500!)=100+20+4=124\\), so there are 124 trailing zeros."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "trailing500",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-trailing500-swarm_convergence-1796366130",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 44.4,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# Trailing zeros of 500!\n\nA trailing zero is produced by each factor of 10 = 2 \u00d7 5. In 500! there are far more factors of 2 than of 5, so the count of trailing zeros is set by the count of factors of 5.\n\n## Counting factors of 5 in 500!\n\nUse Legendre's formula: the exponent of 5 in the prime factorization of n! is\n\n\u230an/5\u230b + \u230an/25\u230b + \u230an/125\u230b + \u230an/625\u230b + \u2026\n\nTerm by term:\n\n| Divisor | Floor(500 / d) |\n|---------|----------------|\n| 5       | 100            |\n| 25      | 20             |\n| 125     | 4              |\n| 625     | 0 (exceeds 500, stop) |\n\nSum: 100 + 20 + 4 = **124**\n\n## Cross-check\n\nThe actual value of 500! ends in exactly 124 zeros (verified by computing 500! and counting the trailing \"0\" characters), matching the formula. No correction for factors of 2 is needed since 500! contains \u230a500/2\u230b + \u230a500/4\u230b + \u2026 factors of 2 \u2014 far more than 124.\n\nANSWER: 124\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 500! has 100 + 20 + 4 = 124 factors of 5, hence 124 trailing zeros."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "trailing500",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-trailing500-swarm_convergence-1796366176",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 42.1,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "# Trailing zeros of 500!\n\nTrailing zeros come from factors of 10 = 2 \u00d7 5. In 500! there are far more factors of 2 than of 5, so the count is limited by the number of factors of 5.\n\nUsing Legendre's formula, v\u2085(500!) = \u03a3 \u230a500 / 5\u1d4f\u230b:\n\n| k | 5\u1d4f | \u230a500 / 5\u1d4f\u230b |\n|---|------|------------|\n| 1 | 5    | 100        |\n| 2 | 25   | 20         |\n| 3 | 125  | 4          |\n| 4 | 625  | 0          |\n\nSum: 100 + 20 + 4 = 124\n\nCross-check: 500! has 1135 digits, and its decimal expansion ends in exactly 124 consecutive zeros.\n\nANSWER: 124\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 The final answer is 124, matching the expected answer."
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "divisors100",
+      "mode": "swarm_phased",
+      "task_id": "pilot-divisors100-swarm_phased-1796366219",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 79.2,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Let \\(\\tau(n)\\) denote the number of positive divisors of \\(n\\). If\n\\[\nn=\\prod_{i=1}^r p_i^{a_i},\n\\]\nwhere the \\(p_i\\) are distinct primes and \\(a_i\\ge 1\\), then\n\\[\n\\tau(n)=\\prod_{i=1}^r(a_i+1).\n\\]\nWe need \\(\\tau(n)=100=2^2\\cdot5^2\\).\n\nFor a minimal \\(n\\) with a prescribed divisor count:\n\n1. The primes must be the first \\(r\\) primes \\(2,3,5,7,\\dots\\). Otherwise a larger prime can be replaced by a missing smaller prime, decreasing \\(n\\) while preserving \\(\\tau(n)\\).\n2. The exponents must be nonincreasing: \\(a_1\\ge a_2\\ge\\cdots\\ge a_r\\). If \\(p<q\\) but the exponent on \\(p\\) is smaller than that on \\(q\\), swapping the exponents decreases \\(n\\).\n\nThus, setting \\(b_i=a_i+1\\), the \\(b_i\\) form a nonincreasing multiplicative partition of \\(100\\). The complete list of such partitions and the corresponding least \\(n\\) is:\n\n\\[\n\\begin{array}{c|c}\n(b_i) & \\text{least }n\\\\ \\hline\n(100) & 2^{99}\\\\\n(50,2) & 2^{49}3\\\\\n(25,4) & 2^{24}3^3=452{,}984{,}832\\\\\n(25,2,2) & 2^{24}3\\cdot5=251{,}658{,}240\\\\\n(20,5) & 2^{19}3^4=42{,}467{,}328\\\\\n(10,10) & 2^9 3^9=10{,}077{,}696\\\\\n(10,5,2) & 2^9 3^4 5=207{,}360\\\\\n(5,5,4) & 2^4 3^4 5^3=162{,}000\\\\\n(5,5,2,2) & 2^4 3^4 5\\cdot7=45{,}360\n\\end{array}\n\\]\n\nThe list is exhaustive because multiplying the \\(b_i\\)'s must reproduce \\(100=2^2\\cdot5^2\\), so no partition can have more than four factors \\(>1\\).\n\nThe smallest value is \\(45{,}360\\). Indeed,\n\\[\n45360=2^4\\cdot3^4\\cdot5\\cdot7,\n\\]\nso\n\\[\n\\tau(45360)=(4+1)(4+1)(1+1)(1+1)=5\\cdot5\\cdot2\\cdot2=100.\n\\]\nTherefore \\(45360\\) has exactly \\(100\\) positive divisors and no smaller positive integer does.\n\nANSWER: 45360",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "error",
+        "reason": "ChatError: the model spent its output budget before the answer"
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "divisors100",
+      "mode": "swarm_phased",
+      "task_id": "pilot-divisors100-swarm_phased-1796366302",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 78.8,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Let\n\\[\nn=\\prod_{i=1}^r p_i^{a_i},\\qquad p_1<p_2<\\cdots<p_r,\\quad a_i\\ge1.\n\\]\nThen\n\\[\n\\tau(n)=\\prod_{i=1}^r(a_i+1)=100.\n\\]\n\nFor the smallest \\(n\\) with a given multiset of exponents:\n\n1. The primes must be the smallest \\(r\\) primes \\(2,3,5,\\dots\\), since replacing any prime by a smaller unused prime decreases \\(n\\).\n2. The exponents must be nonincreasing: \\(a_1\\ge a_2\\ge\\cdots\\ge a_r\\). If \\(p_i<p_j\\) but \\(a_i<a_j\\), swapping those exponents changes \\(n\\) by a factor\n\\[\n\\left(\\frac{p_i}{p_j}\\right)^{a_j-a_i}<1,\n\\]\nso the swapped number is smaller.\n\nThus we need all multiplicative partitions of\n\\[\n100=\\prod_{i=1}^r(a_i+1)\n\\]\ninto factors at least \\(2\\). Since \\(100=2^2\\cdot5^2\\), there can be at most four such factors. The complete list, with the corresponding smallest \\(n\\), is:\n\n\\[\n\\begin{array}{c|c}\n(a_i+1) & \\text{smallest corresponding }n\\\\ \\hline\n(100) & 2^{99}\\\\\n(50,2) & 2^{49}\\cdot3\\\\\n(25,4) & 2^{24}\\cdot3^3=452{,}984{,}832\\\\\n(20,5) & 2^{19}\\cdot3^4=42{,}467{,}328\\\\\n(10,10) & 2^9\\cdot3^9=10{,}077{,}696\\\\\n(25,2,2) & 2^{24}\\cdot3\\cdot5=251{,}658{,}240\\\\\n(10,5,2) & 2^9\\cdot3^4\\cdot5=207{,}360\\\\\n(5,5,4) & 2^4\\cdot3^4\\cdot5^3=162{,}000\\\\\n(5,5,2,2) & 2^4\\cdot3^4\\cdot5\\cdot7=45{,}360\n\\end{array}\n\\]\n\nThe smallest value is therefore\n\\[\nn=2^4\\cdot3^4\\cdot5\\cdot7=45{,}360.\n\\]\nIndeed,\n\\[\n\\tau(45{,}360)=(4+1)(4+1)(1+1)(1+1)=5\\cdot5\\cdot2\\cdot2=100.\n\\]\nSince the table exhausts every possible exponent pattern giving exactly \\(100\\) divisors, no smaller positive integer works.\n\nANSWER: 45360",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "error",
+        "reason": "ChatError: the model spent its output budget before the answer"
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "divisors100",
+      "mode": "swarm_phased",
+      "task_id": "pilot-divisors100-swarm_phased-1796366384",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 117.1,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Let  \n\\[\nn=\\prod_{i=1}^r p_i^{a_i},\n\\]\nwhere \\(p_1<p_2<\\cdots<p_r\\) are primes and \\(a_i\\ge 1\\). The divisor-counting formula gives\n\\[\n\\tau(n)=\\prod_{i=1}^r(a_i+1).\n\\]\nWe need \\(\\tau(n)=100=2^2\\cdot 5^2\\).\n\nFor a minimal \\(n\\):\n\n1. The primes used must be the first \\(r\\) primes \\(2,3,5,\\dots\\). If a larger prime were used while a smaller prime were omitted, replacing the larger prime by the smaller one would decrease \\(n\\) without changing \\(\\tau(n)\\).\n2. The exponents must satisfy\n\\[\na_1\\ge a_2\\ge\\cdots\\ge a_r.\n\\]\nIndeed, if \\(p_i<p_j\\) but \\(a_i<a_j\\), swapping those exponents multiplies \\(n\\) by\n\\[\n\\left(\\frac{p_i}{p_j}\\right)^{a_j-a_i}<1,\n\\]\nso the original number was not minimal.\n\nThus it suffices to check sorted multiplicative partitions\n\\[\n100=(a_1+1)(a_2+1)\\cdots(a_r+1),\n\\]\nwith each factor at least \\(2\\), and then assign the largest exponent to the smallest prime. The possible factor patterns are:\n\\[\n(100),\\ (50,2),\\ (25,4),\\ (20,5),\\ (10,10),\n\\]\n\\[\n(25,2,2),\\ (10,5,2),\\ (5,5,4),\\ (5,5,2,2).\n\\]\n\nThe corresponding smallest integers are:\n\n\\[\n\\begin{array}{c|c}\n(a_i+1)\\text{ pattern} & n \\\\\\hline\n(100) & 2^{99}\\\\\n(50,2) & 2^{49}\\cdot 3\\\\\n(25,4) & 2^{24}\\cdot 3^3=452{,}984{,}832\\\\\n(20,5) & 2^{19}\\cdot 3^4=42{,}467{,}328\\\\\n(10,10) & 2^9\\cdot 3^9=10{,}077{,}696\\\\\n(25,2,2) & 2^{24}\\cdot 3\\cdot 5=251{,}658{,}240\\\\\n(10,5,2) & 2^9\\cdot 3^4\\cdot 5=207{,}360\\\\\n(5,5,4) & 2^4\\cdot 3^4\\cdot 5^3=162{,}000\\\\\n(5,5,2,2) & 2^4\\cdot 3^4\\cdot 5\\cdot 7=45{,}360\n\\end{array}\n\\]\n\nThe smallest value is\n\\[\nn=2^4\\cdot 3^4\\cdot 5\\cdot 7=45{,}360.\n\\]\nIndeed,\n\\[\n\\tau(45{,}360)=(4+1)(4+1)(1+1)(1+1)=5\\cdot 5\\cdot 2\\cdot 2=100.\n\\]\nEvery possible exponent pattern has been checked, and any nonconsecutive-prime or unsorted-exponent choice would only increase the number. Therefore \\(45{,}360\\) is the smallest positive integer with exactly \\(100\\) positive divisors.\n\nANSWER: 45360",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 45360 is indeed the smallest positive integer with exactly 100 divisors."
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "rooks",
+      "mode": "swarm_phased",
+      "task_id": "pilot-rooks-swarm_phased-1796366503",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 20.3,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Rooks threaten along rows and columns. A valid placement of 8 rooks on an \\(8\\times 8\\) board must therefore have at most one rook in each row and each column. With exactly 8 rooks and 8 rows/columns, every row and every column must contain exactly one rook.\n\nChoose the rook\u2019s column row by row: row 1 has 8 choices, row 2 has 7 remaining choices, row 3 has 6, and so on. Thus the number of placements is\n\n\\[\n8! = 8\\cdot7\\cdot6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1 = 40320.\n\\]\n\nBecause the rooks are indistinguishable, there is no extra factor for labeling them; each valid set of occupied squares corresponds to exactly one permutation of the columns. The standard interpretation counts rotations/reflections as distinct placements on the fixed board.\n\nANSWER: 40320",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 The number of nonattacking placements of 8 indistinguishable rooks on an 8\u00d78 board is 8! = 40320."
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "rooks",
+      "mode": "swarm_phased",
+      "task_id": "pilot-rooks-swarm_phased-1796366525",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 21.8,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Each valid placement must have exactly one rook in every row and exactly one rook in every column, since 8 nonattacking rooks occupy 8 distinct rows and 8 distinct columns on an \\(8\\times 8\\) board. Therefore, a placement is determined by assigning to row 1 a column, to row 2 a different column, and so on; equivalently, it corresponds to a permutation of the 8 columns.\n\nBecause the rooks are indistinguishable, different labelings of the same occupied squares are not counted separately. Thus the number of placements is simply the number of permutations of 8 columns:\n\n\\[\n8! = 8\\cdot7\\cdot6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1 = 40320.\n\\]\n\nChecks: for \\(n=1\\), there is \\(1!\\) placement; for \\(n=2\\), there are \\(2!=2\\) placements (the two diagonals). If the rooks were distinguishable, the count would be \\((8!)^2\\), and dividing by the \\(8!\\) relabelings of the rooks again gives \\(8!\\). There is no unresolved objection under the stated indistinguishable interpretation.\n\nANSWER: 40320",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 The count of 8 nonattacking indistinguishable rooks on an 8\u00d78 board is 8! = 40320."
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "rooks",
+      "mode": "swarm_phased",
+      "task_id": "pilot-rooks-swarm_phased-1796366548",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 23.2,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "A rook threatens every square in its row and column, so no two rooks may share a row or column. Since there are 8 rooks and 8 rows, each row must contain exactly one rook; likewise, each column must contain exactly one rook.\n\nThus a placement corresponds to assigning to each row a distinct column, i.e. a permutation of the 8 columns. The number of such permutations is\n\n\\[\n8! = 8\\cdot7\\cdot6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1 = 40320.\n\\]\n\nBecause the rooks are indistinguishable, we do not multiply by ways to label them. This counts placements on a fixed board, not identifying rotations or reflections; if those symmetries were to be identified, a different Burnside-type count would be required. No unresolved objection affects the standard interpretation.\n\nANSWER: 40320",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 The answer 40320 correctly counts placements as permutations, since no two rooks may share a row or column."
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 3
+    },
+    {
+      "task": "trailing500",
+      "mode": "swarm_phased",
+      "task_id": "pilot-trailing500-swarm_phased-1796366572",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 20.3,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Trailing zeros in \\(500!\\) come from factors of \\(10=2\\cdot5\\). Since there are more factors of 2 than factors of 5, the limiting factor is the number of 5s.\n\nCount factors of 5:\n\\[\n\\left\\lfloor \\frac{500}{5} \\right\\rfloor+\n\\left\\lfloor \\frac{500}{25} \\right\\rfloor+\n\\left\\lfloor \\frac{500}{125} \\right\\rfloor+\n\\left\\lfloor \\frac{500}{625} \\right\\rfloor\n=100+20+4+0=124.\n\\]\n\nCheck: \\(5^4=625>500\\), so no higher power of 5 contributes. Also \\(v_2(500!)=250+125+62+31+15+7+3+1=494>124\\), so every factor of 5 can pair with a factor of 2. There is no unresolved objection, and all candidate answers agree.\n\nANSWER: 124",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 The number of trailing zeros in \\(500!\\) is \\(124\\)."
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 1
+    },
+    {
+      "task": "trailing500",
+      "mode": "swarm_phased",
+      "task_id": "pilot-trailing500-swarm_phased-1796366593",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 16.2,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Trailing zeros come from factors of \\(10=2\\cdot5\\). Since \\(500!\\) contains more factors of \\(2\\) than factors of \\(5\\), the number of trailing zeros is determined by the number of factors of \\(5\\).\n\nCount factors of \\(5\\) in \\(500!\\):\n\n\\[\n\\left\\lfloor \\frac{500}{5}\\right\\rfloor+\n\\left\\lfloor \\frac{500}{25}\\right\\rfloor+\n\\left\\lfloor \\frac{500}{125}\\right\\rfloor+\n\\left\\lfloor \\frac{500}{625}\\right\\rfloor\n=100+20+4+0=124.\n\\]\n\nDecisive check: \\(v_5(500!)=124\\), while\n\\[\nv_2(500!)=250+125+62+31+15+7+3+1=494>124,\n\\]\nso there are enough factors of \\(2\\) to pair with every factor of \\(5\\). All candidate answers agree; there is no unresolved objection.\n\nANSWER: 124",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT \u2014 \\(500!\\) has \\(100+20+4=124\\) trailing zeros."
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 2
+    },
+    {
+      "task": "trailing500",
+      "mode": "swarm_phased",
+      "task_id": "pilot-trailing500-swarm_phased-1796366611",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 19.9,
+      "answer_hit": true,
+      "phrase_hit": true,
+      "answer_text": "Each trailing zero comes from a factor of \\(10=2\\cdot5\\). Since \\(500!\\) has more factors of \\(2\\) than factors of \\(5\\), the number of trailing zeros is determined by the exponent of \\(5\\).\n\nCount the factors of \\(5\\) in \\(500!\\):\n\n\\[\n\\left\\lfloor \\frac{500}{5}\\right\\rfloor+\n\\left\\lfloor \\frac{500}{25}\\right\\rfloor+\n\\left\\lfloor \\frac{500}{125}\\right\\rfloor+\n\\left\\lfloor \\frac{500}{625}\\right\\rfloor\n=100+20+4+0=124.\n\\]\n\nDecisive check: \\(v_2(500!)=250+125+62+31+15+7+3+1=494>124\\), so factors of \\(5\\) are indeed the limiting factor. No unresolved objection remains.\n\nANSWER: 124",
+      "invocations": 8,
+      "error": "",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "cost": {
+        "budget_used_usd": null,
+        "budget_measured": null,
+        "usage": null
+      },
+      "grade": {
+        "grade": "correct",
+        "reason": "CORRECT - The exponent of 5 in 500! is 124, so there are 124 trailing zeros."
+      },
+      "result_keys": [
+        "agent_kind",
+        "agent_mode",
+        "attempts",
+        "diversity",
+        "final_output",
+        "mode",
+        "mode_handoff",
+        "phased",
+        "references",
+        "status",
+        "structure",
+        "task_id",
+        "verdict"
+      ],
+      "repeat": 3
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+PART 373 — steering\n\nstateDiagram-v2
+  [*] --> running
+  running --> queued: POST /research/steer
+  queued --> checkpoint: round boundary
+  checkpoint --> applied: append intervention + trace
+  applied --> running
+  running --> halted: stop / budget / auto_kill
+  running --> completed
+  completed --> [*]
+  queued --> refused: terminal phase
+  refused --> [*]

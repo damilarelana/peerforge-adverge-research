@@ -1,0 +1,12 @@
+%% swarm_sequential — a step's context decision states (PART 484)
+stateDiagram-v2
+    [*] --> Assembled
+    Assembled --> Guarded: ladder + provenance footer within cap
+    Guarded --> Fitted: window published
+    Guarded --> Unfitted: window unknown (window_not_published)
+    Fitted --> Spawned: action continue / refresh
+    Fitted --> Spawned: action compact
+    Fitted --> Spawned: action stop (recorded, named)
+    Unfitted --> Spawned
+    Spawned --> Observed: InvocationScope observe
+    Observed --> [*]

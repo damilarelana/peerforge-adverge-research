@@ -1,0 +1,52 @@
+%% Swarm stack: AC mode orchestration (super-system) → topology (configuration
+%% axis) → interaction protocol (per-edge prompt + gate contract) → stream.
+%% Mermaid diagram type: flowchart TB. Shared across the Adverge harnesses.
+flowchart TB
+  subgraph ORCH["Orchestration — super-system: AC mode PhasePlan"]
+    direction TB
+    UI["UI/UX AC mode selector + Swarm topology selector (swarm_convergence stays selectable)"]
+    M0["swarm_convergence — full pipeline"]
+    M1["swarm_phased — explore → refine → verify"]
+    M2["swarm_verifier — candidates → judge/select"]
+    P0["PhasePlan: INGESTION → GENERATE → CRITIQUE → REVISE → VERIFY → CONVERGENCE → FINAL_OUTPUT"]
+    P1["PhasePlan: independent candidates + best_of (no critique / revise)"]
+    UI --> M0
+    UI --> M1
+    UI --> M2
+    M0 --> P0
+    M1 --> P0
+    M2 --> P1
+  end
+
+  subgraph TOPO["Topology — communication-graph axis (configuration, not a mode)"]
+    direction TB
+    T0["complete — synchronous all-pairs barrier"]
+    T1["mesh — peer graph; full or mesh_degree"]
+    T2["federated — mesh inside sub-groups + complete across sub-groups (superset)"]
+    T4["parallel_paths — duplicate full roster into branch A (complete) + branch B (mesh); same-member reconciliation revision"]
+    T3["ring / star / debate"]
+  end
+
+  subgraph PROTO["Interaction protocol — per-edge prompt + gate contract"]
+    direction TB
+    R0["typed objection contract: OBJECTION / CHECKED"]
+    R1["debate suffix: crux · rebuttal · blind judge"]
+    R2["deterministic verification + convergence gate (always final)"]
+  end
+
+  subgraph PRIM["Primitives"]
+    S0["SwarmStream — tasks/{task_id}/swarm_stream.json"]
+  end
+
+  P0 -->|"calls critique_pairs / visible_peers / critics_for per phase"| TOPO
+  P1 -.->|"topology.applied = false; selection_shape = star_hub_selection"| OUT
+  TOPO -->|"who challenges whom (pairs / visibility)"| PROTO
+  TOPO -.->|"topology / draft / critique / revise / verify events"| S0
+  PROTO -->|"prompts, typed objections, revisions"| OUT["served result / winner"]
+  R2 --> OUT
+  M1 -.->|"peer-note visibility follows topology"| TOPO
+  T2 -->|"equals full all-pairs when mesh_degree is unset"| T0
+  T2 -->|"bounded intra-sub-group mesh when mesh_degree is set"| T1
+  T4 -->|"branch A duplicates every member (default complete)"| T0
+  T4 -->|"branch B duplicates every member (default mesh)"| T1
+  T4 -.->|"same-member reconciliation revision (no cross-agent merge engine)"| OUT

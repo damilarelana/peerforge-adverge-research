@@ -1,0 +1,12 @@
+flowchart LR
+    Postinst[package postinst] -->|creates empty, never overwrites| Sys[/etc/peerforge/secrets.env]
+    Postinst -->|notification + terminal guidance| User[operator]
+    User -->|Settings to Providers| Store[(shared store, mode 0600)]
+    User -->|edit file| Store
+    Store --> Loader[secrets_store loader]
+    ProductEnv[product env file] --> Loader
+    Loader --> Providers[provider routes]
+    Audit[scripts/audit_keys.py] -->|path + mode + slot names| Store
+    Audit -->|advisory tiny probe| Providers
+    Debs[deb payloads] -.->|contain no key material| Store
+    Postinst -->|existence check only| Store

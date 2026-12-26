@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "canonical_name": "PeerForge GPU Discovery Plan v1",
+  "description": "An opt-in discovery plan. auto_write true lets a scheduled or startup run update the host allowlist without an operator flag. Ports and hosts are still explicit.",
+  "ports": [11434, 8000, 8081, 8080, 10100],
+  "max_hosts": 256,
+  "auto_write": false,
+  "cidr": "",
+  "records": [],
+  "urls": []
+}

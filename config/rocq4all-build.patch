@@ -1,0 +1,399 @@
+diff --git a/common/theories/LoopChecking/Deciders.v b/common/theories/LoopChecking/Deciders.v
+index 6560199..d969ee2 100644
+--- a/common/theories/LoopChecking/Deciders.v
++++ b/common/theories/LoopChecking/Deciders.v
+@@ -1806,17 +1806,17 @@ Module Abstract.
+         exists (Z.max n0 n).
+         destruct (Z.max_spec n0 n) as [[hle heq]|[hlt heq]].
+         { rw heq.
+-          have he := @entails_add cls (NES.add (add_expr n p) prems) (add_expr n0 p) concl0.
++          have he := @entails_add cls (NES.add (add_expr n t1) prems) (add_expr n0 t1) concl0.
+           forward he.
+-          { destruct p as [concl k].
++          { destruct t1 as [concl k].
+             eapply entails_lower. exists (n + k). split.
+             rw LevelExprSet.add_spec. now left. cbn. lia. }
+           rw union_comm union_add_singleton. apply he.
+           rw -union_add_singleton union_comm. exact ent. }
+         { rw heq.
+-          have he := @entails_add cls (NES.add (add_expr n0 p) prems) (add_expr n p) concl0.
++          have he := @entails_add cls (NES.add (add_expr n0 t1) prems) (add_expr n t1) concl0.
+           forward he.
+-          { destruct p as [concl k].
++          { destruct t1 as [concl k].
+             eapply entails_lower. exists (n0 + k). split.
+             rw LevelExprSet.add_spec. now left. cbn. lia. }
+           rw union_comm union_add_singleton. apply he.
+@@ -1824,8 +1824,8 @@ Module Abstract.
+           now rw -!union_add_singleton -union_assoc (@union_comm _ prems). }
+       * destruct IHh. exists x.
+         destruct cl0 ; noconf H0.
+-        eapply (clause_cut _ (add_prems n t0) (add_expr n p)).
+-        apply (incls _ (t0, p)) => //.
++        eapply (clause_cut _ (add_prems n t0) (add_expr n t1)).
++        apply (incls _ (t0, t1)) => //.
+         move: H2.
+         now rw -!union_add_singleton union_assoc.
+         move=> le /H1 hin. apply LevelExprSet.union_spec. now right.
+diff --git a/common/theories/LoopChecking/Model.v b/common/theories/LoopChecking/Model.v
+index b280ab6..aa740f0 100644
+--- a/common/theories/LoopChecking/Model.v
++++ b/common/theories/LoopChecking/Model.v
+@@ -932,7 +932,7 @@ Set Equations Transparent.
+   Proof.
+     unfold min_premise.
+     move: (to_nonempty_list_spec s).
+-    destruct (to_nonempty_list s). intros heq.
++    destruct (to_nonempty_list s) as [p l]. intros heq.
+     setoid_rewrite In_elements. rw -heq. clear s heq.
+     intros <-.
+     induction l.
+@@ -1007,7 +1007,8 @@ Set Equations Transparent.
+   Proof.
+     rw {1}/min_premise.
+     have hs' := to_nonempty_list_spec (add le prems).
+-    destruct to_nonempty_list.
++    destruct (to_nonempty_list (add le prems)) as [p l].
++    cbn [to_nonempty_list] in hs'.
+     have eqf : (fold_left (fun (min : option Z) (atom : LevelExpr.t) => option_map2 Z.min (min_atom_value m atom) min) l (min_atom_value m p)) =
+       (option_map2 Z.min (min_atom_value m le) (min_premise m prems)).
+     2:{ now rw eqf. }
+@@ -1033,7 +1034,7 @@ Set Equations Transparent.
+         eapply LevelExprSet.elements_spec1 in hin. now right. }
+     rw option_map2_comm.
+     rw /min_premise.
+-    destruct (to_nonempty_list prems) eqn:he.
++    destruct (to_nonempty_list prems) as [p0 l0] eqn:he.
+     rw fold_left_map.
+     rw (fold_left_comm_f _ _ (List.map _ l0)). intros. apply option_map2_comm.
+     rw -(fold_left_comm (option_map2 Z.min)).
+@@ -1149,7 +1150,7 @@ Set Equations Transparent.
+   Proof.
+     unfold premise_min.
+     move: (to_nonempty_list_spec s).
+-    destruct (to_nonempty_list s). intros heq.
++    destruct (to_nonempty_list s) as [p l]. intros heq.
+     setoid_rewrite In_elements. rw -heq. clear s heq.
+     intros <-.
+     induction l.
+@@ -1215,7 +1216,7 @@ Set Equations Transparent.
+   Proof.
+     unfold premise_max.
+     move: (to_nonempty_list_spec s).
+-    destruct (to_nonempty_list s). intros heq.
++    destruct (to_nonempty_list s) as [p l]. intros heq.
+     setoid_rewrite In_elements. rw -heq. clear s heq.
+     intros <-.
+     induction l.
+@@ -1268,7 +1269,7 @@ Set Equations Transparent.
+   Proof.
+     unfold max_premise_value.
+     move: (to_nonempty_list_spec s).
+-    destruct (to_nonempty_list s). intros heq.
++    destruct (to_nonempty_list s) as [p l]. intros heq.
+     setoid_rewrite In_elements. rw -heq. clear s heq.
+     induction l in k |- *.
+     - cbn.
+@@ -1529,7 +1530,7 @@ Set Equations Transparent.
+     exists k', max_premise_value m prem = Some k'.
+   Proof.
+     unfold min_premise, max_premise_value.
+-    destruct to_nonempty_list.
++    destruct (to_nonempty_list prem) as [p l].
+     assert (forall l k, fold_left
+     (fun (min : option Z) (atom : LevelExpr.t) =>
+     option_map2 Z.min (let '(l0, k0) := atom in match level_value m l0 with
+diff --git a/common/theories/Universes.v b/common/theories/Universes.v
+index d5a033e..039f676 100644
+--- a/common/theories/Universes.v
++++ b/common/theories/Universes.v
+@@ -557,8 +557,9 @@ Module Universe.
+     rw /fold_union.
+     have hs := to_nonempty_list_spec (add le u).
+     have hs' := to_nonempty_list_spec u.
+-    destruct to_nonempty_list.
+-    destruct to_nonempty_list.
++    destruct (to_nonempty_list (add le u)) as [p l].
++    destruct (to_nonempty_list u) as [p0 l0].
++    cbn [to_nonempty_list] in hs, hs'.
+     rw fold_right_map (fold_right_map _ _ (f p0)).
+     apply equal_exprsets. intros le'.
+     rw LevelExprSet.union_spec.
+diff --git a/export/theories/ExportTests.v b/export/theories/ExportTests.v
+index 1afba15..23fb1a0 100644
+--- a/export/theories/ExportTests.v
++++ b/export/theories/ExportTests.v
+@@ -210,7 +210,8 @@ Proof. vm_compute. reflexivity. Qed.
+ MetaRocq Quote Recursively Definition quoted_recursive_aliases := RecursiveAliasExamples.use_aliases.
+ MetaRocq Quote Recursively Definition quoted_nat := nat.
+ MetaRocq Quote Recursively Definition quoted_add := Nat.add.
+-MetaRocq Quote Recursively Definition quoted_vector := Vector.t.
++From Stdlib Require Vectors.Vector.
++MetaRocq Quote Recursively Definition quoted_vector := Vectors.Vector.t.
+ MetaRocq Quote Recursively Definition quoted_le_n_S := PeanoNat.Nat.le_trans.
+ 
+ Set Primitive Projections.
+diff --git a/safechecker/theories/nested-checker/TemplateNestedPositivityTermination.v b/safechecker/theories/nested-checker/TemplateNestedPositivityTermination.v
+index 327ecc9..9495d3e 100644
+--- a/safechecker/theories/nested-checker/TemplateNestedPositivityTermination.v
++++ b/safechecker/theories/nested-checker/TemplateNestedPositivityTermination.v
+@@ -1118,11 +1118,11 @@ Context {cf:checker_flags}{gc:GuardChecker}{pc:PositivityCriterion}{pst:Positivi
+  (signature:nested_head_signature)(models:nested_signature_models Σ signature).
+ Lemma nested_type_step_rt (x y z:context*term) :
+  nested_type_descent Σ x y -> clos_refl_trans _ (nested_type_descent Σ) y z ->
+- clos_trans _ (nested_type_descent Σ) x z.
++ Relation_Operators.clos_trans _ (nested_type_descent Σ) x z.
+ Proof.
+  intros edge path. apply Operators_Properties.clos_rt_rt1n in path. revert x edge.
+- induction path as [a|a b c next rest ih]; intros p edge; [now apply t_step|].
+- eapply t_trans; [apply t_step; exact edge|exact(ih a next)].
++ induction path as [a|a b c next rest ih]; intros p edge; [now apply Relation_Operators.t_step|].
++ eapply Relation_Operators.t_trans; [apply Relation_Operators.t_step; exact edge|exact(ih a next)].
+ Qed.
+ Lemma nested_type_core_rt Γ t :
+  clos_refl_trans _ (nested_type_descent Σ)(Γ,source_surface_core t)(Γ,t).
+@@ -1139,12 +1139,12 @@ Proof.
+ Qed.
+ Lemma nested_type_core_edge Γ t Δ child :
+  nested_type_descent Σ(Δ,child)(Γ,source_surface_core t) ->
+- clos_trans _ (nested_type_descent Σ)(Δ,child)(Γ,t).
++ Relation_Operators.clos_trans _ (nested_type_descent Σ)(Δ,child)(Γ,t).
+ Proof. intro edge. exact(nested_type_step_rt _ _ _ edge(nested_type_core_rt Γ t)). Qed.
+ Lemma nested_symbolic_raw_type_reduct Γ t raw
+  (saturated:nested_head_saturated signature t)
+  (step:nested_template_reduct declarations(trans t)=Some raw):
+- ∥∑ child,clos_trans _ (nested_type_descent Σ)(Γ,child)(Γ,t) *
++ ∥∑ child,Relation_Operators.clos_trans _ (nested_type_descent Σ)(Γ,child)(Γ,t) *
+   (nested_head_saturated signature child * (trans child=raw))∥.
+ Proof.
+  destruct(nested_positivity_reduct_reflect wfΣ translated signature models t Γ raw saturated step)
+@@ -1160,7 +1160,7 @@ Lemma nested_computation_type_reflect kn child parent
+  forall Γ source,#|Γ|=nested_inspection_depth parent -> trans source=nested_inspection_term parent ->
+  nested_head_saturated signature source ->
+  ∥∑ Δ t,(#|Δ|=nested_inspection_depth child) *
+-  (clos_trans _ (nested_type_descent Σ)(Δ,t)(Γ,source) *
++  (Relation_Operators.clos_trans _ (nested_type_descent Σ)(Δ,t)(Γ,source) *
+    (nested_head_saturated signature t * (trans t=nested_inspection_term child)))∥.
+ Proof.
+  destruct edge as[edge ordinary]. destruct edge;cbn[nested_opens_container]in ordinary;try discriminate;
+@@ -1199,16 +1199,16 @@ Proof.
+  eapply(ih (Δ,t)reduced Δ t eq_refl next count matched valid kn).
+ Qed.
+ Lemma nested_type_descent_source_path x y :
+- clos_trans _ (nested_type_descent Σ) x y -> clos_trans _ (nested_source_descent Σ) x y.
++ Relation_Operators.clos_trans _ (nested_type_descent Σ) x y -> Relation_Operators.clos_trans _ (nested_source_descent Σ) x y.
+ Proof.
+- induction 1; [apply t_step; now apply nested_type_descent_source|eapply t_trans; eassumption].
++ induction 1; [apply Relation_Operators.t_step; now apply nested_type_descent_source|eapply Relation_Operators.t_trans; eassumption].
+ Qed.
+ Lemma nested_computation_reflect kn child parent
+  (edge:nested_computation_descent declarations kn child parent):
+  forall Γ source,#|Γ|=nested_inspection_depth parent -> trans source=nested_inspection_term parent ->
+  nested_head_saturated signature source ->
+  ∥∑ Δ t,(#|Δ|=nested_inspection_depth child) *
+-  (clos_trans _ (nested_source_descent Σ)(Δ,t)(Γ,source) *
++  (Relation_Operators.clos_trans _ (nested_source_descent Σ)(Δ,t)(Γ,source) *
+    (nested_head_saturated signature t * (trans t=nested_inspection_term child)))∥.
+ Proof.
+  intros Γ source depth erased saturated.
+@@ -2423,13 +2423,13 @@ Definition nested_typed_opening_local_normalization declarations constraints kn
+ 
+ Lemma nested_typed_frontier_inspection_path declarations constraints kn child parent :
+  nested_typed_opening_frontier declarations constraints kn child parent ->
+- clos_trans _ (nested_typed_inspection_descent declarations constraints kn)child parent.
++ Relation_Operators.clos_trans _ (nested_typed_inspection_descent declarations constraints kn)child parent.
+ Proof.
+  intros[boundary[path[opened opening]]].
+- assert(first:clos_trans _ (nested_typed_inspection_descent declarations constraints kn)child boundary)
+-   by(now apply t_step).
++ assert(first:Relation_Operators.clos_trans _ (nested_typed_inspection_descent declarations constraints kn)child boundary)
++   by(now apply Relation_Operators.t_step).
+  clear opening opened. induction path.
+- - eapply t_trans;[exact first|apply t_step;exact(proj1 H)].
++ - eapply Relation_Operators.t_trans;[exact first|apply Relation_Operators.t_step;exact(proj1 H)].
+  - exact first.
+  - apply IHpath2,IHpath1;exact first.
+ Qed.
+@@ -2458,8 +2458,12 @@ Theorem nested_typed_inspection_accessibility_split declarations constraints kn
+ Proof.
+  split.
+  - intro accessible. split.
+-   + eapply Acc_incl;[intros child parent;apply nested_typed_frontier_inspection_path|].
+-     now apply Acc_clos_trans.
++   + eapply (@Acc_incl _ (nested_typed_opening_frontier declarations constraints kn)
++       (Relation_Operators.clos_trans nested_template_request
++         (nested_typed_inspection_descent declarations constraints kn))).
++     { intros child parent; apply nested_typed_frontier_inspection_path. }
++     exact (@Acc_clos_trans nested_template_request
++       (nested_typed_inspection_descent declarations constraints kn) root accessible).
+    + intros node path. eapply Acc_incl;[intros child parent edge;exact(proj1 edge)|].
+      eapply nested_path_accessible;[|exact accessible].
+      clear accessible. induction path.
+diff --git a/safechecker/theories/pcuic-typechecker/PCUICSafeConversionHeadProgress.v b/safechecker/theories/pcuic-typechecker/PCUICSafeConversionHeadProgress.v
+index 4d6199a..fa5275e 100644
+--- a/safechecker/theories/pcuic-typechecker/PCUICSafeConversionHeadProgress.v
++++ b/safechecker/theories/pcuic-typechecker/PCUICSafeConversionHeadProgress.v
+@@ -744,8 +744,10 @@ Proof.
+  unfold guarded_head_search_using.
+  unfold recursive_computational_head_step in computed.
+  unfold Init.Wf.Fix in computed |- *.
+- exact (head_step_fix_progress Γ t
+-   (Acc_intro_generator 1000 (well_founded_ltof term size) t) guards T typed v step coverage computed).
++ eapply head_step_fix_progress.
++ - exact step.
++ - exact coverage.
++ - exact computed.
+ Qed.
+ Theorem guarded_head_failure_whnf (guards : typed_view_attempt (Σ := Σ)) Γ t T s
+  (typed : ∥ Σ ⨾ Γ ⊢ t : T ∥) (sorted : ∥ Σ ⨾ Γ ⊢ T : tSort s ∥)
+diff --git a/safechecker/theories/template-typechecker/TemplateLNSpineSubstitution.v b/safechecker/theories/template-typechecker/TemplateLNSpineSubstitution.v
+index 1172ed3..d62a7d0 100644
+--- a/safechecker/theories/template-typechecker/TemplateLNSpineSubstitution.v
++++ b/safechecker/theories/template-typechecker/TemplateLNSpineSubstitution.v
+@@ -36,8 +36,9 @@ Proof.
+       * apply Nat.leb_gt in above. assert (i = k) as -> by lia.
+         rewrite Nat.sub_diag. cbn [nth_error subst].
+         now rewrite Nat.leb_refl, Nat.sub_diag.
+-    + assert (S k <=? i = false) as -> by (apply Nat.leb_gt; apply Nat.leb_gt in low; lia).
+-      cbn [subst]. now rewrite low.
++        + assert (Hle : (S k <=? i) = false).
++          { apply Nat.leb_gt; apply Nat.leb_gt in low; lia. }
++          rewrite Hle. cbn [subst]. now rewrite low.
+   - f_equal. rewrite map_map. induction args as [|arg args tail]; cbn [map]; [reflexivity|]. now rewrite IH, tail.
+   - now rewrite !IH.
+   - now rewrite !IH.
+diff --git a/template/src/constr_denoter.ml b/template/src/constr_denoter.ml
+index 5dae15d..f179f24 100644
+--- a/template/src/constr_denoter.ml
++++ b/template/src/constr_denoter.ml
+@@ -160,11 +160,19 @@ struct
+ 
+   let get_level evm s =
+     if CString.string_contains ~where:s ~what:"." then
+-      match List.rev (CString.split_on_char '.' s) with
+-      | [] -> CErrors.anomaly (str"Invalid universe name " ++ str s ++ str".")
+-      | n :: dp ->
+-        let num = int_of_string n in
+-        let dp = DirPath.make (List.map Id.of_string dp) in
++      let prefix, n =
++        match String.rindex_opt s ':' with
++        | Some i when i > 0 && i + 1 < String.length s ->
++          String.sub s 0 i, String.sub s (i + 1) (String.length s - i - 1)
++        | _ ->
++          let parts = List.rev (CString.split_on_char '.' s) in
++          match parts with
++          | n :: dp -> String.concat "." (List.rev dp), n
++          | [] -> CErrors.anomaly (str"Invalid universe name " ++ str s ++ str".")
++      in
++      let dp = List.rev (CString.split_on_char '.' prefix) in
++      let num = int_of_string n in
++      let dp = DirPath.make (List.map Id.of_string dp) in
+         (* TODO handle univs created in workers *)
+         let l = Univ.Level.make (Univ.UGlobal.make dp "" num) in
+         try
+diff --git a/template/src/denoter.ml b/template/src/denoter.ml
+index b83fbcd..3f1cc15 100644
+--- a/template/src/denoter.ml
++++ b/template/src/denoter.ml
+@@ -108,8 +108,7 @@ struct
+       | ACoq_tConst (s,u) ->
+         let s = D.unquote_kn s in
+         let evm, u = D.unquote_universe_instance evm u in
+-        (* XXX use the Environ API when available *)
+-        let cst = Global.constant_of_delta_kn s in
++        let cst = Names.Constant.make1 s in
+         evm, Constr.mkConstU (cst, u)
+       | ACoq_tConstruct (i,idx,u) ->
+         let ind = D.unquote_inductive i in
+diff --git a/template/src/plugin_core.ml b/template/src/plugin_core.ml
+index 20ef006..8e0ce8b 100644
+--- a/template/src/plugin_core.ml
++++ b/template/src/plugin_core.ml
+@@ -288,8 +288,8 @@ let tmInductive (infer_univs : bool) (mie : mutual_inductive_entry) : unit tm =
+         mie
+       else mie
+     in
+-    let names = (UState.Monomorphic_entry Univ.ContextSet.empty, UnivNames.empty_binders) in
+-    ignore (DeclareInd.declare_mutual_inductive_with_eliminations mie names []) ;
++    let names = (UState.Monomorphic_entry (Univ.ContextSet.empty, Univ.Level.Map.empty), UnivNames.empty_binders) in
++    ignore (DeclareInd.declare_mutual_inductive_with_eliminations ~poly:PolyFlags.default mie names []) ;
+     success ~st (Global.env ()) evd ()
+ 
+ let tmExistingInstance (locality : Hints.hint_locality) (gr : Names.GlobRef.t) : unit tm =
+diff --git a/template/src/run_template_monad.ml b/template/src/run_template_monad.ml
+index ce48eb5..234d0f1 100644
+--- a/template/src/run_template_monad.ml
++++ b/template/src/run_template_monad.ml
+@@ -197,7 +197,7 @@ type universe_context_type =
+   | Polymorphic_uctx of AbstractContext.t
+ 
+ let _to_entry_inductive_universes = function
+-  | Monomorphic_uctx ctx -> UState.Monomorphic_entry ctx
++  | Monomorphic_uctx ctx -> UState.Monomorphic_entry (ctx, Univ.Level.Map.empty)
+   | Polymorphic_uctx ctx -> UState.Polymorphic_entry (AbstractContext.repr ctx)
+ 
+ let _denote_universes_decl env evm trm (* of type universes_decl *) : _ * universe_context_type =
+@@ -218,7 +218,7 @@ let denote_universes_entry env evm trm (* of type universes_entry *) : _ * UStat
+   match args with
+   | [] ->
+     if constr_equall h cMonomorphic_entry then
+-      evm, UState.Monomorphic_entry Univ.ContextSet.empty
++      evm, UState.Monomorphic_entry (Univ.ContextSet.empty, Univ.Level.Map.empty)
+     else bad_term_verb trm "denote_universes_entry"
+   | ctx :: [] -> if constr_equall h cPolymorphic_entry then
+                    let evm, ctx = denote_ucontext env evm ctx in
+@@ -285,7 +285,7 @@ let unquote_mutual_inductive_entry env evm trm (* of type mutual_inductive_entry
+        in
+        let priv = unquote_map_option unquote_bool priv in
+        let ctx, univs = match univs with
+-       | UState.Monomorphic_entry ctx ->
++       | UState.Monomorphic_entry (ctx, _) ->
+           (* a template polymorphic entry now carries a universe context and
+              a default instance, which a quoted entry does not record *)
+           if template then
+@@ -320,13 +320,13 @@ let declare_inductive (env: Environ.env) (evm: Evd.evar_map) (infer_univs : bool
+       Evd.merge_universe_context_set Evd.UnivRigid evm ctx, mind
+     else evm, mind
+   in
+-  let names = (UState.Monomorphic_entry Univ.ContextSet.empty, UnivNames.empty_binders) in
++  let names = (UState.Monomorphic_entry (Univ.ContextSet.empty, Univ.Level.Map.empty), UnivNames.empty_binders) in
+   let primitive_expected =
+     match mind.mind_entry_record with
+     | Some (Some _) -> true
+     | _ -> false
+   in
+-  let ind_kn = DeclareInd.declare_mutual_inductive_with_eliminations mind names [] in
++  let ind_kn = DeclareInd.declare_mutual_inductive_with_eliminations ~poly:PolyFlags.default mind names [] in
+   if primitive_expected
+   then begin
+     let open Record.Data in
+@@ -364,7 +364,7 @@ let rec run_template_program_rec ~opaque_access ~poly ?(intactic=false) (k : Con
+       let name = unquote_ident (reduce_all env evm name) in
+       let kind = Decls.IsAssumption Decls.Definitional in
+       (* FIXME: better handling of evm *)
+-      let empty_mono_univ_entry = UState.Monomorphic_entry Univ.ContextSet.empty, UnivNames.empty_binders in
++      let empty_mono_univ_entry = UState.Monomorphic_entry (Univ.ContextSet.empty, Univ.Level.Map.empty), UnivNames.empty_binders in
+       Declare.declare_variable ~typing_flags:None ~name ~kind (SectionLocalAssum { typ; impl=Glob_term.Explicit; univs=empty_mono_univ_entry });
+       let env = Global.env () in
+       k ~st env evm (Lazy.force unit_tt)
+diff --git a/template/theories/QuoteTests.v b/template/theories/QuoteTests.v
+index 5304a4d..5a912ea 100644
+--- a/template/theories/QuoteTests.v
++++ b/template/theories/QuoteTests.v
+@@ -8,6 +8,7 @@
+     sort-carrying records of the annotated syntax, which is what the
+     elaborator adds, so the quoter targets the same records as upstream. *)
+ From MetaRocq.Utils Require Import utils.
++From Stdlib Require Vectors.Vector.
+ From MetaRocq.Template Require Import Loader.
+ From MetaRocq.Template Require Import Ast.
+ Set Default Goal Selector "!".
+@@ -32,7 +33,7 @@ Check (fst quoted_nat : Ast.Env.global_env).
+ 
+ (** An inductive with parameters and indices, so the quoted parameter
+     context, the arity's sort and the constructor contexts are all exercised. *)
+-MetaRocq Quote Recursively Definition quoted_vector := Vector.t.
++MetaRocq Quote Recursively Definition quoted_vector := Vectors.Vector.t.
+ 
+ (** A record with primitive projections, for [proj_sort]. *)
+ Set Primitive Projections.

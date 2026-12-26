@@ -1,0 +1,1 @@
+{"name": "code_execute", "description": "Execute one Python script in the CodeAct sandbox (30s timeout, no network, truncated output).", "schema": "code_execute(script: str) -> {success: bool, stdout: str, stderr: str}"}

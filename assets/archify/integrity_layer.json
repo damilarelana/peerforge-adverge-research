@@ -1,0 +1,8 @@
+[
+  {"id":"integrity_protocol","label":"Protocol Conformance (PART 280)","type":"subsystem","parents":["execugraph"]},
+  {"id":"integrity_receipts","label":"Config Receipts (PART 280)","type":"subsystem","parents":["orchestrator"]},
+  {"id":"integrity_hygiene","label":"Cross-Round Hygiene (PART 280)","type":"subsystem","parents":["cleanup"]},
+  {"id":"integrity_probe","label":"Pipeline Wiring Probe (PART 280, opt-in)","type":"subsystem","parents":["verification"]},
+  {"id":"integrity_cdr","label":"CDR Classification (PART 280)","type":"subsystem","parents":["verification"]},
+  {"id":"integrity_ect","label":"Enforcement Contract (PART 280)","type":"subsystem","parents":["doctor"]}
+]

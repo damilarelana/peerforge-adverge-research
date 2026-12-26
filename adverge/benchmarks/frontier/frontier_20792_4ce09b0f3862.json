@@ -1,0 +1,1 @@
+{"category": "catA", "created_at": 1796513560.524302, "failure_signature": "trace-A", "grader": "def main():\n    import solution\n    return solution.add(2, 3) == 5\n", "grader_hash": "e0b0904549ac81f8", "reference_solution": "def add(a, b):\n    return a + b\n", "task_id": "frontier_20792_4ce09b0f3862"}

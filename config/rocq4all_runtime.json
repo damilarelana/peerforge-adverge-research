@@ -1,0 +1,20 @@
+{
+  "schema": "peerforge-rocq4all-pins/1",
+  "note": "Pinned native checker build for the default proof service. The .deb ships this provisioner and patch, not the multi-hundred-MB opam build tree. The pin set matches the tested local build.",
+  "dest": "/opt/rocq4all",
+  "state": "/var/lib/peerforge-rocq4all",
+  "unit": "peerforge-rocq4all.service",
+  "port": 8796,
+  "source_url": "https://github.com/MetaRocq/Rocq4All.git",
+  "source_commit": "5a7e2c017a41666c6ecc6e737de90dec853f730f",
+  "patch": "config/rocq4all-build.patch",
+  "ocaml": "ocaml-base-compiler.4.14.2",
+  "rocq_url": "https://github.com/rocq-prover/rocq.git",
+  "rocq_commit": "1b6d91fb58ae9ffe1430252ff9dc96640a89e0eb",
+  "stdlib_url": "https://github.com/rocq-prover/stdlib.git",
+  "stdlib_commit": "d2dab464f3181ef7df4380922eae82d931a51b63",
+  "micromega_url": "https://github.com/rocq-prover/micromega-plugin.git",
+  "micromega_commit": "6220106d4778f8a7bdb3907404691b2c51559634",
+  "equations_url": "https://github.com/mattam82/Coq-Equations.git",
+  "equations_commit": "79c9c7757ef40c24aee1b5ef015b9eb603e0fcd7"
+}

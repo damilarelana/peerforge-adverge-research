@@ -1,0 +1,25 @@
+%% Launcher startup sequence (Mermaid sequenceDiagram)
+sequenceDiagram
+  participant U as Operator
+  participant L as research launcher
+  participant H as Loopback service
+  participant F as Launcher state dir
+  participant C as TUI / GUI / web
+  U->>L: research [--tui|--gui|--web|--once|--doctor|--serve]
+  L->>H: GET /api/v3/deployment/status
+  alt reachable
+    H-->>L: healthy payload
+    L->>C: launch with --service URL
+  else unavailable and autostart allowed
+    L->>F: flock service.lock
+    L->>H: re-check health under lock
+    L->>H: spawn serve --headless (detached)
+    L->>F: write service.pid, append service.log
+    loop bounded readiness
+      L->>H: health probe
+    end
+    H-->>L: healthy
+    L->>C: launch with --service URL
+  else attach-only / --no-start / failed
+    L-->>U: named failure + research --doctor hint
+  end

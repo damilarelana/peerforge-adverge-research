@@ -1,0 +1,14 @@
+%% Reference-store lifetime — peerforge-adverge-research (PART 472).
+%% A row's own files are always its own; a digest-keyed file is shared and is
+%% deleted only by the last row that still needs it.
+flowchart TD
+  ADD["add_file / add_link / add_discovered"]
+  ADD --> ID["ref_id = sha256(bytes) or sha256(canonical URL) or dsc-sha16"]
+  ADD --> BLOB["blobs/&lt;sha256&gt; (files and discoveries)"]
+  ADD --> OWN["extracted/&lt;ref_id&gt;.txt · snapshots/&lt;ref_id&gt;.json|.txt"]
+  RM["remove"] --> TRASH["status: removed · bytes kept · restore flips it back"]
+  TRASH --> PURGE["purge / purge_expired"]
+  PURGE --> Q{"another row still needs this digest?"}
+  Q -- "yes (removed or ready)" --> KEEP["keep blob + legacy snapshot · retained_for names the row"]
+  Q -- "no (absent or only purged tombstones)" --> FREE["delete blob + legacy snapshot"]
+  PURGE --> OWN2["always delete this row's text_path and snapshot_path"]

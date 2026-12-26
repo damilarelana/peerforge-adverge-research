@@ -1,0 +1,91 @@
+# adverge/architecture/layers.yaml — v9.2 PART 281
+# Canonical layer declaration for the Adverge codebase.
+# Consumed by cycle_detector.py and layer_test.py.
+# A module at layer L_i may import from any layer L_j where j < i.
+# Same-layer imports are allowed only within the same package.
+
+version: "1.0"
+schema: "adverge.layers/1"
+
+layers:
+  - id: L0
+    name: lib
+    packages:
+      - adverge.lib
+
+  - id: L1
+    name: primitives
+    packages:
+      - adverge.config
+      - adverge.bus
+      - adverge.invariants
+
+  - id: L2
+    name: data_and_subsystems
+    packages:
+      - adverge.memory
+      - adverge.knowledge
+      - adverge.subsystems
+      - adverge.integrity
+      - adverge.trace
+      - adverge.observability
+      - adverge.pattern_observatory.sources
+      - adverge.blind_spots
+
+  - id: L3
+    name: phases
+    packages:
+      - adverge.phases
+      - adverge.contracts
+
+  - id: L4
+    name: modes
+    packages:
+      - adverge.modes
+
+  - id: L5
+    name: orchestration
+    packages:
+      - adverge.orchestrator
+      - adverge.orchestration
+
+  - id: L6
+    name: entry
+    packages:
+      - adverge.pipeline
+
+  - id: L7
+    name: sinks
+    packages:
+      - adverge.gui.backend
+      - adverge.cli
+
+same_package_override:
+  # Within one package, same-layer imports are permitted.
+  # The detector treats the package as a single unit.
+  enabled: true
+
+allowlist:
+  # Single transitional entry (INV-4888): the PART 281 compat shim.
+  # adverge.orchestrator (L5) re-exports run_pipeline from adverge.pipeline.entry (L6).
+  # Scheduled for retirement in v9.4 once callers migrate to get_invoker().run(...).
+  - source: adverge.orchestrator
+    target: adverge.pipeline
+    reason: PART 281 compat shim re-export (INV-4880); retires v9.4
+    owner: architecture
+# Empty by design. Legacy cycles that cannot be refactored immediately
+# MUST be listed here with a comment, a target refactor version, and an
+# owner. This PART refactors every legacy cycle, so the allowlist is empty.
+
+forbidden_direction_rules:
+  # Extra rules beyond the layer discipline.
+  - id: FORBID-1
+    text: "adverge.integrity.* must never import from adverge.modes, adverge.phases, adverge.orchestrator, or adverge.pipeline (PART 280 self-containment)."
+  - id: FORBID-2
+    text: "adverge.bus.* must never import from any layer above L1."
+  - id: FORBID-3
+    text: "adverge.config.* must never import from any layer above L1."
+  - id: FORBID-4
+    text: "adverge.invariants.* must never import from any layer above L1."
+  - id: FORBID-5
+    text: "adverge.modes.* must never import from adverge.orchestrator or adverge.pipeline.entry (use adverge.pipeline.invoker)."
