@@ -1,0 +1,36 @@
+%% swarm_sequential — the composed context plan (PART 484)
+%% One step's prompt, in the order the composition loses the least.
+flowchart TD
+    A["accepted step reports and step records"] --> A2["binary or non-text artifact<br/>becomes a bounded pointer"]
+    A2 --> B["pre_render: any inline payload becomes a pointer<br/>data URI · HTML media · reference image · bare base64"]
+    B --> C["pre_render: redact secret shapes"]
+    C --> D["ladder: newest report first<br/>up to 3/4 of the budget"]
+    D --> E["ladder: older reports nearest first"]
+    E --> F{fits the cap?}
+    F -- yes --> G[verbatim]
+    F -- no --> H[distill decision-bearing lines]
+    H --> I{still too long?}
+    I -- yes --> J[fold to state line]
+    J --> K{still too long?}
+    K -- yes --> L["ref: state line + record path + sha256"]
+    L --> M{still too long?}
+    M -- yes --> N[drop; counted and named]
+    G --> O["composed section"]
+    H --> O
+    J --> O
+    L --> O
+    N --> O
+    O --> O2["guard: pointers the ladder dropped are named<br/>in a bounded Provenance footer, inside the cap"]
+    O2 --> O3{"context_field enabled?"}
+    O3 -- yes --> O4["optional SGF field stack<br/>anchors + recent exact · gist wells<br/>exact retired records → orbital memory · rare-term recall"]
+    O4 --> P["fit: whole prompt to the model window<br/>reserve = max(1024, window / 6)"]
+    O3 -- no --> P
+    P --> Q{"budget: measured utilisation<br/>0.70 / 0.85 / 0.92"}
+    Q -- continue --> R["spawn the step<br/>PEERFORGE_CONTEXT_WINDOW / _TRUNCATED"]
+    Q -- refresh or compact --> R
+    Q -- stop --> R2["recorded action: stop<br/>named, never dropped silently"]
+    R --> S["post_spawn: InvocationScope ledger<br/>context.jsonl + step record context"]
+    R2 --> S
+    S --> T{chain status}
+    T -- "completed / no_lift / no_improvement" --> U["final answer: winning commit's<br/>changed files under ## Deliverable"]
+    T -- "aborted / failed / interrupted / skipped" --> V["final_output: null"]

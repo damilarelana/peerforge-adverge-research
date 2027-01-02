@@ -1,0 +1,31 @@
+assets/diagrams/research_eval_rigor.txt — PART 349 §349.9 (ASCII twin)
+
+  research_eval_set.jsonl (30 rows, one system_slice each)
+                |
+                v
+  +-------------------------------+     row has known answers?
+  | recall_by_slice               |---------- no ----------> skipped += 1
+  | bucket by system_slice        |                          (excluded from n)
+  +-------------------------------+                |
+                |                                  yes
+                v                                   |
+  n >= min_n_for_ci and 0 < p < 1 ?  <--------------+
+        |                    |
+       no                   yes
+        |                    |
+        v                    v
+  point_only = true     binomial SE = sqrt(p(1-p)/n)
+  recall_se  = null          |
+  recall_with_ci = null      v
+        |             recall_with_ci = "0.833 ± 0.088"
+        +--------------------+
+                |
+                v
+  per_slice block: n / hits / skipped / recall / recall_se / recall_with_ci
+                |
+                v
+  target_metric enabled? -- no --> target_met = null
+                |
+               yes
+                v
+  target_met = true / false   (unmet prints "not met", never 0)

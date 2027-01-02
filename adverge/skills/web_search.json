@@ -1,0 +1,1 @@
+{"name": "web_search", "description": "Run a source-allowlisted web search and return shortlisted snippets with URLs.", "schema": "web_search(query: str, max_results: int = 5) -> {ok: bool, hits: [{url: str, snippet: str}]}"}

@@ -1,0 +1,29 @@
+%% swarm_sequential — the self-healing chain (OPEN_GAPS §135–§136)
+%% Palette: #4DD0E1 cyan, #FFB74D amber, #BD93F9 violet, #1A1A2E ink, #F8F8F2 paper
+flowchart TD
+    Q["Task prompt<br/>no carried context"]:::ink
+    S["Run step <i>n</i> — harness <i>n</i><br/>prompt + carried context"]:::cyan
+    D{"Step decision"}:::violet
+    C["Append this step's output<br/>to the carried context"]:::cyan
+    X["Skip this step<br/>context unchanged"]:::amber
+    LAST{"More harnesses<br/>in the sequence?"}:::violet
+    TIP["Promote: the step that owns<br/>the chain tip<br/>reason: chain tip"]:::cyan
+    ACC["Else promote: last accepted<br/>or no-change step<br/>reason: last usable step"]:::cyan
+    REP["Else, if nothing was accepted,<br/>publish the last non-failed<br/>step's report only (no commit)"]:::amber
+    NONE["Every spawned step failed<br/>status: failed<br/>no final/stage_output.md"]:::ink
+    OUT["final/stage_output.md<br/>the chain's answer — no winner"]:::cyan
+
+    Q --> S
+    S --> D
+    D -- "accepted / no_change" --> C
+    D -- "failed" --> X
+    C --> LAST
+    X --> LAST
+    LAST -- yes --> S
+    LAST -- no --> TIP
+    TIP -. no tip owner .-> ACC
+    ACC -. nothing accepted .-> REP
+    TIP --> OUT
+    ACC --> OUT
+    REP --> OUT
+    X -. all steps failed .-> NONE

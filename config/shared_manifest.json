@@ -1,0 +1,27 @@
+{
+  "files": {
+    "config/free_model_pools.json": {
+      "sha256": "62aa82138420b1e874d911654e7ab1a56f5158ecb47b3323a048d323b397cee5",
+      "size": 1049
+    },
+    "config/local_model_policy.json": {
+      "sha256": "3a9923cb981a4aa502d0a5582ac6fd0a7b346dc34165074e30ac4f8143306d10",
+      "size": 3659
+    },
+    "scripts/gpu_lease.py": {
+      "sha256": "3ff0a3631a4bbbee6762b15fcd4191c7443adde817d78f9c4e1f1ee3ba4a1be7",
+      "size": 31344
+    },
+    "scripts/local_model_policy.py": {
+      "sha256": "a0de710cdd3d82867f32f826aed55dfe00c672ddddea8cd83a5016bacb7281fb",
+      "size": 8233
+    },
+    "tests/test_gpu_lease.py": {
+      "sha256": "01149020096704662af1e6d6e1fa51f7329ab6f91adb04a99eadf6427dbf1268",
+      "size": 14733
+    }
+  },
+  "name": "peerforge-shared",
+  "schema_version": 1,
+  "version": "9.10.109"
+}

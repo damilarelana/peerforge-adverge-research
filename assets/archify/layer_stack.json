@@ -1,0 +1,9 @@
+[
+  {"id":"layer_stack","label":"Layer Discipline (PART 281)","type":"architecture","parents":["repo_root"]},
+  {"id":"pipeline_entry","label":"Pipeline Entry (PART 281, L6)","type":"subsystem","parents":["layer_stack"]},
+  {"id":"pipeline_invoker","label":"Pipeline Invoker Protocol (PART 281, L2)","type":"subsystem","parents":["layer_stack"]},
+  {"id":"config_loader","label":"Config Loader (PART 281, L1)","type":"subsystem","parents":["layer_stack"]},
+  {"id":"bus_events","label":"Event Bus (PART 281, L1)","type":"subsystem","parents":["layer_stack"]},
+  {"id":"invariants_registry","label":"Invariant Registry (PART 281, L1)","type":"subsystem","parents":["layer_stack"]},
+  {"id":"cycle_detector","label":"Cycle Detector (PART 281)","type":"tooling","parents":["layer_stack"]}
+]

@@ -1,0 +1,9 @@
+{
+  "fragments": {
+    "5ea0ed68de5ebe5b1624af3bbf465375855216d46c4274d918ce2f3ff79db075": {
+      "disposition": "TRACK (R-06)",
+      "reason": "historical subgraph fragment (frozen bytes); needs host diagram context",
+      "spec_line_at_record": 65372
+    }
+  }
+}

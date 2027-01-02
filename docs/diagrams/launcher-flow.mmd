@@ -1,0 +1,13 @@
+%% Launcher -> service -> TUI/GUI flow (Mermaid flowchart LR)
+flowchart LR
+  U["Operator / desktop icon"] --> L["research / pf-research<br/>peerforge.launcher"]
+  L -->|"--service / --no-start"| H["Health check<br/>GET /api/v3/deployment/status"]
+  L -->|"TTY default / --web / --gui"| E["ensure_service<br/>reuse or user-owned autostart"]
+  E --> H
+  E -->|"lock / pid / log<br/>user state launcher dir"| S["peerforge serve --headless<br/>loopback only, no sudo"]
+  E -->|"healthy URL"| T["adverge_tui<br/>Research TUI"]
+  E -->|"--gui"| G["native window or xdg-open"]
+  E -->|"--web"| W["xdg-open web console"]
+  L -->|"--serve"| V["peerforge serve<br/>legacy args preserved"]
+  L -->|"--once"| O["TUI snapshot<br/>no curses, no autostart"]
+  L -->|"--doctor"| D["health / paths / auth / build<br/>no secrets"]

@@ -1,0 +1,6 @@
+# Paper grounding gate config (PART 266). Agent pool validated; purge enforced.
+artifact_types: [scientific_paper]
+gates: [GateA, GateB]
+max_rounds: 3
+measures: [M1, M2, M3, M4, M5, M6]
+non_blocking: true

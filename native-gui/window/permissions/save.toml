@@ -1,0 +1,13 @@
+[[permission]]
+identifier = "allow-pf-choose-save-dir"
+description = """Enables the system folder chooser for the final-output save session.
+The window runs as the desktop user, so the chosen folder belongs to that user;
+the command only reads the selected folder path from the native dialog."""
+commands.allow = ["pf_choose_save_dir"]
+
+[[permission]]
+identifier = "allow-pf-save-file"
+description = """Enables writing one prepared final-output file into the folder
+the user chose in the same window session. The command accepts only a plain
+file name inside an existing absolute folder and writes atomically."""
+commands.allow = ["pf_save_file"]

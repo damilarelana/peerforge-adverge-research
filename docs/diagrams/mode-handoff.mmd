@@ -1,0 +1,10 @@
+flowchart TD
+  A[AC mode run] --> B[mode_handoff.prepare]
+  B -->|resume_from_handoff| C[bounded handoff prefix]
+  B --> D[mode runner]
+  D --> E[phase checkpoints]
+  E --> F[mode_handoff.finish_result]
+  F -->|completed| G[mode_handoff.json complete]
+  F -->|failed or partial| H[pending work + accepted artifact refs]
+  H --> B
+  G --> I[not resumable]

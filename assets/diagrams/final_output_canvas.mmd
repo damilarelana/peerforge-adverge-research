@@ -1,0 +1,62 @@
+%% The final-output canvas — one surface for every product (2026-12-10, second pass)
+%% Palette: #4DD0E1 cyan, #FFB74D amber, #BD93F9 violet, #1A1A2E ink, #F8F8F2 paper
+flowchart TD
+    subgraph data["What the run recorded (each section is optional)"]
+        D1["answer text / markdown"]:::paper
+        D2["content blocks<br/>heading · table · code · figure"]:::paper
+        D3["artifact manifest<br/>image · video · animation"]:::paper
+        D4["pipeline stages + status"]:::paper
+        D5["terminal event tail + metrics"]:::paper
+        D6["findings · activity · gaps rows"]:::paper
+    end
+
+    subgraph canvas["Final-output canvas (pf-final-canvas.js)"]
+        H["Header<br/>title · meta · Save ▾ · Print ▾ · PDF ▾ · Preview"]:::cyan
+        B["Reading body<br/>text with media in the flow"]:::cyan
+        P["Pipeline strip<br/>complete · running · inactive"]:::violet
+        T["Terminal event log<br/>LIVE / IDLE · stage filter"]:::violet
+        W["Workbench tabs<br/>findings · activity · gaps"]:::violet
+    end
+
+    subgraph styles["Style pane (inside the same dialog — not a second overlay)"]
+        S1["4 presets<br/>generic · claude · glm · kimi"]:::violet
+        S2["3 formats<br/>A4 document · A2 poster · 16:9 slides"]:::violet
+        S3["Preview iframe<br/>the same HTML the print path receives"]:::violet
+        S4["Grounding label<br/>observed · inferred · authored"]:::amber
+        S5["Measured one-sheet fit<br/>--poster-fit 1.0 → 0.55"]:::cyan
+    end
+
+    subgraph viewer["Coupled media viewer (the one existing second overlay)"]
+        V["Prev / Next · Save this item"]:::amber
+    end
+
+    subgraph out["Exports"]
+        E1[".md"]:::paper
+        E2[".html"]:::paper
+        E3[".json"]:::paper
+        E4["styled HTML"]:::paper
+        E5["print / PDF<br/>4 styles × 3 formats"]:::paper
+        E6[".pptx<br/>editable text; media named"]:::paper
+    end
+
+    D1 --> B
+    D2 --> B
+    D3 --> B
+    D3 -. any media .-> V
+    D4 --> P
+    D5 --> T
+    D6 --> W
+    H --> E1
+    H --> E2
+    H --> E3
+    H --> S1
+    H --> S2
+    S4 --> S1
+    S1 --> S3
+    S2 --> S5
+    S5 --> S3
+    S3 --> E4
+    S3 --> E5
+    S3 --> E6
+    B -- click a still / clip --> V
+    V -- save one item --> E3

@@ -1,0 +1,2 @@
+# Harness optimization (v9.6 PART 291)
+Dynamic skill loading (`adverge/core/skill_registry.py`, manifests in `adverge/skills/`), CodeAct sandbox (`adverge/tools/code_act.py`: 30s timeout, blocked-import pre-scan, 2KB truncation, interpreter resolves `python` then `python3`), durable state blobs (`adverge/ledger/state_manager.py`: content-addressed, secrets stripped, 16KB bound), micro-correction (`adverge/core/micro_correct.py`: local retry once, escalate on 2nd failure). See spec PART 291.

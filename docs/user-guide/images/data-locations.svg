@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" role="img" aria-labelledby="dl-title dl-desc">
+  <title id="dl-title">Where your data lives</title>
+  <desc id="dl-desc">Shipped application defaults stay read-only. User data and runtime state stay outside the application package in private per-user roots. An optional user workspace is an explicitly chosen writable folder for curated data; invalid paths are explicit errors.</desc>
+  <style>
+    .box{fill:#ffffff;stroke:#94a3b8;stroke-width:1.5;rx:10}
+    .blue{fill:#f0f9ff;stroke:#38bdf8;stroke-width:1.5;rx:10}
+    .green{fill:#f0fdf4;stroke:#22c55e;stroke-width:1.5;rx:10}
+    .amber{fill:#fffbeb;stroke:#f59e0b;stroke-width:1.5;rx:10}
+    .title{font:700 24px Inter,Arial,sans-serif;fill:#0f172a}
+    .sub{font:14px Inter,Arial,sans-serif;fill:#475569}
+    .box-title{font:700 16px Inter,Arial,sans-serif;fill:#0f172a}
+    .body{font:13px Inter,Arial,sans-serif;fill:#334155}
+    .small{font:12px Inter,Arial,sans-serif;fill:#475569}
+    .edge{fill:none;stroke:#64748b;stroke-width:1.8}
+  </style>
+  <text x="24" y="38" class="title">Where your data lives</text>
+  <text x="24" y="62" class="sub">Shipped defaults stay read-only · your data stays on this computer · nothing is uploaded to GitHub</text>
+
+  <rect x="30" y="96" width="310" height="176" class="box"/>
+  <text x="48" y="126" class="box-title">Application package (read-only)</text>
+  <text x="48" y="156" class="body">Application code</text>
+  <text x="48" y="180" class="body">Shipped config · assets · docs</text>
+  <text x="48" y="204" class="body">Public samples and documentation</text>
+  <text x="48" y="244" class="small">Never overwritten by normal use</text>
+
+  <rect x="385" y="96" width="330" height="200" class="green"/>
+  <text x="403" y="126" class="box-title">Your private data (outside the package)</text>
+  <text x="403" y="156" class="body">Data root: uploads · sources · profiles</text>
+  <text x="403" y="180" class="body">wiki / context · generated content</text>
+  <text x="403" y="204" class="body">State root: tasks · ledgers · logs</text>
+  <text x="403" y="228" class="body">provider records · caches</text>
+  <text x="403" y="270" class="small">Private per-user location chosen at runtime</text>
+
+  <rect x="760" y="96" width="310" height="176" class="amber"/>
+  <text x="778" y="126" class="box-title">Optional user workspace</text>
+  <text x="778" y="156" class="body">Chosen in Settings → Data workspace</text>
+  <text x="778" y="180" class="body">or via --workspace PATH (one run)</text>
+  <text x="778" y="204" class="body">Curated writes go to that folder</text>
+  <text x="778" y="244" class="small">Runtime state remains in user state root</text>
+
+  <rect x="300" y="340" width="500" height="118" class="blue"/>
+  <text x="320" y="372" class="box-title">Runtime data resolver</text>
+  <text x="320" y="398" class="body">--workspace PATH (one-shot) &gt; saved user workspace &gt; user mode</text>
+  <text x="320" y="422" class="body">Reads shipped defaults + active private layer; merges at load</text>
+  <text x="320" y="444" class="small">Invalid or unwritable path → explicit error naming the path; no silent fallback</text>
+
+  <rect x="850" y="340" width="220" height="86" class="box"/>
+  <text x="868" y="370" class="box-title">Saved path shown</text>
+  <text x="868" y="396" class="small">After every save the app</text>
+  <text x="868" y="414" class="small">shows the exact saved path</text>
+
+  <path d="M185 272 L185 310 L300 380" class="edge"/>
+  <path d="M550 296 L550 340" class="edge"/>
+  <path d="M915 272 L915 310 L800 380" class="edge"/>
+  <path d="M800 400 L850 390" class="edge"/>
+
+  <text x="24" y="528" class="body">Your documents, sources, results, settings and provider keys stay on this machine. The application package contains no personal data.</text>
+  <text x="24" y="556" class="small">Diagram types: flowchart LR and sequenceDiagram and stateDiagram-v2 and classDiagram sources live in docs/diagrams/.</text>
+  <text x="24" y="590" class="small">Nothing you add is uploaded to GitHub · AI-generated output may be wrong — review before relying on it.</text>
+</svg>

@@ -1,0 +1,89 @@
+# /usr/lib/systemd/system/peerforge-autosim.service
+#
+# The system AutoSim broker (option A: the installed console runs as
+# `peerforge` and cannot traverse the desktop user's home at 0750, so the
+# runtime lives in /opt and the state in /var/lib, both owned by `peerforge`).
+#
+# This unit is enabled by the package. Its AutoSim runtime is auto-provisioned
+# by peerforge-autosim-provision.service; `ConditionPathExists` keeps an
+# offline/failed provision from restarting the broker in a loop. The
+# provisioner is idempotent and verifies the sealed manifest on later boots.
+#
+# The broker never starts a search at startup and never calls a model on its
+# own; a run begins only on an authenticated loopback `POST /runs`.
+
+[Unit]
+Description=PeerForge AutoSim warm loopback broker
+Documentation=file:/usr/lib/peerforge/docs/AUTOSIM_SERVICE.md
+ConditionPathExists=/opt/peerforge-autosim/MANIFEST.json
+After=network-online.target peerforge-autosim-provision.service
+Wants=network-online.target
+Requires=peerforge-autosim-provision.service
+
+[Service]
+Type=simple
+User=peerforge
+Group=peerforge
+WorkingDirectory=/var/lib/peerforge
+
+# The pinned runtime, not a PATH guess: the broker's own Node, AutoSim CLI, Pi
+# and data-plane venv live under one root. HOME is the service user's home so
+# Pi resolves /var/lib/peerforge/.pi/agent/settings.json.
+Environment=HOME=/var/lib/peerforge
+# `pi` (the agent AutoSim calls) and `node` (its interpreter) must be on PATH;
+# the data-plane interpreter is explicit because the venv lives in /opt, not in
+# the service user's cache directory.
+Environment=PATH=/opt/peerforge-autosim/bin:/opt/peerforge-autosim/node/bin:/opt/peerforge-autosim/pi/bin:/usr/local/bin:/usr/bin:/bin
+Environment=AUTOSIM_BIN=/opt/peerforge-autosim/bin/autosim
+Environment=AUTOSIM_STATE=/var/lib/peerforge-autosim
+Environment=AUTOSIM_EVAL_PYTHON=/opt/peerforge-autosim/python/bin/python
+# No vendor agent is pinned here. The broker resolves AUTOSIM_AGENT from the
+# operator override file below, else the pi harness binding in the service
+# user's provider state (/var/lib/peerforge, shared with the research console).
+Environment=ADVERGE_STATE_DIR=/var/lib/peerforge
+EnvironmentFile=-/etc/peerforge/autosim.env
+# Pi writes its trust lock, sessions and settings beside the agent directory.
+# Keeping that directory inside the writable state tree (rather than under the
+# service user's read-only home) is what lets a headless agent call finish.
+Environment=PI_CODING_AGENT_DIR=/var/lib/peerforge-autosim/pi-agent
+Environment=PYTHONDONTWRITEBYTECODE=1
+# Provider keys and optional AUTOSIM_AGENT overrides come from operator files;
+# `-` makes a missing file harmless.
+EnvironmentFile=-/etc/peerforge/secrets.env
+
+ExecStart=/usr/bin/python3 /usr/lib/peerforge/scripts/autosim_service.py --port 8795
+Restart=on-failure
+RestartSec=3
+
+# State: the token (0600), run KBs and bundles, logs. systemd owns the
+# directory's ownership and mode.
+StateDirectory=peerforge-autosim
+StateDirectoryMode=0700
+UMask=0077
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+# The candidate sandbox is bubblewrap: it needs unprivileged user namespaces.
+# Do NOT add RestrictNamespaces=true here — it would break every run rather
+# than fail loudly (autosim doctor refuses the sandbox it cannot create).
+# ProtectKernelTunables and ProtectHostname are deliberately absent: with either
+# of them systemd's mount namespace makes bubblewrap's `--proc /proc` fail
+# ("Can't mount proc on /newroot/proc: Operation not permitted"), which turns
+# every evaluation into an infrastructure failure. Measured by bisecting the
+# directives with transient units (2026-12-09). The evaluator's own bwrap
+# sandbox still provides the candidate isolation.
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+# /opt is read-only here; the write paths are the state dir, the application
+# tree (AutoSim stages each dataset's data there) and /tmp.
+ReadWritePaths=/var/lib/peerforge-autosim /var/lib/peerforge/autosim/apps
+
+[Install]
+WantedBy=multi-user.target

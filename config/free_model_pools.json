@@ -1,0 +1,41 @@
+{
+  "canonical_name": "PeerForge Free Model Pools v1",
+  "notes": "The free-pool snapshot shared by all five applications. A provider's live /models remains authoritative; this file is the offline default.",
+  "providers": {
+    "amd": [
+      "DeepSeek-V4.1-Flash"
+    ],
+    "llamacpp": [
+      "local"
+    ],
+    "nvidia": [
+      "deepseek-ai/deepseek-v4.1-flash"
+    ],
+    "ollama": [
+      "minicpm5-2b:q4",
+      "lfm2.5-thinking:1.2b"
+    ],
+    "openrouter": [
+      "google/gemma-4-26b-a4b-it:free",
+      "nvidia/nemotron-3.5-lightning:free",
+      "liquid/lfm-3-1.7b:free"
+    ],
+    "magnitude": [
+      "hf:ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf"
+    ],
+    "strata": [
+      "qwen4-35b-a3b-compact"
+    ],
+    "token-harbour": [
+      "mimo-v2.6-flash:free",
+      "deepseek-v4.1-flash:free",
+      "deepseek-v4-flash:free",
+      "mimo-v2.5:free"
+    ],
+    "vllm": [
+      "Qwen/Qwen2.5-1.5B-Instruct"
+    ]
+  },
+  "schema_version": 1,
+  "source": "config/local_model_policy.json"
+}

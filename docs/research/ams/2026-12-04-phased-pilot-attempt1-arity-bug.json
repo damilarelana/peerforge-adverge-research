@@ -1,0 +1,116 @@
+{
+  "generated_at": "2026-12-04T04:03:16Z",
+  "convergence_agents": [
+    "opencode",
+    "hermes"
+  ],
+  "phased_session": {
+    "phased_explorers": 2,
+    "phased_team": 2,
+    "phased_rounds": 2,
+    "phased_max_retries": 0,
+    "phased_workers": 2
+  },
+  "rows": [
+    {
+      "task": "boxes",
+      "mode": "swarm_convergence",
+      "task_id": "pilot-boxes-swarm_convergence-1796356955",
+      "status": "completed",
+      "verdict": "unverified",
+      "elapsed_s": 40.6,
+      "answer_hit": true,
+      "answer_text": "# The three mislabelled boxes\n\n## Setup\n\nThree boxes, three contents (all apples, all oranges, mixed apples and oranges), and three labels \u2014 **APPLES**, **ORANGES**, **MIXED**. The given constraint is that **every label is wrong**. That means no box's label describes its contents, so each box is a permutation that is not the identity: there are exactly two possible arrangements consistent with the labels being wrong.\n\n## The draw\n\nYou draw from the box labelled **MIXED** and get an apple.\n\nBecause the MIXED label is wrong, that box does not contain mixed fruit. A box that is not mixed must be uniform \u2014 all apples or all oranges. Drawing an apple therefore fixes it completely:\n\n> Box labelled MIXED \u21d2 **all apples**.\n\nOne fruit was enough because the label already excluded the mixed case; the draw only had to choose between the two uniform possibilities.\n\n## Closing the remaining two\n\nTwo contents remain for two boxes \u2014 all oranges and mixed \u2014 and two labels remain unassigned, APPLES and ORANGES.\n\n- The box labelled **APPLES** cannot hold all apples (its label is wrong), and all apples are already accounted for in the MIXED-labelled box anyway. So it holds either all oranges or the mix.\n- The box labelled **ORANGES** cannot hold all oranges (its label is wrong). Since the apple box is already taken, the only option left for it is the **mixed** box.\n\nThat forces the box labelled APPLES to be **all oranges**, and every label is then wrong in exactly the required way:\n\n| Label on box | Actual contents |\n|---|---|\n| APPLES | all oranges |\n| ORANGES | mixed |\n| MIXED | all apples |\n\nThe chain is forced rather than guessed: the first draw determines one box outright, and the \"all labels wrong\" rule plus elimination of the already-used content determines the rest. No second draw is needed.\n\nANSWER: box labelled oranges\n",
+      "invocations": 6,
+      "error": "",
+      "session": {
+        "mode": "swarm_convergence",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "agents": [
+          "opencode",
+          "hermes"
+        ]
+      },
+      "report": {
+        "phase": "completed",
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "result_keys": [
+        "activation",
+        "adversarial",
+        "agent_attempts",
+        "agent_plan",
+        "decision",
+        "degraded",
+        "final_output",
+        "integrity",
+        "invocations",
+        "members",
+        "mode_handoff",
+        "objections",
+        "quorum",
+        "references",
+        "research",
+        "research_bound_claims",
+        "research_evidence_ids",
+        "rounds",
+        "route",
+        "run_class",
+        "status",
+        "task_id",
+        "unsourced_claims",
+        "verdict",
+        "verified",
+        "winner",
+        "winner_accepted",
+        "winner_path"
+      ]
+    },
+    {
+      "task": "boxes",
+      "mode": "swarm_phased",
+      "task_id": "pilot-boxes-swarm_phased-1796356996",
+      "status": null,
+      "verdict": null,
+      "elapsed_s": 0.4,
+      "answer_hit": false,
+      "answer_text": "",
+      "invocations": null,
+      "error": "TypeError: run_swarm_phased() takes from 3 to 4 positional arguments but 6 were given",
+      "session": {
+        "mode": "swarm_phased",
+        "category": "general",
+        "source_types": [
+          "web"
+        ],
+        "depth": "standard",
+        "output_format": "prose",
+        "phased_explorers": 2,
+        "phased_team": 2,
+        "phased_rounds": 2,
+        "phased_max_retries": 0,
+        "phased_workers": 2
+      },
+      "report": {
+        "phase": null,
+        "claims": null,
+        "sources_cited": null,
+        "gaps": null,
+        "report_method": null,
+        "quality_score": null,
+        "quality_error": "ValueError: no report metadata in the trial result"
+      },
+      "result_keys": []
+    }
+  ]
+}

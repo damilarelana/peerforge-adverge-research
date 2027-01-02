@@ -1,0 +1,37 @@
+flowchart TD
+  subgraph Config["Harness roles and routes"]
+    APR["Settings → Agents: Task Tree plan<br/>pool / min_agents / roles lead + helper-N"]
+    PR["Settings → Providers & routing<br/>harness route provider record + model"]
+    APR --> RT["resolve each role harness route<br/>missing route refuses before board"]
+    PR --> RT
+    RT --> L
+    RT --> H
+  end
+
+  subgraph Lead["Lead / helpers on TaskBoard"]
+    L["lead: announce / assign / control"]
+    H["helpers: notes / subtasks / landed"]
+    T["Task tree: split -> claim lease -> land -> roll up"]
+    H --> T
+    L --> T
+  end
+
+  subgraph Budget["RunBudget reminders"]
+    B["wall clock + call ceiling"] --> R["crossed threshold reminder once"]
+    R --> P["TIME REMAINING appended to prompt + result"]
+  end
+
+  subgraph Monitor["Layered action monitor"]
+    PS["PreSpawnMonitor: prompt + argv rules + optional classifier"] -->|"observe"| A["monitor/actions.jsonl + result summary"]
+    PS -->|"enforce block (helper)"| M["member refused (returncode 126)"]
+    PS -->|"enforce block (lead / monitor_tamper)"| HOLD["write .blocked.json requires_review; park run"]
+    PS --> OF["OfflineMonitor: stream + board + invocations + violations"]
+    OF --> COR["cross-agent correlation -> monitor/offline_report.json"]
+  end
+
+  subgraph Activity["Swarm Activity (mode-neutral)"]
+    ART["any swarm mode: result.json / steps / phase_calls / calls / nested invocations / report fallbacks"] --> SA["/api/v3/runs/swarm-activity bounded projection<br/>normalized agents + stage label"]
+    SA --> UI["Runs -> Agents: System arcs + Per-agent lanes"]
+    SA --> MAP["Live Swarm Map<br/>graph/runtime units first, activity fallback"]
+    ART --> TUI["TUI mode lanes<br/>tree / chain / phased / rounds + coordination fallback"]
+  end

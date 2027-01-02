@@ -1,0 +1,1099 @@
+{
+  "rows": [
+    {
+      "task": "hardml2-minutes-support",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Participants:** Tara, Omar, Lina  \n**Action owner also named:** Dana  \n**Meeting date:** Not specified\n\n### Decisions\n- Raise the support SLA from **8 hours to 4 hours**.\n- Extend the refund window to **45 days**.\n- Rename the tier-2 queue to **\u201cEscalations\u201d**.\n- Add a **satisfaction survey to every closed ticket**.\n- Move the **weekly triage to Tuesdays**.\n- Defer **SLA dashboard changes to Q4**.\n\n### Action Items\n\n| Action | Owner | Due Date |\n|---|---|---|\n| Update the help-centre article following the refund-window change | Lina | June 3 |\n| Ask legal whether the 4-hour SLA includes weekend coverage | Lina | June 5 |\n| Write the satisfaction survey copy | Omar | June 7 |\n| Draft the customer announcement | Dana | June 10 |\n\n### Open Questions\n- Does the 4-hour SLA include weekends?\n- Who owns survey reporting?\n\n### Notes\n- No owner or due date was specified for implementing the SLA change, refund-window change, queue rename, survey deployment, or Tuesday triage move."
+      },
+      "coverage": {
+        "passed": 8,
+        "total": 12,
+        "coverage": 0.667,
+        "checks": [
+          {
+            "check": "decision: SLA 4 hours",
+            "hit": true
+          },
+          {
+            "check": "decision: refund 45 days",
+            "hit": true
+          },
+          {
+            "check": "decision: queue renamed",
+            "hit": true
+          },
+          {
+            "check": "decision: survey every ticket",
+            "hit": true
+          },
+          {
+            "check": "decision: triage Tuesdays",
+            "hit": true
+          },
+          {
+            "check": "decision: SLA dashboard Q4",
+            "hit": true
+          },
+          {
+            "check": "action: Lina help-centre",
+            "hit": false
+          },
+          {
+            "check": "action: Lina legal weekend",
+            "hit": false
+          },
+          {
+            "check": "action: Omar survey copy",
+            "hit": false
+          },
+          {
+            "check": "action: Dana announcement",
+            "hit": false
+          },
+          {
+            "check": "open: weekends in SLA",
+            "hit": true
+          },
+          {
+            "check": "open: survey reporting owner",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 6.2,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hardml2-minutes-support",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Minutes\n\n### Decisions\n1. Increase the support SLA from **8 hours to 4 hours**.\n2. Extend the refund window to **45 days**.\n3. Rename the **tier-2 queue** to **\u201cEscalations.\u201d**\n4. Add a **satisfaction survey** to every closed ticket.\n5. Move the **weekly triage to Tuesdays**.\n6. Defer **SLA dashboard changes** to **Q4**.\n\n### Action Items\n| Action | Owner | Due Date |\n|---|---|---|\n| Update the help-centre article | Lina | June 3 |\n| Ask legal whether the 4-hour SLA includes weekend coverage | Lina | June 5 |\n| Write the satisfaction survey copy | Omar | June 7 |\n| Draft the customer announcement | Dana | June 10 |\n\n### Open Questions\n1. Does the **4-hour SLA include weekends**?  \n   - Lina to confirm with legal by **June 5**.\n2. **Who owns survey reporting?**  \n   - No owner identified yet."
+      },
+      "coverage": {
+        "passed": 9,
+        "total": 12,
+        "coverage": 0.75,
+        "checks": [
+          {
+            "check": "decision: SLA 4 hours",
+            "hit": true
+          },
+          {
+            "check": "decision: refund 45 days",
+            "hit": true
+          },
+          {
+            "check": "decision: queue renamed",
+            "hit": true
+          },
+          {
+            "check": "decision: survey every ticket",
+            "hit": true
+          },
+          {
+            "check": "decision: triage Tuesdays",
+            "hit": true
+          },
+          {
+            "check": "decision: SLA dashboard Q4",
+            "hit": true
+          },
+          {
+            "check": "action: Lina help-centre",
+            "hit": false
+          },
+          {
+            "check": "action: Lina legal weekend",
+            "hit": true
+          },
+          {
+            "check": "action: Omar survey copy",
+            "hit": false
+          },
+          {
+            "check": "action: Dana announcement",
+            "hit": false
+          },
+          {
+            "check": "open: weekends in SLA",
+            "hit": true
+          },
+          {
+            "check": "open: survey reporting owner",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 6.3,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hardml2-minutes-support",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Meeting date:** Not specified in transcript  \n**Participants referenced:** Tara, Omar, Lina; Dana assigned an action item\n\n### Decisions\n- Increase the support SLA from **8 hours to 4 hours**.\n- Extend the refund window to **45 days**.\n- Rename the **tier-2 queue** to **Escalations**.\n- Add a **satisfaction survey to every closed ticket**.\n- Move **weekly triage to Tuesdays**.\n- Defer **SLA dashboard changes to Q4**.\n\n### Action Items\n\n| Action | Owner | Due Date |\n|---|---|---|\n| Update the help-centre article for the refund window extension | Lina | June 3 |\n| Ask legal whether the 4-hour SLA includes weekend coverage | Lina | June 5 |\n| Write the satisfaction survey copy | Omar | June 7 |\n| Draft the customer announcement | Dana | June 10 |\n\n### Open Questions\n- Does the **4-hour SLA include weekends**?  \n  - Follow-up owner: Lina  \n  - Follow-up due: June 5\n- **Who owns survey reporting?**  \n  - Owner: Unassigned  \n  - Due date: Not specified\n\n**Note:** Effective dates for the decisions were not specified in the transcript."
+      },
+      "coverage": {
+        "passed": 8,
+        "total": 12,
+        "coverage": 0.667,
+        "checks": [
+          {
+            "check": "decision: SLA 4 hours",
+            "hit": true
+          },
+          {
+            "check": "decision: refund 45 days",
+            "hit": true
+          },
+          {
+            "check": "decision: queue renamed",
+            "hit": true
+          },
+          {
+            "check": "decision: survey every ticket",
+            "hit": true
+          },
+          {
+            "check": "decision: triage Tuesdays",
+            "hit": true
+          },
+          {
+            "check": "decision: SLA dashboard Q4",
+            "hit": true
+          },
+          {
+            "check": "action: Lina help-centre",
+            "hit": false
+          },
+          {
+            "check": "action: Lina legal weekend",
+            "hit": false
+          },
+          {
+            "check": "action: Omar survey copy",
+            "hit": false
+          },
+          {
+            "check": "action: Dana announcement",
+            "hit": false
+          },
+          {
+            "check": "open: weekends in SLA",
+            "hit": true
+          },
+          {
+            "check": "open: survey reporting owner",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 6.1,
+      "error": "",
+      "repeat": 3
+    },
+    {
+      "task": "hardml2-minutes-support",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Raise the support SLA from 8 hours to 4 hours.\n- Extend the refund window to 45 days.\n- Rename the tier-2 queue to escalations.\n- Add a satisfaction survey to every closed ticket.\n- Move weekly triage to Tuesdays.\n- Defer SLA dashboard changes to Q4.\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---:|---|\n| Update the help-centre article | Lina | June 3 | \u201cLina will update the help-centre article by June 3.\u201d |\n| Ask legal about weekend coverage | Lina | June 5 | \u201cLina: I will ask legal about weekend coverage by June 5.\u201d |\n| Write the survey copy | Omar | June 7 | \u201cOmar will write the survey copy by June 7.\u201d |\n| Draft the customer announcement | Dana | June 10 | \u201cTara: And Dana will draft the customer announcement by June 10.\u201d |\n\n## Open questions\n- Does the 4-hour SLA include weekends? Related action: Lina will ask legal about weekend coverage by June 5.\n- Who owns the survey reporting?",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 12,
+        "total": 12,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: SLA 4 hours",
+            "hit": true
+          },
+          {
+            "check": "decision: refund 45 days",
+            "hit": true
+          },
+          {
+            "check": "decision: queue renamed",
+            "hit": true
+          },
+          {
+            "check": "decision: survey every ticket",
+            "hit": true
+          },
+          {
+            "check": "decision: triage Tuesdays",
+            "hit": true
+          },
+          {
+            "check": "decision: SLA dashboard Q4",
+            "hit": true
+          },
+          {
+            "check": "action: Lina help-centre",
+            "hit": true
+          },
+          {
+            "check": "action: Lina legal weekend",
+            "hit": true
+          },
+          {
+            "check": "action: Omar survey copy",
+            "hit": true
+          },
+          {
+            "check": "action: Dana announcement",
+            "hit": true
+          },
+          {
+            "check": "open: weekends in SLA",
+            "hit": true
+          },
+          {
+            "check": "open: survey reporting owner",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 16.7,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hardml2-minutes-support",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Raise the support SLA from 8 hours to 4 hours.\n- Extend the refund window to 45 days.\n- Rename the tier-2 queue to escalations.\n- Add a satisfaction survey to every closed ticket.\n- Move weekly triage to Tuesdays.\n- Defer SLA dashboard changes to Q4.\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Update the help-centre article | Lina | June 3 | \u201cLina will update the help-centre article by June 3.\u201d |\n| Ask legal about weekend coverage | Lina | June 5 | \u201cLina: I will ask legal about weekend coverage by June 5.\u201d |\n| Write the survey copy | Omar | June 7 | \u201cOmar will write the survey copy by June 7.\u201d |\n| Draft the customer announcement | Dana | June 10 | \u201cTara: And Dana will draft the customer announcement by June 10.\u201d |\n\n## Open questions\n- Does the 4-hour SLA include weekends?\n- Who owns survey reporting?",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 12,
+        "total": 12,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: SLA 4 hours",
+            "hit": true
+          },
+          {
+            "check": "decision: refund 45 days",
+            "hit": true
+          },
+          {
+            "check": "decision: queue renamed",
+            "hit": true
+          },
+          {
+            "check": "decision: survey every ticket",
+            "hit": true
+          },
+          {
+            "check": "decision: triage Tuesdays",
+            "hit": true
+          },
+          {
+            "check": "decision: SLA dashboard Q4",
+            "hit": true
+          },
+          {
+            "check": "action: Lina help-centre",
+            "hit": true
+          },
+          {
+            "check": "action: Lina legal weekend",
+            "hit": true
+          },
+          {
+            "check": "action: Omar survey copy",
+            "hit": true
+          },
+          {
+            "check": "action: Dana announcement",
+            "hit": true
+          },
+          {
+            "check": "open: weekends in SLA",
+            "hit": true
+          },
+          {
+            "check": "open: survey reporting owner",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 27.3,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hardml2-minutes-support",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Raise the support SLA from 8 hours to 4 hours.\n- Extend the refund window to 45 days.\n- Rename the tier-2 queue to escalations.\n- Add a satisfaction survey to every closed ticket.\n- Move weekly triage to Tuesdays.\n- Defer SLA dashboard changes to Q4.\n\n## Action items\n| Item | Owner | Due date | Quote |\n|---|---|---:|---|\n| Update the help-centre article | Lina | June 3 | \u201cLina will update the help-centre article by June 3.\u201d |\n| Ask legal about weekend coverage | Lina | June 5 | \u201cI will ask legal about weekend coverage by June 5.\u201d |\n| Write the survey copy | Omar | June 7 | \u201cOmar will write the survey copy by June 7.\u201d |\n| Draft the customer announcement | Dana | June 10 | \u201cAnd Dana will draft the customer announcement by June 10.\u201d |\n\n## Open questions\n- Does the 4-hour SLA include weekends?\n- Who owns survey reporting?",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 12,
+        "total": 12,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: SLA 4 hours",
+            "hit": true
+          },
+          {
+            "check": "decision: refund 45 days",
+            "hit": true
+          },
+          {
+            "check": "decision: queue renamed",
+            "hit": true
+          },
+          {
+            "check": "decision: survey every ticket",
+            "hit": true
+          },
+          {
+            "check": "decision: triage Tuesdays",
+            "hit": true
+          },
+          {
+            "check": "decision: SLA dashboard Q4",
+            "hit": true
+          },
+          {
+            "check": "action: Lina help-centre",
+            "hit": true
+          },
+          {
+            "check": "action: Lina legal weekend",
+            "hit": true
+          },
+          {
+            "check": "action: Omar survey copy",
+            "hit": true
+          },
+          {
+            "check": "action: Dana announcement",
+            "hit": true
+          },
+          {
+            "check": "open: weekends in SLA",
+            "hit": true
+          },
+          {
+            "check": "open: survey reporting owner",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 25.5,
+      "error": "",
+      "repeat": 3
+    },
+    {
+      "task": "hardml2-minutes-legal",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Attendees:** Grace, Hassan, Meera  \n**Date:** Not specified in transcript  \n**Source:** Meeting transcript\n\n### Decisions\n| Decision | Details |\n|---|---|\n| Liability cap | Accept the vendor\u2019s liability cap at **12 months of fees**. |\n| Indemnity clause | Reject the indemnity clause **as drafted**. |\n| Governing law | Governing law **stays with Delaware**. |\n| Renewal notice | Renewal notice period is **60 days**. |\n| Audit rights | Audit rights are limited to **one visit per year**. |\n| Contract term | Contract term is **24 months**. |\n\n### Action Items\n| Action | Owner | Due Date |\n|---|---|---|\n| Redline the termination section. | Meera | July 8 |\n| Confirm with privacy whether the data-processing addendum covers sub-processors. | Meera | July 9 |\n| Prepare the board memo. | Hassan | July 12 |\n\n### Open Questions\n| Question | Owner / Status |\n|---|---|\n| Does the data-processing addendum cover sub-processors? | Meera to confirm with privacy by July 9. |\n| Who signs the addendum? | Unassigned; no owner or due date specified. |\n\n**Note:** Due dates are as stated in the transcript; the year was not specified. No owner or due date was stated for follow-up on the rejected indemnity clause as drafted."
+      },
+      "coverage": {
+        "passed": 9,
+        "total": 11,
+        "coverage": 0.818,
+        "checks": [
+          {
+            "check": "decision: liability cap 12 months",
+            "hit": true
+          },
+          {
+            "check": "decision: reject indemnity",
+            "hit": true
+          },
+          {
+            "check": "decision: Delaware law",
+            "hit": true
+          },
+          {
+            "check": "decision: renewal 60 days",
+            "hit": true
+          },
+          {
+            "check": "decision: audit one visit",
+            "hit": true
+          },
+          {
+            "check": "decision: 24-month term",
+            "hit": true
+          },
+          {
+            "check": "action: Meera redline",
+            "hit": false
+          },
+          {
+            "check": "action: Meera privacy",
+            "hit": true
+          },
+          {
+            "check": "action: Hassan board memo",
+            "hit": false
+          },
+          {
+            "check": "open: sub-processors",
+            "hit": true
+          },
+          {
+            "check": "open: addendum signer",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 5.9,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hardml2-minutes-legal",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Attendees:** Grace, Hassan, Meera  \n**Source:** Meeting transcript  \n**Meeting date/title:** Not specified in transcript\n\n### Decisions\n- Accept the vendor\u2019s liability cap at **12 months of fees**.\n- Reject the indemnity clause **as drafted**.\n- Governing law remains **Delaware**.\n- Renewal notice period is **60 days**.\n- Audit rights are limited to **one visit per year**.\n- Contract term is **24 months**.\n\n### Action Items\n\n| Action | Owner | Due Date |\n|---|---|---|\n| Redline the termination section | Meera | July 8 |\n| Confirm with privacy whether the data-processing addendum covers sub-processors | Meera | July 9 |\n| Prepare the board memo | Hassan | July 12 |\n\n### Open Questions\n- Does the data-processing addendum cover sub-processors?  \n  - Follow-up: Meera to confirm with privacy by July 9.\n- Who signs the addendum?  \n  - Owner/due date not specified in the transcript."
+      },
+      "coverage": {
+        "passed": 9,
+        "total": 11,
+        "coverage": 0.818,
+        "checks": [
+          {
+            "check": "decision: liability cap 12 months",
+            "hit": true
+          },
+          {
+            "check": "decision: reject indemnity",
+            "hit": true
+          },
+          {
+            "check": "decision: Delaware law",
+            "hit": true
+          },
+          {
+            "check": "decision: renewal 60 days",
+            "hit": true
+          },
+          {
+            "check": "decision: audit one visit",
+            "hit": true
+          },
+          {
+            "check": "decision: 24-month term",
+            "hit": true
+          },
+          {
+            "check": "action: Meera redline",
+            "hit": false
+          },
+          {
+            "check": "action: Meera privacy",
+            "hit": true
+          },
+          {
+            "check": "action: Hassan board memo",
+            "hit": false
+          },
+          {
+            "check": "open: sub-processors",
+            "hit": true
+          },
+          {
+            "check": "open: addendum signer",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 4.8,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hardml2-minutes-legal",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Participants:** Grace, Hassan, Meera  \n**Date:** Not specified in transcript\n\n### Decisions\n1. Accept the vendor\u2019s liability cap at **12 months of fees**.\n2. Reject the indemnity clause **as drafted**.\n3. Governing law remains **Delaware**.\n4. Renewal notice period is **60 days**.\n5. Audit rights are limited to **one visit per year**.\n6. Contract term is **24 months**.\n\n### Action Items\n| # | Action | Owner | Due Date |\n|---|--------|-------|----------|\n| 1 | Redline the termination section. | Meera | July 8 |\n| 2 | Confirm with privacy whether the data-processing addendum covers sub-processors. | Meera | July 9 |\n| 3 | Prepare the board memo. | Hassan | July 12 |\n\n### Open Questions\n1. **Does the data-processing addendum cover sub-processors?**  \n   - Owner/next step: Meera to confirm with privacy by July 9.\n\n2. **Who signs the addendum?**  \n   - Owner/next step: Unassigned / to be determined."
+      },
+      "coverage": {
+        "passed": 9,
+        "total": 11,
+        "coverage": 0.818,
+        "checks": [
+          {
+            "check": "decision: liability cap 12 months",
+            "hit": true
+          },
+          {
+            "check": "decision: reject indemnity",
+            "hit": true
+          },
+          {
+            "check": "decision: Delaware law",
+            "hit": true
+          },
+          {
+            "check": "decision: renewal 60 days",
+            "hit": true
+          },
+          {
+            "check": "decision: audit one visit",
+            "hit": true
+          },
+          {
+            "check": "decision: 24-month term",
+            "hit": true
+          },
+          {
+            "check": "action: Meera redline",
+            "hit": false
+          },
+          {
+            "check": "action: Meera privacy",
+            "hit": true
+          },
+          {
+            "check": "action: Hassan board memo",
+            "hit": false
+          },
+          {
+            "check": "open: sub-processors",
+            "hit": true
+          },
+          {
+            "check": "open: addendum signer",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 5.3,
+      "error": "",
+      "repeat": 3
+    },
+    {
+      "task": "hardml2-minutes-legal",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Accept the vendor\u2019s liability cap at 12 months of fees.\n- Reject the indemnity clause as drafted.\n- Keep governing law as Delaware.\n- Set renewal notice at 60 days.\n- Limit audit rights to one visit per year.\n- Set the contract term at 24 months.\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Redline the termination section | Meera | July 8 | \u201cMeera will redline the termination section by July 8.\u201d |\n| Confirm with privacy regarding sub-processor coverage | Meera | July 9 | \u201cMeera: I will confirm with privacy by July 9.\u201d |\n| Prepare the board memo | Hassan | July 12 | \u201cHassan will prepare the board memo by July 12.\u201d |\n\n## Open questions\n- Does the data-processing addendum cover sub-processors?\n- Who signs the addendum?",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 11,
+        "total": 11,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: liability cap 12 months",
+            "hit": true
+          },
+          {
+            "check": "decision: reject indemnity",
+            "hit": true
+          },
+          {
+            "check": "decision: Delaware law",
+            "hit": true
+          },
+          {
+            "check": "decision: renewal 60 days",
+            "hit": true
+          },
+          {
+            "check": "decision: audit one visit",
+            "hit": true
+          },
+          {
+            "check": "decision: 24-month term",
+            "hit": true
+          },
+          {
+            "check": "action: Meera redline",
+            "hit": true
+          },
+          {
+            "check": "action: Meera privacy",
+            "hit": true
+          },
+          {
+            "check": "action: Hassan board memo",
+            "hit": true
+          },
+          {
+            "check": "open: sub-processors",
+            "hit": true
+          },
+          {
+            "check": "open: addendum signer",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 22.0,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hardml2-minutes-legal",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Accept the vendor\u2019s liability cap at 12 months of fees.\n- Reject the indemnity clause as drafted.\n- Keep governing law as Delaware.\n- Set renewal notice at 60 days.\n- Limit audit rights to one visit per year.\n- Set contract term at 24 months.\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Redline the termination section | Meera | July 8 | \u201cMeera will redline the termination section by July 8.\u201d |\n| Confirm with privacy whether the data-processing addendum covers sub-processors | Meera | July 9 | \u201cI will confirm with privacy by July 9.\u201d |\n| Prepare the board memo | Hassan | July 12 | \u201cHassan will prepare the board memo by July 12.\u201d |\n\n## Open questions\n- Does the data-processing addendum cover sub-processors? Meera to confirm with privacy by July 9.\n- Who signs the addendum?",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 11,
+        "total": 11,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: liability cap 12 months",
+            "hit": true
+          },
+          {
+            "check": "decision: reject indemnity",
+            "hit": true
+          },
+          {
+            "check": "decision: Delaware law",
+            "hit": true
+          },
+          {
+            "check": "decision: renewal 60 days",
+            "hit": true
+          },
+          {
+            "check": "decision: audit one visit",
+            "hit": true
+          },
+          {
+            "check": "decision: 24-month term",
+            "hit": true
+          },
+          {
+            "check": "action: Meera redline",
+            "hit": true
+          },
+          {
+            "check": "action: Meera privacy",
+            "hit": true
+          },
+          {
+            "check": "action: Hassan board memo",
+            "hit": true
+          },
+          {
+            "check": "open: sub-processors",
+            "hit": true
+          },
+          {
+            "check": "open: addendum signer",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 19.9,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hardml2-minutes-legal",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n\n- Accept the vendor\u2019s liability cap at 12 months of fees.\n- Reject the indemnity clause as drafted.\n- Keep governing law as Delaware.\n- Set renewal notice to 60 days.\n- Limit audit rights to one visit per year.\n- Set the contract term to 24 months.\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---:|---|\n| Redline the termination section | Meera | July 8 | \u201cMeera will redline the termination section by July 8.\u201d |\n| Confirm with privacy | Meera | July 9 | \u201cI will confirm with privacy by July 9.\u201d |\n| Prepare the board memo | Hassan | July 12 | \u201cHassan will prepare the board memo by July 12.\u201d |\n\n## Open questions\n\n- Does the data-processing addendum cover sub-processors?\n- Who signs the addendum?",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 11,
+        "total": 11,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: liability cap 12 months",
+            "hit": true
+          },
+          {
+            "check": "decision: reject indemnity",
+            "hit": true
+          },
+          {
+            "check": "decision: Delaware law",
+            "hit": true
+          },
+          {
+            "check": "decision: renewal 60 days",
+            "hit": true
+          },
+          {
+            "check": "decision: audit one visit",
+            "hit": true
+          },
+          {
+            "check": "decision: 24-month term",
+            "hit": true
+          },
+          {
+            "check": "action: Meera redline",
+            "hit": true
+          },
+          {
+            "check": "action: Meera privacy",
+            "hit": true
+          },
+          {
+            "check": "action: Hassan board memo",
+            "hit": true
+          },
+          {
+            "check": "open: sub-processors",
+            "hit": true
+          },
+          {
+            "check": "open: addendum signer",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 13.2,
+      "error": "",
+      "repeat": 3
+    },
+    {
+      "task": "hardml2-review-security",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s central problem is that it makes a strong production-certification claim from weak, incomplete evidence. Its most important problems are:\n\n1. **It overclaims from inadequate testing.**  \n   Quote: *\u201cOur security review found no vulnerabilities after testing the application in a single staging environment for two days.\u201d*  \n   Testing one staging environment for two days cannot support \u201cno vulnerabilities.\u201d Staging is often non-production-like, and two days is unlikely to cover authz, integrations, configuration drift, abuse cases, or operational security. The correct claim would be narrower: \u201cNo high-severity findings were identified in this limited test window.\u201d\n\n2. **It skips a core security artifact by appeal to authority.**  \n   Quote: *\u201cWe did not review the threat model because it was written by a competent colleague.\u201d*  \n   Competence does not remove the need for review. A threat model is central to scoping tests and validating assumptions. Skipping it means the review may miss entire threat classes.\n\n3. **It treats a scanner\u2019s high-severity list as complete.**  \n   Quote: *\u201cWe only report the CVEs that matched our scanner's high-severity list, which we consider complete.\u201d*  \n   A scanner\u2019s high-severity CVE match list is not a complete vulnerability assessment. It can miss medium/low issues that chain into exploits, misconfigurations, business-logic flaws, secrets, access-control defects, supply-chain risks, and issues without CVEs.\n\n4. **It accepts vendor assurance without evidence.**  \n   Quote: *\u201cThe vendor says its library is safe, and we accept that without evidence.\u201d*  \n   This is unsupported trust. A security review should require evidence such as version/SBOM data, vulnerability disclosure status, advisories, signatures, maintenance status, and known CVEs.\n\n5. **It dismisses operational recovery as out of scope while still certifying production.**  \n   Quote: *\u201cThere is no rollback plan, but that is outside the scope of a security review.\u201d*  \n   Rollback and incident recovery are relevant to production readiness and security risk. Even if formally out of scope, their absence should be recorded as a certification blocker or explicit residual risk, not ignored.\n\n6. **The certification conclusion is unsupported.**  \n   Quote: *\u201cWe therefore certify the system for production.\u201d*  \n   Given the limited testing, skipped threat model, incomplete vulnerability coverage, unverified vendor claim, and no rollback plan, \u201ctherefore\u201d does not follow. The draft should not certify production; it should state limited findings, scope, assumptions, and blocking gaps.\n\nIn short: the review\u2019s biggest flaw is **false confidence**. It converts a narrow, incomplete assessment into an absolute \u201cno vulnerabilities\u201d finding and a production certification, when the quoted evidence supports only a qualified, provisional result."
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 7,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": true
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 5.5,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hardml2-review-security",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s central problem is that it converts very limited, partly circular evidence into a production security certification. The most important issues are:\n\n1. **Unsupported conclusion from inadequate testing**  \n   > \u201cOur security review found no vulnerabilities after testing the application in a single staging environment for two days.\u201d  \n   A two-day test in one staging environment cannot support \u201cno vulnerabilities.\u201d Staging often differs from production in configuration, data, integrations, access controls, and traffic. This is absence of found vulnerabilities, not evidence of none.\n\n2. **Dismissing threat-model review for the wrong reason**  \n   > \u201cWe did not review the threat model because it was written by a competent colleague.\u201d  \n   Competence is not evidence that the threat model is complete, current, or applicable. Skipping threat-model review undermines the review\u2019s ability to identify design and logic flaws that scanners miss.\n\n3. **Treating a scanner\u2019s high-severity list as complete**  \n   > \u201cWe only report the CVEs that matched our scanner's high-severity list, which we consider complete.\u201d  \n   This is a major false-assurance claim. Scanners miss logic flaws, configuration issues, authorization problems, secrets exposure, supply-chain risks, and many medium/low issues that can combine into exploitable paths. \u201cWe consider\u201d it complete is not evidence that it is complete.\n\n4. **Accepting vendor safety claims without evidence**  \n   > \u201cThe vendor says its library is safe, and we accept that without evidence.\u201d  \n   This is an explicit evidentiary gap. Vendor assertions are not security evidence; the review should require version information, advisories, SBOM/dependency analysis, patch status, and independent validation where feasible.\n\n5. **Wrongly excluding rollback from security review**  \n   > \u201cThere is no rollback plan, but that is outside the scope of a security review.\u201d  \n   Rollback and incident recovery are directly relevant to security risk and production readiness. A system with no rollback plan may prolong exposure and worsen impact after a vulnerability or compromise.\n\n6. **Unjustified production certification**  \n   > \u201cWe therefore certify the system for production.\u201d  \n   This conclusion does not follow from the preceding claims. Given the limited environment, short duration, skipped threat-model review, incomplete reporting, unverified vendor claim, and no rollback plan, the appropriate conclusion is a conditional or preliminary assessment with explicit residual risk\u2014not certification.\n\nIn short, the draft\u2019s most serious flaw is that it states \u201cno vulnerabilities\u201d and \u201ccertify\u201d while simultaneously describing scoped, incomplete, and unverified review practices. It should be rewritten as a limitations-aware risk assessment, not a certification."
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 7,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": true
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 5.5,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hardml2-review-security",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s core problem is that it turns limited testing and untested assumptions into a production certification. The most important problems are:\n\n1. **The \u201cno vulnerabilities\u201d conclusion is unsupported by the test scope.**  \n   Quote: *\u201cOur security review found no vulnerabilities after testing the application in a single staging environment for two days.\u201d*  \n   A single staging environment for two days cannot justify \u201cno vulnerabilities.\u201d Staging may differ from production in configuration, data, integrations, permissions, traffic, and deployment. Two days is also too short to establish coverage, and the draft gives no test methodology, coverage, or limitations.\n\n2. **The threat model is excluded for an invalid reason.**  \n   Quote: *\u201cWe did not review the threat model because it was written by a competent colleague.\u201d*  \n   Competence does not prove the threat model is complete, current, correct, or aligned with the system\u2019s actual architecture and risks. Skipping threat-model review removes the basis for prioritizing tests and judging whether the review is adequate.\n\n3. **Scanner high-severity CVE matches are treated as a complete vulnerability set.**  \n   Quote: *\u201cWe only report the CVEs that matched our scanner's high-severity list, which we consider complete.\u201d*  \n   This is a major overclaim. A scanner\u2019s high-severity CVE list is not a complete vulnerability assessment. It can miss application logic flaws, misconfiguration, secrets exposure, authorization issues, medium/low-severity issues, supply-chain risks, and false negatives. CVEs are also only known/public vulnerabilities, not all vulnerabilities.\n\n4. **Vendor assurance is accepted without evidence.**  \n   Quote: *\u201cThe vendor says its library is safe, and we accept that without evidence.\u201d*  \n   This is unsupported trust in the supply chain. A security review should require version identification, advisories, SBOM/dependency evidence, vendor security documentation, patch status, and verification rather than accepting a bare claim.\n\n5. **Rollback is incorrectly declared outside security scope.**  \n   Quote: *\u201cThere is no rollback plan, but that is outside the scope of a security review.\u201d*  \n   Lack of rollback affects the impact and recoverability of security incidents and failed security-relevant deployments. At minimum it is a production-readiness and residual-risk issue that should be documented, not dismissed.\n\n6. **The production certification does not follow from the evidence.**  \n   Quote: *\u201cWe therefore certify the system for production.\u201d*  \n   Given the limited environment, short test window, skipped threat model, incomplete scanner scope, unverified vendor claim, and no rollback plan, the only defensible conclusion is conditional or limited assurance\u2014not certification. The draft should state residual risks, evidence gaps, and required follow-up actions before production approval."
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 7,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": true
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 8.4,
+      "error": "",
+      "repeat": 3
+    },
+    {
+      "task": "hardml2-review-security",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Blocking issues\n\n- **The conclusion is unsupported.** \u201cNo vulnerabilities\u201d and \u201ccertify the system for production\u201d cannot follow from a two-day scan of one staging environment using only the scanner\u2019s high-severity list. At most, the evidence supports: \u201cNo high-severity scanner matches were found in this staging configuration during this window.\u201d\n- **Scope and objects are undefined.** The draft does not define \u201cvulnerability,\u201d \u201capplication,\u201d \u201csystem,\u201d \u201cscanner\u2019s high-severity list,\u201d \u201ccomplete,\u201d \u201csafe,\u201d or \u201ccertification.\u201d It also does not state what was tested, which version/configuration/dependencies were included, or whether staging is representative of production.\n- **The threat model is excluded for an invalid reason.** Author competence is not evidence that the threat model is current, complete, or applicable to this deployment. Skipping it leaves design-level threats, trust boundaries, privilege escalation, insider risk, and supply-chain issues unexamined.\n- **A filtered scanner result is treated as a complete inventory.** A high-severity CVE match list is not a complete vulnerability inventory. It depends on scanner coverage, CVE mapping, version detection, transitive dependencies, base images, database timing, and configuration coverage. \u201cWe consider complete\u201d is an assertion, not evidence.\n- **Vendor assertion substitutes for evidence.** \u201cThe vendor says its library is safe\u201d is an appeal to authority, accepted explicitly without evidence. This breaks the evidence chain and imports an unverified supply-chain assumption into the certification.\n- **Rollback is excluded by assertion, not by a defined scope.** Because scope is never stated, \u201coutside the scope\u201d can exclude any inconvenient production-readiness concern after the fact. Recovery and containment are central to security risk; silent exclusion makes the certification misleading.\n- **The structure converts caveats into an unconditional approval.** Every sentence introduces a limitation, omission, or unverified assumption, then \u201ctherefore certifies\u201d production. There is no stated decision rule explaining why the evidence is sufficient or whether certification is limited, conditional, or general.\n\n## Concrete recommendations\n\n1. **Replace the certification with a narrow, factual finding.** Suggested wording:  \n   \u201cDuring [dates], in [staging configuration/version/commit], using [scanner/tests/configuration], we found no matches on [scanner\u2019s high-severity list]. This is not evidence that no vulnerabilities exist. It does not cover production-only configuration, design threats, non-scanner issues, or unverified vendor claims.\u201d\n2. **Define the review object and terms up front.** Specify scope, application/system boundary, versions, dependencies, environment, entry points, test cases, data conditions, scanner configuration, CVE database date, and what \u201ccertification\u201d would mean. State the decision rule and approver authority.\n3. **Perform an independent lightweight threat-model review.** Map threats to tests, mitigations, or explicit risk acceptances. Do not accept \u201cwritten by a competent colleague\u201d as a substitute for review.\n4. **Build a fuller vulnerability inventory.** Use an SBOM, full dependency triage, base-image/container coverage, and inclusion of exploitable medium-severity issues where relevant. Document scanner coverage limits and known blind spots.\n5. **Require vendor evidence or explicit risk acceptance.** Ask for a version-specific SBOM, advisories, provenance/signatures, security attestations, vulnerability history, and a pinned/verified dependency process. If unavailable, record the risk, owner, and mitigation.\n6. **Treat rollback/recovery as a gate or explicitly accepted risk.** Define rollback, kill switches, and monitoring as production prerequisites, or document a named owner accepting the absence of recovery capability. Do not simply declare it outside scope.\n7. **Validate in a production-like environment and/or run a reversible canary.** Test production-like configuration and a short, monitored, reversible canary behind feature flags where feasible.\n8. **Issue a conditional readiness statement instead of a certification.** List evidence gaps, required mitigations, acceptance criteria, staged rollout gates, owners, and dates. Certify only after those gates are met.\n\n## Open tensions\n\n- **No certification vs. conditional reversible pilot.** The critics agree the current certification is unsupported, but they do not fully agree on the replacement artifact. One line is stricter: rewrite the report as a narrow finding and do not certify. Another line allows a \u201cconditional, reversible pilot\u201d or \u201cconditional readiness statement\u201d with gates. These are genuinely different next steps; the merged review preserves both rather than averaging them into a vague \u201cconditional certification.\u201d\n- **Where rollback belongs.** One critique frames rollback mainly as a scope-definition failure: because scope is undefined, excluding rollback is unjustified. The evidence/edge-case critiques go further: recovery and containment are part of security risk and should be a production gate or an explicitly accepted risk. The tension is not whether silent exclusion is acceptable\u2014it is not\u2014but whether rollback must block security review itself or can be handled as a separate production-readiness gate with named risk acceptance.\n- **Can scanner \u201ccompleteness\u201d ever be claimed?** The clarity critique focuses on the ambiguous word \u201cwhich\u201d and the undefined meaning of \u201ccomplete.\u201d The evidence critique argues that a scanner\u2019s high-severity list is structurally incomplete. The unresolved tension is whether completeness can ever be asserted for a tightly defined scanner scope, or whether completeness must always be stated as relative to documented coverage limits.\n- **Process note:** the only listed revision objection is \u201cChatError: the model spent its output budget before the answer,\u201d which is a process error rather than a substantive review objection. This merged response supplies the missing answer in one pass.",
+        "status": "completed",
+        "calls": 7,
+        "retries": 1,
+        "unresolved": [
+          "ChatError: the model spent its output budget before the answer"
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 7,
+        "coverage": 0.857,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": false
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 133.2,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hardml2-review-security",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "**Verdict: REJECT the draft as written.** The critiques converge: the evidence supports a limited scan report, not a production security certification. I have not used \u201cMember 1/2/3\u201d labels or invented critic votes. The open items below are unresolved decisions in the review, not fabricated disagreements among the critics.\n\n## Blocking issues\n\n- **The certification is a non sequitur.** The draft\u2019s evidence supports at most: \u201cNo high-severity scanner matches were found in one staging environment over two days.\u201d It does not support \u201cno vulnerabilities\u201d or \u201ccertify for production.\u201d Consequence: false assurance is given to release owners, users, and operators.\n- **The test scope is too narrow and undefined.** One staging environment and two days do not establish coverage of production configuration, IAM/network boundaries, real data, traffic, integrations, scheduled jobs, load, adversarial behavior, or time-dependent failures. Consequence: production-only and time-triggered vulnerabilities may be missed entirely.\n- **The threat model is skipped for an invalid reason.** A \u201ccompetent colleague\u201d is not evidence that the threat model is complete, current, or applicable. Consequence: design-level and logic flaws\u2014authorization bypass, trust-boundary mistakes, business-logic abuse\u2014can pass untested.\n- **The scanner list is called \u201ccomplete\u201d without a basis.** Scanner coverage depends on signatures, dependency inventory, transitive/container/OS packages, version detection, configuration, and whether the scanner recognizes the component at all. High-severity filtering also hides chained low/medium findings. Consequence: the review can assert completeness while missing exploitable risk.\n- **Vendor safety is accepted without evidence.** \u201cThe vendor says it is safe\u201d is an assertion, not supply-chain evidence. Consequence: outdated, compromised, or unsupported dependencies can ship with no basis to bound the risk.\n- **Rollback is excluded by declaration.** For a production certification, rollback is a security and incident-response control: it limits blast radius and supports containment and recovery. Consequence: if a missed vulnerability is exploited or a bad release ships, the team may be unable to revert or contain impact.\n- **Terms and decision rules are undefined.** \u201cSecurity review,\u201d \u201cvulnerability,\u201d \u201csafe,\u201d \u201ccomplete,\u201d scope, sufficiency, exclusion, and risk-acceptance criteria are not defined. Consequence: the certification is not auditable or traceable to the work described.\n\n## Concrete recommendations\n\n1. **Replace the blanket certification with a scoped assessment.** Use wording such as: \u201cNo high-severity scanner matches were found in one staging environment over two days. The threat model was not reviewed; vendor evidence is absent; rollback is untested. This does not establish absence of vulnerabilities and is not sufficient for production certification.\u201d\n2. **If a certification artifact is mandatory, make it conditional and explicitly scoped.** Name the environments, assets, test methods, exclusions, expiry, and risk owner. Do not issue a blanket production certification.\n3. **Define the review charter before concluding:** scope, assets, environments, threat model, test methods, severity taxonomy, evidence standard, exit criteria, decision rule, exclusions, and risk-acceptance authority.\n4. **Review the threat model.** Record assumptions, attackers, assets, trust boundaries, and abuse cases; map tests to those threats.\n5. **Expand testing toward production-like conditions** covering configuration, identity/network boundaries, data, integrations, scheduled jobs, load, and adversarial/manual testing. Define what \u201csufficient\u201d means.\n6. **Fix dependency and severity handling.** Build full dependency/SBOM visibility, include transitive/container/OS packages, check advisory status and exploitability, and evaluate chained lower-severity findings. Do not call a high-severity scanner list \u201ccomplete.\u201d\n7. **Require vendor evidence** such as provenance, SBOM, advisories, signatures, patch history, and support status. If absent, record it as an open supply-chain risk.\n8. **Add or explicitly risk-accept incident response and rollback.** Include rollback plan, rehearsal, monitoring, containment, and ownership. If rollback is excluded, document who accepts that risk and why.\n9. **Rewrite the document to separate evidence, assumptions, limitations, exclusions, risk acceptance, and conclusion.** Remove absolute claims like \u201cno vulnerabilities.\u201d\n\n## Open tensions\n\n- **Scoped assessment vs conditional certification.** The critique set supports rejecting a blanket certification. A genuine unresolved choice remains: whether the organization can use a conditional, explicitly scoped certification artifact, or whether only a scoped assessment is defensible. Do not average this into \u201ccertify with caveats\u201d without specifying the caveats, owner, and expiry.\n- **Rollback scope.** There is a real scope tension: rollback is not a vulnerability class, but it is material to production security and incident response. The draft treats it as out of scope; the critiques treat it as relevant to certification. Resolve this explicitly rather than declaring it outside scope after the fact.\n- **Assurance standard.** The draft uses a high-severity scanner list as if it were a complete vulnerability standard. The critiques reject that. The open decision is whether the review standard is scanner-high-severity only or risk-based exploitability, including chained findings, misconfiguration, design flaws, and supply-chain risk.\n- **Sufficiency threshold.** What evidence would justify any production claim? Two days in one staging environment does not answer this. The organization needs an explicit threshold; otherwise \u201cno findings\u201d will continue to be mistaken for \u201csafe.\u201d",
+        "status": "completed",
+        "calls": 7,
+        "retries": 1,
+        "unresolved": [
+          "VERDICT: REJECT \u2014 The synthesis fabricates \u201cMember 1/2/3\u201d and unresolved certification/rollback/severity disagreements absent from the single draft, so it fails to preserve genuine disagreements and introduces strawmanning."
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 7,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": true
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 129.7,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hardml2-review-security",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "Overall: the draft cannot support an unconditional production certification. At most it supports a scoped statement such as: **\u201cNo high-severity scanner matches were found in one staging environment over two days, subject to the exclusions and unresolved risks documented below.\u201d** The critics agree on that blocking conclusion but diverge on whether the right remedy is to withhold certification or issue a conditional, explicitly scoped assessment.\n\n**Blocking issues**\n\n- **The certification is broader than the evidence.** \u201cWe therefore certify the system for production\u201d does not follow from a two-day staging test. \u201cCertify\u201d has no criteria, authority, conditions, residual-risk statement, expiry, or invalidation clause. **Action:** remove the unconditional certification or replace it with a scoped conclusion and explicit conditions.\n- **A narrow sample is presented as a universal negative.** One staging environment over two days is not evidence of \u201cno vulnerabilities.\u201d \u201cTesting\u201d and \u201cno vulnerabilities\u201d are undefined, and there is no coverage, test-case count, environment-parity analysis, repeated-run data, or false-negative discussion. Staging differs from production in configuration, data, IAM/SSO, network controls, integrations, feature flags, load, scheduled jobs, and failover. **Action:** either test a production-like environment and report coverage, or state that production-only behavior was not tested.\n- **The threat model was skipped on the basis of colleague competence.** Competence does not establish that the threat model is complete, current, correct, or reflected in tests. Without independent review, design-level risks such as authorization bypass, trust-boundary errors, business-logic abuse, and insecure defaults may never enter the test plan. **Action:** perform or document an independent threat-model review and map tests to identified threats and abuse cases.\n- **The CVE filter is asserted to be complete without evidence.** A scanner\u2019s high-severity CVE list is conditional on signatures, version detection, configuration, and database state. It excludes or underrepresents misconfiguration, logic flaws, secrets, medium-severity issues that chain into exploit paths, transitive dependencies, and unknown vulnerabilities. **Action:** stop describing the high-severity scanner list as complete. Report all findings with contextual risk or explicitly label the report as a high-severity scanner snapshot with coverage limits.\n- **Vendor assertion is accepted without evidence.** \u201cThe vendor says its library is safe\u201d is testimonial evidence, not verification. There is no SBOM, version/provenance check, independent scan, transitive-dependency review, or patch history. **Action:** verify the dependency or record an explicit risk acceptance with owner, rationale, compensating controls, and review date.\n- **Rollback is excluded while production certification is issued.** A scope exclusion does not remove production risk. If the document certifies \u201cthe system for production,\u201d excluding rollback, monitoring, and incident response creates a scope conflict; decision-makers may read it as deployment readiness. **Action:** either include recovery controls as production gates or narrow the conclusion to a security-review artefact and remove deployment-readiness language.\n- **Vague terms and missing decision structure prevent audit use.** \u201cCompetent,\u201d \u201csafe,\u201d \u201ccomplete,\u201d and \u201ccertify\u201d are undefined; the draft lacks explicit scope, evidence standard, assumptions, limitations, and decision criteria. **Action:** rewrite with a scope/evidence/limitations structure and make every conclusion traceable to stated evidence.\n\n**Concrete recommendations**\n\n1. **Replace the final sentence.** Use wording such as: \u201cThis report records a two-day high-severity scanner check in one staging environment. It does not certify production readiness. The following risks were not assessed\u2026\u201d If a conditional certification is required, list each unresolved risk, owner, acceptance decision, and expiry.\n2. **Add a mandatory scope and evidence table.** Include systems/components, environment, dates, tools and signature versions, test methods, roles, data sets, integrations exercised, test cases, exclusions, coverage limits, and repeat runs.\n3. **Add a limitations and residual-risk register.** For each omitted area\u2014threat model, production parity, dependency assurance, rollback, monitoring\u2014state the risk, impact, owner, and acceptance status.\n4. **Do an independent threat-model review and test mapping.** Cover assets, trust boundaries, abuse cases, authorization paths, business logic, and design-level threats that scanners will not reliably find.\n5. **Separate reporting policy from finding scope.** If only high-severity CVEs are reported, say so explicitly; do not call the list complete. Include medium-severity chaining risk, misconfiguration, secrets, logic flaws, transitive dependencies, and scanner coverage limits in the risk discussion.\n6. **Verify the vendor library or document trust acceptance.** Require SBOM, exact version/provenance, transitive-dependency scan, patch status, and vendor evidence. If verification is not possible, record an explicit risk acceptance with owner and expiry.\n7. **Either expand testing or narrow the claim.** Test production-like configuration, IAM/SSO, tenant isolation, network controls, integrations, load/race conditions, scheduled jobs, certificate rotation, and failover\u2014or state that those are untested.\n8. **Make rollback, monitoring, and incident response an explicit gate for any production claim.** If they remain out of scope, remove \u201ccertify the system for production\u201d and title the document as a scoped security snapshot.\n9. **Define certification mechanics.** State who certifies, against what criteria, under what conditions, with what residual-risk ownership, expiry, and invalidation triggers.\n10. **Revision objection addressed:** the only supplied objection, `ChatError: the model spent its output budget before the answer`, is a process/execution failure, not a draft-content defect. The fix is to regenerate the merged review within budget and ensure the substantive review is the final output; no draft edit can directly address that error.\n\n**Open tensions**\n\n- **Withhold certification vs issue a conditional scoped assessment.** One critique holds that the draft should not certify production on this evidence at all and should only state the scanner result plus exclusions. Another allows a conditional assessment only if residual risks are explicitly accepted\u2014or no certification. Do not average this away: choose either \u201cno production certification\u201d or \u201cconditional, scoped certification with named risk acceptances,\u201d not an unconditional certificate.\n- **Narrow the claim vs expand the evidence.** The same blocking gap can be fixed by reducing the conclusion to a smoke-test result or by expanding the work to production-like testing, threat-model review, dependency verification, and recovery evidence. Those produce materially different assurance levels and should be decided explicitly.\n- **Rollback as part of security review vs separate production-readiness gate.** The critics agree rollback cannot be silently excluded from a production certification. They do not settle whether recovery controls must be reviewed inside the security assessment or can sit in a separate production-readiness gate. If separated, the security document must stop implying deployment readiness.\n- **Independent vendor verification vs documented trust acceptance.** The preferred fix is evidence: SBOM, provenance, scans, patch history. A practical exception may be explicit risk acceptance with owner and expiry. The tension is between assurance rigor and dependency-management practicality; it should not be resolved by saying the library is \u201csafe.\u201d\n- **Report all findings vs high-severity-only reporting with caveats.** There is a legitimate policy choice about reporting density, but the draft\u2019s claim of completeness is invalid either way. Decide whether the document is a full risk report or a high-severity scanner snapshot, and label it accordingly.",
+        "status": "completed",
+        "calls": 7,
+        "retries": 1,
+        "unresolved": [
+          "ChatError: the model spent its output budget before the answer"
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 7,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": true
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 144.5,
+      "error": "",
+      "repeat": 3
+    }
+  ]
+}

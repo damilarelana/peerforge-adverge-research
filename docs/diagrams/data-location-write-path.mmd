@@ -1,0 +1,31 @@
+sequenceDiagram
+  autonumber
+  actor User
+  participant GUI as App UI (add source / upload)
+  participant API as Local API
+  participant Probe as Source probe / validator
+  participant Resolver as Runtime data resolver
+  participant Defaults as Shipped defaults (read-only)
+  participant WRoot as Optional user workspace
+  participant URoot as Private user data root
+  participant State as Private user state root
+
+  User->>GUI: Add source or upload
+  GUI->>Probe: Validate URL / file type / destination
+  Probe-->>GUI: Accepted or explicit error
+  GUI->>API: Save to active destination
+  API->>Resolver: Resolve active write root
+  alt Optional user workspace configured
+    Resolver->>Defaults: Read shipped defaults
+    Resolver->>WRoot: Write curated entry
+    WRoot-->>Resolver: Active curated layer
+  else Default user mode
+    Resolver->>Defaults: Read shipped defaults
+    Resolver->>URoot: Write curated entry
+    URoot-->>Resolver: Active curated layer
+  end
+  Resolver->>State: Runtime state stays in user state root
+  Resolver-->>API: Merged view + exact saved path
+  API-->>GUI: Success + exact saved path
+  GUI-->>User: Show saved path
+  Note over API,URoot: Invalid or unwritable destination is an explicit error; no silent fallback

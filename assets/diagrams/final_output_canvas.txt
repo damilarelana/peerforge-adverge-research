@@ -1,0 +1,50 @@
+final_output_canvas — the shared final-output surface (ASCII twin, 2026-12-10)
+
+  data the run recorded (each section optional)
+  ---------------------------------------------
+   answer text/markdown | content blocks | artifact manifest
+   pipeline stages      | event tail     | findings/activity/gaps
+            |                  |                    |
+            v                  v                    v
+  +----------------------------------------------------------+
+  | FINAL-OUTPUT CANVAS                                      |
+  |  header: title · meta · Save v · Print v · PDF v ·       |
+  |          Preview                                         |
+  |                                                          |
+  |  reading body: text with images/videos/animations in     |
+  |                the same flow                             |
+  |  pipeline strip:  o complete  * running (blinks)  . idle |
+  |  terminal log:    LIVE/IDLE · stage filter · metrics     |
+  |  tabs:            findings | activity | gaps -> 3 panes  |
+  +----------------------------------------------------------+
+            |                                  |
+            | Preview / Print / PDF            | Save
+            v                                  v
+  +-------------------------------+     .md  .html  .json
+  | STYLE PANE (same dialog)      |     styled HTML
+  |  4 presets: generic claude    |     print / PDF
+  |             glm kimi          |       A4 / A2 / 16:9
+  |  3 formats: document poster   |     .pptx (slides)
+  |             slides            |
+  |  grounding: observed /        |     A media file the host will
+  |             inferred /        |     not let the page read is
+  |             authored          |     opened, and the failure is
+  |  preview iframe = the same    |     stated — never faked.
+  |  HTML the print path receives |
+  +-------------------------------+
+            |
+            | click a still / clip
+            v
+  +-----------------------------+
+  | COUPLED MEDIA VIEWER        |
+  |  prev / next                |
+  |  Save this item (not the    |
+  |  whole document)            |
+  +-----------------------------+
+
+  The poster is measured and fitted to one sheet: --poster-fit is the
+  largest scale (1.0 down to 0.55) whose rendered height fits A2; the
+  status names the measured scale and a dense poster recommends Document.
+
+  The pane is docked inside the final-output dialog, not a second modal:
+  one overlay maximum. Escape closes the pane first, then the reader.

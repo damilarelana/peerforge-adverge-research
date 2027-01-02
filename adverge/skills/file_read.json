@@ -1,0 +1,1 @@
+{"name": "file_read", "description": "Read a UTF-8 text file from the workspace. Rejects paths outside the workspace.", "schema": "file_read(path: str, max_bytes: int = 65536) -> {ok: bool, text: str, truncated: bool}"}

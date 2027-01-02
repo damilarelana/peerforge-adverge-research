@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-04T07:12:10Z",
+  "convergence_agents": [
+    "opencode",
+    "hermes"
+  ],
+  "phased_session": {
+    "phased_explorers": 2,
+    "phased_team": 2,
+    "phased_rounds": 2,
+    "phased_max_retries": 0,
+    "phased_workers": 2
+  },
+  "rows": [
+    {
+      "task": "add",
+      "mode": "swarm_phased",
+      "task_id": "coding-add-swarm_phased-1796368190",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 139.8,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 3,
+        "tests": 3,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "### File: src/__init__.py\n```python\n\"\"\"Source package for arithmetic helpers.\"\"\"\n```\n\n### File: src/main.py\n```python\n\"\"\"Arithmetic helpers.\"\"\"\n\nfrom typing import Union\n\nNumber = Union[int, float, complex]\n\n\ndef add(a: Number, b: Number) -> Number:\n    \"\"\"Return the sum of two numeric values.\n\n    Supported numeric values follow Python's numeric tower: integers, floats,\n    and complex numbers. The task does not exclude complex values, so this\n    implementation accepts them.\n    \"\"\"\n    return a + b\n```\n\n### File: tests/test_main.py\n```python-tests\n\"\"\"Tests for src.main.add.\"\"\"\n\nimport math\n\nfrom src.main import add\n\n\ndef test_add_integers() -> None:\n    assert add(2, 3) == 5\n\n\ndef test_add_floats() -> None:\n    assert add(1.5, 2.25) == 3.75\n\n\ndef test_add_negative_numbers() -> None:\n   ",
+      "repeat": 1
+    }
+  ]
+}

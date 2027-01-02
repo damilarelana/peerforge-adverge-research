@@ -1,0 +1,20 @@
+flowchart LR
+  S1[CLI parsers] --> G[scripts/user_guide_contract.py]
+  S2[API route tables] --> G
+  S3[UI nav models] --> G
+  S4[narrative index.html] --> G
+  S4 --> P[scripts/user_guide_pdf.py]
+  G --> J[features.json]
+  G --> M[REFERENCE.md]
+  G --> H[reference.html]
+  J --> T[tests/test_user_guide_contract.py --check]
+  M --> T
+  H --> T
+  P --> U[USER-GUIDE.md]
+  P --> D[user-guide.pdf: cover + narrative + reference]
+  U --> T
+  D --> T
+  T -->|drift| F[fail the build]
+  T -->|match| A[serve /docs/user-guide/]
+  A --> N[header Guide link]
+  N --> R[HTML, PDF, Markdown editions]

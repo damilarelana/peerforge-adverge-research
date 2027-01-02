@@ -1,0 +1,31 @@
+flowchart LR
+  subgraph Citation audit
+    A[Manuscript PDF or Markdown] --> B[Parse references and citation contexts]
+    B --> C[Crossref and OpenAlex metadata checks]
+    C --> D{Verified paper and checkable claim?}
+    D -- no --> E[SKIPPED or UNVERIFIED or NO_FULLTEXT]
+    D -- yes --> F[Resolve local or open-access cited full text]
+    F --> G[Hierarchical section, paragraph, sentence index]
+    G --> H[Deterministic baseline or configured model judge]
+    H --> I[Resolve coordinates to exact verbatim quote]
+    I --> J[Validate extraction, verification and fact_check JSON]
+  end
+  subgraph Dataset curation
+    K[Schema plus CSV, TSV, XLSX, PDF, DOCX, text or JSON] --> L[Extract normalized values and provenance]
+    L --> M[Verify quote and cell or page location against source]
+    M --> N[records.json, warnings, per_source JSON and CSV export]
+  end
+  subgraph Stage-scoped repair
+    V["run_pipeline result"] --> W["apply_workflow_gate reviews artifact"]
+    W -- blocked --> P
+    W -- PASS --> X["Result accepted"]
+    O[Citation audit, dataset and adversarial findings] --> P[Route tickets to owning stage]
+    P --> Q[Stage packet with task, contract, upstream evidence, original stage output and problems]
+    Q --> R[Re-enter only the owning stage]
+    R --> S[Validate stage and reassemble; untouched stages stay byte-identical]
+    S --> T{Pass, no progress or repeated hash?}
+    T -- no --> O
+    T -- yes --> U[Keep best revision in one lineage]
+    U -- PASS restores status --> X
+    U -- still blocked --> Y["Blocked with best revision"]
+  end

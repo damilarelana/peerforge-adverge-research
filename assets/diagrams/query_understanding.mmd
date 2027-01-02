@@ -1,0 +1,26 @@
+%% Prompt understanding in every product (2026-12-31)
+%% Palette: #4DD0E1 cyan, #FFB74D amber, #BD93F9 violet, #1A1A2E ink, #F8F8F2 paper
+flowchart TD
+    Q["Task prompt"]:::paper
+    WFM["Configured workflow model<br/>whole phrase · domain · entities"]:::violet
+    K["Deterministic subject keywords<br/>product vocabulary"]:::cyan
+    C["Ranked local chain<br/>decider-2B → minicpm5-2b"]:::cyan
+    B["d1-2B --ask<br/>is this medicine? (yes/no %)"]:::amber
+    S["Subject floor<br/>keyword wins on positive evidence"]:::cyan
+    A["Subject + intent + entities<br/>model may refine a general floor"]:::violet
+    POL["Culture/sports policy<br/>academic indexes withheld without scholarly wording"]:::amber
+    R["route_plan<br/>declared sources + work-pattern stages"]:::cyan
+    E["Search brief<br/>intent · entities · optimised query"]:::cyan
+    W["run_pipeline<br/>every AC mode, before dispatch"]:::violet
+    F["tasks/<id>/query_understanding.json<br/>+ run result"]:::paper
+
+    Q --> WFM --> A
+    Q --> K --> S
+    Q --> C --> A
+    Q --> B
+    WFM -. unavailable / invalid .-> C
+    S --> A
+    A --> POL --> R
+    B -. strong or two-term medical evidence .-> R
+    R --> E --> W --> F
+    C -. invalid / unavailable .-> S

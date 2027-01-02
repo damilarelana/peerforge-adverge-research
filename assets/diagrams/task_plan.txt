@@ -1,0 +1,31 @@
+task understanding -> plan -> tracking (ASCII twin, 2026-12-10)
+
+  operator prompt
+        |
+        v
+  query/task understanding  (domain, subject, intent)
+        |
+        v
+  applicability route  (sources, work stages)
+        |
+        +---------- task_catalog.json ----------+
+        |            skills/tools/services       |
+        v                                       |
+  task_plan.build  <---- ArtCraft suite --------+
+        |
+        +--> ordered steps: understand, route, stages, verify, deliver
+        |        |
+        |        +--> required set per skill/tool/service
+        |        +--> coverage: declared vs measured
+        v
+  mode dispatch
+        |
+        v
+  tracking: status, evidence, used, not observed
+        |
+        +--> task_plan.json + result.task_plan
+        |        |
+        |        v
+        |   Plan tab / research route details
+        v
+  pdfcraft info/check on PDF artifacts

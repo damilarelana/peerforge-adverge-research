@@ -1,0 +1,24 @@
+┌──────────────────────────────────────────────────────────────────┐
+│         PART 281 LAYER DISCIPLINE (ADDITIVE, FREEZE-1)          │
+├──────────────────────────────────────────────────────────────────┤
+│  L7  Sinks:          gui.backend, cli                            │
+│  L6  Entry:          pipeline.entry  (run_pipeline)              │
+│  L5  Orchestration:  orchestrator    (dispatcher + shims)        │
+│  L4  Modes:          modes/*                                     │
+│  L3  Phases:         phases/*                                    │
+│  L2  Data:           memory, knowledge, subsystems, integrity,   │
+│                      pipeline.invoker                            │
+│  L1  Primitives:     config.loader, bus.events, invariants       │
+│  L0  Lib:            adverge.lib                                 │
+│                                                                  │
+│  RULE: L_i may import L_j where j < i. Never j >= i across pkgs. │
+│                                                                  │
+│  CYCLE BREAKS:                                                   │
+│    CD-01  orchestrator ↔ modes      → interface inversion        │
+│    CD-02  orchestrator ↔ phases     → extraction to L1           │
+│    CD-03  orchestrator ↔ gui.backend→ extraction to L6           │
+│    CD-04  doctor ↔ invariant modules→ extraction to L1           │
+│                                                                  │
+│  ASSERTIONS (latent, already one-direction):                     │
+│    CD-05..CD-15  → invariants assert the direction stays one-way │
+└──────────────────────────────────────────────────────────────────┘

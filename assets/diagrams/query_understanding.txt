@@ -1,0 +1,35 @@
+query_understanding — every product reads the prompt locally (ASCII twin, 2026-12-31)
+
+  task prompt
+        |
+        +--> configured workflow model (whole phrase, domain, entities) --+
+        |                                                                 |
+        +--> ranked local chain (decider-2B -> minicpm5-2b) --------------+--> subject + intent
+        |        (used when no workflow route / invalid / unavailable)     |
+        +--> deterministic subject keywords --> subject floor ------------+
+        |                                                                 |
+        +--> d1-2B --ask: "is this medicine?" (confirms strong/two terms) |
+        |                                                                 |
+        +-----------------------------------------------------------------+
+                                      |
+                                      v
+                 culture/sports policy: academic indexes withheld unless
+                 the question or operator asks for scholarly material
+                                      |
+                                      v
+                 route_plan: declared sources + work-pattern stages
+                                      |
+                                      v
+             search brief: intent · entities · optimised query
+                                      |
+                                      v
+             run_pipeline: every AC mode, before dispatch
+                                      |
+                                      v
+             tasks/<id>/query_understanding.json + run result
+
+  Rules: the strong workflow classifier reads the whole phrase; the keyword
+  floor still wins on positive evidence and can never be removed by a model;
+  an invalid/unavailable model falls to the floor; a medical probe needs a
+  strong signal or two independent medical terms; a classifier outage never
+  refuses the run.

@@ -1,0 +1,3 @@
+mermaid.min.js is the upstream MIT-licensed Mermaid distribution (v11 browser
+bundle), vendored unmodified. Its bundled third-party license banners are
+preserved inside the file. Upstream: https://github.com/mermaid-js/mermaid

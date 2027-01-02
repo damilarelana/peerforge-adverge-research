@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-12-04T13:05:09Z",
+  "convergence_agents": [
+    "opencode",
+    "hermes"
+  ],
+  "phased_session": {
+    "phased_explorers": 2,
+    "phased_team": 2,
+    "phased_rounds": 2,
+    "phased_max_retries": 0,
+    "phased_workers": 2
+  },
+  "rows": [
+    {
+      "task": "add",
+      "mode": "swarm_convergence",
+      "task_id": "coding-add-swarm_convergence-1796386983",
+      "status": "completed",
+      "verdict": null,
+      "elapsed_s": 274.6,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 3,
+        "tests": 3,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-add-swarm_convergence-1796386983\n\nmode: `swarm_convergence`\nstatus: `completed`\n\n## Stage 0 \u2014 winner `opencode`\n\npassed: `True`\n\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 3\n\n## Implementation\n\n```python\n\"\"\"Arithmetic helpers.\"\"\"\n\n\ndef add(a: float, b: float) -> float:\n    \"\"\"Return the sum of ``a`` and ``b``.\"\"\"\n    return a + b\n```\n\n## Tests\n\n```python-tests\n\"\"\"Tests for ``src.main.add``.\"\"\"\n\nimport pytest\n\nfrom src.main import add\n\n\ndef test_add_integers() -> None:\n    assert add(2, 3) == 5\n\n\ndef test_add_floats() -> None:\n    assert add(1.5, 2.25) == 3.75\n\n\ndef test_add_negative_numbers() -> None:\n    assert add(-4, 1) == -3\n\n\ndef test_add_zero() -> None:\n    assert add(0, 0) == 0\n\n\ndef test_add_rejects_non_numbers() -> None:\n    with pytest.raises(TypeError",
+      "repeat": 1
+    },
+    {
+      "task": "add",
+      "mode": "swarm_convergence",
+      "task_id": "coding-add-swarm_convergence-1796387258",
+      "status": "winner_selected",
+      "verdict": null,
+      "elapsed_s": 227.3,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 3,
+        "tests": 3,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-add-swarm_convergence-1796387258\n\nmode: `swarm_convergence`\nstatus: `winner_selected`\n\n## Stage 0 \u2014 winner `hermes`\n\npassed: `False`\n\n# Draft \u2014 agent hermes \u2014 stage 0 \u2014 round 3\n\n## Implementation\n\n```python\n# ==================== BEGIN FILE: src/main.py ====================\nfrom typing import Union\n\n\ndef add(a: Union[int, float], b: Union[int, float]) -> Union[int, float]:\n    \"\"\"Return the sum of two numbers.\"\"\"\n    return a + b\n# ==================== END FILE: src/main.py ====================\n\n\n# ==================== BEGIN FILE: src/__init__.py ====================\n\"\"\"Package marker for src.\"\"\"\n# ==================== END FILE: src/__init__.py ====================\n\n\n# ==================== BEGIN FILE: tests/__init__.py ====================\n\"\"\"Package marker for ",
+      "repeat": 2
+    },
+    {
+      "task": "merge",
+      "mode": "swarm_convergence",
+      "task_id": "coding-merge-swarm_convergence-1796387485",
+      "status": "completed",
+      "verdict": null,
+      "elapsed_s": 566.3,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 5,
+        "tests": 5,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-merge-swarm_convergence-1796387485\n\nmode: `swarm_convergence`\nstatus: `completed`\n\n## Stage 0 \u2014 winner `opencode`\n\npassed: `True`\n\n# Draft \u2014 agent opencode \u2014 stage 0 \u2014 round 3\n\n## Implementation\n\n```python\nfrom __future__ import annotations\n\nfrom collections.abc import Iterable, Sequence\nfrom numbers import Real\n\n\ndef _validate_interval(interval: Sequence[Real], index: int) -> list[Real]:\n    if not isinstance(interval, Sequence):\n        raise TypeError(\n            f\"Interval at index {index} must be a sequence of exactly two numeric \"\n            f\"values; got {type(interval).__name__}.\"\n        )\n\n    if len(interval) != 2:\n        raise ValueError(\n            f\"Interval at index {index} must contain exactly two elements; \"\n            f\"got {len(interval)}",
+      "repeat": 1
+    },
+    {
+      "task": "merge",
+      "mode": "swarm_convergence",
+      "task_id": "coding-merge-swarm_convergence-1796388052",
+      "status": "winner_selected",
+      "verdict": null,
+      "elapsed_s": 538.4,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 5,
+        "tests": 5,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-merge-swarm_convergence-1796388052\n\nmode: `swarm_convergence`\nstatus: `winner_selected`\n\n## Stage 0 \u2014 winner `hermes`\n\npassed: `False`\n\n# Draft \u2014 agent hermes \u2014 stage 0 \u2014 round 3\n\n## Implementation\n\n```python\n# src/__init__.py\n\"\"\"Package for interval utilities.\"\"\"\n\n# src/main.py\nfrom __future__ import annotations\n\nfrom collections.abc import Iterable, Sequence\n\n\ndef merge_intervals(intervals: Iterable[Sequence[int]]) -> list[list[int]]:\n    \"\"\"Merge overlapping or touching closed intervals.\n\n    Input intervals may be unsorted. Each interval is a pair [start, end].\n    The returned intervals are sorted by start and contain no overlaps or\n    touching boundaries.\n    \"\"\"\n    ordered = sorted(\n        ([interval[0], interval[1]] for interval in intervals),\n       ",
+      "repeat": 2
+    },
+    {
+      "task": "add",
+      "mode": "swarm_phased",
+      "task_id": "coding-add-swarm_phased-1796388590",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 238.1,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 3,
+        "tests": 3,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "### File: src/main.py\n```python\n\"\"\"Numeric addition utilities.\"\"\"\n\nfrom typing import Union\n\nNumber = Union[int, float, complex]\n\n\ndef add(a: Number, b: Number) -> Number:\n    \"\"\"Return the sum of two numbers.\"\"\"\n    return a + b\n```\n\n### File: tests/test_main.py\n```python-tests\n\"\"\"Tests for :func:`src.main.add`.\n\nDecisive checks: integer, float, mixed numeric, large integer, complex,\nspecial float values, and bool-as-int semantics all use concrete expected\nvalues.\n\nUnresolved objection: Candidate 1 limited ``Number`` to ``int | float``,\nwhile Candidates 2/member drafts include ``complex``. This draft follows\nPython's built-in numeric tower and accepts ``complex``. If the task's\n\"numbers\" means real-only, the complex cases are outside the intended\ndomain.\n\"\"\"\n\nimport math\n\nfrom src.main im",
+      "repeat": 1
+    },
+    {
+      "task": "add",
+      "mode": "swarm_phased",
+      "task_id": "coding-add-swarm_phased-1796388828",
+      "status": "failed",
+      "verdict": "REJECT",
+      "elapsed_s": 243.1,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 3,
+        "tests": 3,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "# Gap report \u2014 coding-add-swarm_phased-1796388828\n\nVerdict: REJECT\nReason: RuntimeError: no provider record answered the phased judge: cline: HTTP 401 from https://api.cline.bot/api/v1/chat/completions (attempt 1); cline: HTTP 401 from https://api.cline.bot/api/v1/chat/completions (attempt 2); nvidia: HTTP 410 from https://integrate.api.nvidia.com/v1/chat/completions (attempt 1); nvidia: HTTP 410 from https://integrate.api.nvidia.com/v1/chat/completions (attempt 2); token-habour: HTTP 401 from https://tokenharbor.ai/v1/chat/completions (attempt 1); token-habour: HTTP 401 from https://tokenharbor.ai/v1/chat/completions (attempt 2)\n\n## Last result under review\n### File: src/__init__.py\n```python\n\"\"\"Arithmetic package.\"\"\"\n```\n\n### File: src/main.py\n```python\n\"\"\"Numeric addition helper.\"\"\"\n\nfr",
+      "repeat": 2
+    },
+    {
+      "task": "merge",
+      "mode": "swarm_phased",
+      "task_id": "coding-merge-swarm_phased-1796389071",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 223.4,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 0,
+        "tests": 5,
+        "errors": [
+          "module did not execute: SyntaxError: from __future__ imports must occur at the beginning of the file (<submission>, line 6)"
+        ],
+        "correct": false
+      },
+      "artifact_head": "### File: src/__init__.py\n```python\n\"\"\"Source package for interval utilities.\"\"\"\n```\n\n### File: src/main.py\n```python\n\"\"\"Utilities for merging closed intervals.\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Iterable, Sequence, Union\n\nNumber = Union[int, float]\nInterval = Sequence[Number]\n\n__all__ = [\"merge_intervals\"]\n\n\ndef merge_intervals(intervals: Iterable[Interval]) -> list[list[Number]]:\n    \"\"\"Merge overlapping or touching closed intervals.\n\n    The input may be unsorted. Closed intervals that share an endpoint are\n    merged. Each interval is assumed to provide at least two values with\n    ``start <= end``. The input is not mutated, and returned rows are new lists.\n    \"\"\"\n    ordered = sorted((interval[0], interval[1]) for interval in intervals)\n    merged: list[list[N",
+      "repeat": 1
+    },
+    {
+      "task": "merge",
+      "mode": "swarm_phased",
+      "task_id": "coding-merge-swarm_phased-1796389295",
+      "status": "completed",
+      "verdict": "ACCEPT",
+      "elapsed_s": 214.3,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 5,
+        "tests": 5,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "### File: src/__init__.py\n```python\n\"\"\"Package for interval merging utilities.\"\"\"\n```\n\n### File: src/main.py\n```python\nfrom typing import Iterable, List, Sequence, Union\n\nNumber = Union[int, float]\n\n\ndef merge_intervals(intervals: Iterable[Sequence[Number]]) -> List[List[Number]]:\n    \"\"\"Merge overlapping or touching closed intervals.\n\n    The input may be unsorted and is not mutated. Intervals that touch, such as\n    [1, 2] and [2, 3], are merged because the intervals are closed.\n    \"\"\"\n    interval_list: List[List[Number]] = []\n\n    for interval in intervals:\n        values = list(interval)\n        interval_list.append([values[0], values[1]])\n\n    if not interval_list:\n        return []\n\n    interval_list.sort(key=lambda interval: interval[0])\n\n    merged: List[List[Number]] = [interval",
+      "repeat": 2
+    }
+  ]
+}

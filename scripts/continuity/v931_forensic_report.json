@@ -1,0 +1,79 @@
+{
+  "base_checks": [
+    {
+      "name": "PART 241 present",
+      "pass": true
+    },
+    {
+      "name": "PART 252 present",
+      "pass": true
+    },
+    {
+      "name": "Highest PART >= 240",
+      "pass": true
+    },
+    {
+      "name": "Banned agents zero active (audit-grep allowlisted)",
+      "pass": true
+    },
+    {
+      "name": "FREEZE-1 keywords present",
+      "pass": true
+    },
+    {
+      "name": "Placeholders only reserved/audit",
+      "pass": true
+    },
+    {
+      "name": "Self-contained architecture",
+      "pass": true
+    },
+    {
+      "name": "Cleanup last",
+      "pass": true
+    },
+    {
+      "name": "No vague 'see above'",
+      "pass": true
+    }
+  ],
+  "deep_checks": [
+    {
+      "name": "DEEP tools/spec python files compile",
+      "pass": true,
+      "reason": ""
+    },
+    {
+      "name": "DEEP adverge modules exist",
+      "pass": true,
+      "reason": ""
+    },
+    {
+      "name": "DEEP INV registry contiguous",
+      "pass": true,
+      "reason": ""
+    },
+    {
+      "name": "DEEP spec tests >=20 pass marker",
+      "pass": false,
+      "reason": "no marker file found"
+    },
+    {
+      "name": "DEEP GUI panels/CSS/routes present",
+      "pass": true,
+      "reason": ""
+    },
+    {
+      "name": "DEEP install.py --help exits 0",
+      "pass": true,
+      "reason": ""
+    },
+    {
+      "name": "DEEP deterministic re-run hash",
+      "pass": true,
+      "reason": "21e59180a344e5e8e6fdef6b88f3c2d97db66845ab6ffbad2b87b3ddc38970d3"
+    }
+  ],
+  "generated_at": "2026-10-25T07:45:12.876865+00:00",
+  "rerun_sha256": "21e59180a344e5e8e6fdef6b88f3c2d97db66845ab6ffbad2b87b3ddc38970d3"
+}

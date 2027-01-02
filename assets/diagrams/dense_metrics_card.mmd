@@ -1,0 +1,18 @@
+%% STUB update: dense_metrics_card (PART 285 / DWC; expanded with D1-D5 nodes from spec banner)
+%% Nodes: D1 status strip, D2 rail card, D3 bottom card row, D4 event row, D5 big-number/sparkline
+flowchart TD
+    D1[D1 Status Strip] --> D2[D2 Rail Card]
+    D2 --> D3[D3 Bottom Card Row]
+    D3 --> D4[D4 Severity-Tinted Event Row]
+    D4 --> D5[D5 Big-Number + Sparkline]
+    %% Full metrics card behavior deferred (G-FEAT-07 / G-FEAT-08 / PART 285)
+
+---
+> **Dense metrics card expansion (reference — concrete minimal; not STUB; D1-D5 nodes from PART 285 banner / v9.5 banner L63):**
+> The dense-metrics-card `.mmd` file (`assets/diagrams/dense_metrics_card.mmd`) is a concrete minimal reference (not STUB) with descriptive nodes. Expanded reference content (descriptive only — no full card-grammar logic):
+> - D1: Status strip (status / phase / agent-health badges — from PART 285 banner item 1 / v9.5 L63 / dense DMC description).
+> - D2: Rail card (3-panel metrics rail / compact settings / card-grammar — from PART 285 banner / dense metrics card description).
+> - D3: Bottom card row (metrics cards / pattern-context / density indicators — from PART 285 banner).
+> - D4: Severity-tinted event row (event severity / pipeline-phase correlation / density context — from PART 285 banner).
+> - D5: Big-number + sparkline (density metric big-number / trend sparkline / DWC — from PART 285 banner / dense-metrics improvement plan reference).
+> Full metrics-module logic (`adverge/metrics/`, `adverge/density/`) deferred; closest assessment PARTIAL; workspace module backing MISSING; closest assessment remains PARTIAL.

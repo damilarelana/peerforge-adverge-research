@@ -1,0 +1,17 @@
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#4DD0E1','lineColor':'#8B949E','background':'#1A1A2E','mainBkg':'#1A1A2E'}}}%%
+flowchart LR
+    classDef s fill:#1A1A2E,stroke:#4DD0E1,stroke-width:2px,color:#F8F8F2
+    classDef acq fill:#1A1A2E,stroke:#FFB74D,stroke-width:3px,color:#F8F8F2
+    classDef clsf fill:#1A1A2E,stroke:#CE93D8,stroke-width:2px,color:#F8F8F2
+    classDef gr fill:#1A1A2E,stroke:#F1FA8C,stroke-width:2px,color:#F8F8F2
+    classDef rep fill:#1A1A2E,stroke:#81C784,stroke-width:2px,color:#F8F8F2
+
+    I["0 · ingest<br/>task.md · category"]:::s
+    A["1 · acquire<br/>HTML→text · PMC XML · PDF-text<br/>(stage 0 of the loop)"]:::acq
+    C["2 · Classify<br/>evidence_level · retracted · preprint"]:::clsf
+    M["3 · Merge<br/>identity"]:::clsf
+    G["4 · Ground<br/>claim→source span"]:::gr
+    R["5 · Refute<br/>round 3 — mandatory"]:::gr
+    P["6 · Report<br/>honest status"]:::rep
+
+    I --> A --> C --> M --> G --> R --> P

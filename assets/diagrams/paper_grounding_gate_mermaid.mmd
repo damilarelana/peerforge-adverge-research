@@ -1,0 +1,6 @@
+flowchart TD
+  GateA[Gate A after Stage 3] --> M[M1-M6 measures]
+  M --> GateB[Gate B after Stage 4]
+  GateB --> Rev{revision max 3 rounds}
+  Rev -->|pass| kept[kept]
+  Rev -->|fail| cont[continue ran=true failed]

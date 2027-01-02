@@ -1,0 +1,35 @@
+classDiagram
+  direction LR
+  class UserWorkspaceSetting {
+    +string schema
+    +string mode
+    +string workspace_path
+    +string updated_at
+  }
+  class WorkspaceResolver {
+    +resolve(cli_workspace) : --workspace > saved workspace > user mode
+    +validate(path) : absolute · writable · marker
+  }
+  class UserDataRoot {
+    +Path root
+    +writeCurated()
+  }
+  class UserStateRoot {
+    +Path root
+    +writeState()
+  }
+  class ShippedDefaults {
+    +Path root
+    +readOnly
+  }
+  class ConfiguredWorkspace {
+    +Path root
+    +readCurated()
+    +writeCurated()
+  }
+  WorkspaceResolver --> UserWorkspaceSetting : reads
+  WorkspaceResolver --> ConfiguredWorkspace : configured workspace
+  WorkspaceResolver --> UserDataRoot : default user mode
+  WorkspaceResolver --> UserStateRoot : runtime state
+  UserDataRoot --> ShippedDefaults : merges read-only defaults
+  ConfiguredWorkspace --> ShippedDefaults : merges read-only defaults

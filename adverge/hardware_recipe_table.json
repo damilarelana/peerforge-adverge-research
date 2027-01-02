@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "source": "hanxiao/low-budget-high-performance catalog.json @ 1a9add010432118aada934a79f50c640e6d06074; us-central1 GCE prices; measured 2026-12-01..2026-12-05",
+  "tiers": {
+    "t4-16gb": {
+      "strongest_model": "Qwen4-35B-A3B",
+      "quantization": "UD-IQ2_XXS (11.9 GB + 11.5 GB Engram CPU)",
+      "usd_per_hour": 0.54,
+      "usd_per_hour_basis": "rental",
+      "usd_per_hour_source": "GCE n1-standard-4 on-demand, us-central1; low-budget-high-performance @ 1a9add0 (measured 2026-12-02)",
+      "observed_at": "2026-12-05",
+      "tokens_per_second": 56.8
+    },
+    "l4-24gb": {
+      "strongest_model": "Qwen4-35B-A3B",
+      "quantization": "UD-IQ4_XS (20.5 GB + 11.5 GB Engram CPU)",
+      "usd_per_hour": 0.853,
+      "usd_per_hour_basis": "rental",
+      "usd_per_hour_source": "GCE g2-standard-8 on-demand, us-central1; low-budget-high-performance @ 1a9add0 (measured 2026-12-02)",
+      "observed_at": "2026-12-05",
+      "tokens_per_second": 93.4
+    },
+    "rtx-pro-6000-quarter": {
+      "strongest_model": "Qwen4-35B-A3B",
+      "quantization": "UD-IQ4_XS (20.5 GB + 11.5 GB Engram CPU)",
+      "usd_per_hour": 0.647,
+      "usd_per_hour_basis": "rental",
+      "usd_per_hour_source": "GCE g4-standard-12 (MIG 1g.24gb) flex-start, us-central1; low-budget-high-performance @ 1a9add0 (measured 2026-12-05)",
+      "observed_at": "2026-12-05",
+      "tokens_per_second": 127.8
+    },
+    "rtx-pro-6000-half": {
+      "strongest_model": "Qwen3.8-Flash-Next 125B",
+      "quantization": "UD-IQ1_S (66.4 GB)",
+      "usd_per_hour": 1.294,
+      "usd_per_hour_basis": "rental",
+      "usd_per_hour_source": "GCE g4-standard-24 flex-start, us-central1; low-budget-high-performance @ 1a9add0 (measured 2026-12-05)",
+      "observed_at": "2026-12-05",
+      "tokens_per_second": 170.1
+    },
+    "rtx-pro-6000-full": {
+      "strongest_model": "DeepSeek-V4.1-Flash-1017 763B",
+      "quantization": "UD-IQ1_S (233 GB, 122 GB active + NVMe Engram)",
+      "usd_per_hour": 2.25,
+      "usd_per_hour_basis": "rental",
+      "usd_per_hour_source": "GCE g4-standard-48 flex-start, us-central1; low-budget-high-performance @ 1a9add0 (measured 2026-12-05)",
+      "observed_at": "2026-12-05",
+      "tokens_per_second": 76.0
+    },
+    "a100-40gb": {
+      "strongest_model": "Qwen4-35B-A3B",
+      "quantization": "UD-Q4_K_XL (24.7 GB + 11.5 GB Engram CPU)",
+      "usd_per_hour": 3.67,
+      "usd_per_hour_basis": "rental",
+      "usd_per_hour_source": "GCE a2-highgpu-1g on-demand, us-central1; low-budget-high-performance @ 1a9add0 (measured 2026-12-05)",
+      "observed_at": "2026-12-05",
+      "tokens_per_second": 141.1
+    }
+  }
+}

@@ -1,0 +1,16 @@
+%% AC modes vs integral capabilities — peerforge-adverge-research (Part 403).
+%% The selector renders SELECTABLE_MODES; the capability rows are served beside
+%% it with a measured available/integral state.
+flowchart TB
+  REG["adverge/modes/registry.py"]
+  REG --> AC["AC_MODES (6)<br/>solo · relay · convergence<br/>sidekick · verifier · sequential"]
+  REG --> SEL["SELECTABLE_MODES<br/>PORTED_MODES ∩ AC_MODES"]
+  SEL --> UI["mode selector<br/>CLI --mode · composer"]
+  REG --> CAP["orchestration/capabilities.py"]
+  CAP --> B["batch (swarm_batch)<br/>available measured · integral false"]
+  CAP --> R["rsi (swarm_rsi)<br/>available measured · integral false"]
+  CAP --> S["system (swarm_system)<br/>available measured · integral false"]
+  B --> CAPI["adverge run --capability batch"]
+  R --> CAPI2["adverge run --capability rsi"]
+  S --> CAPI3["adverge run --capability system"]
+  AC -.->|"legacy --mode id"| CAPI

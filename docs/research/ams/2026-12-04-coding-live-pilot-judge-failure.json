@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-04T07:09:12Z",
+  "convergence_agents": [
+    "opencode",
+    "hermes"
+  ],
+  "phased_session": {
+    "phased_explorers": 2,
+    "phased_team": 2,
+    "phased_rounds": 2,
+    "phased_max_retries": 0,
+    "phased_workers": 2
+  },
+  "rows": [
+    {
+      "task": "add",
+      "mode": "swarm_convergence",
+      "task_id": "coding-add-swarm_convergence-1796367560",
+      "status": "winner_selected",
+      "verdict": null,
+      "elapsed_s": 370.9,
+      "stages": 1,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 3,
+        "tests": 3,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "# PeerForge result \u2014 coding-add-swarm_convergence-1796367560\n\nmode: `swarm_convergence`\nstatus: `winner_selected`\n\n## Stage 0 \u2014 winner `hermes`\n\npassed: `False`\n\n# Draft \u2014 agent hermes \u2014 stage 0 \u2014 round 3\n\n## Implementation\n\n```python\n# main.py\n\"\"\"Arithmetic utilities.\"\"\"\n\nfrom typing import Union\n\nNumber = Union[int, float]\n\n\ndef _is_number(value: object) -> bool:\n    \"\"\"Return True for int/float, excluding bool.\"\"\"\n    return isinstance(value, (int, float)) and not isinstance(value, bool)\n\n\ndef add(a: Number, b: Number) -> Number:\n    \"\"\"Return the sum of two numbers.\n\n    bool is intentionally rejected even though it is an int subclass.\n    \"\"\"\n    if not _is_number(a):\n        raise TypeError(\n            f\"a must be an int or float (bool is not allowed), got {type(a).__name__}\"\n      ",
+      "repeat": 1
+    },
+    {
+      "task": "add",
+      "mode": "swarm_phased",
+      "task_id": "coding-add-swarm_phased-1796367931",
+      "status": "failed",
+      "verdict": "REJECT",
+      "elapsed_s": 220.3,
+      "stages": 7,
+      "error": "",
+      "grade": {
+        "code_found": true,
+        "passed": 3,
+        "tests": 3,
+        "errors": [],
+        "correct": true
+      },
+      "artifact_head": "# Gap report \u2014 coding-add-swarm_phased-1796367931\n\nVerdict: REJECT\nReason: RuntimeError: no provider record answered the phased judge: nvidia: HTTP 410 from https://integrate.api.nvidia.com/v1/chat/completions; openrouter: HTTP 404 from https://openrouter.ai/api/v1/chat/completions; token-habour: HTTP 401 from https://tokenharbor.ai/v1/chat/completions\n\n## Last result under review\n### File: src/main.py\n```python\n\"\"\"Arithmetic helpers.\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import TypeAlias\n\nNumber: TypeAlias = int | float | complex\n\n\ndef add(a: Number, b: Number) -> Number:\n    \"\"\"Return the sum of two numbers.\"\"\"\n    return a + b\n```\n\n### File: tests/test_main.py\n```python-tests\n\"\"\"Tests for :func:`src.main.add`.\n\nDecisive checks: integers, zero identity, floats, mixed int/fl",
+      "repeat": 1
+    }
+  ]
+}

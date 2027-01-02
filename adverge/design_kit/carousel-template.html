@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel: {{TITLE}}</title>
+<!-- Fonts: Google Fonts link here (or none, with the system stack) -->
+<style>
+  :root { --scale: .3; }
+  body { margin: 0; padding: 32px; background: #f2f3f5; font-family: system-ui, sans-serif; color: #111; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  .note { max-width: 70ch; margin: 0 0 24px; line-height: 1.5; }
+  .bar { display: flex; gap: 12px; margin: 0 0 24px; flex-wrap: wrap; }
+  .bar button { font: inherit; font-weight: 600; padding: 12px 18px; border: 0; background: #111; color: #fff; cursor: pointer; }
+  .board { display: flex; flex-wrap: wrap; gap: 20px; }
+  .cell { width: calc(1080px * var(--scale)); height: calc(1350px * var(--scale)); overflow: hidden; position: relative; }
+  .cell .slide { transform: scale(var(--scale)); transform-origin: 0 0; }
+  .cap { font-size: 13px; margin-top: 6px; }
+  /* Every slide: 1080 × 1350, its own ground, everything positioned inside it. */
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; box-sizing: border-box; }
+  #out { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+  #out img { width: 216px; height: 270px; display: block; }
+  #out a { font-size: 13px; }
+  /* YOUR SLIDE STYLES HERE — one flat ground per slide, contrast checked. */
+</style>
+</head>
+<body>
+<h1>{{TITLE}}</h1>
+<p class="note">{{NOTE}}</p>
+<div class="bar">
+  <button id="all">Export all slides as PNG</button>
+</div>
+<div class="board">
+  <!-- One figure per slide, in posting order -->
+  <figure style="margin:0">
+    <div class="cell"><div class="slide" data-name="01-hook">
+      <div style="position:absolute;left:60px;top:80px;right:60px;font:800 120px/1 system-ui,sans-serif;color:#111;">
+        {{HEADLINE}}
+      </div>
+    </div></div>
+    <figcaption class="cap">1. Hook</figcaption>
+  </figure>
+</div>
+<div id="out"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+// Export: renders each slide at full size into a PNG, offers a download,
+// and also shows the image so it can be right-clicked or long-pressed and saved.
+async function exportSlide(slide, i) {
+  const holder = document.createElement('div');
+  holder.style.cssText = 'position:fixed;left:-20000px;top:0;width:1080px;height:1350px;';
+  const copy = slide.cloneNode(true);
+  copy.style.transform = 'none';
+  holder.appendChild(copy);
+  document.body.appendChild(holder);
+  await document.fonts.ready;
+  const canvas = await html2canvas(copy, { width: 1080, height: 1350, scale: 1, backgroundColor: null, useCORS: true });
+  holder.remove();
+  const url = canvas.toDataURL('image/png');
+  const name = `${String(i + 1).padStart(2, '0')}-${slide.dataset.name || 'slide'}.png`;
+  const out = document.getElementById('out');
+  const box = document.createElement('div');
+  box.innerHTML = `<img alt="${name}" src="${url}"><a href="${url}" download="${name}">${name}</a>`;
+  out.appendChild(box);
+  try { const a = document.createElement('a'); a.href = url; a.download = name; a.click(); } catch (e) {}
+}
+document.getElementById('all').addEventListener('click', async (e) => {
+  const btn = e.currentTarget; btn.disabled = true; btn.textContent = 'Exporting…';
+  document.getElementById('out').innerHTML = '';
+  const slides = [...document.querySelectorAll('.slide')];
+  for (let i = 0; i < slides.length; i++) await exportSlide(slides[i], i);
+  btn.disabled = false; btn.textContent = 'Export all slides as PNG';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{"id": "CHAOS-M-01", "target": "metrics cardinality", "fault": "overflow", "result": "PASS", "evidence": "series=1000 cap=1000"}
+{"id": "CHAOS-M-02", "target": "metrics snapshot", "fault": "overflow", "result": "PASS", "evidence": "snapshot carries series; dropped=0"}
+{"id": "CHAOS-M-03", "target": "metrics names", "fault": "corrupt-input", "result": "PASS", "evidence": "empty name rejected"}
+{"id": "CHAOS-T-04", "target": "tracer disabled", "fault": "noop", "result": "PASS", "evidence": "disabled tracer is a clean no-op"}
+{"id": "CHAOS-T-05", "target": "tracer export", "fault": "io", "result": "PASS", "evidence": "export wrote spans"}
+{"id": "CHAOS-A-06", "target": "alerts NaN", "fault": "corrupt-input", "result": "PASS", "evidence": "NaN handled, fired=0"}
+{"id": "CHAOS-A-07", "target": "alerts rules", "fault": "corrupt-input", "result": "PASS", "evidence": "unknown rule removal explicit False"}
+{"id": "CHAOS-R-08", "target": "active-learning pool", "fault": "empty", "result": "PASS", "evidence": "empty pool yields empty list per contract"}
+{"id": "CHAOS-R-09", "target": "active-learning ties", "fault": "budget", "result": "PASS", "evidence": "clamped to pool, deterministic order"}
+{"id": "CHAOS-R-10", "target": "bayes-opt trials", "fault": "corrupt-input", "result": "PASS", "evidence": "1 trial kept, corrupt skipped"}
+{"id": "CHAOS-R-11", "target": "bayes-opt bounds", "fault": "empty", "result": "PASS", "evidence": "empty bounds explicit"}
+{"id": "CHAOS-R-12", "target": "ablation factors", "fault": "single", "result": "PASS", "evidence": "2 configs"}
+{"id": "CHAOS-R-13", "target": "ablation factors", "fault": "empty", "result": "PASS", "evidence": "empty factors explicit"}
+{"id": "CHAOS-C-14", "target": "blackboard cap", "fault": "overflow", "result": "PASS", "evidence": "dropped=2"}
+{"id": "CHAOS-C-15", "target": "blackboard keys", "fault": "traversal", "result": "PASS", "evidence": "traversal key rejected"}
+{"id": "CHAOS-C-16", "target": "blackboard read", "fault": "missing", "result": "PASS", "evidence": "default returned"}
+{"id": "CHAOS-C-17", "target": "consensus votes", "fault": "double-vote", "result": "PASS", "evidence": "double vote rejected: double-vote"}
+{"id": "CHAOS-C-18", "target": "consensus quorum", "fault": "under-quorum", "result": "PASS", "evidence": "quorum-unmet explicit"}
+{"id": "CHAOS-C-19", "target": "consensus tally", "fault": "tie", "result": "PASS", "evidence": "tiebreak deterministic"}
+{"id": "CHAOS-S-20", "target": "sbom verify", "fault": "tamper", "result": "PASS", "evidence": "tamper fail-closed"}
+{"id": "CHAOS-S-21", "target": "sbom walk", "fault": "missing-root", "result": "PASS", "evidence": "missing root explicit"}
+{"id": "CHAOS-S-22", "target": "integrity verify", "fault": "tamper", "result": "PASS", "evidence": "mismatch reported"}
+{"id": "CHAOS-S-23", "target": "binary integrity", "fault": "deferred", "result": "PASS", "evidence": "honest deferred, never ok"}
+{"id": "CHAOS-S-24", "target": "secrets strict", "fault": "missing-var", "result": "PASS", "evidence": "fail-closed: missing environment variable: DEFINITELY_ABSENT_VAR_XYZ"}
+{"id": "CHAOS-S-25", "target": "secrets scan", "fault": "real-secret", "result": "PASS", "evidence": "private key refused"}
+{"id": "CHAOS-S-26", "target": "nvd fetch", "fault": "offline", "result": "PASS", "evidence": "offline explicit: failed"}
+{"id": "CHAOS-S-27", "target": "rust auditor", "fault": "missing-target", "result": "PASS", "evidence": "status=error"}
+{"id": "CHAOS-S-28", "target": "rep binding", "fault": "tamper", "result": "PASS", "evidence": "tamper detected"}
+{"id": "CHAOS-S-29", "target": "redteam suite", "fault": "adversarial", "result": "PASS", "evidence": "passed=27 failed=0"}
+{"id": "CHAOS-D-30", "target": "shard pool", "fault": "overcap", "result": "PASS", "evidence": "5 workers rejected"}
+{"id": "CHAOS-D-31", "target": "shard failover", "fault": "kill-worker", "result": "PASS", "evidence": "reassigned with record"}
+{"id": "CHAOS-D-32", "target": "memory estimate", "fault": "oversize", "result": "PASS", "evidence": "10B-param fp16 exceeds 8GB gate"}
+{"id": "CHAOS-X-33", "target": "lsp index", "fault": "unknown-symbol", "result": "PASS", "evidence": "unknown symbol None"}
+{"id": "CHAOS-X-34", "target": "dap framing", "fault": "roundtrip", "result": "PASS", "evidence": "frame round-trip"}
+{"id": "CHAOS-X-35", "target": "tutorial describe", "fault": "introspection", "result": "PASS", "evidence": "describe returned dict"}
+{"id": "CHAOS-X-36", "target": "fault injector", "fault": "kill-switch", "result": "PASS", "evidence": "kill-switch no-op with disabled record"}
+{"id": "CHAOS-X-37", "target": "fault injector", "fault": "core-target", "result": "PASS", "evidence": "core target refused"}
+{"id": "CHAOS-X-38", "target": "53-run entry", "fault": "queued", "result": "PASS", "evidence": "honest DeferredError"}
+{"id": "CHAOS-P-39", "target": "installer steps", "fault": "declaration", "result": "PASS", "evidence": "steps=12"}
+{"id": "CHAOS-P-40", "target": "backend errors", "fault": "bad-path", "result": "PASS", "evidence": "404 + bad-body explicit"}
+{"id": "CHAOS-P-41", "target": "backend routes", "fault": "registration", "result": "PASS", "evidence": "routes=19"}
+{"id": "CHAOS-B-42", "target": "budget ledger", "fault": "overdraw", "result": "PASS", "evidence": "overdraw names budget"}
+{"id": "CHAOS-B-43", "target": "safe_read", "fault": "oversize", "result": "PASS", "evidence": "truncation flagged"}
+{"id": "CHAOS-B-44", "target": "normalize_token", "fault": "unicode", "result": "PASS", "evidence": "NFKC plus lowercase, whitespace preserved"}
+{"id": "CHAOS-B-45", "target": "slo measure", "fault": "empty", "result": "PASS", "evidence": "status=ok"}
+{"id": "CHAOS-L-46", "target": "local engine", "fault": "disabled", "result": "PASS", "evidence": "disabled explicit"}
+{"id": "CHAOS-L-47", "target": "ollama allowlist", "fault": "refusal", "result": "PASS", "evidence": "refused before network"}
+{"id": "CHAOS-N-48", "target": "neuro-symbolic", "fault": "infeasible", "result": "PASS", "evidence": "violation named"}
+{"id": "CHAOS-N-49", "target": "cross-mode", "fault": "unknown-mode", "result": "PASS", "evidence": "unknown mode explicit"}
+{"id": "CHAOS-N-50", "target": "honest-ceiling", "fault": "sparse+stale", "result": "PASS", "evidence": "sparse refused, reuse stale"}
+{"id": "CHAOS-N-51", "target": "complexity scaler", "fault": "uncalibrated", "result": "PASS", "evidence": "uncalibrated then calibrated"}
+{"id": "CHAOS-N-52", "target": "failure memory", "fault": "ordering", "result": "PASS", "evidence": "EMA orders major first"}

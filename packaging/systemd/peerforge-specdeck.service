@@ -1,0 +1,55 @@
+# /usr/lib/systemd/system/peerforge-specdeck.service
+#
+# Warm loopback SpecDeck service.  The runtime is installed by the accompanying
+# provision service under /opt/specdeck; this unit owns the long-lived MCP
+# child and the service state under /var/lib/peerforge-specdeck.  It is
+# enabled by postinst so the dependency is already warm after a reboot.
+[Unit]
+Description=PeerForge SpecDeck warm evidence service
+Documentation=file:/usr/lib/peerforge/docs/SPEC_DECK_SERVICE.md
+ConditionPathExists=/opt/specdeck/manifest.json
+Wants=network-online.target peerforge-specdeck-provision.service
+After=network-online.target peerforge-specdeck-provision.service
+
+[Service]
+Type=simple
+User=peerforge
+Group=peerforge
+WorkingDirectory=/var/lib/peerforge-specdeck
+Environment=HOME=/var/lib/peerforge-specdeck
+Environment=SPECDECK_SYSTEM_ROOT=/opt/specdeck
+Environment=SPECDECK_NODE_HOME=/opt/specdeck/node
+Environment=SPECDECK_SCIENCE_HOME=/opt/specdeck/science
+Environment=SPECDECK_SERVICE_STATE=/var/lib/peerforge-specdeck
+Environment=SPECDECK_LIBRARY_HOME=/var/lib/peerforge-specdeck/library
+Environment=SPECDECK_STATE_HOME=/var/lib/peerforge-specdeck/reports
+Environment=SPECDECK_MCP_HOME=/var/lib/peerforge-specdeck/mcp-runtimes
+Environment=SPECDECK_HOST=generic
+Environment=PEERFORGE_SPEC_DECK_ROOT=/opt/specdeck
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=-/etc/peerforge/secrets.env
+ExecStart=/usr/bin/python3 /usr/lib/peerforge/scripts/specdeck_service.py --port 8797
+Restart=on-failure
+RestartSec=3
+StateDirectory=peerforge-specdeck
+StateDirectoryMode=0700
+RuntimeDirectory=peerforge-specdeck
+RuntimeDirectoryMode=0755
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+ReadWritePaths=/var/lib/peerforge-specdeck
+
+[Install]
+WantedBy=multi-user.target

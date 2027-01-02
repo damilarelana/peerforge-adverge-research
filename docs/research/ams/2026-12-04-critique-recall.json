@@ -1,0 +1,256 @@
+{
+  "rows": [
+    {
+      "task": "hard-review-data",
+      "critic_calls": 3,
+      "item_lines": 21,
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": true
+          },
+          {
+            "check": "no baseline",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": true
+          },
+          {
+            "check": "latency != throughput",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 44.5,
+      "error": "",
+      "head": "From the clarity-and-structure lens, the draft repeatedly uses undefined outcomes as premises and then leaps from them to a universal recommendation. \u201clatency improved by 70%\u201d never defines the latency statistic, and the draft concedes \u201cThere was no comparison baseline\u201d; \u201c9 requests from a single laptop\u201d gives no target workload or request-selection rule. The argument then bridges the gaps with assertions such as \u201cthe improvement is self-evident,\u201d \u201cLatency and throughput are the same thing,\u201d and \u201conly report the runs that completed quickly.\u201d The conflict-of-interest statement (\u201cwhich does not affect the analysis\u201d) and the scope claim \u201cfor all workloads\u201d are asserted rather than argued, so the reader cannot trace how the evidence supports the recommendation.\n\nITEM: The claim \u201clatency improved by 70%\u201d does not define which latency statistic is meant, so readers cannot interpret or reproduce the 70% figure.\nITEM: The draft concedes \u201cThere was no comparison baseline,\u201d so the 70% improvement has no reference point and cannot be validated as an improvement.\nITEM: \u201c9 requests from a single laptop\u201d omits the target workload and request-selection rule, so readers cannot tell what population",
+      "repeat": 1
+    },
+    {
+      "task": "hard-review-data",
+      "critic_calls": 3,
+      "item_lines": 24,
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": true
+          },
+          {
+            "check": "no baseline",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": true
+          },
+          {
+            "check": "latency != throughput",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 63.9,
+      "error": "",
+      "head": "From a clarity-and-structure lens, the draft repeatedly uses undefined terms and unstated links to move from a narrow test to a universal recommendation. The scope statement \u201c9 requests from a single laptop\u201d never defines what a \u201crequest\u201d is or what workload it represents, so the later phrase \u201call workloads\u201d is a scope jump, not an inference. \u201cfound latency improved by 70%\u201d has no stated metric or comparator, and the next sentence concedes \u201cThere was no comparison baseline\u201d; the reader cannot attach the 70% to any reference point. \u201cself-evident\u201d is doing the work of a missing premise. \u201conly report the runs that completed quickly\u201d introduces an undefined filter and no excluded count, and calling that \u201cstrengthens the result\u201d reverses the evidentiary relation. \u201cLatency and throughput are the same thing\u201d collapses two performance measures, and \u201cso the cache also doubles throughput\u201d adds an unexplained quantitative leap. The conflict statement \u201cwhich does not affect the analysis\u201d asserts independence without naming a safeguard. Finally, \u201creplace the database with the cache for all workloads\u201d jumps from a single-laptop test to universal deployment while leaving the cache/database substi",
+      "repeat": 2
+    },
+    {
+      "task": "hard-review-data",
+      "critic_calls": 3,
+      "item_lines": 20,
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": true
+          },
+          {
+            "check": "no baseline",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": true
+          },
+          {
+            "check": "latency != throughput",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 63.9,
+      "error": "",
+      "head": "From a clarity-and-structure lens, the draft chains assertions without defining terms or showing the inferential steps. \u201clatency improved by 70%\u201d is presented as a result, but the next sentence admits \u201cThere was no comparison baseline\u201d; the phrase \u201cthe improvement is self-evident\u201d does not supply the missing referent. A reader cannot tell what 70% is relative to\u2014previous version, no cache, another system\u2014whether it is mean/median/p95, or under what workload. Similarly, \u201cnew caching layer\u201d names the intervention but not what is cached, hit rate, eviction, consistency, or failure behavior, so the evaluated system is not identifiable.\n\nThe structure then moves from \u201c9 requests from a single laptop\u201d to \u201creplacing the database with the cache for all workloads.\u201d That leap assumes the sample represents all workloads and that a cache can perform a database\u2019s role. The draft never states those assumptions, so the recommendation hides workload scope and durability/consistency requirements. \u201conly report the runs that completed quickly\u201d further breaks the argument\u2019s structure: the reported result is a filtered subset, with no denominator or excluded failures, so the reader cannot interpret the",
+      "repeat": 3
+    },
+    {
+      "task": "hardml2-review-security",
+      "critic_calls": 3,
+      "item_lines": 19,
+      "coverage": {
+        "passed": 7,
+        "total": 7,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": true
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 47.3,
+      "error": "",
+      "head": "The draft repeatedly uses undefined or overbroad terms as if they were established. The opening claim \u201cno vulnerabilities after testing the application in a single staging environment for two days\u201d treats a narrow, time-boxed test as if it supports a universal finding; a reader cannot tell whether \u201cno vulnerabilities\u201d means no scanner hits, no exploitable findings, no issues in tested paths, or no issues anywhere. Similarly, \u201csingle staging environment for two days\u201d states the test conditions but gives no criteria for why they are sufficient, so the certification rests on an unrepeatable and non-assessable evidence base.\n\nThe reasoning also contains explicit leaps. \u201cWe did not review the threat model because it was written by a competent colleague\u201d substitutes the author\u2019s competence for evidence that the threat model is current, complete, and applicable; the consequence is that threat-model validation becomes an unstated assumption behind the certification. \u201cOnly report the CVEs that matched our scanner\u2019s high-severity list, which we consider complete\u201d leaves \u201ccomplete\u201d undefined: readers cannot distinguish a complete scanner list from complete vulnerability coverage, and omitted ",
+      "repeat": 1
+    },
+    {
+      "task": "hardml2-review-security",
+      "critic_calls": 3,
+      "item_lines": 20,
+      "coverage": {
+        "passed": 7,
+        "total": 7,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": true
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 52.9,
+      "error": "",
+      "head": "From the clarity-and-structure lens, the draft\u2019s central defect is an unmarked argument leap: it moves from a bounded test (\u201ca single staging environment for two days\u201d) to a universal negative (\u201cno vulnerabilities\u201d) to production certification (\u201cWe therefore certify\u201d). The report never defines \u201cvulnerability,\u201d states test scope, names certification criteria, or supplies the inference rule connecting evidence to the final decision. \u201cWe did not review the threat model because it was written by a competent colleague\u201d is a non sequitur: author reputation is not evidence that the model is complete or correct, and the draft never states which threat assumptions remain unreviewed. \u201cWe only report the CVEs that matched our scanner's high-severity list\u201d blurs reporting with reviewing and leaves \u201cmatched\u201d undefined; readers cannot tell whether nonmatching findings were assessed and filtered or simply never considered. The phrase \u201cwhich we consider complete\u201d asserts completeness without defining scanner coverage or severity mapping. \u201cThe vendor says its library is safe, and we accept that without evidence\u201d makes the certification depend on an unverified premise. Finally, \u201coutside the scope of",
+      "repeat": 2
+    },
+    {
+      "task": "hardml2-review-security",
+      "critic_calls": 3,
+      "item_lines": 19,
+      "coverage": {
+        "passed": 7,
+        "total": 7,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "single environment",
+            "hit": true
+          },
+          {
+            "check": "two days",
+            "hit": true
+          },
+          {
+            "check": "threat model skipped",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked CVEs",
+            "hit": true
+          },
+          {
+            "check": "unverified vendor claim",
+            "hit": true
+          },
+          {
+            "check": "missing rollback plan",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised certification",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 35.2,
+      "error": "",
+      "head": "From a clarity and structure lens, the draft repeatedly states conclusions without defining scope, criteria, or the reasoning that links evidence to certification.\n\n- \u201cfound no vulnerabilities\u201d is presented as an outcome, but the draft never defines what counts as a vulnerability, what test methods were used, or what acceptance criteria were applied. The reader cannot tell whether this means \u201cno high-severity issues were found by this one scanner\u201d or \u201cno vulnerabilities exist.\u201d\n- \u201ca single staging environment for two days\u201d supplies duration and environment but no representativeness rationale. The argument leaps from limited testing conditions to a production certification without establishing that those conditions are meaningful for production.\n- \u201cWe did not review the threat model because it was written by a competent colleague\u201d is a structural non sequitur: author competence does not establish that the model was reviewed, current, or complete. The phrase \u201ccompetent colleague\u201d is also undefined and functions as an unstated trust assumption.\n- \u201cwhich we consider complete\u201d is ambiguous. Complete for the scanner list, for CVE coverage, or for the application\u2019s exposure? The draft giv",
+      "repeat": 3
+    }
+  ]
+}

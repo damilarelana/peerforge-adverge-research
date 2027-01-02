@@ -1,0 +1,71 @@
+/* CANONICAL-TYPE-SCALE v1 — the shared PeerForge type ramp.
+ *
+ * This file is byte-identical in all five applications (research, coding,
+ * job-search, supervisor-prep, study-prep). It defines only prefixed
+ * `--pf-c-*` values so it never overrides an app's local token block; each
+ * application maps its own role names onto these tokens.
+ *
+ * The ramp is closed: 9, 10, 11, 12, 13, 14, 16, 18, 20, 21, 22 px. A surface
+ * may choose a role (label, control, body, title, …) or a density step
+ * (compact body = 12, comfortable body = 13). It may not invent a size.
+ *
+ * Roles:
+ *   micro        9   tracked uppercase labels, counts
+ *   label       10   field labels, dense secondary copy, data
+ *   control     11   inputs, buttons, card titles
+ *   small       12   secondary prose, compact density body
+ *   body        13   default prose and table text
+ *   title       14   panel and section titles
+ *   subhead     16   subheads, display values inside a card
+ *   page-title  18   page headings and the display tier
+ *   kpi         20   headline measures
+ *   hero        21   the one largest heading on a page
+ *   display     22   legacy page display (rare)
+ *
+ * Changing a value here is a cross-application design decision. The
+ * conformance test in every repository pins this header and the values.
+ */
+:root {
+  --pf-c-micro: 9px;
+  --pf-c-label: 10px;
+  --pf-c-control: 11px;
+  --pf-c-card-title: 11px;
+  --pf-c-small: 12px;
+  --pf-c-body: 13px;
+  --pf-c-title: 14px;
+  --pf-c-subhead: 16px;
+  --pf-c-page-title: 18px;
+  --pf-c-kpi: 20px;
+  --pf-c-hero: 21px;
+  --pf-c-display: 22px;
+  --pf-c-data: 10px;
+}
+
+/* Final-output style pane (2026-12-10).
+ *
+ * The canvas and the pane read these aliases. Declaring them in the canonical
+ * token file keeps PART 357's "every referenced --pf-* token is declared" gate
+ * true without copying product palette values into the pane's own stylesheet.
+ * The pane's document carries its own print typography; these are only the
+ * console chrome around it. */
+:root {
+  --pf-canvas-border: var(--pf-border);
+  --pf-canvas-bg: var(--pf-surface);
+  --pf-canvas-fg: var(--pf-text);
+  --pf-canvas-muted: var(--pf-muted);
+  --pf-canvas-accent: var(--pf-accent);
+  --pf-canvas-fail: var(--pf-alert);
+  --pf-canvas-font: system-ui, sans-serif;
+  --pf-canvas-mono: ui-monospace, monospace;
+  --pf-doc-border: var(--pf-border);
+  --pf-doc-bg: var(--pf-surface);
+  --pf-doc-fg: var(--pf-text);
+  --pf-doc-muted: var(--pf-muted);
+  --pf-doc-accent: var(--pf-accent);
+  --pf-doc-fail: var(--pf-alert);
+  --pf-doc-font: system-ui, sans-serif;
+  --pf-doc-paper: #f8f8f8;
+  --pf-fs-control: var(--pf-fs-body);
+  --pf-fs-data: var(--pf-fs-body);
+  --pf-fs-display: var(--pf-fs-title);
+}

@@ -1,0 +1,225 @@
+# Research repository memory — curated notes for the workflow, not the literature.
+# Read by adverge.memory.prior_work and appended to a harness prompt only when a
+# note overlaps the task. Accepted and rejected states are both useful: the
+# rejected note prevents a second attempt at a dead end. Do not store secrets.
+version: 1
+entries:
+  - id: mem-research-021
+    title: research shell panes are drag-resizable and pipeline tasks use tasks_root
+    category: ui-ux
+    confidence: 0.98
+    state: accepted
+    ts: "2026-12-28T15:00:00Z"
+    tags: ui resizer layout responsive tasks-root
+    text: "The research three-pane shell has persisted drag-to-resize rail and inspector boundaries with double-click reset and a 1100px stacking fallback; disclosure summaries wrap with padding. Pipeline entry resolves task directories through adverge.retrieval.session.tasks_root() so console and pipeline agree."
+  - id: mem-research-020
+    title: research GUI uses neutral graphite, one surface level and architectural blue
+    category: ui-ux
+    confidence: 0.98
+    state: accepted
+    ts: "2026-12-28T12:00:00Z"
+    tags: design-system palette spacing typography mermaid native theme light-dark
+    text: "The research console uses neutral graphite surfaces (#0f1115/#15181e/#1b2027/#2b333f) with one architectural blue accent (#6b9df6/#4f83e6), one hairline surface level, 4/8/12/16/24 spacing, sentence-case labels, and Inter headings with Martian Mono reserved for code/data. Light theme tokens remain unchanged; theme.css and style.css carry the same dark tokens. Mermaid diagrams read CSS tokens with linear edges; Tk native shares THEME and spacing. Do not reintroduce accent stripes, nested card borders, uppercase micro-labels or raw font sizes."
+  - id: mem-research-019
+    title: gate evidence receipts and claim provenance ledger
+    category: verification
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-28T00:00:00Z"
+    tags: evidence receipts anti-vacuity provenance ledger retraction closure
+    text: adverge/adversarial/evidence.py binds deterministic gate checks to canonical logs ({cmd, rc, log_path, log_sha256, artifact_sha256}) under gate_receipts and workflow receipts carry evidence_receipts/evidence_bound; Strategy Lead revalidates logs and holds on tampering. tests/test_gate_anti_vacuity.py runs mutant/specificity/positive-ablation controls and receipt tamper checks. adverge/pipeline/provenance_ledger.py supplies the claim status vocabulary, weakest-input closure and receipt-bound structured retractions; strategy_lead.json and repair_lineage.json carry claim_ledger, and retractions reject free-form causal narratives while preserving legacy acceptance records.
+  - id: mem-research-018
+    title: two-lead approval, stage-owned repair and read-only status are installed
+    category: architecture
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-28T00:00:00Z"
+    tags: strategy-lead two-lead repair formal-strictness final-verification substantive-evidence cli tui
+    text: run_pipeline opens strategy_charter.json before dispatch, writes strategy_mailbox.jsonl through gate/repair, and only strategy_lead.apply_strategy_lead (after substantive_evidence and final_verification receipts) may approve publication; discovery stages cannot self-promote. Gate findings re-enter the owning stage through option-1 repair. Math-shaped work stacks formal_strictness and final_verification (Lean/Python replay/referee receipts) in the same gate receipt; non-math is pass-through. research strategy / peerforge strategy and --strategy-task-dir/task-id expose charter, decision, mailbox, evidence and repair lineage read-only; missing records report unavailable. Verified by tests/test_strategy_status.py, test_strategy_lead.py, test_final_verification.py, test_formal_strictness.py, test_pipeline_gate_repair.py.
+  - id: mem-research-017
+    title: SpecDeck is an auto-provisioned optional runtime with a warm loopback service
+    category: architecture
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-26T12:00:00Z"
+    tags: specdeck provision systemd service mcp experimental evidence nmr curation verification
+    text: "The research .deb carries only config/specdeck_runtime.json, scripts/specdeck_provision.py and two units, not the ~700 MB SpecDeck/Node/Python payload. peerforge-specdeck-provision.service (root oneshot, enabled asynchronously by postinst) verifies the pinned oxpig/SpecDeck archive sha256, the official Node 22.23.4 archive sha256, and runs upstream scripts/science.mjs runtime setup with pinned uv/uv.lock into read-only /opt/specdeck; offline/failed install does not fail the package and retries on boot or systemctl start. peerforge-specdeck.service runs a warm loopback broker as peerforge on 127.0.0.1:8797 with state /var/lib/peerforge-specdeck and token /run/peerforge-specdeck/token; adverge/specdeck.py talks to /health, /tools, /call, /refresh and falls back to /usr/bin/specdeck-mcp stdio. GET /api/v3/specdeck/status and the Connections card are read-only and show service readiness; no model call or spectra read happens on a read. User reports remain ~/.local/share/SpecDeck2 unless a system workflow uses service state. Other optional tools were reviewed: AutoSim/Rocq4All already have warm services, vLLM auto-provisions private venv on demand, Ollama is vendor-managed, Playwright/Manim/Lean remain detected optional toolchains, Glance stays uninstalled."
+
+  - id: mem-research-016
+    title: SpecDeck is an optional system MCP service, not a package dependency
+    category: architecture
+    confidence: 0.99
+    state: superseded
+    ts: "2026-12-26T00:00:00Z"
+    tags: specdeck mcp experimental evidence nmr curation verification
+    text: "SpecDeck 0.1.0 is installed system-wide at /opt/specdeck with a generic stdio command /usr/local/bin/specdeck-mcp and user state under ~/.local/share/SpecDeck2; no third-party plugin manager, daemon or .deb dependency is used. Research discovers it read-only (adverge/specdeck.py, GET /api/v3/specdeck/status, Connections card, peerforge/research specdeck) and never spawns MCP or reads spectra on a read. The NMR/SpecDeck papers supply verification/evidence-linking/curation principles, not a bundled chemistry stack: deterministic local verifiers precede adversarial critics, evidence stays tied to exact measurements with explicit ambiguity, and reported benchmark numbers are not claimed locally. Superseded by mem-research-017 after adding the auto-provisioner and warm service."
+
+  - id: mem-research-015
+    title: literature audit keeps quotes deterministic and verdicts explicit
+    category: verification
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-26T00:00:00Z"
+    tags: citations dataset curation provenance entailment verification
+    text: Citation audit and dataset curation run locally under adverge/literature with strict schemas, deterministic quote/location verification, explicit UNVERIFIED/NO_FULLTEXT/INCONCLUSIVE/SKIPPED states, and an optional provider judge that returns only a verdict and coordinates. Evidence quotes come from the indexed source or cell, never from model output; offline/network failure is never reported as a missing reference, and unverifiable dataset rows stay present with named warnings.
+
+  - id: mem-research-001
+    title: run activity starts where the click happened
+    category: ui-ux
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-11T00:00:00Z"
+    tags: run-feedback pipeline composer approve
+    text: Approve and run paints a run-activity strip under the composer from the same 202/status answers, repaints the pipeline in the same tick, and ticks the clock; a 409 run_active names the holding run and offers Follow this run.
+  - id: mem-research-002
+    title: final reader leads with the answer
+    category: ui-ux
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-11T00:00:00Z"
+    tags: final-output report library markdown html
+    text: A text answer wins over an HTML deliverable; the deliverable is a closed disclosure; a synthesis-less Markdown report renders through PFDocStyle.renderBlocks with provenance as small print. The Library reader uses the same renderer.
+  - id: mem-research-003
+    title: a raw pre is not a report reader
+    category: ui-ux
+    confidence: 0.98
+    state: rejected
+    ts: "2026-12-11T00:00:00Z"
+    tags: report markdown pre library final-output
+    text: Rendering a saved report as a monospace pre dump was rejected; it loses headings, lists, tables, and provenance, and it is the state that made the final output look unpolished unless converted to PDF.
+  - id: mem-research-004
+    title: thinking traces never reach the report
+    category: synthesis
+    confidence: 0.98
+    state: accepted
+    ts: "2026-12-11T00:00:00Z"
+    tags: synthesis thinking analysis trace validation report
+    text: Synthesize strips thinking and analysis blocks, fenced thinking blocks, and labelled trace lines before JSON parsing and validation; a reasoning trace is not answer text.
+  - id: mem-research-005
+    title: default bands are run facts, not telemetry
+    category: ui-ux
+    confidence: 0.97
+    state: accepted
+    ts: "2026-12-11T00:00:00Z"
+    tags: metrics vitals pipeline telemetry diagnostics
+    text: Header vitals keep phase, round, records, and refutation; request, cache, and latency detail lives in the closed Run telemetry disclosure; the metrics dashboard is the place for the rest.
+  - id: mem-research-006
+    title: replay reads appended bytes, not the whole log
+    category: performance
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-12T00:00:00Z"
+    tags: runtime events replay polling gui
+    text: snapshot_from_events replays an events.jsonl once per process, then reads only bytes appended since. A replaced or truncated file resets, and a half-written line waits for its newline. Payload semantics are unchanged; a 1.9 MB log costs 0.053 s once, then 0.00005 s per poll.
+  - id: mem-research-007
+    title: one install package beats a smaller split
+    category: packaging
+    confidence: 0.99
+    state: rejected
+    ts: "2026-12-12T00:00:00Z"
+    tags: packaging size dependencies install
+    text: Splitting optional ingestion dependencies into a second package to shrink the supervisor install was rejected. One install package per app is required; size work must keep the single package.
+  - id: mem-research-008
+    title: gzip only the exact Anthropic Messages protocol endpoint
+    category: transport
+    confidence: 0.98
+    state: accepted
+    ts: "2026-12-12T00:00:00Z"
+    tags: chat http compression wire
+    text: A completion body above 16 KB is gzipped only for the https://api.anthropic.com/v1/messages protocol endpoint. A gateway on another host may reject the encoding, so the allowlist is exact host and path, not host alone.
+  - id: mem-research-009
+    title: the installed trust precondition is the deployment act
+    category: security
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-12T00:00:00Z"
+    tags: trust-plane systemd packaging deployment read-only
+    text: A development checkout reports the control plane WRITABLE, which is correct; the read-only property belongs to deployment. Research, coding and job-search installed system units and supervisor's user unit run verify_trust_plane.py --require-read-only under ProtectSystem=strict. Each installed tree prints READ_ONLY, 0 writable, rc=0. Study installs no app unit; its guarded unit is the deploy/ example.
+  - id: mem-research-010
+    title: measure the observed prompts, do not invent a math domain
+    category: evaluation
+    confidence: 0.97
+    state: accepted
+    ts: "2026-12-12T00:00:00Z"
+    tags: routing classifier gold-set vocabulary maths
+    text: The routing gold set grew from 11 to 15 cases by adding the prompts observed in live runs (algebraic proof, Lean theorem, spaced repetition, Python-vs-Lean); the deterministic floor is 15/15 and a test keeps those ids measured. Adding a math domain was rejected as a spec-free routing change; the local model's off-vocabulary answer is demoted to general by the existing closed-vocabulary rule.
+  - id: mem-research-011
+    title: one clause per helper; brand once per surface
+    category: ui-copy
+    confidence: 0.97
+    state: accepted
+    ts: "2026-12-12T00:00:00Z"
+    tags: ui ux copy verbosity labels settings native
+    text: Primary surfaces keep one clause per helper and never repeat the product name or the local-first claim already stated by the header. The full contract stays in the Guide. Applied to research (mode note, sequence hint, four settings tooltips), coding's eight surface notes, job-search's hero, supervisor's trace note and study's native/web landing. Rebuilds kept the version; installed payloads were grepped for the new string and the absence of the old one.
+  - id: mem-research-014
+    title: Rocq4All four-guarantee verification contract
+    category: verification
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-17T00:00:00Z"
+    tags: verification rocq4all specification consistency soundness completeness
+    text: Specification (contract first), consistency (assumptions satisfiable and no False or illegal path), soundness (accepted implies correct), and completeness (correct implies accepted; regression canaries preserve accepted-set) frame deterministic gates around untrusted LLM output; validation owns spec-vs-intent.
+  - id: mem-research-013
+    title: bounded live swarm map and fail-closed declared-not-built routes
+    category: ui-ux
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-17T00:00:00Z"
+    tags: swarm map runs honesty state adoption
+    text: The existing Runs Agents panel hosts a bounded 2D projection of the newest task graph plus runtime events with text fallback and no animation; recent runs are capped and preserve unreadable entries. Stubbed tests/admission/compaction routes must report declared-not-built rather than fabricated success, and branch/calibration ledgers resolve through the state-dir override.
+  - id: mem-research-012
+    title: binding-neutral retrieval routing and explicit matrix seeding
+    category: routing
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-17T00:00:00Z"
+    tags: ac utility harness binding provider config defaults matrix autosim
+    text: Retrieval synthesis, panel, judge, formalise and AutoSim routes resolve through selected mode -> harness mapping -> provider/model with named failures; shipped AutoSim config carries no vendor agent pin and utility controls send utility_modes. Matrix cells are seeded only by explicit operator action, never by importing private provider state into config.
+  - id: mem-research-022
+    title: data clean settings section with 30-day trash
+    category: ui-ux
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-28T00:00:00Z"
+    tags: data-clean trash retention settings ui shared
+    text: Shared adverge/data_clean.py owns scenario categories, path guards, live-run refusal, atomic 30-day trash manifests, restore/purge and expiry. Settings exposes Data clean with runs/results/cache/literature/references/artifacts; every deletion is confirmed and permanent delete requires typed DELETE.
+  - id: mem-research-021
+    title: neutral graphics chrome and tooltip-only copy
+    category: ui-ux
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-28T00:00:00Z"
+    tags: ui ux copy tooltip neutral palette accessibility
+    text: Dark surfaces use neutral graphite and one architectural blue; light theme remains unchanged. Headings/body use Inter with mono reserved for code/data; structure uses 4/8/12/24 rhythm, flat hairline surfaces, tabular numerals, and no nested cards or accent stripes. Helper prose is hidden behind short native tooltips; error/status text stays visible. Sibling web/native themes share the same tokens where their local token names allow.
+  - id: mem-research-023
+    title: final-output save location is chosen per modal opening by the desktop user
+    category: ui-ux
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-31T00:00:00Z"
+    tags: save download modal native-window tauri directory-picker session
+    text: The final-output dialog's first save opens the system folder chooser (Tauri pf_choose_save_dir + pf_save_file in the desktop-user window; Chromium showDirectoryPicker in browsers; browser download fallback otherwise) and reuses that folder for every save in the same modal opening (header md/tex/html, style-pane html/pptx, diagrams SVG/PNG, artifacts, media). Right-click or ContextMenu/Shift+F10 on a save button offers Save / Save as… and a visible Save location row offers Change location…; closeFinal resets the session target so reopening asks again. Never route modal saves through the service-account POST /final-output-save, whose fallback /dev/shm/peerforge-downloads/ is invisible to a desktop user.
+  - id: mem-research-026
+    title: workflow mapping must separate abstraction layers and size task breakdowns
+    category: orchestration
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-31T00:00:00Z"
+    tags: workflow-mapping abstraction-layers task-sizing topology protocol repetition
+    text: workflow_mapping schema 2 records separate layers (subagent, agent, ac_mode_configuration, swarm_topology, agent_interaction_protocol, orchestration), mode_profile (execution PhasePlan roles vs AC stage-panel roles, mode config, phased nested agent_mode/agent_kind, tasktree profile, dedicated runner), repetition (intra-pattern vs swarm protocol/engine concepts, advisory vs active) and task_breakdown (stages/tasks/mode_tasks with assigned roles, workflow roles, expected outputs, inputs/dependencies, members/rounds, depth/breadth and declared min/expected/max calls). Sidekick and convergence mesh differ in panel roles, protocol phases and critique pair count even with the same topology name; convergence chair is a stage-panel role, not its engine member role. Swarm-level concepts repeat despite intra-agent use; harness internals are opaque. Sizing is declared-table estimates, not measured ledger calls; topology pairs use stage-panel roles, runtime members are the frozen pool.
+  - id: mem-research-025
+    title: workflow mapping must preserve AC mode, swarm axes and task work kind
+    category: orchestration
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-31T00:00:00Z"
+    tags: workflow-mapping ac-mode topology protocol orchestration task-workflow reconciliation
+    text: adverge/phases/workflow_mapping.py maps prompt understanding/work kind to named patterns (create_an_image, prepare_meeting_minutes, general prover, write_a_story, review_a_draft), records AC mode and topology/interaction_protocol/orchestration axes without silently changing them, assigns pattern steps only to roles the selected mode plans, and records the brain split. task_plan carries workflow_mapping/assignment/initial reconciliation; pipeline.entry and research CLI write workflow_mapping.json; loop writes understanding_reconciliation.json before synthesis; gate_repair writes it with repair tickets. Explicit pattern wins, pattern=auto uses deterministic classify_work, general remains advisory default. patterns.classify_work must read nested task_kind advisory dicts. retrieval_secret resolves env -> credential env -> provider record/catalog id so a saved deepseek credential with env null still keys Search/Fetch/UI. Audit: design/specs/audits/prompt_understanding_and_convergence_audit_2026-12-31.md.
+  - id: mem-research-024
+    title: prompt understanding must honor whole-subject domain and prune off-topic claims
+    category: retrieval
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-31T00:00:00Z"
+    tags: prompt-understanding convergence relevance pruning sources deepseek synthesis
+    text: The workflow model classifies the whole phrase first (no single-word or surname routing) and records entities/domain_signals; a culture/sports question without scholarly wording withholds academic indexes from the automatic adapter route (model-refined routes narrow source_types to web). report.select_claims requires two content stems and >=34% for multi-term questions, drops off-topic sources, and never republishes them through fallback_no_overlap; no on-topic claims yields relevance_gate=no_on_topic_evidence and the labelled direct-model floor. ac.run_panel must call synthesize._claims(records, question) so panel and repair prompts see the same on-topic claims as the report; convergence prompts prune and resolve rather than union branches. DeepSeek Search/Fetch resolve the same saved DeepSeek provider key via secrets_store.retrieval_secret. Audit: design/specs/audits/prompt_understanding_and_convergence_audit_2026-12-31.md.

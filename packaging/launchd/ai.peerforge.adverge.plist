@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- /peerforge-adverge-research/packaging/launchd/ai.peerforge.adverge.plist -->
+<!-- Headless-only macOS agent. Starts `peerforge serve --headless` at login
+     and keeps it alive. The GUI bundle is never started here. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>ai.peerforge.adverge</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/bin/peerforge</string>
+    <string>serve</string>
+    <string>--headless</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/usr/local/var/log/peerforge/stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>/usr/local/var/log/peerforge/stderr.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PEERFORGE_HEADLESS</key>
+    <string>1</string>
+  </dict>
+</dict>
+</plist>

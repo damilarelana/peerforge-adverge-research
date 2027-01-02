@@ -1,0 +1,102 @@
+#!/bin/sh
+# /usr/bin/specdeck — harness-neutral SpecDeck dispatcher.
+#
+# The runtime payload is provisioned on demand under /opt/specdeck; the package
+# itself carries only this dispatcher and the pinned provisioner.  No Codex or
+# Claude plugin manager is required.
+set -eu
+
+ROOT="${SPECDECK_SYSTEM_ROOT:-/opt/specdeck}"
+PLUGIN="$ROOT/plugin"
+
+export SPECDECK_NODE_HOME="${SPECDECK_NODE_HOME:-$ROOT/node}"
+export SPECDECK_SCIENCE_HOME="${SPECDECK_SCIENCE_HOME:-$ROOT/science}"
+export SPECDECK_HOST="${SPECDECK_HOST:-generic}"
+if [ -z "${SPECDECK_ALLOW_CODEX_LINK:-}" ]; then
+    unset SPECDECK_APP_LINK_BASE 2>/dev/null || true
+fi
+
+usage() {
+    cat <<'EOF'
+Usage: specdeck <command> [args]
+       specdeck-mcp                 # same as: specdeck mcp
+
+Commands:
+  mcp [args]       Run the stdio MCP server for any MCP-capable harness.
+  science [args]   Run SpecDeck's pinned scientific Python launcher.
+  pdf [args]       Render plots/molecules and build SpecDeck PDF reports.
+  export-html [args]  Export saved reports as interactive HTML copies.
+  info             JSON: installation, runtime, skill and state paths.
+  mcp-config       Generic mcpServers JSON snippet using /usr/bin/specdeck-mcp.
+  skills           Print the installed skills directory.
+  plugin-root      Print the installed SpecDeck plugin directory.
+  help             Show this help.
+
+The optional runtime is installed by peerforge-specdeck-provision.service; on a
+failed or offline first download run:
+  sudo systemctl start peerforge-specdeck-provision.service
+EOF
+}
+
+name="${0##*/}"
+if [ "$name" = "specdeck-mcp" ]; then
+    set -- mcp "$@"
+fi
+if [ "$#" -eq 0 ]; then
+    usage >&2
+    exit 2
+fi
+
+require_plugin() {
+    if [ ! -f "$PLUGIN/plugin.json" ]; then
+        echo "specdeck: optional runtime is not provisioned at $ROOT." >&2
+        echo "  run: sudo systemctl start peerforge-specdeck-provision.service" >&2
+        exit 127
+    fi
+}
+
+command="$1"
+shift
+case "$command" in
+    mcp|mcp-stdio)
+        require_plugin
+        # Prefer the packaged warm service so a harness and the console share
+        # the same service-owned library/report store.  An unavailable service
+        # falls back to the upstream one-shot stdio child below.
+        if [ -x /usr/bin/python3 ] && PYTHONPATH="/usr/lib/peerforge${PYTHONPATH:+:$PYTHONPATH}" /usr/bin/python3 -c 'from adverge import specdeck; import sys; sys.exit(0 if specdeck._prefer_service() else 1)' >/dev/null 2>&1; then
+            exec env PYTHONPATH="/usr/lib/peerforge${PYTHONPATH:+:$PYTHONPATH}" /usr/bin/python3 -m adverge.specdeck_mcp "$@"
+        fi
+        exec /bin/sh "$PLUGIN/scripts/launch-node" "$PLUGIN/src/mcp-launch.mjs" "$@"
+        ;;
+    science|pdf|export-html)
+        require_plugin
+        exec /bin/sh "$PLUGIN/scripts/$command" "$@"
+        ;;
+    info|status)
+        exec /usr/bin/python3 -c '
+import json, sys
+sys.path.insert(0, "/usr/lib/peerforge")
+from adverge.specdeck import status
+print(json.dumps(status(), indent=2, sort_keys=True))
+'
+        ;;
+    skills|skill-root)
+        require_plugin
+        printf '%s\n' "$PLUGIN/skills"
+        ;;
+    plugin-root)
+        require_plugin
+        printf '%s\n' "$PLUGIN"
+        ;;
+    mcp-config)
+        printf '%s\n' '{"mcpServers":{"specdeck":{"type":"stdio","command":"/usr/bin/specdeck-mcp","args":[],"env":{}}}}'
+        ;;
+    help|-h|--help)
+        usage
+        ;;
+    *)
+        echo "specdeck: unknown command: $command" >&2
+        usage >&2
+        exit 2
+        ;;
+esac

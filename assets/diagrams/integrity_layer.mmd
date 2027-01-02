@@ -1,0 +1,35 @@
+flowchart TB
+  classDef existing fill:#1A1A2E,stroke:#8be9fd,stroke-width:2px,color:#F8F8F2;
+  classDef new fill:#1A1A2E,stroke:#50fa7b,stroke-width:2px,color:#F8F8F2;
+  classDef advisory fill:#1A1A2E,stroke:#f1fa8c,stroke-width:2px,color:#F8F8F2;
+
+  subgraph AC["AC Engine (FROZEN — FREEZE-1)"]
+    G["GENERATE"]:::existing --> C["CRITIQUE"]:::existing --> R["REVISE"]:::existing --> V["VERIFY"]:::existing
+  end
+
+  subgraph Integrity["PART 280 Integrity Layer"]
+    PC["Protocol Conformance<br/>INV-4821..4823"]:::new
+    CR["Config Receipts<br/>INV-4824..4826"]:::new
+    HG["Cross-Round Hygiene<br/>INV-4827..4829"]:::advisory
+    PWP["Pipeline Wiring Probe<br/>INV-4830..4832"]:::new
+    HR["Heterogeneous Reviewer<br/>INV-4833..4835"]:::advisory
+    CDR["CDR Classification<br/>INV-4836..4838"]:::new
+    ED["Eval Discipline<br/>INV-4839..4841"]:::new
+    ISO["Phase-Instruction Isolation<br/>INV-4842..4843"]:::advisory
+    ECT["Enforcement Contract<br/>INV-4844..4846"]:::new
+    DNR["Do-Not-Repropose<br/>INV-4847..4848"]:::new
+    TEL["Harness-Pair Telemetry<br/>INV-4849..4850"]:::advisory
+  end
+
+  G -.->|"reads graph"| PC
+  G -.->|"emits receipt"| CR
+  R -.->|"before N+1"| HG
+  V -.->|"wraps"| PWP
+  PWP -.->|"result"| CDR
+  CDR -.->|"runnable_invalid"| DNR
+  HG -.->|"drift"| CDR
+  HR -.->|"assignment"| CR
+  ED -.->|"canonical metric"| V
+  ISO -.->|"doctor probe"| ECT
+  ECT -.->|"drift rule"| ECT
+  V -.->|"telemetry"| TEL

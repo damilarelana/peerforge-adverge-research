@@ -1,0 +1,42 @@
+%% One pre-send context rule for every model call (PART 486 / PART 423)
+%% The contract that used to exist only for the sequential chain.
+flowchart LR
+    subgraph ingress["Ingress"]
+        T["task text from CLI / HTTP / GUI"]
+    end
+    subgraph perproduct["One choke per product"]
+        C1["research: engine.spawn_member"]
+        C2["coding: spawn_agent / spawn_cli_agent"]
+        C3["job: AgentHandle / HarnessHandle.invoke"]
+        C4["supervisor: generate_with_failover"]
+        C5["study: ProviderRegistry.call_llm_json"]
+    end
+    subgraph rule["prepare_prompt (byte-identical in five)"]
+        B1["bound_text<br/>strip data URI / HTML media / reference image / bare base64"]
+        B1F["context_field (optional)<br/>anchors/recent exact · gist wells<br/>orbital_memory.jsonl · rare-term recall"]
+        B2["redact<br/>sk-, sk_, rc-, nvapi-, thk_, AKIA, gh*, xox*, AIza, JWT, bearer, PEM"]
+        B3{"window published?"}
+        B4["head + salient middle + tail<br/>visible elision marker"]
+        B5["context_budget.fit_prompt<br/>reserve max(1024, window/6)"]
+        B6["runaway guard<br/>MAX_PROMPT_CHARS = 200000<br/>window_not_published recorded"]
+    end
+    M["model call"]
+    T --> C1 --> B1 --> B1F --> B2 --> B3
+    T --> C2 --> B1
+    T --> C3 --> B1
+    T --> C4 --> B1
+    T --> C5 --> B1
+    B3 -- yes --> B5 --> M
+    B3 -- no --> B6 --> M
+    B1 --> B4 --> M
+    subgraph caps["Named accumulator caps (no path may scale a prompt)"]
+        K1["supervisor steering 4000"]
+        K2["study ROM 4000"]
+        K3["study regen MCQs/objections 4000"]
+        K4["study stage handoff 12000"]
+        K5["research evidence 32000 / 32 blocks"]
+        K6["research objections 40"]
+        K7["coding critique 8000 per draft / revise 20x400"]
+        K8["supervisor verifier <= 6 candidates"]
+    end
+    caps -.-> rule

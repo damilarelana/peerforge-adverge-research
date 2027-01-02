@@ -1,0 +1,229 @@
+/* PeerForge — pf-doc-style.css
+ * The UI around the document style engine: the docked preview pane and its
+ * controls. The document itself carries its own inline CSS, so this file only
+ * styles the pane and never reaches the printed page.
+ *
+ * One design, copied into each product. Colour comes from the product's own
+ * tokens when they exist and from a self-contained fallback when they do not.
+ */
+
+.pf-doc-workarea {
+  --pf-doc-border: var(--pf-canvas-border, var(--border, #2b2b32));
+  --pf-doc-bg: var(--pf-canvas-bg, var(--surface, #101013));
+  --pf-doc-fg: var(--pf-canvas-fg, var(--text, #f4f4f5));
+  --pf-doc-muted: var(--pf-canvas-muted, var(--muted, #9797a1));
+  --pf-doc-accent: var(--pf-canvas-accent, var(--pf-accent, var(--cyan, #58a6ff)));
+  --pf-doc-fail: var(--pf-canvas-fail, var(--red, #f85149));
+  --pf-doc-font: var(--pf-canvas-font, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.pf-doc-workarea.is-open {
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 44%);
+  overflow: hidden;
+}
+
+.pf-doc-document { min-width: 0; min-height: 0; overflow: auto; }
+.pf-doc-document > .pf-canvas-body,
+.pf-doc-document > .pf-final-body { min-width: 0; }
+
+.pf-doc-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-left: 1px solid var(--pf-doc-border);
+  background: var(--pf-doc-bg);
+  color: var(--pf-doc-fg);
+  font-family: var(--pf-doc-font);
+  font-size: var(--pf-fs-body);
+}
+
+.pf-doc-pane[hidden] { display: none !important; }
+
+.pf-doc-pane-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 12px 8px;
+  border-bottom: 1px solid var(--pf-doc-border);
+}
+
+.pf-doc-pane-title-box { flex: 1; min-width: 0; }
+
+.pf-doc-pane-kicker {
+  margin: 0 0 2px;
+  font-family: var(--pf-canvas-mono, ui-monospace, "SFMono-Regular", Menlo, monospace);
+  font-size: var(--pf-fs-micro);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--pf-doc-muted);
+}
+
+.pf-doc-pane-title {
+  margin: 0;
+  font-size: var(--pf-fs-title);
+  line-height: 1.25;
+  font-weight: 650;
+  color: var(--pf-doc-fg);
+}
+
+.pf-doc-pane-close {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--pf-doc-border);
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font-size: var(--pf-fs-display);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pf-doc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 12px 0;
+}
+
+.pf-doc-tabs.is-format { padding-top: 6px; }
+
+.pf-doc-tab {
+  padding: 4px 8px;
+  border: 1px solid var(--pf-doc-border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--pf-doc-muted);
+  font: inherit;
+  font-size: var(--pf-fs-control);
+  cursor: pointer;
+}
+
+.pf-doc-tab:hover { color: var(--pf-doc-fg); }
+
+.pf-doc-tab.is-active {
+  border-color: var(--pf-doc-accent);
+  color: var(--pf-doc-fg);
+  background: color-mix(in srgb, var(--pf-doc-accent) 14%, transparent);
+}
+
+.pf-doc-tab:focus-visible,
+.pf-doc-pane-close:focus-visible,
+.pf-doc-primary:focus-visible,
+.pf-doc-secondary:focus-visible {
+  outline: 2px solid var(--pf-doc-accent);
+  outline-offset: 2px;
+}
+
+.pf-doc-grounding {
+  margin: 8px 12px 0;
+  padding: 6px 8px;
+  border-left: 2px solid var(--pf-doc-accent);
+  background: color-mix(in srgb, var(--pf-doc-accent) 8%, transparent);
+  color: var(--pf-doc-muted);
+  font-size: var(--pf-fs-data);
+  line-height: 1.4;
+}
+
+.pf-doc-frame-wrap {
+  flex: 1 1 auto;
+  min-height: 260px;
+  margin: 8px 12px 0;
+  padding: 10px;
+  overflow: auto;
+  border: 1px solid var(--pf-doc-border);
+  border-radius: 6px;
+  background: #e5e7eb;
+  overscroll-behavior: contain;
+}
+
+.pf-doc-frame-scale {
+  position: relative;
+  margin: 0 auto;
+}
+
+/* The iframe is a paper preview, not a control. The generated document sets
+ * its own --bg; this is only the surface behind it before the document loads. */
+.pf-doc-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  background: var(--pf-doc-paper, #f8f8f8);
+  transform-origin: top left;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .18);
+}
+
+.pf-doc-status {
+  margin: 8px 12px 0;
+  font-size: var(--pf-fs-data);
+  line-height: 1.45;
+  color: var(--pf-doc-muted);
+}
+
+.pf-doc-status.is-error { color: var(--pf-doc-fail); }
+
+.pf-doc-pane-note {
+  margin: 4px 12px 0;
+  font-size: var(--pf-fs-micro);
+  line-height: 1.4;
+  color: var(--pf-doc-muted);
+  opacity: .85;
+}
+
+.pf-doc-pane-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px 12px;
+}
+
+.pf-doc-primary,
+.pf-doc-secondary {
+  padding: 5px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--pf-doc-border);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--pf-fs-control);
+  cursor: pointer;
+}
+
+.pf-doc-primary {
+  border-color: var(--pf-doc-accent);
+  color: var(--pf-doc-fg);
+  background: color-mix(in srgb, var(--pf-doc-accent) 18%, transparent);
+}
+
+.pf-doc-secondary:hover,
+.pf-doc-primary:hover { border-color: var(--pf-doc-accent); }
+
+.pf-doc-primary:disabled,
+.pf-doc-secondary:disabled { opacity: .5; cursor: default; }
+
+@media (max-width: 900px) {
+  .pf-doc-workarea.is-open { grid-template-columns: minmax(0, 1fr); }
+  .pf-doc-pane {
+    border-left: 0;
+    border-top: 1px solid var(--pf-doc-border);
+    max-height: 70vh;
+  }
+  .pf-doc-frame-wrap { min-height: 220px; }
+}
+
+/* The app's own print path prints the answer, never the controls. The style
+ * pane's own print path prints the iframe document instead. */
+@media print {
+  body.pf-canvas-printing .pf-doc-pane,
+  body.pf-final-print .pf-doc-pane { display: none !important; }
+  body.pf-canvas-printing .pf-doc-workarea.is-open,
+  body.pf-final-print .pf-doc-workarea.is-open { grid-template-columns: 1fr !important; }
+}

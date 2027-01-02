@@ -1,0 +1,54 @@
+prompt_routing — domain, intent, and the medical-evidence gate (ASCII twin, 2026-12-31)
+
+  operator question
+        |
+        +--> configured workflow model (whole phrase, domain, entities)
+        +--> deterministic floor: keywords -> domain + source types
+        |
+        v
+  workflow or local classifier available? -- yes --> bounded JSON answer
+        |                                          (domain, senses, confidence)
+        +---------------- no ----------------------+
+                                                   |
+                                                   v
+                    two DISTINCT sense labels in 2+ domains?
+                          |                       |
+                         yes                      no
+                          |                       |
+                    coverage: all           coverage: focused
+                    (discovery widened)     (one domain's sources)
+                          |                       |
+                          +-----------+-----------+
+                                      |
+                                      v
+                 positive medical evidence in the QUESTION?
+                     |                              |
+                    no                             yes
+                     |                              |
+          medical family WITHHELD          medical family kept
+     (biomedical/trials/regulatory)        only when the wording
+                                           supports it
+                     |                              |
+                     +--------------+---------------+
+                                    |
+                                    v
+              search brief: intent · entities · optimised query
+                                    |
+                                    v
+              culture/sports without scholarly wording?
+                 yes --> academic indexes withheld (web discovery only)
+                 no  --> academic indexes kept
+                                    |
+                                    v
+              tool portfolio + probe controller (available only)
+                                    |
+                                    v
+              first retrieval round — the brief's query leads
+                                    |
+                                    v
+              claim relevance gate: >=2 stems and >=34%; off-topic dropped
+              no on-topic claims -> direct-answer floor / explicit no evidence
+
+  The rule this diagram exists for: ambiguity widens discovery, never medicine,
+  and a single shared adjective or surname never admits an unrelated paper.
+  "summary of the Garou versus Saitama fight" must not search PubMed.

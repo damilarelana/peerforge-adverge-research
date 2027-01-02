@@ -1,0 +1,2 @@
+direction -> capacity.lock(4) -> depth(<=2) -> receipt-v2 -> hermetic-spawn
+Mirror of host_integration_mermaid.mmd. Service state authoritative.

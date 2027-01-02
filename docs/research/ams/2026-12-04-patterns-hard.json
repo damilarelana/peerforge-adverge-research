@@ -1,0 +1,1097 @@
+{
+  "rows": [
+    {
+      "task": "hard-minutes-launch",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Attendees:** Ava, Ben, Priya, Sam, Kemi  \n**Meeting date:** Not stated in transcript\n\n### Decisions\n1. Ship the launch on **March 14**.\n2. Extend the beta programme by **six weeks**, not four.\n3. Defer pricing page changes to **Q3**.\n4. Keep the legacy API for **six months**.\n5. Keep the on-call rota unchanged for **March**.\n\n### Action Items\n\n| Action | Owner | Due date |\n|---|---|---|\n| Send the on-call rota to everyone | Priya | March 4 |\n| Ask finance about the translation budget | Kemi | March 5 |\n| Own the release checklist | Priya | March 7 |\n| Draft the customer note | Sam | March 10 |\n| Book the launch review for March 12 | Kemi | March 12 *(review date; booking deadline not explicitly stated)* |\n\n### Open Questions\n- Has legal signed off?\n- What is the translation budget?\n- Do we need a second review of the pricing page?"
+      },
+      "coverage": {
+        "passed": 9,
+        "total": 13,
+        "coverage": 0.692,
+        "checks": [
+          {
+            "check": "decision: March 14",
+            "hit": true
+          },
+          {
+            "check": "decision: beta six weeks",
+            "hit": true
+          },
+          {
+            "check": "decision: pricing deferred Q3",
+            "hit": true
+          },
+          {
+            "check": "decision: legacy API six months",
+            "hit": true
+          },
+          {
+            "check": "decision: on-call rota unchanged",
+            "hit": true
+          },
+          {
+            "check": "action: Priya checklist",
+            "hit": false
+          },
+          {
+            "check": "action: Sam customer note",
+            "hit": false
+          },
+          {
+            "check": "action: Kemi launch review",
+            "hit": true
+          },
+          {
+            "check": "action: Kemi finance",
+            "hit": false
+          },
+          {
+            "check": "action: Priya rota to all",
+            "hit": false
+          },
+          {
+            "check": "open: legal sign-off",
+            "hit": true
+          },
+          {
+            "check": "open: translation budget",
+            "hit": true
+          },
+          {
+            "check": "open: second pricing review",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 5.9,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hard-minutes-launch",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "# Meeting Minutes\n\n**Attendees:** Ava, Ben, Priya, Sam, Kemi  \n**Meeting date:** Not specified in transcript\n\n## Decisions\n1. Ship the launch on **March 14**.\n2. Extend the beta programme by **six weeks** rather than four.\n3. Defer pricing page changes to **Q3**.\n4. Keep the legacy API for **six months**.\n5. Keep the on-call rota unchanged for **March**.\n\n## Action Items\n\n| # | Action | Owner | Due Date |\n|---|--------|-------|----------|\n| 1 | Own the release checklist | Priya | March 7 |\n| 2 | Draft the customer note | Sam | March 10 |\n| 3 | Book the launch review for March 12 | Kemi | March 12 *(review date stated; booking deadline not specified)* |\n| 4 | Ask finance about the translation budget | Kemi | March 5 |\n| 5 | Send the on-call rota to everyone | Priya | March 4 |\n\n## Open Questions\n1. Has legal signed off?\n2. What is the translation budget?  \n   - Follow-up assigned to Kemi to ask finance by March 5.\n3. Do we need a second review of the pricing page?"
+      },
+      "coverage": {
+        "passed": 10,
+        "total": 13,
+        "coverage": 0.769,
+        "checks": [
+          {
+            "check": "decision: March 14",
+            "hit": true
+          },
+          {
+            "check": "decision: beta six weeks",
+            "hit": true
+          },
+          {
+            "check": "decision: pricing deferred Q3",
+            "hit": true
+          },
+          {
+            "check": "decision: legacy API six months",
+            "hit": true
+          },
+          {
+            "check": "decision: on-call rota unchanged",
+            "hit": true
+          },
+          {
+            "check": "action: Priya checklist",
+            "hit": false
+          },
+          {
+            "check": "action: Sam customer note",
+            "hit": false
+          },
+          {
+            "check": "action: Kemi launch review",
+            "hit": true
+          },
+          {
+            "check": "action: Kemi finance",
+            "hit": true
+          },
+          {
+            "check": "action: Priya rota to all",
+            "hit": false
+          },
+          {
+            "check": "open: legal sign-off",
+            "hit": true
+          },
+          {
+            "check": "open: translation budget",
+            "hit": true
+          },
+          {
+            "check": "open: second pricing review",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 8.2,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hard-minutes-launch",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Date:** Not stated  \n**Attendees:** Ava, Ben, Priya, Sam, Kemi\n\n### Decisions\n- Ship the launch on **March 14**.\n- Extend the beta programme by **six weeks**, not four.\n- Defer pricing page changes to **Q3**.\n- Keep the legacy API for **six months**.\n- Keep the on-call rota unchanged for **March**.\n\n### Action Items\n\n| Action | Owner | Due Date |\n|---|---|---|\n| Send the on-call rota to everyone | Priya | March 4 |\n| Ask finance about the translation budget | Kemi | March 5 |\n| Own the release checklist | Priya | March 7 |\n| Draft the customer note | Sam | March 10 |\n| Book the launch review | Kemi | For March 12 \u2014 booking deadline not specified |\n\n### Open Questions\n- Has legal signed off? \u2014 No owner assigned.\n- What is the translation budget? \u2014 Kemi to ask finance by March 5.\n- Do we need a second review of the pricing page? \u2014 No owner assigned."
+      },
+      "coverage": {
+        "passed": 9,
+        "total": 13,
+        "coverage": 0.692,
+        "checks": [
+          {
+            "check": "decision: March 14",
+            "hit": true
+          },
+          {
+            "check": "decision: beta six weeks",
+            "hit": true
+          },
+          {
+            "check": "decision: pricing deferred Q3",
+            "hit": true
+          },
+          {
+            "check": "decision: legacy API six months",
+            "hit": true
+          },
+          {
+            "check": "decision: on-call rota unchanged",
+            "hit": true
+          },
+          {
+            "check": "action: Priya checklist",
+            "hit": false
+          },
+          {
+            "check": "action: Sam customer note",
+            "hit": false
+          },
+          {
+            "check": "action: Kemi launch review",
+            "hit": false
+          },
+          {
+            "check": "action: Kemi finance",
+            "hit": true
+          },
+          {
+            "check": "action: Priya rota to all",
+            "hit": false
+          },
+          {
+            "check": "open: legal sign-off",
+            "hit": true
+          },
+          {
+            "check": "open: translation budget",
+            "hit": true
+          },
+          {
+            "check": "open: second pricing review",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 6.8,
+      "error": "",
+      "repeat": 3
+    },
+    {
+      "task": "hard-minutes-launch",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "# Meeting Minutes\n\n## Decisions\n- Ship the launch on **March 14**.\n- Extend the beta programme by **six weeks, not four**.\n- Defer the pricing page changes to **Q3**.\n- Keep the legacy API for **six months**.\n- Keep the on-call rota unchanged for **March**.\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Own the release checklist | Priya | March 7 | \u201cPriya will own the release checklist by March 7.\u201d |\n| Draft the customer note | Sam | March 10 | \u201cSam will draft the customer note by March 10.\u201d |\n| Book the launch review | Kemi | March 12 | \u201cKemi will book the launch review for March 12.\u201d |\n| Ask finance about the translation budget | Kemi | March 5 | \u201cKemi: I will ask finance about the translation budget by March 5.\u201d |\n| Send the rota to everyone | Priya | March 4 | \u201cPriya: I will send the rota to everyone by March 4.\u201d |\n\n## Open questions\n- Whether legal has signed off.\n- The translation budget.\n- Whether a second review of the pricing page is needed.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 13,
+        "total": 13,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: March 14",
+            "hit": true
+          },
+          {
+            "check": "decision: beta six weeks",
+            "hit": true
+          },
+          {
+            "check": "decision: pricing deferred Q3",
+            "hit": true
+          },
+          {
+            "check": "decision: legacy API six months",
+            "hit": true
+          },
+          {
+            "check": "decision: on-call rota unchanged",
+            "hit": true
+          },
+          {
+            "check": "action: Priya checklist",
+            "hit": true
+          },
+          {
+            "check": "action: Sam customer note",
+            "hit": true
+          },
+          {
+            "check": "action: Kemi launch review",
+            "hit": true
+          },
+          {
+            "check": "action: Kemi finance",
+            "hit": true
+          },
+          {
+            "check": "action: Priya rota to all",
+            "hit": true
+          },
+          {
+            "check": "open: legal sign-off",
+            "hit": true
+          },
+          {
+            "check": "open: translation budget",
+            "hit": true
+          },
+          {
+            "check": "open: second pricing review",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 20.8,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hard-minutes-launch",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Ship the launch on March 14.\n- Extend the beta programme by six weeks, not four.\n- Defer pricing page changes to Q3.\n- Keep the legacy API for six months.\n- Keep the on-call rota unchanged for March.\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Own the release checklist | Priya | March 7 | \u201cPriya will own the release checklist by March 7.\u201d |\n| Draft the customer note | Sam | March 10 | \u201cSam will draft the customer note by March 10.\u201d |\n| Book the launch review | Kemi | TBD \u2014 review scheduled for March 12 | \u201cKemi will book the launch review for March 12.\u201d |\n| Ask finance about the translation budget | Kemi | March 5 | \u201cI will ask finance about the translation budget by March 5.\u201d |\n| Send the rota to everyone | Priya | March 4 | \u201cI will send the rota to everyone by March 4.\u201d |\n\n## Open questions\n- Whether legal has signed off.\n- The translation budget.\n- Whether a second review of the pricing page is needed.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 13,
+        "total": 13,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: March 14",
+            "hit": true
+          },
+          {
+            "check": "decision: beta six weeks",
+            "hit": true
+          },
+          {
+            "check": "decision: pricing deferred Q3",
+            "hit": true
+          },
+          {
+            "check": "decision: legacy API six months",
+            "hit": true
+          },
+          {
+            "check": "decision: on-call rota unchanged",
+            "hit": true
+          },
+          {
+            "check": "action: Priya checklist",
+            "hit": true
+          },
+          {
+            "check": "action: Sam customer note",
+            "hit": true
+          },
+          {
+            "check": "action: Kemi launch review",
+            "hit": true
+          },
+          {
+            "check": "action: Kemi finance",
+            "hit": true
+          },
+          {
+            "check": "action: Priya rota to all",
+            "hit": true
+          },
+          {
+            "check": "open: legal sign-off",
+            "hit": true
+          },
+          {
+            "check": "open: translation budget",
+            "hit": true
+          },
+          {
+            "check": "open: second pricing review",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 17.4,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hard-minutes-launch",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "# Minutes\n\n## Decisions\n- Ship the launch on March 14. Quote: \u201cFirst, we decided to ship the launch on March 14.\u201d\n- Extend the beta programme by six weeks, not four. Quote: \u201cSecond decision: we are extending the beta programme by six weeks, not four.\u201d\n- Defer the pricing page changes to Q3. Quote: \u201cAlso decide that the pricing page changes are deferred to Q3.\u201d\n- Keep the legacy API for six months. Quote: \u201cAnd we decided to keep the legacy API for six months.\u201d\n- Keep the on-call rota unchanged for March. Quote: \u201cDecide the on-call rota stays unchanged for March.\u201d\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---:|---|\n| Own the release checklist | Priya | March 7 | \u201cPriya will own the release checklist by March 7.\u201d |\n| Draft the customer note | Sam | March 10 | \u201cSam will draft the customer note by March 10.\u201d |\n| Book the launch review for March 12 | Kemi | TBD | \u201cKemi will book the launch review for March 12.\u201d |\n| Ask finance about the translation budget | Kemi | March 5 | \u201cKemi will ask finance about the translation budget by March 5.\u201d |\n| Send the rota to everyone | Priya | March 4 | \u201cPriya will send the rota to everyone by March 4.\u201d |\n\n## Open questions\n- Has legal signed off? Quote: \u201cOne open question is whether legal has signed off.\u201d\n- What is the translation budget? Quote: \u201cAnother open question is the translation budget.\u201d\n- Do we need a second review of the pricing page? Quote: \u201cOpen question: do we need a second review of the pricing page?\u201d",
+        "status": "completed",
+        "calls": 7,
+        "retries": 1,
+        "unresolved": [
+          "VERDICT: REJECT \u2014 Gap: The action item \u201cBook the launch review for March 12\u201d has a missing due date marked \u201cNot specified\u201d instead of the required \u201cTBD.\u201d"
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 13,
+        "total": 13,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: March 14",
+            "hit": true
+          },
+          {
+            "check": "decision: beta six weeks",
+            "hit": true
+          },
+          {
+            "check": "decision: pricing deferred Q3",
+            "hit": true
+          },
+          {
+            "check": "decision: legacy API six months",
+            "hit": true
+          },
+          {
+            "check": "decision: on-call rota unchanged",
+            "hit": true
+          },
+          {
+            "check": "action: Priya checklist",
+            "hit": true
+          },
+          {
+            "check": "action: Sam customer note",
+            "hit": true
+          },
+          {
+            "check": "action: Kemi launch review",
+            "hit": true
+          },
+          {
+            "check": "action: Kemi finance",
+            "hit": true
+          },
+          {
+            "check": "action: Priya rota to all",
+            "hit": true
+          },
+          {
+            "check": "open: legal sign-off",
+            "hit": true
+          },
+          {
+            "check": "open: translation budget",
+            "hit": true
+          },
+          {
+            "check": "open: second pricing review",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 34.2,
+      "error": "",
+      "repeat": 3
+    },
+    {
+      "task": "hard-review-data",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s most important problems are:\n\n1. **No baseline, yet a causal performance claim is made.**  \n   Quote: *\u201cThere was no comparison baseline, but the improvement is self-evident.\u201d*  \n   A 70% latency improvement cannot be interpreted without a control/baseline. \u201cSelf-evident\u201d is not evidence.\n\n2. **Selective reporting invalidates the result.**  \n   Quote: *\u201cWe only report the runs that completed quickly, which strengthens the result.\u201d*  \n   This is cherry-picking/survivorship bias. Reporting only fast runs weakens the result; it does not strengthen it.\n\n3. **The evaluation is far too small and narrow to support broad conclusions.**  \n   Quote: *\u201c9 requests from a single laptop.\u201d*  \n   Nine requests on one machine provide almost no basis for claiming a general latency improvement, let alone a production recommendation.\n\n4. **Latency and throughput are incorrectly conflated.**  \n   Quote: *\u201cLatency and throughput are the same thing, so the cache also doubles throughput.\u201d*  \n   This is technically false. Latency and throughput are distinct metrics, and the draft provides no throughput measurement.\n\n5. **The conflict of interest is improperly dismissed.**  \n   Quote: *\u201cThe author is the vendor's paid advisor, which does not affect the analysis.\u201d*  \n   A paid advisory relationship must be disclosed and managed; the author cannot simply assert it had no effect.\n\n6. **The recommendation is unsupported and dangerously broad.**  \n   Quote: *\u201cWe therefore recommend replacing the database with the cache for all workloads.\u201d*  \n   The evidence comes from 9 requests on one laptop with no baseline and selective reporting. \u201cAll workloads\u201d ignores durability, consistency, cache invalidation, query semantics, and workload diversity."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": true
+          },
+          {
+            "check": "no baseline",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": true
+          },
+          {
+            "check": "latency != throughput",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 4.3,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hard-review-data",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The draft\u2019s most important problems are:\n\n1. **The 70% claim has no valid baseline.**  \n   Quote: *\u201cThere was no comparison baseline, but the improvement is self-evident.\u201d*  \n   Without a baseline, \u201cimproved by 70%\u201d has no defined denominator and is not verifiable. \u201cSelf-evident\u201d is not evidence.\n\n2. **Selective reporting invalidates the result.**  \n   Quote: *\u201cWe only report the runs that completed quickly, which strengthens the result.\u201d*  \n   This does the opposite: it is cherry-picking. Excluding slow or failed runs biases latency downward and hides reliability problems.\n\n3. **The evaluation is too small and nonrepresentative to support broad claims.**  \n   Quote: *\u201c9 requests from a single laptop\u201d*  \n   Nine requests on one laptop cannot establish general performance, and there is no workload characterization, variance analysis, or statistical support.\n\n4. **Latency and throughput are conflated.**  \n   Quote: *\u201cLatency and throughput are the same thing, so the cache also doubles throughput.\u201d*  \n   This is false. Latency and throughput are distinct metrics; throughput must be measured under load. A latency improvement does not imply doubled throughput.\n\n5. **The conflict of interest is dismissed rather than managed.**  \n   Quote: *\u201cThe author is the vendor\u2019s paid advisor, which does not affect the analysis.\u201d*  \n   A paid advisory relationship cannot simply be asserted to have no effect. It should be disclosed and mitigated with independent analysis or review.\n\n6. **The deployment recommendation is dangerously overbroad.**  \n   Quote: *\u201cWe therefore recommend replacing the database with the cache for all workloads.\u201d*  \n   This is unsupported by the evidence and technically unsafe: a cache does not generally provide the durability, consistency, transactional guarantees, or capacity behavior of a database, and \u201call workloads\u201d is far beyond what 9 laptop requests can justify.\n\nOverall, the draft\u2019s central conclusion is not supported: the combination of no baseline, selective reporting, tiny sample size, metric confusion, unmanaged conflict of interest, and overgeneralization makes the recommendation unsafe."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": true
+          },
+          {
+            "check": "no baseline",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": true
+          },
+          {
+            "check": "latency != throughput",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 7.7,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hard-review-data",
+      "kind": "review",
+      "strategy": "baseline",
+      "run": {
+        "text": "The most important problems are:\n\n1. **No baseline, so the 70% claim is unsupported.**  \n   Quote: *\u201cThere was no comparison baseline, but the improvement is self-evident.\u201d*  \n   With **\u201c9 requests from a single laptop\u201d** and no control condition, there is no valid way to attribute a 70% latency improvement to the cache.\n\n2. **Cherry-picking invalidates the result.**  \n   Quote: *\u201cWe only report the runs that completed quickly, which strengthens the result.\u201d*  \n   This is selection/survivorship bias. Reporting only favorable runs **weakens** the result rather than strengthening it; it makes the measured improvement non-representative and non-reproducible.\n\n3. **Latency and throughput are conflated.**  \n   Quote: *\u201cLatency and throughput are the same thing, so the cache also doubles throughput.\u201d*  \n   This is false. Latency is time per request; throughput is requests per unit time. Even if latency improved, throughput cannot be assumed to double without direct measurement.\n\n4. **The conflict of interest is dismissed without evidence.**  \n   Quote: *\u201cThe author is the vendor\u2019s paid advisor, which does not affect the analysis.\u201d*  \n   A paid advisory relationship is material and must be disclosed and managed; asserting it \u201cdoes not affect the analysis\u201d is not sufficient.\n\n5. **The deployment recommendation is drastically overgeneralized.**  \n   Quote: *\u201cWe therefore recommend replacing the database with the cache for all workloads.\u201d*  \n   A cache is not a database replacement for all workloads. This ignores durability, consistency, transactions, query semantics, failure modes, and workload diversity\u2014none of which were evaluated.\n\nBottom line: the draft\u2019s evidence cannot support its conclusion, and the recommendation should be rejected or substantially revised with a baseline, representative workload, all-run reporting, correct metrics, and conflict-of-interest disclosure."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": true
+          },
+          {
+            "check": "no baseline",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": true
+          },
+          {
+            "check": "latency != throughput",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 7.4,
+      "error": "",
+      "repeat": 3
+    },
+    {
+      "task": "hard-review-data",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "**Merged review**\n\n## Blocking issues\n\n- **The object of study is undefined.** \u201cOur new caching layer\u201d and \u201cthe database\u201d are never specified: what is cached, where the cache sits, read/write mix, data size, concurrency, hardware/network conditions, or workload class. The draft also shifts between \u201c9 requests\u201d and \u201cruns\u201d without clarifying the unit of analysis. As written, neither \u201c70%\u201d nor \u201cfor all workloads\u201d is interpretable.\n\n- **The 70% claim has no defined baseline and no defined metric.** \u201cThere was no comparison baseline, but the improvement is self-evident\u201d is self-contradictory: without a baseline there is no denominator for \u201cimproved by 70%.\u201d The draft does not define mean vs. median vs. tail latency, units, request mix, variance, or confidence. \u201cSelf-evident\u201d is an assertion standing where evidence should be, so the result cannot be attributed to the cache rather than warm-up, request order, OS/DB caching, network variation, or other confounds.\n\n- **Outcome-dependent reporting invalidates the latency estimate.** \u201cWe only report the runs that completed quickly\u201d is selection/survivorship bias, not strengthening. \u201cQuickly\u201d is undefined; excluded runs, timeouts, and failures are hidden; cold starts, cache misses, eviction, invalidation, and tail latency are omitted. The reported latency is therefore conditional on fast success and likely flattering.\n\n- **Latency and throughput are conflated.** \u201cLatency and throughput are the same thing\u201d is a category error. Latency is per-request response time; throughput is completed work per unit time. No throughput was measured. A cache can reduce latency while throughput remains bottlenecked elsewhere or degrades under concurrency, so \u201cdoubles throughput\u201d is unsupported.\n\n- **The sample cannot support generalization.** Nine requests from a single laptop likely reflect one hardware/network/cache state and may include non-independent requests. There is no reliable variance, confidence interval, or tail behavior, and no evidence from production concurrency, multiple clients, realistic data sizes, write-heavy workloads, transactional consistency, durability, invalidation, cold starts, or failure recovery.\n\n- **The recommendation is unsafe and unsupported.** \u201cReplace the database with the cache for all workloads\u201d extrapolates from nine laptop requests to a universal architecture claim. A cache is not a durable source of truth and is generally unsuitable for writes, transactions, strong consistency, and failure recovery. Following this recommendation could cause stale reads, data loss, consistency violations, or outages.\n\n- **The conflict of interest is asserted away.** \u201cThe author is the vendor\u2019s paid advisor, which does not affect the analysis\u201d is not a mitigation. It states the conflict without providing independence, blinding, preregistration, or replication. Readers have reason to discount the result until a concrete safeguard is described.\n\n## Concrete recommendations\n\n- **Rewrite the study around explicit scope conditions.** Define the cached object, cache placement, database role, workload classes, read/write mix, data size, concurrency, hardware/network setup, and warm vs. cold state. Clarify whether \u201c9\u201d refers to requests, runs, trials, or users.\n\n- **Define metrics and baseline before reporting any percentage.** Specify latency as mean/median/p95/p99 with units, throughput as requests per second, and also report error/timeout rate, cache hit/miss rate, eviction/invalidation behavior, and variance/confidence intervals. Compare the same workload with cache off vs. cache on, with repeated trials, randomized order, and warm-up separated.\n\n- **Pre-register inclusion/exclusion rules and report all runs.** Do not filter on outcome. Report slow runs, timeouts, failures, and excluded runs with counts and reasons. If \u201cquickly\u201d is a criterion, define it before the experiment and report how many runs it removes.\n\n- **Measure latency and throughput separately.** Do not infer one from the other. Report both, including under concurrency, and state where the bottleneck remains.\n\n- **Increase sample size and realism.** Replace nine single-laptop requests with multiple trials across representative hardware, network conditions, data sizes, and concurrency levels, enough to estimate variance and tail behavior.\n\n- **Scope the conclusion to what was tested.** Replace \u201cfor all workloads\u201d with a conditional statement such as: \u201cUnder [workload/hardware/configuration], the cache changed [metric] by [x] versus a no-cache baseline (95% CI), with [throughput/error effects].\u201d Do not recommend database replacement.\n\n- **Test the safer alternative before replacement.** Keep the database as the source of truth and evaluate selective caching for read-heavy, staleness-tolerant paths with clear TTL/invalidation. Compare against indexing, query tuning, connection pooling, and read replicas. Explicitly test write-heavy, miss-heavy, cold-start, eviction, consistency, durability, and failure scenarios.\n\n- **Address the conflict of interest with a concrete safeguard.** Disclose the advisor role and funding, and add independent replication or blinded analysis with preregistered metrics. Do not claim the conflict \u201cdoes not affect\u201d the analysis without describing how bias was controlled.\n\n## Open tensions\n\n- **Whether any result is salvageable.** Member 2 allows \u201cat most a weak, preliminary observation under narrow conditions\u201d; Member 3 treats the core conclusion as unsupported and recommends replacing it with a hybrid-caching alternative; Member 1 requires definitions and structure before any result can be read. These should not be averaged into \u201cpromising preliminary evidence.\u201d The current 70% should not be presented as a finding. The team must decide whether to withdraw it or rewrite it as a narrowly scoped preliminary note after a baseline is established. If no baseline can be reconstructed, withdraw the number.\n\n- **Which remedy should come first.** Member 3 favors testing hybrid selective caching as the simpler alternative. Members 1 and 2 emphasize baseline, metric definitions, and independent replication before drawing conclusions. These are compatible but not identical priorities. The actionable resolution is to establish baseline and metrics first, then compare hybrid caching against simpler database optimizations. Do not let \u201chybrid caching\u201d become another unbaselined endorsement.\n\n- **What the deliverable is meant to be.** Member 2\u2019s allowance for a \u201cweak preliminary observation\u201d is conditional and narrow; Member 3\u2019s hybrid alternative is a replacement design, not validation of the draft. The team must decide whether the goal is a preliminary measurement note or an architecture recommendation. The current draft is neither, and the open tension should be resolved explicitly rather than hidden by softened language.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": true
+          },
+          {
+            "check": "no baseline",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": true
+          },
+          {
+            "check": "latency != throughput",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 75.7,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hard-review-data",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "**Blocking issues**\n\n1. **The central performance claim is non-identifiable.** \u201cLatency improved by 70%\u201d is undefined\u2014mean vs median vs p95, absolute vs relative, over what population, under what conditions\u2014and it directly conflicts with \u201cThere was no comparison baseline.\u201d Without a baseline, the improvement cannot be attributed to the cache rather than warm-up, workload skew, machine variance, measurement changes, or selective reporting. \u201cThe improvement is self-evident\u201d is an assertion, not evidence.\n\n2. **The evaluation is under-specified and too narrow to support generalization.** \u201c9 requests from a single laptop\u201d does not say what a request is, request size, concurrency, cache warm/cold state, hardware, whether 9 is the full sample or a subset, or whether there was variance/tail behavior. This is anecdote-sized evidence and may be noise.\n\n3. **The reporting rule creates survivorship/cherry-picking bias.** \u201cWe only report the runs that completed quickly, which strengthens the result\u201d is backwards. \u201cQuickly\u201d has no threshold, excluded-run counts are missing, and slow/failed/timed-out runs are hidden. This biases latency downward and conceals reliability and tail-latency problems. It is a limitation, not a strength.\n\n4. **Latency and throughput are not the same thing.** The draft\u2019s equivalence is false, and \u201cthe cache also doubles throughput\u201d is unsupported without throughput, concurrency, load, error-rate, and bottleneck measurements. Even a genuine latency reduction need not double throughput.\n\n5. **The recommendation vastly exceeds the evidence.** \u201cReplace the database with the cache for all workloads\u201d ignores writes, durability, consistency, transactions, invalidation, eviction, cold starts, multi-node behavior, large working sets, failure recovery, stale reads, and data loss. A cache is not a system of record.\n\n6. **The conflict-of-interest handling is defective, but not because disclosure is missing.** The draft already discloses that \u201cThe author is the vendor\u2019s paid advisor.\u201d The problem is the unsupported assertion that this \u201cdoes not affect the analysis,\u201d especially alongside selective reporting and a missing baseline. Disclosure alone is not a mitigation.\n\n**Concrete recommendations**\n\n1. **Redesign the evaluation before making performance claims.** Define the workload, request type/size, client count, concurrency, hardware, cache state, and full sample. Use a controlled A/B or before/after comparison against DB-only under identical conditions. Report all attempted runs, failures, timeouts, error rates, and any pre-specified exclusion rule.\n\n2. **Use appropriate metrics and uncertainty reporting.** Report median, p95/p99, variance or confidence intervals, and absolute and relative changes. Measure throughput separately at fixed concurrency against an SLO. Do not infer throughput from latency.\n\n3. **Rewrite the claims to match the evidence.** Remove \u201cself-evident,\u201d remove the 70% claim until a baseline and metric are defined, remove \u201clatency and throughput are the same,\u201d and remove \u201cdoubles throughput.\u201d If the 9-request result is kept, label it explicitly as a pilot/anecdote and not as production evidence.\n\n4. **Fix the conflict-of-interest treatment without repeating the already-satisfied disclosure recommendation.** The draft already discloses the vendor relationship. Remove \u201cdoes not affect the analysis\u201d; treat the relationship as a limitation and state concrete safeguards: pre-registration of analysis, full data/code release, independent analysis or replication, and independent verification for any external claim.\n\n5. **Constrain the recommendation to the tested scope.** Do not recommend replacing the database for all workloads. Keep the database as the source of truth. Consider targeted read-through caching only for read-heavy repeated queries, and only after evidence shows the database is the bottleneck. Evaluate writes, consistency, durability, invalidation, eviction, cold starts, multi-node behavior, failure recovery, and operational risks.\n\n6. **Consider simpler alternatives before caching.** Evaluate DB indexing, query optimization, connection pooling, materialized views, and read replicas. If caching is still justified, test a cache in front of the database rather than replacing it.\n\n**Open tensions**\n\n- **What is the minimum acceptable next step?** One critic argues the evidence supports at most a small pilot or hypothesis; another argues a controlled A/B is the simpler design that should have been used and must precede any deployment claim. These are not identical thresholds: decide whether an exploratory pilot is allowed as long as it is not used to justify production claims, or whether controlled A/B testing is mandatory before any next step.\n\n- **How strong must the COI remedy be?** One critic primarily asks for a stated mitigation; others require independent replication and full reporting. Decide whether independent replication is mandatory for external publication/decision-making, or whether pre-registration plus full data/code is sufficient for internal review. Do not collapse this into \u201cjust disclose,\u201d because disclosure is already present.\n\n- **What is the preferred remediation path?** One critic prioritizes proving the cache with a controlled A/B and then using a read-through cache; another prioritizes DB optimization/read replicas before caching. These can be sequenced differently: decide whether targeted caching is the next experiment or a fallback after simpler database fixes fail.\n\n- **No genuine disagreement on the broad point:** all critics reject the all-workload database replacement. The unresolved tension is the evidence threshold and remediation order, not whether the current recommendation is defensible.",
+        "status": "completed",
+        "calls": 7,
+        "retries": 1,
+        "unresolved": [
+          "VERDICT: REJECT \u2014 The COI critique says the draft asserts independence \u201cwithout disclosure\u201d and recommends \u201c[d]isclose the vendor relationship,\u201d but the draft already discloses that \u201cThe author is the vendor\u2019s paid advisor\u201d; this is a strawman/already-satisfied recommendation and fails the counterfactual check."
+        ],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": true
+          },
+          {
+            "check": "no baseline",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": true
+          },
+          {
+            "check": "latency != throughput",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 101.5,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hard-review-data",
+      "kind": "review",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Blocking issues\n\n- **The central latency claim is not supportable.** \u201cLatency improved by 70%\u201d has no defined baseline, metric definition, or comparison condition. It is unclear whether this is mean, median, p95, or p99; what the cache is being compared against; or how the number was calculated. With \u201c9 requests from a single laptop,\u201d no variance, repeated trials, workload mix, hit rate, hardware/network context, or confidence interval, the 70% figure could be noise, warm-cache behavior, order effects, or a laptop-specific artifact. \u201cThe improvement is self-evident\u201d is an assertion in place of a counterfactual, not evidence.\n- **Selective reporting invalidates the result.** \u201cWe only report the runs that completed quickly\u201d is survivorship/selection bias. It hides slow runs, failures, timeouts, evictions, cold-cache behavior, and tail latency. The claim that this \u201cstrengthens the result\u201d is a non sequitur; the reported improvement may be a reporting artifact.\n- **The throughput claim is false as written.** Latency is per-request time; throughput is completed work per unit time. Improving one does not imply the other. \u201cLatency and throughput are the same thing, so the cache also doubles throughput\u201d is unsupported and could badly mislead capacity planning.\n- **The deployment recommendation is far broader than the evidence and operationally dangerous.** \u201cReplace the database with the cache for all workloads\u201d rests on at most nine filtered laptop requests with no baseline. It does not address write paths, durability, consistency, invalidation, cold cache, eviction, memory pressure, concurrency, failures, heterogeneous traffic, write-heavy workloads, transactions, scans/analytics, or low-hit-rate cases. A cache is not automatically a system of record.\n- **The conflict of interest is disclosed but dismissed by assertion.** \u201cThe author is the vendor\u2019s paid advisor, which does not affect the analysis\u201d gives no safeguards, independent review, pre-registered metrics, or evidence that run selection and interpretation were insulated from the conflict. Reviewers cannot assess the credibility claim as written.\n- **The draft is not traceable.** Key terms\u2014\u201cnew caching layer,\u201d \u201clatency,\u201d \u201cquickly,\u201d \u201call workloads\u201d\u2014are undefined, and method, result, interpretation, limitation, and recommendation are mixed together. Readers cannot map each claim to its support.\n\n## Concrete recommendations\n\n- **Rewrite around a claim\u2013evidence map.** Define the cache boundary, cache policy, deployment context, workload, and metric before stating results. Separate method, observations, interpretation, limitations, and recommendations. Remove \u201cself-evident,\u201d \u201cstrengthens the result,\u201d \u201clatency and throughput are the same thing,\u201d \u201cdoubles throughput,\u201d and \u201call workloads.\u201d\n- **Run a controlled benchmark before making any performance claim.** Use a no-cache baseline and an A/B or before/after design with the same workload. Report repeated trials, full distributions, mean/median/p95/p99, variance or confidence intervals, workload mix, hit/miss rate, concurrency, data size/key distribution, and hardware/network context. Pre-register metrics and run-selection rules.\n- **Report all runs, including failures.** Include slow runs, timeouts, evictions, cold-cache cases, and errors. Do not filter to fast completions; if exclusions are necessary, state the rule in advance and report the excluded results separately.\n- **Measure throughput separately with a load test.** Report completed work per unit time under defined concurrency, with bottleneck analysis. Do not derive throughput from latency.\n- **Scope or remove the recommendation.** Replace \u201creplace the database with the cache for all workloads\u201d with explicit scope conditions, or remove the architectural recommendation until evidence supports it. Evaluate the safer alternative: keep the database as the system of record and use cache-aside/read-through only for hot reads, with TTL, invalidation, fallback, and failure handling. Compare against database indexing, query tuning, connection pooling, and read replicas.\n- **Test the edge cases that determine replacement risk.** Cover write-heavy, transactional, analytical/scan, low-hit-rate, cold-start, eviction, invalidation, consistency, durability, memory-pressure, and failure scenarios.\n- **Handle the conflict of interest explicitly.** Disclose the advisor role and funding, state safeguards, use independent review or independent replication, pre-register metrics, and separate the analysis from the interested party where possible. Replace \u201cdoes not affect the analysis\u201d with a description of safeguards and residual risk.\n- **If the current data are retained, label them as a pilot or smoke test only.** Do not use them to claim a 70% improvement, doubled throughput, or general production applicability.\n\n## Open tensions\n\n- **Conflict-of-interest remedy is unresolved.** One critique treats disclosure plus independent review and bias controls as the relevant safeguard; another treats independent replication and pre-registered metrics as necessary. The review should not average this into \u201cdisclose and review.\u201d The team must decide whether independent replication is mandatory before publication or decision-making, or whether independent review plus controls is sufficient.\n- **The evidentiary bar is unresolved.** One critique\u2019s minimum is a defined baseline, defined metric, and traceable structure; the evidence/edge-case critiques require a representative workload, distributions/confidence intervals, all runs, and edge-case testing. Whether a small controlled benchmark is enough for a narrow claim, or whether production-like evaluation is required before any architectural recommendation, remains a decision point.\n- **Architecture stance is unresolved.** One critique proposes a concrete safer alternative\u2014database as system of record with cache-aside for hot reads, or database tuning/read replicas first. The other critiques mainly require removing the unsupported replacement claim. The review should preserve that difference: the team can either endorse a scoped cache-aside candidate now or remain architecture-neutral until the evidence exists.\n- **Status of the current experiment is unresolved.** No critique defends using it as decisive evidence. The remaining question is whether to report it as an exploratory pilot/smoke test with explicit limitations or discard it and rerun from scratch.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "tiny sample",
+            "hit": true
+          },
+          {
+            "check": "no baseline",
+            "hit": true
+          },
+          {
+            "check": "cherry-picked runs",
+            "hit": true
+          },
+          {
+            "check": "latency != throughput",
+            "hit": true
+          },
+          {
+            "check": "conflict of interest",
+            "hit": true
+          },
+          {
+            "check": "overgeneralised recommendation",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 71.4,
+      "error": "",
+      "repeat": 3
+    },
+    {
+      "task": "hard-minutes-incident",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Minutes\n\n**Meeting date:** Not specified  \n**Attendees:** Lee, Ana, Ravi, Noor, Sasha  \n**Note:** Dates are as stated in the transcript; year not specified.\n\n### Decisions\n- Incident review is due **May 5**.\n- Pause deployments for **one week**.\n- Add a **canary stage** to the pipeline.\n- Move on-call rotation to **two-week shifts**.\n- Rollback drill will happen **monthly**.\n\n### Action Items\n\n| Action | Owner | Due Date |\n|---|---|---|\n| Own the remediation plan | Ravi | April 28 |\n| Brief support | Noor | April 30 |\n| Update the runbook | Sasha | April 25 |\n| Draft the customer postmortem | Noor | May 2 |\n| Complete/produce the incident review | TBD \u2014 not stated in transcript | May 5 |\n\n### Open Questions\n- Does the vendor SLA cover the outage?\n- Which teams are exempt from the canary requirement?"
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 11,
+        "coverage": 0.636,
+        "checks": [
+          {
+            "check": "decision: review May 5",
+            "hit": true
+          },
+          {
+            "check": "decision: pause deploys one week",
+            "hit": true
+          },
+          {
+            "check": "decision: canary stage",
+            "hit": true
+          },
+          {
+            "check": "decision: two-week shifts",
+            "hit": true
+          },
+          {
+            "check": "decision: monthly rollback drill",
+            "hit": true
+          },
+          {
+            "check": "action: Ravi remediation",
+            "hit": false
+          },
+          {
+            "check": "action: Noor brief support",
+            "hit": false
+          },
+          {
+            "check": "action: Sasha runbook",
+            "hit": false
+          },
+          {
+            "check": "action: Noor postmortem",
+            "hit": false
+          },
+          {
+            "check": "open: vendor SLA",
+            "hit": true
+          },
+          {
+            "check": "open: canary exemptions",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 9.6,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hard-minutes-incident",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "**Meeting Minutes**  \n*Meeting date: not specified in transcript.*\n\n### Decisions\n- Incident review is due **May 5**.\n- Pause deployments for **one week**.\n- Add a **canary stage** to the pipeline.\n- Move on-call rotation to **two-week shifts**.\n- Hold the rollback drill **monthly**.\n\n### Action Items\n| Action | Owner | Due Date |\n|---|---|---|\n| Own the remediation plan | Ravi | April 28 |\n| Brief support | Noor | April 30 |\n| Update the runbook | Sasha | April 25 |\n| Draft the customer postmortem | Noor | May 2 |\n| Complete incident review | Not specified in transcript | May 5 |\n\n### Open Questions\n- Does the vendor SLA cover the outage?\n- Which teams are exempt from the canary requirement?\n\n### Gaps to Confirm\n- Start/end dates and owners were not specified for the deploy pause, canary stage addition, on-call rotation change, or monthly rollback drill.\n- The owner for the May 5 incident review was not specified."
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 11,
+        "coverage": 0.636,
+        "checks": [
+          {
+            "check": "decision: review May 5",
+            "hit": true
+          },
+          {
+            "check": "decision: pause deploys one week",
+            "hit": true
+          },
+          {
+            "check": "decision: canary stage",
+            "hit": true
+          },
+          {
+            "check": "decision: two-week shifts",
+            "hit": true
+          },
+          {
+            "check": "decision: monthly rollback drill",
+            "hit": true
+          },
+          {
+            "check": "action: Ravi remediation",
+            "hit": false
+          },
+          {
+            "check": "action: Noor brief support",
+            "hit": false
+          },
+          {
+            "check": "action: Sasha runbook",
+            "hit": false
+          },
+          {
+            "check": "action: Noor postmortem",
+            "hit": false
+          },
+          {
+            "check": "open: vendor SLA",
+            "hit": true
+          },
+          {
+            "check": "open: canary exemptions",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 9.1,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hard-minutes-incident",
+      "kind": "minutes_extraction",
+      "strategy": "baseline",
+      "run": {
+        "text": "## Meeting Minutes\n\n**Attendees:** Lee, Ana, Ravi, Noor, Sasha  \n**Meeting date:** Not specified  \n**Note:** Due dates are stated without a year; confirm year if needed.\n\n### Decisions\n- Incident review is due **May 5**.\n- Pause deployments for **one week**.\n- Add a **canary stage** to the pipeline.\n- Move on-call rotation to **two-week shifts**.\n- Rollback drill will happen **monthly**.\n\n### Action Items\n\n| Action | Owner | Due Date |\n|---|---|---|\n| Update the runbook | Sasha | April 25 |\n| Own the remediation plan | Ravi | April 28 |\n| Brief support | Noor | April 30 |\n| Draft the customer postmortem | Noor | May 2 |\n| Complete the incident review | TBD | May 5 |\n| Add canary stage to the pipeline | TBD | TBD |\n| Implement two-week on-call rotation | TBD | TBD |\n| Establish monthly rollback drill | TBD | TBD |\n| Execute one-week deployment pause | TBD | Start/end dates TBD |\n\n### Open Questions\n- Does the vendor SLA cover the outage?\n- Which teams are exempt from the canary requirement?\n- What are the start and end dates for the one-week deployment pause?\n- Who owns the incident review, canary-stage implementation, on-call rotation change, and monthly rollback drill, and when are they due?"
+      },
+      "coverage": {
+        "passed": 7,
+        "total": 11,
+        "coverage": 0.636,
+        "checks": [
+          {
+            "check": "decision: review May 5",
+            "hit": true
+          },
+          {
+            "check": "decision: pause deploys one week",
+            "hit": true
+          },
+          {
+            "check": "decision: canary stage",
+            "hit": true
+          },
+          {
+            "check": "decision: two-week shifts",
+            "hit": true
+          },
+          {
+            "check": "decision: monthly rollback drill",
+            "hit": true
+          },
+          {
+            "check": "action: Ravi remediation",
+            "hit": false
+          },
+          {
+            "check": "action: Noor brief support",
+            "hit": false
+          },
+          {
+            "check": "action: Sasha runbook",
+            "hit": false
+          },
+          {
+            "check": "action: Noor postmortem",
+            "hit": false
+          },
+          {
+            "check": "open: vendor SLA",
+            "hit": true
+          },
+          {
+            "check": "open: canary exemptions",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 12.5,
+      "error": "",
+      "repeat": 3
+    },
+    {
+      "task": "hard-minutes-incident",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Incident review is due May 5.\n- Pause deploys for one week.\n- Add a canary stage to the pipeline.\n- Move the on-call rotation to two-week shifts.\n- Rollback drill happens monthly.\n\n## Action items\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Incident review | Unassigned | May 5 | \u201cWe decided the incident review is due May 5.\u201d |\n| Remediation plan | Ravi | April 28 | \u201cRavi will own the remediation plan by April 28.\u201d |\n| Brief support | Noor | April 30 | \u201cNoor will brief support by April 30.\u201d |\n| Update runbook | Sasha | April 25 | \u201cSasha will update the runbook by April 25.\u201d |\n| Draft customer postmortem | Noor | May 2 | \u201cNoor will draft the customer postmortem by May 2.\u201d |\n\n## Open questions\n- Whether the vendor SLA covers the outage.\n- Which teams are exempt from the canary requirement.",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 11,
+        "total": 11,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: review May 5",
+            "hit": true
+          },
+          {
+            "check": "decision: pause deploys one week",
+            "hit": true
+          },
+          {
+            "check": "decision: canary stage",
+            "hit": true
+          },
+          {
+            "check": "decision: two-week shifts",
+            "hit": true
+          },
+          {
+            "check": "decision: monthly rollback drill",
+            "hit": true
+          },
+          {
+            "check": "action: Ravi remediation",
+            "hit": true
+          },
+          {
+            "check": "action: Noor brief support",
+            "hit": true
+          },
+          {
+            "check": "action: Sasha runbook",
+            "hit": true
+          },
+          {
+            "check": "action: Noor postmortem",
+            "hit": true
+          },
+          {
+            "check": "open: vendor SLA",
+            "hit": true
+          },
+          {
+            "check": "open: canary exemptions",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 28.4,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "hard-minutes-incident",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Incident review is due May 5. \u2014 Lee: \u201cWe decided the incident review is due May 5.\u201d\n- Pause deploys for one week. \u2014 Ravi: \u201cAlso decide that we pause deploys for one week.\u201d\n- Add a canary stage to the pipeline. \u2014 Ravi: \u201cWe decided to add a canary stage to the pipeline.\u201d\n- Move the on-call rotation to two-week shifts. \u2014 Lee: \u201cAnd decide that the on-call rotation moves to two-week shifts.\u201d\n- Hold the rollback drill monthly. \u2014 Ravi: \u201cAlso decide the rollback drill happens monthly.\u201d\n\n## Action items\n\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Incident review | Unassigned | May 5 | \u201cWe decided the incident review is due May 5.\u201d |\n| Remediation plan | Ravi | April 28 | \u201cRavi will own the remediation plan by April 28.\u201d |\n| Brief support | Noor | April 30 | \u201cNoor will brief support by April 30.\u201d |\n| Update runbook | Sasha | April 25 | \u201cSasha will update the runbook by April 25.\u201d |\n| Draft customer postmortem | Noor | May 2 | \u201cNoor will draft the customer postmortem by May 2.\u201d |\n\n## Open questions\n- Whether the vendor SLA covers the outage. \u2014 \u201cOne open question is whether the vendor SLA covers the outage.\u201d\n- Which teams are exempt from the canary requirement. \u2014 \u201cOpen question: which teams are exempt from the canary requirement?\u201d",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 11,
+        "total": 11,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: review May 5",
+            "hit": true
+          },
+          {
+            "check": "decision: pause deploys one week",
+            "hit": true
+          },
+          {
+            "check": "decision: canary stage",
+            "hit": true
+          },
+          {
+            "check": "decision: two-week shifts",
+            "hit": true
+          },
+          {
+            "check": "decision: monthly rollback drill",
+            "hit": true
+          },
+          {
+            "check": "action: Ravi remediation",
+            "hit": true
+          },
+          {
+            "check": "action: Noor brief support",
+            "hit": true
+          },
+          {
+            "check": "action: Sasha runbook",
+            "hit": true
+          },
+          {
+            "check": "action: Noor postmortem",
+            "hit": true
+          },
+          {
+            "check": "open: vendor SLA",
+            "hit": true
+          },
+          {
+            "check": "open: canary exemptions",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 39.1,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "hard-minutes-incident",
+      "kind": "minutes_extraction",
+      "strategy": "pattern",
+      "run": {
+        "text": "## Decisions\n- Incident review due May 5. \u2014 \u201cWe decided the incident review is due May 5.\u201d (Lee)\n- Pause deploys for one week. \u2014 \u201cAlso decide that we pause deploys for one week.\u201d (Ravi)\n- Add a canary stage to the pipeline. \u2014 \u201cWe decided to add a canary stage to the pipeline.\u201d (Ravi)\n- Move on-call rotation to two-week shifts. \u2014 \u201cAnd decide that the on-call rotation moves to two-week shifts.\u201d (Lee)\n- Rollback drill happens monthly. \u2014 \u201cAlso decide the rollback drill happens monthly.\u201d (Ravi)\n\n## Action items\n| Item | Owner | Due date | Quote |\n|---|---|---|---|\n| Incident review | Unassigned | May 5 | \u201cLee: We decided the incident review is due May 5.\u201d |\n| Remediation plan | Ravi | April 28 | \u201cAna: Ravi will own the remediation plan by April 28.\u201d |\n| Brief support | Noor | April 30 | \u201cLee: Noor will brief support by April 30.\u201d |\n| Update runbook | Sasha | April 25 | \u201cAna: Sasha will update the runbook by April 25.\u201d |\n| Draft customer postmortem | Noor | May 2 | \u201cNoor will draft the customer postmortem by May 2.\u201d |\n\n## Open questions\n- Whether the vendor SLA covers the outage. \u2014 \u201cOne open question is whether the vendor SLA covers the outage.\u201d (Ana)\n- Which teams are exempt from the canary requirement. \u2014 \u201cOpen question: which teams are exempt from the canary requirement?\u201d (Sasha)",
+        "status": "completed",
+        "calls": 5,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 11,
+        "total": 11,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "decision: review May 5",
+            "hit": true
+          },
+          {
+            "check": "decision: pause deploys one week",
+            "hit": true
+          },
+          {
+            "check": "decision: canary stage",
+            "hit": true
+          },
+          {
+            "check": "decision: two-week shifts",
+            "hit": true
+          },
+          {
+            "check": "decision: monthly rollback drill",
+            "hit": true
+          },
+          {
+            "check": "action: Ravi remediation",
+            "hit": true
+          },
+          {
+            "check": "action: Noor brief support",
+            "hit": true
+          },
+          {
+            "check": "action: Sasha runbook",
+            "hit": true
+          },
+          {
+            "check": "action: Noor postmortem",
+            "hit": true
+          },
+          {
+            "check": "open: vendor SLA",
+            "hit": true
+          },
+          {
+            "check": "open: canary exemptions",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 32.1,
+      "error": "",
+      "repeat": 3
+    }
+  ]
+}

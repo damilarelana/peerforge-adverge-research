@@ -1,0 +1,10 @@
+flowchart LR
+    Prompt[task text + selected context] --> Router[provider router / harness choice]
+    Router -->|hosted API| API[provider endpoint<br/>terms + retention apply]
+    Router -->|local open-weight| Local[localhost model<br/>no service guardrails]
+    Router -->|harness CLI| CLI[subprocess harness<br/>its own model config]
+    Keys[operator key store<br/>mode 0600] --> Router
+    API --> Records[tasks/ records for audit]
+    Local --> Records
+    CLI --> Records
+    Records --> Judge[independent judge / gates<br/>not a safety evaluation]

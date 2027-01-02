@@ -1,0 +1,46 @@
+%% Harness trust (PART 413, PART 416) — assets/diagrams/harness_trust.mmd
+%%
+%% Three questions, three flows. First: is the code that asks the next two
+%% questions the code that was sealed and committed? Then: may this member run at
+%% all, and is the pool independent? Then: given a round, may its empty objection
+%% list be read as agreement? Every diamond is a deterministic predicate in
+%% adverge/integrity/harness_trust.py; no model is consulted anywhere here.
+
+flowchart TD
+    S0["control plane:<br/>16 trust files<br/>digest vs manifest"] --> S1{"every digest matches<br/>and manifest == HEAD?"}
+    S1 -->|no| S2["halted before the run exists:<br/>error control_plane_modified"]
+    S1 -->|yes| A["agents.yaml entry"]
+    A --> B{"prohibited id,<br/>command, model,<br/>provider or host?"}
+    B -->|yes| B1["entry loaded,<br/>available: false<br/>reason prohibited_vendor:*"]
+    B -->|no| C["run_plan freezes the pool"]
+    B1 --> C0["run halts:<br/>error prohibited_harness"]
+    C --> D["assess_pool:<br/>family per member<br/>(record model, else argv)"]
+    D --> E{"distinct model families<br/>&ge; min_model_families?"}
+    E -->|no| E1["pool.verdict = monoculture<br/>run_class = unaudited"]
+    E -->|yes| E2["pool.verdict = diverse"]
+    E1 --> F["round loop"]
+    E2 --> F
+
+    F --> G["GENERATE, one spawn per cell"]
+    G --> H["CRITIQUE, one spawn per draft"]
+    H --> I["critique_coverage:<br/>covered / silent / unparseable"]
+    I --> J{"every draft-bearing<br/>critic covered?"}
+    J -->|no| J1["withhold convergence,<br/>next round"]
+    J -->|yes| K["assess_drafts:<br/>shingle Jaccard"]
+    K --> L{"duplicates at or<br/>above threshold?"}
+    L -->|yes| L1["withhold convergence,<br/>record duplicate_draft"]
+    L -->|no| M{"verified by the<br/>deterministic gate<br/>and no objections?"}
+    M -->|yes| N["verdict candidates:<br/>converged / verification_only_pass"]
+    M -->|no| N2["verdict: verification_only_pass<br/>or unverified"]
+    N --> O["verdict = converged only when<br/>run_class is adversarial"]
+    N2 --> P["chain: drafts, final, result, seal"]
+    O --> P
+    E1 --> P
+    P --> Q{"chain verifies?"}
+    Q -->|no| Q1["reasons += chain_broken<br/>verification pass withheld"]
+    Q -->|yes| Q2["result.integrity written"]
+    Q1 --> Q2
+    Q2 --> R["GET /api/v3/integrity/status<br/>Execution Integrity panel"]
+
+    %% The evidence boundary, drawn rather than implied.
+    P -.->|"a process with write access can rewrite<br/>the chain; the seal digest in result.json<br/>is what makes the rewrite visible"| S["outside this layer:<br/>OS sandbox"]

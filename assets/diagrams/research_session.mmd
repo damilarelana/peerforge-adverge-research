@@ -1,0 +1,29 @@
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#4DD0E1','lineColor':'#8B949E','background':'#1A1A2E','mainBkg':'#1A1A2E'}}}%%
+stateDiagram-v2
+    [*] --> planning
+    planning --> searching
+    searching --> acquiring
+    acquiring --> assessing
+    assessing --> binding
+    binding --> reporting
+    reporting --> completed
+    completed --> [*]
+
+    planning --> halted: budget / blind_spot / locked / no_viable_path / operator_stop
+    searching --> halted: budget / timeout / operator_stop
+    acquiring --> halted: budget / timeout / operator_stop
+    assessing --> halted: corrupt_session
+    binding --> halted: timeout
+    reporting --> halted: corrupt_session
+
+    halted --> planning: resume_from_last_complete
+    halted --> [*]: give_up
+
+    note right of halted
+        halted_reason ∈ {budget, timeout,
+        corrupt_session, locked,
+        blind_spot, no_viable_path,
+        operator_stop}
+        resumed from last complete round
+        partial reported as partial
+    end note

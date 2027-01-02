@@ -1,0 +1,12 @@
+{
+  "obsolete_tests": [
+    {
+      "node": "test_swarm_sequential_chain.py::test_error_code_vocabulary_is_the_24_from_the_plan",
+      "reason": "PART 413 renamed this node to test_error_code_vocabulary_is_the_24_from_the_plan_plus_the_prohibition because the frozen vocabulary grew by exactly one code (E_SEQ_PROHIBITED_HARNESS, 24 -> 25). The body is the same check plus two assertions: the new code is present, and the set is still unique. Keeping the old name would have put a number in a test name that the test no longer asserts."
+    },
+    {
+      "node": "spec/test_registry_cursor.py::test_the_three_v9_9_specs_carry_no_recognisable_allocation",
+      "reason": "renamed to ..._now_declare_one_allocation_and_the_census_sees_it: PART 314 declared an allocation in all three v9.9 specs, so the old assertion (an empty census) now describes the opposite of the bytes. The body keeps the census check and adds the cursor agreement, so it is stronger, not weaker."
+    }
+  ]
+}

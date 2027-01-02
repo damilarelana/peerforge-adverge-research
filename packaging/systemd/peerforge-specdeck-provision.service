@@ -1,0 +1,34 @@
+# /usr/lib/systemd/system/peerforge-specdeck-provision.service
+#
+# One-shot root task that provisions and verifies the default-enabled pinned
+# SpecDeck runtime into /opt/specdeck. The package carries only the provisioner
+# and this unit; the runtime itself is not bundled. The provisioner is
+# idempotent: every boot checks the sealed manifest, keeps a matching commit,
+# and transparently replaces the tree when the package pins a new commit.
+[Unit]
+Description=Provision default-enabled pinned SpecDeck runtime
+Documentation=file:/usr/lib/peerforge/docs/SPEC_DECK_SERVICE.md
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=/usr/bin/python3 /usr/lib/peerforge/scripts/specdeck_provision.py --install
+# Start the already-warm main unit once the sealed manifest exists. This also
+# handles a first boot where the main unit's condition was evaluated before the
+# download finished; the main unit is a separate sandboxed user service.
+ExecStartPost=/usr/bin/systemctl start --no-block peerforge-specdeck.service
+RemainAfterExit=yes
+TimeoutStartSec=1800
+# The provisioner writes only /opt/specdeck and temporary download files.
+PrivateTmp=true
+ProtectHome=true
+NoNewPrivileges=true
+UMask=0022
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

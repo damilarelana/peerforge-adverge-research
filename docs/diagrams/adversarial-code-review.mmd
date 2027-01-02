@@ -1,0 +1,24 @@
+flowchart LR
+  M["Existing meta-harness loop / run_pipeline"] <-->|file mailbox: charter, gate notes, decisions| L["Strategy/Publication Co-Lead"]
+  L -->|charter + stopping conditions before start| M
+  M --> S["Owning AC stage / mode output"]
+  S --> G["Existing workflow gate"]
+  G --> C["Existing critic lanes"]
+  G --> P["Literature provenance checks"]
+  G --> CE["Content evidence checks"]
+  G --> FV["Stacked final verification (math-scoped; non-math pass-through)"]
+  FV --> HS["Hostile Striker (different family)"]
+  FV --> BR["Blind Referee (paper.tex + raw certs only)"]
+  FV --> RG["Release gates (dual replay + Lean build/axioms)"]
+  C --> V["PASS / PASS_WITH_NOTES / FAIL / NEEDS_REVIEW"]
+  P --> V
+  CE --> V
+  FV --> V
+  V -->|FAIL or NEEDS_REVIEW including content/formal/final| R["Option-1 repair to owning AC stage"]
+  R -->|lineage, no-progress guard, best restore| G
+  R -->|repair budget exhausted| K["KILLED / WITHHELD (logged, not published)"]
+  V -->|PASS or PASS_WITH_NOTES| PG["Publication gate: receipt + artifact hash + content recheck"]
+  L -->|approve or hold| PG
+  PG -->|approve publication| A["PUBLISHED (open archive)"]
+  PG -->|hold, withhold, no result, hash mismatch, timeout| K
+  M -->|killed or stopped| K

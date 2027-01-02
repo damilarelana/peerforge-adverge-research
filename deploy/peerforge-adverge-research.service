@@ -1,0 +1,72 @@
+# deploy/peerforge-adverge-research.service — a documented systemd example
+# (UX-audit GAP-UI-09).
+#
+# This is an EXAMPLE for a hand-installed tree. The packaged units in
+# packaging/deb/ and packaging/systemd/ remain the packaged path; this file
+# exists so a deployment recipe can be read beside the container one without
+# reverse-engineering the package.
+#
+# Install:
+#   sudo cp deploy/peerforge-adverge-research.service /etc/systemd/system/
+#   sudo useradd --system --home /var/lib/peerforge --shell /usr/sbin/nologin peerforge
+#   sudo install -d -o peerforge -g peerforge /var/lib/peerforge
+#   sudo systemctl daemon-reload && sudo systemctl enable --now peerforge-adverge-research
+#
+# The unit serves the existing console; it starts no second service and no
+# background joiner. The research loop runs in-process when a run is requested.
+
+[Unit]
+Description=PeerForge Adverge Research console (deploy example)
+Documentation=file:/opt/peerforge-adverge-research/deploy/README.md
+After=network-online.target peerforge-rocq4all.service
+Wants=network-online.target peerforge-rocq4all.service
+
+[Service]
+Type=simple
+User=peerforge
+Group=peerforge
+WorkingDirectory=/var/lib/peerforge
+# `peerforge serve` is the packaged entry point. For a source tree that has the
+# repository on PYTHONPATH, `python3 -m gui.backend.main` serves the same router;
+# use one of the two, not both.
+# PART 425 §7 — the trust-plane gate. ProtectSystem=strict makes the tree
+# read-only; this proves it before the console starts. Adjust the path to the
+# checkout if it is not /opt/peerforge-adverge-research.
+ExecStartPre=/opt/peerforge-adverge-research/scripts/verify_trust_plane.py --require-read-only
+ExecStart=/usr/local/bin/peerforge serve --headless
+Restart=on-failure
+RestartSec=5
+
+# State: the working directory is the writable path `tasks/` and `references/`
+# are discovered under. StateDirectory provisions it with the service's owner.
+StateDirectory=peerforge
+Environment=ADVERGE_STATE_DIR=/var/lib/peerforge
+# Optional WebGPU renderer; a missing path falls back to the WebGL player.
+Environment=PEERFORGE_CHROME=/usr/bin/google-chrome
+# The one writable configuration file. Copy the tree's shipped
+# adverge/config.json here (the retrieval registry needs its `retrieval` block;
+# an empty file is read as an empty configuration, not as defaults), then edit
+# providers/keys there. Absent is not the same as a shipped default.
+Environment=ADVERGE_CONFIG=/var/lib/peerforge/config.json
+# Secrets (provider keys) belong in this file, mode 0600, never in the unit:
+# EnvironmentFile=-/etc/peerforge/peerforge.env
+
+# Hardening copied from the packaged units. None of it touches the state path.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

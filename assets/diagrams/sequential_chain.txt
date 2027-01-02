@@ -1,0 +1,36 @@
+swarm_sequential — the self-healing chain (ASCII twin, OPEN_GAPS §135–§136)
+
+  task prompt (no carried context)
+        |
+        v
+  +-------------------------------------------+
+  | step n: harness n                         |
+  | prompt + carried context from steps 1..n-1|
+  +-------------------------------------------+
+        |
+        +-- accepted / no_change --> append output to carried context --+
+        |                                                               |
+        +-- failed --------------> skip; context unchanged ------------+|
+                                                                        |
+                                       more harnesses in the sequence?  |
+                                              |                         |
+                                              +---- yes ----> next step -+
+                                              |
+                                             no
+                                              |
+              +-------------------------------+
+              |                               |
+   step owns the chain tip?          nothing was accepted?
+        |          |                        |
+       yes         no                      yes
+        |          |                        |
+   promote:    last accepted /        publish the last non-failed
+   chain tip   no-change step         step's REPORT only (no commit)
+        |          |                        |
+        +----------+------------------------+
+                   |
+                   v
+        final/stage_output.md — the chain's answer
+        (winner is null: a chain has no winning harness)
+
+  If EVERY spawned step failed: status `failed`, and no final answer is written.

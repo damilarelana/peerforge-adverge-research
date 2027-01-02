@@ -1,0 +1,2 @@
+# Benchmark calibration (v9.6 PART 290)
+Post-task observability: `adverge/calibration/tracker.py` appends `{task_id, category, passed}` per task; `reporter.py` flags stale (>0.95) / noise (<0.05) over the last 5 runs with binary-entropy information content; `research_bridge.py` feeds blind-spot failure topics into research queries (max 3). Advisory only: never alters verdicts. CLI: `peerforge calibration report|--summary`. GUI badge: `Benchmark: N stale, M noise`. See spec PART 290.

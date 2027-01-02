@@ -1,0 +1,63 @@
+flowchart TB
+  classDef frozen fill:#1A1A2E,stroke:#8be9fd,stroke-width:2px,color:#F8F8F2;
+  classDef new fill:#1A1A2E,stroke:#50fa7b,stroke-width:2px,color:#F8F8F2;
+  classDef shim fill:#1A1A2E,stroke:#f1fa8c,stroke-width:2px,color:#F8F8F2;
+
+  subgraph Sinks["L7 — Sinks"]
+    GUI["gui.backend"]:::frozen
+    CLI["cli"]:::frozen
+  end
+
+  subgraph Entry["L6 — Entry (PART 281)"]
+    PE["pipeline.entry<br/>run_pipeline"]:::new
+  end
+
+  subgraph Orch["L5 — Orchestration"]
+    ORCH["orchestrator<br/>dispatcher + shims"]:::shim
+  end
+
+  subgraph Modes["L4 — Modes"]
+    M["modes/*"]:::frozen
+  end
+
+  subgraph Phases["L3 — Phases"]
+    P["phases/*"]:::frozen
+  end
+
+  subgraph Data["L2 — Data + Subsystems + Integrity"]
+    MEM["memory"]:::frozen
+    KNO["knowledge"]:::frozen
+    SUB["subsystems"]:::frozen
+    INT["integrity (PART 280)"]:::new
+    INVK["pipeline.invoker"]:::new
+  end
+
+  subgraph Prims["L1 — Primitives (PART 281)"]
+    CFG["config.loader"]:::new
+    BUS["bus.events"]:::new
+    REG["invariants.registry"]:::new
+  end
+
+  subgraph Lib["L0 — lib"]
+    L["adverge.lib"]:::frozen
+  end
+
+  GUI --> PE
+  CLI --> PE
+  GUI --> CFG
+  GUI --> BUS
+  PE --> ORCH
+  ORCH --> M
+  ORCH --> CFG
+  ORCH --> BUS
+  M --> P
+  M --> INVK
+  P --> MEM
+  P --> KNO
+  P --> SUB
+  P --> INT
+  P --> CFG
+  P --> BUS
+  INT --> CFG
+  INT --> BUS
+  INVK -.->|registers| PE

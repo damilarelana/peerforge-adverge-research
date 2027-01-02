@@ -1,0 +1,141 @@
+/* Connections page. Small and self-contained: the console's tokens and base
+ * typography come from pf-tokens.css/style.css; this file only arranges the
+ * one-model, one-command screen. */
+.pf-conn-body {
+  margin: 0;
+  padding: 0 1.25rem 3rem;
+  background: var(--pf-bg, #101316);
+  color: var(--pf-text, #e8edf2);
+  font-size: var(--pf-fs-body);
+  line-height: var(--pf-lh-body);
+  font-family: inherit;
+}
+.pf-conn-head { max-width: 72rem; margin: 0 auto; padding: 1.5rem 0 0.5rem; }
+.pf-conn-back { color: var(--pf-accent, #6cb6ff); text-decoration: none; }
+.pf-conn-head h1 { margin: 0.6rem 0 0.25rem; font-size: var(--pf-fs-h1); }
+.pf-conn-lede { margin: 0; max-width: 52rem; color: var(--pf-muted, #9aa7b4); }
+.pf-conn-main { max-width: 72rem; margin: 0 auto; display: grid; gap: 1rem; }
+.pf-conn-card {
+  border: 1px solid var(--pf-border, #2a323c);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  background: var(--pf-surface, #161b21);
+}
+.pf-conn-card h2 { margin: 0 0 0.5rem; font-size: var(--pf-fs-title); }
+.pf-conn-card h3 { margin: 0.8rem 0 0.35rem; font-size: var(--pf-fs-small); }
+.pf-conn-note { margin: 0.25rem 0 0.6rem; color: var(--pf-muted, #9aa7b4); }
+.pf-conn-facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 0.9rem; margin: 0.6rem 0 0; }
+.pf-conn-facts dt { color: var(--pf-muted, #9aa7b4); }
+.pf-conn-facts dd { margin: 0; overflow-wrap: anywhere; }
+.pf-conn-label { display: block; margin: 0.4rem 0 0.25rem; color: var(--pf-muted, #9aa7b4); }
+.pf-conn-select {
+  min-width: 22rem; max-width: 100%;
+  padding: 0.45rem 0.55rem;
+  color: inherit; background: var(--pf-bg, #101316);
+  border: 1px solid var(--pf-border, #2a323c); border-radius: 7px;
+}
+.pf-conn-code {
+  margin: 0.3rem 0 0.6rem; padding: 0.7rem 0.8rem;
+  overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+  background: var(--pf-bg, #101316);
+  border: 1px solid var(--pf-border, #2a323c); border-radius: 7px;
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-small);
+  line-height: var(--pf-lh-tight);
+}
+.pf-conn-button {
+  padding: 0.4rem 0.7rem; border-radius: 7px; cursor: pointer;
+  color: var(--pf-text, #e8edf2); background: var(--pf-surface-2, #1e252d);
+  border: 1px solid var(--pf-border, #2a323c);
+}
+.pf-conn-harnesses { display: grid; gap: 0.75rem; }
+.pf-conn-harness {
+  border: 1px solid var(--pf-border, #2a323c); border-radius: 8px;
+  padding: 0.7rem 0.8rem; background: var(--pf-bg, #101316);
+}
+.pf-conn-harness-head { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: baseline; }
+.pf-conn-harness-name { font-weight: 650; }
+.pf-conn-chip {
+  padding: 0.1rem 0.45rem; border-radius: 999px; font-size: var(--pf-fs-small);
+  border: 1px solid var(--pf-border, #2a323c); color: var(--pf-muted, #9aa7b4);
+}
+.pf-conn-chip.ok { color: var(--pf-ok, #7bd88f); border-color: currentColor; }
+.pf-conn-chip.bad { color: var(--pf-error, #ff8a8a); border-color: currentColor; }
+.pf-conn-config { margin: 0.6rem 0 0; overflow-wrap: anywhere; }
+.pf-conn-details summary { cursor: pointer; color: var(--pf-accent, #6cb6ff); }
+.pf-conn-error {
+  margin: 0; padding: 0.8rem 1rem; border-radius: 8px;
+  color: var(--pf-error, #ff8a8a); border: 1px solid currentColor;
+}
+@media (max-width: 640px) {
+  .pf-conn-select { min-width: 0; width: 100%; }
+  .pf-conn-facts { grid-template-columns: 1fr; }
+}
+
+/* Hardware envelope: a dense, scrollable table; provenance is a disclosure. */
+.pf-conn-hardware { overflow-x: auto; margin-top: 10px; }
+.pf-conn-hardware table { width: 100%; border-collapse: collapse; font-size: var(--pf-fs-small); }
+.pf-conn-hardware caption {
+  text-align: left; color: var(--muted, #8b949e); padding: 0 0 8px;
+}
+.pf-conn-hardware th, .pf-conn-hardware td {
+  text-align: left; vertical-align: top; padding: 7px 10px;
+  border-bottom: 1px solid var(--border, #30363d);
+}
+.pf-conn-hardware th {
+  font-size: var(--pf-fs-micro); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted, #8b949e); font-weight: 600; white-space: nowrap;
+}
+.pf-conn-hardware td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pf-conn-hardware .pf-conn-sub { color: var(--muted, #8b949e); display: block; }
+.pf-conn-hardware details summary { cursor: pointer; color: var(--muted, #8b949e); }
+.pf-conn-hardware details p { margin: 6px 0 0; max-width: 48ch; }
+.pf-conn-hardware .pf-conn-missing { color: var(--bad, #f85149); }
+
+/* Skeleton-first loading: the loading table occupies the final table geometry. */
+.pf-hardware-skeleton { width: 100%; border-collapse: collapse; font-size: var(--pf-fs-small); }
+.pf-hardware-skeleton th, .pf-hardware-skeleton td {
+  padding: 7px 10px; border-bottom: 1px solid var(--border, #30363d);
+}
+.pf-hardware-skeleton th {
+  font-size: var(--pf-fs-micro); text-transform: uppercase; letter-spacing: .08em;
+  color: var(--muted, #8b949e); text-align: left;
+}
+.pf-skeleton-line {
+  display: block; height: 9px; width: 85%; border-radius: 2px;
+  background: linear-gradient(90deg, #21262d 25%, #30363d 50%, #21262d 75%);
+  background-size: 200% 100%; animation: pf-skeleton 1.4s ease-in-out infinite;
+}
+@keyframes pf-skeleton { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .pf-skeleton-line { animation: none; } }
+
+/* Experimental evidence (SpecDeck): status and generic MCP snippet. */
+.pf-conn-specdeck-state { margin: 0.3rem 0 0.7rem; color: var(--pf-muted, #9aa7b4); }
+.pf-conn-specdeck .pf-conn-facts { margin-bottom: 0.6rem; }
+.pf-conn-specdeck .pf-conn-code { white-space: pre-wrap; }
+
+/* Program discovery (AutoSim): state, form, bounded run list. */
+.pf-conn-autosim-state { margin: 0.3rem 0 0.7rem; color: var(--pf-muted, #9aa7b4); }
+.pf-conn-autosim-form {
+  display: grid; grid-template-columns: max-content minmax(12rem, 1fr);
+  gap: 0.4rem 0.9rem; align-items: center; margin-bottom: 0.8rem;
+}
+.pf-conn-autosim-form .pf-conn-label { margin: 0; }
+.pf-conn-input {
+  background: var(--pf-code-bg, rgba(255, 255, 255, 0.04));
+  color: inherit; border: 1px solid var(--pf-border, #3a4553);
+  border-radius: 6px; padding: 0.35rem 0.5rem; font: inherit;
+}
+.pf-conn-autosim-form .pf-conn-button { justify-self: start; grid-column: 2; }
+.pf-conn-autosim-refusal {
+  margin: 0.2rem 0 0.7rem; padding: 0.5rem 0.7rem;
+  border-left: 3px solid var(--pf-error, #ff8a8a);
+  color: var(--pf-error, #ff8a8a); overflow-wrap: anywhere;
+}
+.pf-conn-autosim-runs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.pf-conn-autosim-run { border: 1px solid var(--pf-border, #3a4553); border-radius: 8px; padding: 0.55rem 0.7rem; }
+.pf-conn-autosim-run-head { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: baseline; }
+.pf-conn-autosim-run-name { font-weight: 650; overflow-wrap: anywhere; }
+.pf-conn-autosim-run-note { color: var(--pf-muted, #9aa7b4); }
+.pf-conn-autosim-run-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.45rem; }
+.pf-conn-autosim-kb { color: var(--pf-muted, #9aa7b4); overflow-wrap: anywhere; font-size: var(--pf-fs-small); }

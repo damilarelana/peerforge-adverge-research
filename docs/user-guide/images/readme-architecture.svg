@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="PeerForge Adverge Research — how a result is verified and published">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+</defs>
+<rect width="1600" height="900" fill="#ffffff"/>
+<text x="56" y="58" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="700" fill="#111827" text-anchor="start">PeerForge Adverge Research — how a result is verified and published</text>
+<text x="56" y="92" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="400" fill="#64748b" text-anchor="start">Local-first research engine · existing AC modes preserved, with stacked verification and a separate publication lead.</text>
+<line x1="56" y1="120" x2="1544" y2="120" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="92" cy="190" r="18" fill="#111827"/>
+<text x="120" y="186" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" fill="#111827" text-anchor="start">Strategy / Publication Co-Lead</text>
+<text x="120" y="206" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">charter · file mailbox · approves or withholds</text>
+<circle cx="92" cy="300" r="18" fill="#111827"/>
+<text x="120" y="296" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" fill="#111827" text-anchor="start">Existing meta-harness loop</text>
+<text x="120" y="316" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">run_pipeline · existing AC modes</text>
+<line x1="92" y1="212" x2="92" y2="278" stroke="#64748b" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="72" y="250" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">file mailbox</text>
+<circle cx="470" cy="300" r="25" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+<text x="470" y="351" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#111827" text-anchor="middle">Owning AC stage</text>
+<text x="470" y="369" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">Plan · challenge · verify · export</text>
+<circle cx="710" cy="300" r="25" fill="#2563eb" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="710" cy="300" r="9" fill="#ffffff" opacity="0.9"/>
+<text x="710" y="351" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#111827" text-anchor="middle">Existing gate</text>
+<text x="710" y="369" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">critics · content · provenance</text>
+<circle cx="950" cy="300" r="25" fill="#2563eb" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="950" cy="300" r="9" fill="#ffffff" opacity="0.9"/>
+<text x="950" y="351" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#111827" text-anchor="middle">Stacked final verification</text>
+<text x="950" y="369" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">math-scoped · pass-through otherwise</text>
+<circle cx="1190" cy="300" r="25" fill="#2563eb" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="1190" cy="300" r="9" fill="#ffffff" opacity="0.9"/>
+<text x="1190" y="351" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#111827" text-anchor="middle">Publication gate</text>
+<text x="1190" y="369" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">hash + content + final gate</text>
+<line x1="113" y1="300" x2="445" y2="300" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="495" y1="300" x2="685" y2="300" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="735" y1="300" x2="925" y2="300" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="975" y1="300" x2="1165" y2="300" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="1215" y1="300" x2="1348" y2="300" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="950" y="410" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">Hostile Striker · Blind Referee · Release gates</text>
+<text x="950" y="427" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">non-math: pass-through (no effect)</text>
+<rect x="1352" y="270" width="18" height="18" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+<text x="1380" y="278" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#111827" text-anchor="start">Published</text>
+<text x="1380" y="294" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">open archive</text>
+<rect x="1352" y="342" width="18" height="18" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+<text x="1380" y="350" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#111827" text-anchor="start">Killed / withheld</text>
+<text x="1380" y="366" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">logged, not published</text>
+<path d="M1215 288 C1270 288, 1310 279, 1344 279" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M1215 312 C1270 312, 1310 351, 1344 351" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M92 172 L92 146 L1190 146 L1190 273" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-blue)"/>
+<text x="620" y="138" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#2563eb" text-anchor="start">approves publication / holds</text>
+<path d="M710 273 C650 218, 530 218, 470 273" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-blue)"/>
+<text x="590" y="210" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="middle">option-1 repair → owning AC stage</text>
+<text x="590" y="226" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="middle">repair budget exhausted → killed / withheld</text>
+<circle cx="63" cy="466" r="6" fill="#111827" stroke="#111827" stroke-width="1.4"/>
+<text x="78" y="470" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">Lead / controller</text>
+<circle cx="288" cy="466" r="6" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+<text x="303" y="470" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">Existing stage / worker</text>
+<circle cx="513" cy="466" r="6" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<text x="528" y="470" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">Independent check / gate</text>
+<rect x="731" y="460" width="14" height="14" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+<text x="753" y="470" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">Output / state</text>
+<line x1="56" y1="510" x2="1544" y2="510" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="540" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Existing components — preserved</text>
+<circle cx="61" cy="569" r="3.2" fill="#2563eb"/>
+<text x="72" y="574" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="start">Web console</text>
+<text x="72" y="590" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">Ask, runs, library (literature audit + curation),</text>
+<text x="72" y="603" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">observatory</text>
+<circle cx="61" cy="643" r="3.2" fill="#2563eb"/>
+<text x="72" y="648" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="start">Native window</text>
+<text x="72" y="664" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">Desktop shell for the same workspace</text>
+<circle cx="61" cy="717" r="3.2" fill="#2563eb"/>
+<text x="72" y="722" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="start">CLI</text>
+<text x="72" y="738" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">peerforge commands (literature audit/curation) and</text>
+<text x="72" y="751" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">checks</text>
+<circle cx="439" cy="569" r="3.2" fill="#2563eb"/>
+<text x="450" y="574" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="start">Local API &amp; controller</text>
+<text x="450" y="590" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">HTTP routes · live run status · workspace binding ·</text>
+<text x="450" y="603" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">settings</text>
+<circle cx="439" cy="643" r="3.2" fill="#2563eb"/>
+<text x="450" y="648" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="start">Research pipeline</text>
+<text x="450" y="664" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">Plan &amp; gather evidence · challenge &amp; revise · verify</text>
+<text x="450" y="677" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">&amp; gate · report &amp; paper export</text>
+<circle cx="439" cy="717" r="3.2" fill="#2563eb"/>
+<text x="450" y="722" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="start">Models &amp; safety</text>
+<text x="450" y="738" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">Provider routing · model providers · secrets &amp; key</text>
+<text x="450" y="751" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">handling · integrity &amp; assurance</text>
+<circle cx="817" cy="569" r="3.2" fill="#2563eb"/>
+<text x="828" y="574" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="start">Private data on your machine</text>
+<text x="828" y="590" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">Library · reports · artifacts · tasks + orbital</text>
+<text x="828" y="603" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">memory · ledgers · settings</text>
+<circle cx="817" cy="643" r="3.2" fill="#2563eb"/>
+<text x="828" y="648" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="start">Literature provenance</text>
+<text x="828" y="664" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">Citation audit + schema-first dataset curation ·</text>
+<text x="828" y="677" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">verified quotes/locations · stage-scoped option-1</text>
+<text x="828" y="690" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">repair</text>
+<circle cx="817" cy="717" r="3.2" fill="#2563eb"/>
+<text x="828" y="722" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="start">Adversarial code review</text>
+<text x="828" y="738" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">Critics · content evidence · final verification ·</text>
+<text x="828" y="751" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">all gate findings re-enter owning stage · lineage ·</text>
+<text x="828" y="764" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">best restore</text>
+<circle cx="1195" cy="569" r="3.2" fill="#2563eb"/>
+<text x="1206" y="574" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="start">Experimental evidence (SpecDeck, default-enabled)</text>
+<text x="1206" y="590" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">Pinned runtime · warm loopback service :8797 · read-</text>
+<text x="1206" y="603" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">only status · no bundled payload</text>
+<circle cx="1195" cy="643" r="3.2" fill="#2563eb"/>
+<text x="1206" y="648" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="start">Strategy lead</text>
+<text x="1206" y="664" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">Charter + file mailbox · approves publication or</text>
+<text x="1206" y="677" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">withholds · checks hash + content + final gate</text>
+<circle cx="1195" cy="717" r="3.2" fill="#2563eb"/>
+<text x="1206" y="722" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="start">Formal + final verification</text>
+<text x="1206" y="738" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">Static + executable checks · dual replay · Lean</text>
+<text x="1206" y="751" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">build/axioms · Hostile Striker · Blind Referee ·</text>
+<text x="1206" y="764" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">non-math pass-through</text>
+<line x1="56" y1="800" x2="1544" y2="800" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="820" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="11.2" font-weight="400" fill="#64748b" text-anchor="start">1. Two leads remain separate: the Strategy / Publication Co-Lead owns charter, approval and hold/kill; the existing meta-harness loop runs discovery and repair.</text>
+<text x="56" y="838" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="11.2" font-weight="400" fill="#64748b" text-anchor="start">2. Existing AC modes, critic lanes, literature provenance and private state are preserved; verification checks stack inside the existing gate.</text>
+<text x="56" y="856" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="11.2" font-weight="400" fill="#64748b" text-anchor="start">3. Math-scoped final verification (Hostile Striker · Blind Referee · Release gates) is a pass-through for non-math work and never replaces existing checks.</text>
+<text x="56" y="874" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="11.2" font-weight="400" fill="#64748b" text-anchor="start">4. Every blocked finding returns through bounded option-1 repair to the owning AC stage; publication is allowed only with matching receipt, artifact hash and evidence.</text>
+</svg>

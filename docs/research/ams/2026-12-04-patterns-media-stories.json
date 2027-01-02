@@ -1,0 +1,538 @@
+{
+  "rows": [
+    {
+      "task": "story-lighthouse",
+      "kind": "creative_writing",
+      "strategy": "baseline",
+      "run": {
+        "text": "**The Last Keeper of Gull\u2019s Point**\n\nFor nineteen years Maren had climbed the spiral stair at Gull\u2019s Point, trimmed the wick, polished the lens, and written the weather in a logbook. The lighthouse was her post. It was also a promise. When her brother Cal shipped out on the *Ada May*, he pressed a brass compass into her palm. \u201cKeep the lamp burning,\u201d he said. \u201cI\u2019ll steer by it.\u201d She promised. Then the *Ada May* went down off Cape Wrath, and Maren kept the lamp anyway, as if stubbornness could reverse a wreck. Each evening she polished the compass until its brass caught the lamp. She told herself the light was a promise she could keep even if Cal could not.\n\nThe letter from the Lighthouse Board arrived on a Tuesday: the station would be automated; the keeper\u2019s post abolished; vacate by month\u2019s end. The Board offered a pension and a train ticket. She folded the notice into the logbook beside nineteen years of weather, then set it under the compass on the table. Losing the post felt like losing Cal a second time.\n\nNext morning, after a gale, she walked the shingle and found a bottle wedged in kelp. Inside was a letter, damp but legible, addressed in a child\u2019s careful capitals: \u201cTo Maren, Keeper of Gull\u2019s Point.\u201d Her hands shook. She broke the wax. The date was six years old. It was Cal\u2019s writing.\n\n\u201cMaren\u2014if this finds you, I\u2019m sorry. I jumped ship in Bristol. I couldn\u2019t face the promise I made you keep. I\u2019ve been sick, then better, then working the docks. I wrote this and threw it from the pier, stupid as that sounds. Don\u2019t wait for me. The brass compass\u2014I lied. It doesn\u2019t point home. It points wherever you turn it. Go turn it.\u201d\n\nMaren sat on the wet stones until her boots went cold. Six years. He had been alive while she counted ships. The letter had no return address. Only a Bristol postmark blurred by salt. She thought of Bristol harbor, of a man older now, maybe sorry, maybe not. She thought of the lamp she had tended as if it were a heartbeat.\n\nOn the last night, the Board\u2019s man came with keys and a clipboard. The automated lamp hummed in its housing, cold and sure. Maren stood at the door with the compass in her pocket and the letter folded against her heart. She could refuse. She could chain herself to the rail, make a fuss, force them to drag her out. The old keeper\u2019s part of her wanted that.\n\nShe looked at the lamp. It did not need her. It had not needed her for years, perhaps. Cal had not needed her to wait. The promise had been a rope she tied herself.\n\nShe handed over the keys. \u201cShe\u2019s all yours,\u201d she said.\n\nThe consequence came quietly. By dawn, Maren was no longer keeper of Gull\u2019s Point; her name was struck from the log, and the lighthouse stood behind her, blinking without her. She walked to the harbor with the brass compass open in her palm. She turned it until the needle settled, then bought a ticket for Bristol. The post was lost. The direction, at last, was hers."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: lighthouse",
+            "hit": true
+          },
+          {
+            "check": "required: letter",
+            "hit": true
+          },
+          {
+            "check": "required: compass",
+            "hit": true
+          },
+          {
+            "check": "required: sister|brother|sibling",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 33.3,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "story-lighthouse",
+      "kind": "creative_writing",
+      "strategy": "baseline",
+      "run": {
+        "text": "**The Keeper\u2019s Compass**\n\nMaren had kept Blackthorn Light for nineteen years, long enough to know every groan of the tower and every color the sea wore before a storm. She could light the lamp in a gale with her eyes shut. She had promised her brother, Ivo, that she would never let the lamp go dark. He had said it the morning he sailed off to work the northern trawlers: \u201cSomebody has to stay.\u201d She had nodded, sixteen and certain. \u201cI\u2019ll keep it burning till you come back.\u201d\n\nNow the county had sent a letter: automated beacon, keeper\u2019s post dissolved, vacate by the first of October. Maren read it twice, then folded it into the logbook as if paper could anchor a life. Outside, the sea went on doing what it had always done.\n\nThe bottle came in on the evening tide, wedged in the rocks below the landing. Green glass, wax seal, a slip of paper curled inside. Salt had eaten the cork. Maren smashed it open on the step. The letter was addressed in blue ink: *Maren Tull, Keeper, Blackthorn Light*. Her hands shook. No one wrote to her that way anymore. Inside, wrapped in oilcloth, lay a brass compass, its face scratched, its needle trembling toward land. It smelled of old rope and colder weather.\n\nThe note was in Ivo\u2019s hand.\n\n*Maren\u2014 If this finds you, the sea took its time. I\u2019m not coming back to keep the light. I\u2019m sorry. I promised you I\u2019d return, and you promised to stay. But a promise shouldn\u2019t be a locked door. The compass is from the boat. It always pointed home because I wanted it to. Don\u2019t wait for me. Go where it points. \u2014 Ivo.*\n\nShe sat on the cold step until the sun went down, the compass warm in her palm. The promise had been the spine of her life. Without it, the tower was only stone, the lamp only oil and wick. The county had already decided she was unnecessary. The sea, it seemed, had decided the same about Ivo. For a moment, she hated him for it.\n\nAt dawn, she climbed the hundred and twelve steps and lit the lamp for the last time as keeper. Then she packed her duffel: logbook, tea tin, wool coat, the brass compass. She left the station keys on the hook, wrote a note for the automation crew, and walked down the causeway while the light turned behind her, faithful and indifferent. She did not look back until the tower was a needle on the horizon.\n\nThe consequence came slowly. Two months later, in a harbor town three hundred miles south, she followed the compass into a chandlery and found a man with gray in his beard and her brother\u2019s crooked smile. He dropped a coil of rope. \u201cMaren,\u201d he said, as if the years were a tide that had merely gone out. \u201cYou left.\u201d\n\nShe looked at the compass, then at him. \u201cYou told me to.\u201d\n\nThey didn\u2019t embrace. They stood in the smell of tar and rope while the harbor bell counted noon. She had lost the keeper\u2019s post, the tower, the certainty of the lamp. She had chosen the compass over the light. The consequence stood before her in tar-stained boots, older and stranger, saying her name."
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 6,
+        "coverage": 0.833,
+        "checks": [
+          {
+            "check": "required: lighthouse",
+            "hit": false
+          },
+          {
+            "check": "required: letter",
+            "hit": true
+          },
+          {
+            "check": "required: compass",
+            "hit": true
+          },
+          {
+            "check": "required: sister|brother|sibling",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 25.2,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "story-lighthouse",
+      "kind": "creative_writing",
+      "strategy": "pattern",
+      "run": {
+        "text": "**The Bearing of a Lie**\n\nI spent the night with the letter from the bottle in my lap. At four in the morning, the brass compass on my kitchen table stopped pointing north. It swung east, trembling, toward my brother\u2019s boathouse.\n\nI had read the letter twelve times. Each time it confessed the same thing: after the wreck that killed three men and ruined my name, Elias falsified the harbor log. He was the harbor inspector now. He had made me look negligent so no one would look at him. The original ledger, he wrote, was under the loose floorboard beneath his desk. He was sorry. He also reminded me of the promise we made at our mother\u2019s grave\u2014that no matter what, we would never expose each other.\n\nThe dismissal board convened at dawn in the harbormaster\u2019s office. By first light they would vote to strip me of the light I had kept for twenty years. The wind was up, and the crossing to his boathouse would take fifteen minutes. I had just enough time to row across, take the ledger, and reach the hearing. I put on my oilskin and told myself I was only going to look.\n\nThe boathouse was dark. I found the loose board with my boot heel. The ledger was wrapped in sailcloth, the ink still sharp: the true wind, the true tide, the time Elias had marked wrong. My hands shook. I heard his childhood voice promising to take the blame if I ever broke a thing. I took the ledger anyway. Silence would have made his lie mine.\n\nAt the harbormaster\u2019s office, the board sat behind a long table, the chairman already holding the dismissal paper. Salt was crusted on my boots. I did not sit. I walked to the table and slid the ledger across it. \u201cBefore you vote,\u201d I said, \u201cread page forty-one.\u201d\n\nThey read. The room went quiet. The chairman\u2019s pen stopped. Someone asked Elias a question I could not hear. He did not look at me. He looked at the ledger, then at his hands, and I understood I had not saved us both. I had saved myself.\n\nThey cleared my name before noon. Elias was dismissed before the week was out. The light was mine again. I climbed the tower that evening and lit it, and the beam went out over the water as if nothing had changed. Everything had.\n\nElias sent no word. I wrote him letters\u2014short ones, then longer ones\u2014and left them at the boathouse door. None were answered. The harbor appointed a new inspector in the spring.\n\nThe compass no longer points toward his boathouse. It points north again, steady as a good conscience. I keep it on the windowsill beside the lamp. Sometimes, when the light turns, I see the brass flash and remember that I saved the post by breaking the family. I do not know which was the price and which was the thing I bought.",
+        "status": "completed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 6,
+        "coverage": 0.833,
+        "checks": [
+          {
+            "check": "required: lighthouse",
+            "hit": false
+          },
+          {
+            "check": "required: letter",
+            "hit": true
+          },
+          {
+            "check": "required: compass",
+            "hit": true
+          },
+          {
+            "check": "required: sister|brother|sibling",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 82.5,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "story-lighthouse",
+      "kind": "creative_writing",
+      "strategy": "pattern",
+      "run": {
+        "text": "# The Last Friday Before Automation\n\nAt 5:40 on the last Friday before automation, I set the termination papers under the lamp and watch the commission inspector\u2019s pen hover over the line. The lamp turns above us, slow as a heartbeat. One signature and the island\u2019s claim passes to the commission while my keepership stays mine. One refusal and the light goes dark tonight. The inspector has already told me he has a ferry to catch.\n\nThe bottle letter lies open beside the papers. I found it at dawn in the kelp: green glass, swollen cork, my name inside in handwriting that is mine but older\u2014loops looser, ink faded as if it had waited ten years to be written. It says only: *The compass knows what you promised not to ask. Do not sign.* I read it three times and still heard my own voice, calm and certain, the way I am never calm.\n\nThe brass compass on the sill clicks. I turn it; the needle shivers and points north, toward the cove. It was Mikkel\u2019s. My brother left it with me the spring he left the island, along with a promise I made him in the ferry queue: I would leave his past alone. I have kept that promise for six years. I have kept it so well I stopped saying his name at supper.\n\nThe inspector taps the paper. \u201cMs. Vale. The ferry.\u201d\n\nI look down through the lamp-room glass. Fog is peeling off the water. On the shingle below the fog line, something red moves\u2014a child\u2019s mitten, dropped or waving. Beside it a girl skips stones with the exact sideways squint Mikkel had, the one that made him look as if he were deciding whether to laugh or run. A woman stands behind her, stranger\u2019s coat, stranger\u2019s stance, watching the lighthouse as if waiting for someone to come down.\n\nThe compass clicks again. North. Not the cemetery where we buried an empty box for Mikkel. Not the mainland. The cove.\n\nI feel the pen\u2019s shadow on the line. If I sign, I keep the light, the island, the name on the door. I keep the promise, too. I keep everything except the red mitten. If I refuse, I lose the post and the claim. I break the promise by walking toward the thing he asked me not to touch. The inspector says my name again, and I hear how easy it would be\u2014one stroke, and the sea would stay my job instead of my brother\u2019s secret.\n\n\u201cI\u2019m not signing,\u201d I say.\n\nThe inspector\u2019s mouth opens. I am already moving\u2014down the spiral stairs, out the door, the compass cold in my fist. The woman sees me and asks, \u201cAre you the keeper?\u201d\n\n\u201cNot after tonight,\u201d I say. \u201cThe commission will cancel my post.\u201d\n\nThe girl turns. Mikkel\u2019s squint. Mikkel\u2019s stubborn chin. The woman\u2019s eyes fill, and she says a name I have not heard in six years. The girl looks at me as if I am a story she has been told and not believed.\n\nBy nightfall the light is dark for the first time in ninety years. The inspector\u2019s ferry is a small sound around the headland. I stand on the shingle holding my niece\u2019s hand\u2014small, cold, still smelling of salt\u2014while the compass in my pocket points nowhere at all. I am already deciding what truth I will tell her about her father, and what I will keep.",
+        "status": "completed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: lighthouse",
+            "hit": true
+          },
+          {
+            "check": "required: letter",
+            "hit": true
+          },
+          {
+            "check": "required: compass",
+            "hit": true
+          },
+          {
+            "check": "required: sister|brother|sibling",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 60.3,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "story-cartographer",
+      "kind": "creative_writing",
+      "strategy": "baseline",
+      "run": {
+        "text": "The Measure of Vell\n\nEvery map of Vell lied by morning. Cartographer Ansel learned this the way one learns a house is haunted: slowly, then all at once. He had been hired to survey the town for a new drainage plan. By day, Vell behaved\u2014cobbles square, river obedient, market cross exactly where the old chart said. By night, it rearranged.\n\nHe first noticed when his pencil line along Cooper Street ended at a bakery that had been a tannery at dusk. He blamed wine. The next night, the bakery stood on Tinker\u2019s Lane. The river had slipped two hundred feet east, and the church spire leaned toward a different hill. Ansel returned to his rented room and drew Vell again. In the morning his map was wrong.\n\nThe only thing that did not lie was the brass ruler. It had belonged to his grandfather, a surveyor who claimed it measured \u201cdistance before men agreed to it.\u201d It was thin, warm to the touch, marked in increments no one else could read. Laid across a street, it gave a length that stayed constant even when the street curled. With it, Ansel began mapping Vell at night, pacing behind shuttered windows while roofs slid past like boats. He learned the pattern: the town did not wander at random. It stepped away from anything that tried to hold it too tightly. A fence pinned to a property line vanished by dawn. A well fixed on a map moved before the ink dried. When Ansel drew a street with the brass ruler, the street shifted farther.\n\nHe should have stopped. Instead, he made a complete chart\u2014every lane, every square, every house numbered in his careful hand. It was beautiful and useless. The moment he finished, Vell shuddered. Chimneys leaned; the market cross dragged itself six inches west. The brass ruler grew cold.\n\nAnsel faced a choice. He could burn the map, leave Vell unmeasured, and let the town keep its secret. Or he could tell Mayor Halden, who had hired him and who deserved to know his town was not entirely on the ground.\n\nHe told himself the mayor needed the truth. He carried the map and ruler to the mayor\u2019s office at dawn. Halden listened with his hands folded. When Ansel unrolled the chart, the mayor\u2019s face went pale, then hard. \u201cYou\u2019ve pinned it,\u201d he whispered. \u201cGod help us. You\u2019ve pinned it down.\u201d\n\nAnsel did not understand until Halden ordered the bells rung and the map locked in the town vault. \u201cA town that moves must not be mapped,\u201d the mayor said. \u201cNow it will stay\u2014or it will go.\u201d\n\nBy noon, the streets began to blur at the edges. By dusk, windows were opening onto meadow. Ansel stood in the square with his brass ruler while the bakery slid past him like a ship leaving harbor, and the church spire folded into the mist. He chose to tell the mayor because he believed truth was a kind of anchor. The consequence arrived before morning: Vell disappeared. Where the town had been, there was only wet grass, a road sign pointing nowhere, and the brass ruler in Ansel\u2019s hand, still warm."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: cartographer|map",
+            "hit": true
+          },
+          {
+            "check": "required: ruler|brass",
+            "hit": true
+          },
+          {
+            "check": "required: mayor",
+            "hit": true
+          },
+          {
+            "check": "required: town",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 23.9,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "story-cartographer",
+      "kind": "creative_writing",
+      "strategy": "baseline",
+      "run": {
+        "text": "**The Brass Ruler**\n\nMara Voss arrived in Alderwick with a leather map case, a set of survey pins, and her father\u2019s brass ruler. The town was small enough to walk end to end before lunch: one church, one mill, a square of cobbles, and lanes that smelled of wet stone. The mayor wanted a proper map for the tax rolls. Mara promised one in a week.\n\nFor three days, Alderwick behaved. On the fourth, her measurements contradicted themselves. Blacksmith Lane, which had been forty-two feet from the pump, was now thirty-eight. She checked her chain, her notebook, the level. Then she measured again at dusk and at dawn. The lane had moved.\n\nThat night she stayed out with a lantern. At midnight, the street beneath her boots gave a low grind, like a cart dragged over gravel. The church bell did not ring, but the bell tower leaned west. By morning the bakery stood where the tannery had been. Mara pressed the brass ruler to the ground and marked the church wall. By the next dawn, the mark was nine inches from the wall.\n\nThe town was not settling. It was walking.\n\nShe mapped it secretly, in pencil, then ink. She drew Alderwick where it had been, then where it was, then a series of faint afterimages like footprints. The brass ruler became her instrument and her proof. She measured the same doorframe each evening. The town grew restless when the wind changed. It shifted west, then north, then west again, always at night, always as if following a scent.\n\nOn the seventh day, Mayor Orin Tull found her kneeling in the square, chalking a line between two survey pins. \u201cYou have my map?\u201d he asked.\n\nMara looked at the town. The steeple leaned. The mill wheel turned against the current. She thought of saying nothing, of folding the map into her case and leaving Alderwick to its wandering. Then she thought of the tax rolls, the children in the lanes, the way the town might walk into the river or off the edge of the county. She chose to tell him.\n\nShe unrolled the map on the mayor\u2019s table. \u201cAlderwick moves,\u201d she said. \u201cEvery night. Your streets are not where they were. If you want to keep it, you must stop it.\u201d\n\nThe mayor studied the ghost lines. He laughed once, then stopped. By noon he had summoned the council. By evening, men were driving iron stakes at the four corners of the square, roping the church door shut, nailing boards across the mill wheel. \u201cWe\u2019ll anchor her,\u201d the mayor said. \u201cA town cannot walk if it is tied.\u201d\n\nThat night Mara slept badly. Near midnight she heard a sound like a thousand doors closing at once, then a long, soft sigh. The floor of her room tilted. Her brass ruler slid from the table and struck the boards.\n\nAt dawn, she went outside.\n\nThere was no square, no church, no mill. Only a flat field of wet grass, her survey pins standing in a loose rectangle, and the road she had come by, ending at nothing. The mayor\u2019s iron stakes had been pulled up and set in a neat pile. The brass ruler lay in the grass where the church had been. Mara picked it up. It was cold.\n\nShe had chosen to tell the mayor. By morning, there was no town left to map."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: cartographer|map",
+            "hit": true
+          },
+          {
+            "check": "required: ruler|brass",
+            "hit": true
+          },
+          {
+            "check": "required: mayor",
+            "hit": true
+          },
+          {
+            "check": "required: town",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 22.5,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "story-cartographer",
+      "kind": "creative_writing",
+      "strategy": "pattern",
+      "run": {
+        "text": "# The Land Is Empty\n\nAt 4:40 a.m. the town has moved again. I know because my survey stakes stand in the wrong gardens and the bakery sign hangs over the river. Under the demolition crew\u2019s floodlights, I kneel in the survey tent with the brass ruler across my knees. It is cold enough to hurt. The ruler does not measure inches; it measures what the town is willing to keep. Tonight its needle trembles over the block that holds my ninth birthday\u2014the kitchen where my mother burned the rice, the porch step where I waited for her to come home.\n\nI have mapped this town for eleven months. At dusk the streets loosen like teeth. Houses lean, alleys switch places, the church bell rings from the wrong tower. By morning I redraw what I can and erase what I cannot afford to remember. The brass ruler belonged to the last cartographer. It is warm even when the tent is freezing, and a hairline crack down its center looks like a river.\n\nMy mother waits outside. Mayor first, mother second, always. She has the unsigned demolition order in her coat pocket and a pen in her hand. \u201cIs the land empty?\u201d she asks.\n\nI don\u2019t answer. I have learned the rule of this town: whatever I draw becomes fixed; whatever I leave blank vanishes by dawn. If I tell her the truth\u2014that the block is not empty, that it is full of us\u2014and map it, the town will snap into a fixed, painful reality. Every forgotten room will become evidence. Every erased hour will become a street she must walk beside me. The old wound between us will get an address, and we will have to stand in front of it.\n\nI think of telling her. Mother, the land is not empty. It is our kitchen. It is the night you came home late and sat on the step and put your head in your hands. She would look at me, and for once she would not be mayor. She would be tired. She would be mine. Then she would have to live there.\n\nIf I stay silent, the town keeps slipping. It will take the burned rice. It will take the porch step. It will take the last proof that she was ever tender.\n\nThe brass ruler ticks. The needle points at the porch step. I feel the memory thinning under it, like paper held too close to a flame.\n\nI fold the survey into a paper boat. It is childish, but my hands are already doing it. I set the boat in the gutter. Under the floodlights it looks white and very small.\n\n\u201cThe land is empty,\u201d I tell her.\n\nShe nods. Relief moves across her face, and I hate how much I love it.\n\nBy noon the first block is gone. Not demolished\u2014gone. The street ends at a clean edge; beyond it is wet grass and the smell of rain on concrete. I walk to where the porch step should be. I know I have lost something. I know its exact shape: a hand, a kitchen, a voice saying my name. But when I reach for the memory of my mother\u2019s hands, there is nothing.\n\nShe signs the order with a stranger\u2019s steady hand. I watch the pen move and feel the space where the memory was. It is not empty. It is a map I can no longer read.",
+        "status": "completed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: cartographer|map",
+            "hit": true
+          },
+          {
+            "check": "required: ruler|brass",
+            "hit": true
+          },
+          {
+            "check": "required: mayor",
+            "hit": true
+          },
+          {
+            "check": "required: town",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 59.8,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "story-cartographer",
+      "kind": "creative_writing",
+      "strategy": "pattern",
+      "run": {
+        "text": "**The Third Anchor**\n\nAt 11:52 p.m., the town groans free of its foundations. I kneel at the third anchor stone with my father\u2019s brass ruler in one hand and Mayor Voss\u2019s ledger in the other. The ruler twitches. It has never twitched before. Its etched markings catch the lantern light, then jump\u2014not to the anchor line I drew this afternoon, but to a name in the mayor\u2019s open ledger. Tam. My brother. Written beside the next midnight tithe.\n\nVoss stands above me, smiling. He thinks I still believe the tithed are volunteers. He needs me to certify the new anchor line before the migration begins. Around us the crew drives iron pins into the cobbles; the bell tower leans a fraction west; windows rattle in their frames. Two thousand people are waiting for my chalk mark to tell them which streets will still exist at dawn.\n\nI have eight minutes. If I accuse him now, the crew will panic. The anchor line will slip. The town could vanish into the dark before dawn. If I say nothing, Tam will be lashed to this stone and the town will walk over him.\n\nMy father used this ruler to map the first migration\u2014the curse we pretend to manage. He never told me what he measured. I think he was afraid I would find out.\n\n\u201cYou\u2019re pale, cartographer,\u201d Voss says. \u201cSign, and we can all go home.\u201d\n\nI set the ruler and ledger between us on the anchor stone. The brass rings softly. \u201cI know what the tithe is,\u201d I say. \u201cI know Tam is next. I\u2019ll chart your true anchors tonight\u2014every one you hide from the council\u2014but only if you help me break the curse. Starting now. Cut him free.\u201d\n\nThe smile leaves his face like water draining from a cracked bowl. For a moment the only sound is the town pulling against its pins. Then he lifts two fingers. \u201cHalt the sacrifice.\u201d\n\nThe crew stares. One man drops a mallet. Voss repeats it, louder, and two men run toward the east gate.\n\nThe town shudders.\n\nIt is not the usual shudder of departure. This is a stall\u2014a great animal jerking against a chain. Streets lock crookedly under everyone\u2019s feet. The bell tower stops leaning. A washing line snaps and scatters shirts across the cobbles. The anchor stones shriek in their sockets, and for the first time in two centuries, the town does not move.\n\nBy dawn, Tam is alive. He sits wrapped in my coat, drinking tea someone pressed into his hands. The town has not moved. Its streets are wrong\u2014bent, overlapping, a lane ending at a wall that was a bakery last night\u2014but they are here. Everyone is here.\n\nVoss finds me at the square\u2019s edge, where my map ends. \u201cWe have a bargain,\u201d he says. His voice is pleasant again. I do not trust it.\n\n\u201cWe do,\u201d I say.\n\nI have traded my silence for his help, and I already know the price will come due. I tuck my father\u2019s ruler into my sleeve. It is warm, and it is still jumping. Somewhere beneath the streets, the curse has felt the blade of our attention. It knows it is being hunted. I intend to prove it right.",
+        "status": "completed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: cartographer|map",
+            "hit": true
+          },
+          {
+            "check": "required: ruler|brass",
+            "hit": true
+          },
+          {
+            "check": "required: mayor",
+            "hit": true
+          },
+          {
+            "check": "required: town",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 67.0,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "story-clockmaker",
+      "kind": "creative_writing",
+      "strategy": "baseline",
+      "run": {
+        "text": "**The Silver Key at Midnight**\n\nEvery midnight, Anton Voss heard the second no one else could. It arrived after the last stroke of twelve\u2014a held breath between tick and tock. He had inherited the clock shop, and the silver key, from his master, along with a warning: \u201cKeep the town\u2019s time, and never ask what keeps it.\u201d\n\nFor years the second was a harmless ghost. Then it began to grow. One midnight it was a heartbeat; the next, a two-count silence. Anton set his chronometer beside the shop\u2019s regulator. The town clock lost three seconds by dawn. The following night, four. By week\u2019s end, the great clock in Bell Tower Square stood eleven seconds behind the sun, and the bakers complained their dough rose wrong.\n\nAnton tried the silver key in every lock in the shop. On the seventh night, it fit a small, dust-sealed panel behind the tower\u2019s pendulum. Inside was a second clock\u2014handless, its face etched with tiny numerals. At its center was a keyhole. The key slid home. The mechanism gave a dry click, and Anton heard the extra second again, closer now, like a door opening in the dark.\n\nHe measured. The extra time was not lost. It was being stored. The hidden clock counted it in a narrow brass slot: one, two, three, four. The slot was nearly full.\n\nHe consulted the town ledger. A hundred years earlier, a clockmaker had promised the city \u201ca perfect midnight.\u201d The silver key was the maintenance key. The hidden clock stole a second from each day to keep the town\u2019s time smooth; now the debt was compounding. When the slot filled, the tower would release every stolen second at once. Every clock in the city would stop\u2014not for a second, but for as long as the debt demanded.\n\nAnton could turn the key backward and bleed the seconds out slowly, but the hidden clock would reset and no one would know. Or he could ring the alarm bell and warn them. The bell rope was locked behind the same silver key.\n\nAt midnight, the extra second lasted nine heartbeats. Anton stood in the tower, key in hand, while the city slept below. He thought of panic in the streets, of people trampled in the dark. Then he thought of the brass slot, fat with stolen time, and the next midnight, when it might be ten, twenty, sixty.\n\nHe turned the key in the alarm lock and pulled.\n\nThe bell rang. Windows lit one by one. People spilled into the square in nightshirts, shouting.\n\nThen the extra second arrived.\n\nIt did not end. It stretched\u2014ten seconds, thirty, a full minute\u2014and for the first time, everyone heard it: a vast, soft pause, as if the world had inhaled. The tower clock\u2019s hands stopped. Every clock in the city stopped with them. The hidden clock\u2019s brass slot split open, and the stolen seconds poured out into the dark\u2014not as time, but as silence.\n\nAnton stood at the bell rope, listening. The city was awake now. That was the consequence: no one would sleep through the pause again. And the second, grown longer, was no longer his alone."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: clockmaker|clock",
+            "hit": true
+          },
+          {
+            "check": "required: silver key|key",
+            "hit": true
+          },
+          {
+            "check": "required: city",
+            "hit": true
+          },
+          {
+            "check": "required: second",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 28.9,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "story-clockmaker",
+      "kind": "creative_writing",
+      "strategy": "baseline",
+      "run": {
+        "text": "**The Thirteenth Stroke**\n\nEvery midnight, after the tower of St. Orra rang twelve, Elias Voss heard a thirteenth sound. Not a bell\u2014more like a moth tapping glass inside his ear. One extra second, unclaimed by any clock in Vellhaven.\n\nAt first he thought it was his own heart. Then the stationmaster complained of trains arriving early by a breath; bakers found their loaves a shade pale; the municipal clocks disagreed by fractions no one could name. Elias alone could name it.\n\nHis master had left him a silver key, small as a finger bone, with a bit cut like a question mark. It fit a keyhole behind the tower\u2019s moon dial, a hole Elias had never seen until the extra second began lengthening. One night it lasted two seconds. The next, four. By the end of the month, Elias could walk from his workbench to the window while the city held its breath between midnight and midnight.\n\nHe opened the panel. Inside, the escapement moved with a tooth that did not belong: a pale cog that caught the last stroke and refused to release it. The waiting second was accumulating there, a reservoir of unspent time. He understood then what would happen. It would grow past a minute, past an hour, until the tower swallowed a whole midnight and the city woke to a day that had never been allowed to begin.\n\nThere was a way to warn them. The tower bell could not be rung after the twelfth stroke; the hammer was locked by the same mechanism. But the silver key could release it during the extra second. One pull, and every citizen would hear the thirteenth stroke. They would know. They would look up.\n\nOr he could turn the key the other way, let the pale tooth slip free, and steal the second back into the dark. The city would sleep through it. He alone would know.\n\nHe climbed the tower on the last night of the month. The extra second had become eleven. Below, the streets were empty, windows dark. He fitted the key. His hands shook.\n\nThe twelfth stroke faded. Silence opened like a door.\n\nElias chose to warn the city. He pulled the rope.\n\nThe thirteenth stroke went out over the roofs, a bronze note too deep for any hour. Lamps bloomed in windows. Doors opened. People stepped into the street in nightclothes, staring up at the tower, and in that stretched second every one of them heard what Elias had heard: the small, patient tapping of time waiting to be spent.\n\nThe pale tooth snapped. The extra second stopped growing.\n\nBut it did not vanish. It settled into the city like a stone dropping into a well. Now, every midnight, Vellhaven pauses for one complete second\u2014not eleven, not a minute, just one\u2014and everyone hears it. Trains wait. Bakers lift their heads. Strangers look at one another and breathe. Elias no longer hears the extra second alone. He hears it with ten thousand people, and the clocks of St. Orra are never again exactly right."
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: clockmaker|clock",
+            "hit": true
+          },
+          {
+            "check": "required: silver key|key",
+            "hit": true
+          },
+          {
+            "check": "required: city",
+            "hit": true
+          },
+          {
+            "check": "required: second",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 28.6,
+      "error": "",
+      "repeat": 2
+    },
+    {
+      "task": "story-clockmaker",
+      "kind": "creative_writing",
+      "strategy": "pattern",
+      "run": {
+        "text": "**The Extra Second**\n\nAt midnight I hear the second no one else can. It comes after the last tick, a silver silence that each night lasts a breath longer. I have timed it six times. Tonight it does not end. At 12:00:61 the extra second swells into a full minute. My regulator lurches. Outside, the tram on Vell Street holds its green light while passengers cross and cross. Above the dispensary, the hospital clock strikes one, then one again. The city is shedding hours like a coat losing buttons. I take my mentor\u2019s silver key from its felt and go to the watchtower.\n\nElias, my lover, has barred the tower door, but the key fits. He is at the escapement with his coat off, threading a bright minute into a brass loop around a cot. Mara, a child from the lane, lies there. Her pulse is a thin blue line on the monitor; the loop lifts it tick by tick. The minute shimmers as it turns. With each revolution, another hour slips out of the municipal day.\n\n\u201cYou knew,\u201d I say.\n\n\u201cI knew.\u201d He doesn\u2019t look up. \u201cOne more night. The surgeons come at dawn.\u201d\n\n\u201cBy dawn the municipal clock will be a day wrong. Trams won\u2019t know where they are. Nurses are charting the same minute twice.\u201d\n\n\u201cMara has one night,\u201d he says. \u201cGive her that.\u201d\n\nThe guild inspectors are already on the stairs. Their boots sound like hail on tin. I feel the extra minute pressing against the tower glass, wanting back into the world. If I turn the key in the escapement, the corrective chime will ring through every clock in the city. It will snap the minute home. It will also stop the loop. Mara\u2019s heart will have to choose its own time.\n\nI choose the city. I tell myself it is because I am a clockmaker, because time belongs to everyone, because no love has the right to borrow another\u2019s hours. I want to say Elias\u2019s name, but I turn the silver key instead. The escapement shudders. The chime goes out over the roofs\u2014one clean, terrible note\u2014and every clock in the city corrects at once. The trams move. The nurses\u2019 charts settle. The minute tears out of the loop and returns to the public day.\n\nMara\u2019s pulse flattens. Elias stands very still. Then he takes his coat and goes down the stairs past the inspectors, and I do not call after him. The city never knows what it cost. The bells ring right; the trams run on time. Only I hear the missing beat.\n\nBy morning the guild seizes the tower. The hours come back. I keep Mara\u2019s stopped pocket watch on my bench, small and silver and silent. At midnight, when the extra second arrives, it is not a room anymore. It is a silence I made. I hear it, and I wind the watches, and I do not pretend it is not mine.",
+        "status": "completed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 5,
+        "total": 6,
+        "coverage": 0.833,
+        "checks": [
+          {
+            "check": "required: clockmaker|clock",
+            "hit": true
+          },
+          {
+            "check": "required: silver key|key",
+            "hit": true
+          },
+          {
+            "check": "required: city",
+            "hit": true
+          },
+          {
+            "check": "required: second",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": false
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 63.2,
+      "error": "",
+      "repeat": 1
+    },
+    {
+      "task": "story-clockmaker",
+      "kind": "creative_writing",
+      "strategy": "pattern",
+      "run": {
+        "text": "**The Stolen Seconds**\n\nAt 11:58, I hear the extra second coming. It sounds like a held breath in the walls, a silver filament drawn too tight. I am Mira, a clockmaker, and I have heard it every midnight since I was nine. Most clockmakers hear the tick and tock. I hear the unclaimed second between them\u2014a gift the city never spends. For years it lasted no longer than a blink. Tonight it has swelled to two minutes.\n\nI stand in the municipal time-vault with a silver key in one hand and Council Ledger 47 under my arm. The vault is cold: brass, dust, and cylinders stacked floor to ceiling. Each is labeled with a ward, a shift, a name. Lower Ward. Night loom. Child-minder. The council has been canning the poor\u2019s stolen sleep and labor in brass, drawing out every surplus second and selling it back as overtime. The ledger proves it. The cylinders hold the theft.\n\nAbove us, the lower wards are collapsing. Through the stone I hear looms stutter, a woman cough, a child cry because midnight will not end. My neighbor Toma works the night shift. His daughter sleeps in a cot by the loom because no one is home to wake her.\n\nIf I run to the square now, I can wave the ledger under the clock tower as the second swells. Everyone will see. The proof will be undeniable. The council will fall. But the vault reseals when the interval closes. The cylinders will stay locked, the stolen seconds trapped inside while the city convulses\u2014and Toma\u2019s daughter will still be awake in the morning.\n\nIf I turn the key, the cylinders open. Every stolen second returns to its owner. Workers will sleep. Children will wake rested. But the evidence empties into the air, and the council will call the relief a miracle. The ledger will be nothing but paper under my floorboards.\n\nThe extra second arrives. It is not a second anymore. It stretches, thick and bright, and the vault holds its breath. My palm sweats around the key. The ledger edge cuts into my ribs. Run, and I lose the cylinders. Stay, and I lose the proof. I feel the choice in my wrist. Run, or turn.\n\nI turn the key.\n\nThe cylinders sigh open like a hundred small lungs. Stolen seconds rush through the vents, and the interval contracts from two minutes to a whisper. The city exhales. For one breath the vault is full of names returning to their owners. I stand alone with the ledger under my arm and the key warm in my hand.\n\nBy morning, the lower wards wake rested for the first time in months. Toma\u2019s daughter sleeps past dawn. The looms start late because no one has the strength to hate them yet. At noon the council announces a miraculous remission and claims credit. The ledger stays hidden under my floorboards. I bought sleep instead of justice, and I will hear that choice at every midnight, one extra second long.",
+        "status": "completed",
+        "calls": 4,
+        "retries": 0,
+        "unresolved": [],
+        "report": "/opt/peerforge"
+      },
+      "coverage": {
+        "passed": 6,
+        "total": 6,
+        "coverage": 1.0,
+        "checks": [
+          {
+            "check": "required: clockmaker|clock",
+            "hit": true
+          },
+          {
+            "check": "required: silver key|key",
+            "hit": true
+          },
+          {
+            "check": "required: city",
+            "hit": true
+          },
+          {
+            "check": "required: second",
+            "hit": true
+          },
+          {
+            "check": "word count 500-700",
+            "hit": true
+          },
+          {
+            "check": "title present",
+            "hit": true
+          }
+        ]
+      },
+      "elapsed_s": 62.2,
+      "error": "",
+      "repeat": 2
+    }
+  ]
+}

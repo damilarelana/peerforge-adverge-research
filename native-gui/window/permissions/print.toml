@@ -1,0 +1,6 @@
+[[permission]]
+identifier = "allow-pf-print"
+description = """Enables the native Print / PDF command for the main window.
+The command runs WebKitPrintOperation on the live page; it does not read or write
+any file and it is only granted to the loopback console capability."""
+commands.allow = ["pf_print"]

@@ -1,0 +1,5 @@
+flowchart LR
+  direction{direction: orchestrator or plugin} --> capacity[capacity.lock max 4]
+  capacity --> depth[nesting depth max 2]
+  depth --> receipt[receipt v2 canonical JSON]
+  receipt --> spawn[hermetic spawn]

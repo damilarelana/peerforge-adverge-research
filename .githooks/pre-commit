@@ -1,0 +1,5 @@
+#!/bin/sh
+# Installed by scripts/check_tracked_data.py --install. The gate sits beside the
+# checkout, not at the repository root, so resolve it from this hook's location.
+exec python3 "$(cd "$(dirname "$0")/.." && pwd)/scripts/check_tracked_data.py" \
+    --staged-only
